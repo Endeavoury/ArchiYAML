@@ -1,4 +1,4 @@
-# Archiyaml
+# ArchiYAML
 
 Define ArchiMate 3.2 concepts once in YAML and reuse their IDs across diagram views. Archiyaml validates definitions and exports JSON. This release has no graphics engine, MCP server, web UI or database.
 
