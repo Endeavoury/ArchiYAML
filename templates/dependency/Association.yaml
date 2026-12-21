@@ -1,0 +1,5 @@
+- id: association
+  type: Association
+  source: dispatcher
+  target: order
+  directed: true

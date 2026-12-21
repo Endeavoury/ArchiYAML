@@ -1,0 +1,29 @@
+version: rules/v1
+archimate: '3.2'
+source: https://github.com/archimatetool/archi/tree/04778f21ada09447d6fc469598c5c620e9c2cd95/com.archimatetool.model/model
+# source type, relationship, target type, verdict, matrix cell (relationships.xml)
+rows:
+  - [BusinessProcess, Composition, BusinessProcess, allow, cfgostv]
+  - [BusinessActor, Aggregation, BusinessActor, allow, cfgostv]
+  - [BusinessActor, Assignment, BusinessRole, allow, fiotv]
+  - [ApplicationFunction, Realization, ApplicationService, allow, fortv]
+  - [ApplicationService, Serving, BusinessProcess, allow, fotv]
+  - [BusinessProcess, Access, BusinessObject, allow, ao]
+  - [Driver, Influence, Goal, allow, 'no']
+  - [BusinessRole, Association, BusinessObject, allow, ao]
+  - [BusinessRole, Association, Relationship, allow, o]
+  - [Relationship, Association, BusinessRole, allow, o]
+  - [BusinessEvent, Triggering, BusinessProcess, allow, fotv]
+  - [BusinessProcess, Flow, BusinessProcess, allow, cfgostv]
+  - [BusinessRole, Specialization, BusinessRole, allow, cfgostv]
+  - [BusinessProcess, Serving, BusinessObject, deny, ao]
+  - [Capability, Realization, Goal, allow, nor]
+  - [ApplicationComponent, Assignment, ApplicationFunction, allow, fiortv]
+  - [Node, Assignment, Artifact, allow, aio]
+  - [WorkPackage, Realization, Deliverable, allow, aor]
+  - [Facility, Aggregation, Node, allow, cfgiotv]
+  - [BusinessProcess, Realization, Capability, allow, or]
+  - [Artifact, Realization, ApplicationComponent, allow, or]
+  - [Deliverable, Realization, Artifact, allow, or]
+  - [ApplicationService, Serving, Junction, allow, acfginorstv]
+  - [Junction, Serving, BusinessProcess, allow, fiortv]

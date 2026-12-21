@@ -1,0 +1,5 @@
+- id: influence
+  type: Influence
+  source: cost
+  target: speed
+  strength: +

@@ -1,0 +1,4 @@
+- id: business-service
+  type: BusinessService
+  group: business
+  name: Home delivery

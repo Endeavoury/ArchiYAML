@@ -1,0 +1,4 @@
+- id: business-interaction
+  type: BusinessInteraction
+  group: business
+  name: Negotiate delivery slot

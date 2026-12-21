@@ -1,0 +1,4 @@
+- id: triggering
+  type: Triggering
+  source: received
+  target: fulfill

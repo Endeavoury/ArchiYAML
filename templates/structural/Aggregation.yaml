@@ -1,0 +1,4 @@
+- id: aggregation
+  type: Aggregation
+  source: team
+  target: depot

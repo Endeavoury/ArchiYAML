@@ -1,0 +1,4 @@
+- id: business-process
+  type: BusinessProcess
+  group: business
+  name: Fulfill order

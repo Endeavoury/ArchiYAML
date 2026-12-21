@@ -1,0 +1,4 @@
+- id: application-interface
+  type: ApplicationInterface
+  group: application
+  name: Tracking API

@@ -1,0 +1,4 @@
+- id: node
+  type: Node
+  group: technology
+  name: Depot server

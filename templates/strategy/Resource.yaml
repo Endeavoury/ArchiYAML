@@ -1,0 +1,4 @@
+- id: resource
+  type: Resource
+  group: strategy
+  name: Carrier fleet

@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "attributes": {
+      "additionalProperties": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "enum": {
+            "items": {
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "example": {
+            "type": [
+              "string",
+              "boolean"
+            ]
+          }
+        },
+        "required": [
+          "description",
+          "example"
+        ],
+        "type": "object"
+      },
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z][A-Za-z]+$"
+      },
+      "type": "object"
+    },
+    "connectors": {
+      "additionalProperties": false,
+      "properties": {
+        "connector": {
+          "additionalProperties": {
+            "items": {
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^[A-Z][A-Za-z]+$"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "connector"
+      ],
+      "type": "object"
+    },
+    "elements": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "items": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "minProperties": 1,
+        "propertyNames": {
+          "pattern": "^[A-Z][A-Za-z]+$"
+        },
+        "type": "object"
+      },
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z_]+$"
+      },
+      "type": "object"
+    },
+    "endpoints": {
+      "additionalProperties": {
+        "items": {
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "type": "array"
+      },
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9._-]*$"
+      },
+      "type": "object"
+    },
+    "relationships": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "items": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 4,
+          "minItems": 3,
+          "type": "array"
+        },
+        "minProperties": 1,
+        "propertyNames": {
+          "pattern": "^[A-Z][A-Za-z]+$"
+        },
+        "type": "object"
+      },
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z_]+$"
+      },
+      "type": "object"
+    },
+    "version": {
+      "const": "3.2"
+    }
+  },
+  "required": [
+    "version",
+    "elements",
+    "connectors",
+    "relationships",
+    "attributes",
+    "endpoints"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,4 @@
+- id: product
+  type: Product
+  group: business
+  name: Express delivery subscription

@@ -1,0 +1,4 @@
+- id: assignment
+  type: Assignment
+  source: depot
+  target: dispatcher

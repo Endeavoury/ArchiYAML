@@ -1,0 +1,4 @@
+- id: technology-interface
+  type: TechnologyInterface
+  group: technology
+  name: Storage endpoint

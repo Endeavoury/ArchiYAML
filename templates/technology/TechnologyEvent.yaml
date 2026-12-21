@@ -1,0 +1,4 @@
+- id: technology-event
+  type: TechnologyEvent
+  group: technology
+  name: Disk full

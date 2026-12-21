@@ -1,0 +1,4 @@
+- id: technology-collaboration
+  type: TechnologyCollaboration
+  group: technology
+  name: Storage cluster

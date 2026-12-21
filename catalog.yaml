@@ -1,0 +1,119 @@
+version: '3.2'
+elements:
+  motivation:
+    Stakeholder: [Party with an interest in the architecture, Operations director]
+    Driver: [Condition that motivates change, Rising delivery costs]
+    Assessment: [Finding about a driver, Manual dispatch causes delays]
+    Goal: [Desired future state, Faster delivery]
+    Outcome: [Concrete result, Orders delivered within two days]
+    Principle: [General rule for decisions, Capture information once]
+    Requirement: [Specific need to satisfy, Send dispatch notifications]
+    Constraint: [Restriction on a solution, No customer data outside the EU]
+    Meaning: [Interpretation in context, Shipped means carrier accepted]
+    Value: [Perceived benefit or worth, Peace of mind]
+  strategy:
+    Resource: [Asset under organizational control, Carrier fleet]
+    Capability: [Ability to perform, Order management]
+    ValueStream: [Stages creating value, Order to cash]
+    CourseOfAction: [Approach to a goal, Consolidate shipments]
+  business:
+    BusinessActor: [Entity that performs business behavior, North depot]
+    BusinessRole: [Responsibility for business behavior, Dispatcher]
+    BusinessCollaboration: [Business participants working together, Carrier alliance]
+    BusinessInterface: [Point of access to business services, Service desk]
+    BusinessProcess: [Sequence producing a business result, Fulfill order]
+    BusinessFunction: [Behavior grouped by business criteria, Logistics planning]
+    BusinessInteraction: [Collective business behavior, Negotiate delivery slot]
+    BusinessEvent: [Business state change, Order received]
+    BusinessService: [Exposed business behavior, Home delivery]
+    BusinessObject: [Business domain concept, Sales order]
+    Contract: [Agreement specifying rights and obligations, Carrier agreement]
+    Representation: [Perceptible form of information, Printed receipt]
+    Product: [Coherent offering with an agreement, Express delivery subscription]
+  application:
+    ApplicationComponent: [Modular application unit, Tracking backend]
+    ApplicationCollaboration: [Cooperating application components, Dispatch integration]
+    ApplicationInterface: [Access point for application services, Tracking API]
+    ApplicationFunction: [Automated behavior of a component, Compute arrival time]
+    ApplicationProcess: [Sequence of application behaviors, Synchronize shipments]
+    ApplicationInteraction: [Collective application behavior, Exchange manifests]
+    ApplicationEvent: [Application state change, Shipment saved]
+    ApplicationService: [Exposed application behavior, Order tracking]
+    DataObject: [Data structured for automated processing, Tracking record]
+  technology:
+    Node: [Computational or physical host, Depot server]
+    Device: [Physical IT resource, Handheld scanner]
+    SystemSoftware: [Software environment for execution or storage, Linux]
+    TechnologyCollaboration: [Cooperating technology structures, Storage cluster]
+    TechnologyInterface: [Access point for technology services, Storage endpoint]
+    Path: [Link for exchanging data or material, Depot uplink]
+    CommunicationNetwork: [Infrastructure for transmitting data, Depot LAN]
+    TechnologyFunction: [Grouped technology behavior, Packet filtering]
+    TechnologyProcess: [Sequence of technology behaviors, Restore backup]
+    TechnologyInteraction: [Collective technology behavior, Replicate blocks]
+    TechnologyEvent: [Technology state change, Disk full]
+    TechnologyService: [Exposed technology behavior, Object storage]
+    Artifact: [Concrete piece of data used or produced by IT, Scanner firmware image]
+  physical:
+    Equipment: [Machine for physical operations, Sorting belt]
+    Facility: [Physical environment for activities, Distribution center]
+    DistributionNetwork: [Infrastructure transporting physical matter, Rail network]
+    Material: [Physical matter or energy, Packing paper]
+  implementation_migration:
+    WorkPackage: [Bounded set of implementation tasks, Deploy tracking]
+    Deliverable: [Precisely defined work result, Release package]
+    ImplementationEvent: [State change during implementation, Pilot completed]
+    Plateau: [Relatively stable architecture state, Automated dispatch baseline]
+    Gap: [Difference between plateaus, Missing tracking integration]
+  composite:
+    Grouping: [Concepts collected by a shared characteristic, Dispatch domain]
+    Location: [Place or position, Amsterdam]
+connectors:
+  connector:
+    AndJunction: [Join or split involving all branches, Parallel checks]
+    OrJunction: [Join or split involving one or more branches, Eligible carriers]
+relationships:
+  structural:
+    Composition: [Whole owns part, fulfill, pack]
+    Aggregation: [Collection groups independent member, team, depot]
+    Assignment: [Performer takes on responsibility, depot, dispatcher]
+    Realization: [Implementation makes abstraction possible, compute, tracking]
+  dependency:
+    Serving: [Provider supports consumer, tracking, fulfill]
+    Access: [Accessor uses passive object, fulfill, order, accessMode]
+    Influence: [Factor affects achievement of motivation, cost, speed, strength]
+    Association: [Connect related concepts with optional source to target direction, dispatcher, order, directed]
+  dynamic:
+    Triggering: [Predecessor initiates successor, received, fulfill]
+    Flow: [Sender transfers something to receiver, pack, ship, label]
+  other:
+    Specialization: [Specific kind points to general kind, senior, dispatcher]
+attributes:
+  accessMode:
+    description: How the source uses the target
+    enum: [read, write, readWrite, unspecified]
+    example: readWrite
+  strength:
+    description: Qualitative effect on the target
+    enum: ['--', '-', '0', '+', '++']
+    example: '+'
+  directed:
+    description: True for source to target direction (default undirected)
+    example: true
+  label:
+    description: Item transferred along the flow
+    example: Packed goods
+endpoints:
+  fulfill: [BusinessProcess, Fulfill order]
+  pack: [BusinessProcess, Pack order]
+  ship: [BusinessProcess, Ship order]
+  team: [BusinessActor, Regional operations]
+  depot: [BusinessActor, North depot]
+  dispatcher: [BusinessRole, Dispatcher]
+  senior: [BusinessRole, Senior dispatcher]
+  compute: [ApplicationFunction, Compute arrival time]
+  tracking: [ApplicationService, Order tracking]
+  order: [BusinessObject, Sales order]
+  cost: [Driver, Rising delivery costs]
+  speed: [Goal, Faster delivery]
+  received: [BusinessEvent, Order received]

@@ -1,0 +1,4 @@
+- id: location
+  type: Location
+  group: composite
+  name: Amsterdam

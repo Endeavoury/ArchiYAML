@@ -1,0 +1,4 @@
+- id: goal
+  type: Goal
+  group: motivation
+  name: Faster delivery

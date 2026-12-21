@@ -1,0 +1,4 @@
+- id: representation
+  type: Representation
+  group: business
+  name: Printed receipt

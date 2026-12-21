@@ -1,0 +1,4 @@
+- id: value-stream
+  type: ValueStream
+  group: strategy
+  name: Order to cash

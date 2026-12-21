@@ -1,0 +1,4 @@
+- id: stakeholder
+  type: Stakeholder
+  group: motivation
+  name: Operations director

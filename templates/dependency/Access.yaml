@@ -1,0 +1,5 @@
+- id: access
+  type: Access
+  source: fulfill
+  target: order
+  accessMode: readWrite

@@ -1,0 +1,4 @@
+- id: specialization
+  type: Specialization
+  source: senior
+  target: dispatcher

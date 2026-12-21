@@ -1,0 +1,4 @@
+- id: grouping
+  type: Grouping
+  group: composite
+  name: Dispatch domain

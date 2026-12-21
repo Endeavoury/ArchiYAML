@@ -1,0 +1,4 @@
+- id: communication-network
+  type: CommunicationNetwork
+  group: technology
+  name: Depot LAN

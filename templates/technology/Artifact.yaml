@@ -1,0 +1,4 @@
+- id: artifact
+  type: Artifact
+  group: technology
+  name: Scanner firmware image

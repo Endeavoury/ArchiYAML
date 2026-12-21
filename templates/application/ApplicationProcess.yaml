@@ -1,0 +1,4 @@
+- id: application-process
+  type: ApplicationProcess
+  group: application
+  name: Synchronize shipments

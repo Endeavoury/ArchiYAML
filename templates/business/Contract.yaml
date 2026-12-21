@@ -1,0 +1,4 @@
+- id: contract
+  type: Contract
+  group: business
+  name: Carrier agreement

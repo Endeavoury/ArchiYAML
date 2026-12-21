@@ -1,0 +1,4 @@
+- id: device
+  type: Device
+  group: technology
+  name: Handheld scanner

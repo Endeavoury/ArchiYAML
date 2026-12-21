@@ -1,0 +1,5 @@
+- id: flow
+  type: Flow
+  source: pack
+  target: ship
+  label: Packed goods

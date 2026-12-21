@@ -1,0 +1,4 @@
+- id: path
+  type: Path
+  group: technology
+  name: Depot uplink

@@ -1,0 +1,4 @@
+- id: or-junction
+  type: OrJunction
+  group: connector
+  name: Eligible carriers

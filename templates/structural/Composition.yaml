@@ -1,0 +1,4 @@
+- id: composition
+  type: Composition
+  source: fulfill
+  target: pack

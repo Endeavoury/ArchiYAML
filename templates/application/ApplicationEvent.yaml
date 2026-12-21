@@ -1,0 +1,4 @@
+- id: application-event
+  type: ApplicationEvent
+  group: application
+  name: Shipment saved

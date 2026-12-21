@@ -1,0 +1,4 @@
+- id: business-event
+  type: BusinessEvent
+  group: business
+  name: Order received

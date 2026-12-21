@@ -1,0 +1,4 @@
+- id: plateau
+  type: Plateau
+  group: implementation_migration
+  name: Automated dispatch baseline

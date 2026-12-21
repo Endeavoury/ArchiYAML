@@ -1,0 +1,4 @@
+- id: requirement
+  type: Requirement
+  group: motivation
+  name: Send dispatch notifications

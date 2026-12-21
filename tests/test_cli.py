@@ -1,0 +1,74 @@
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def cli(*args):
+    return subprocess.run(
+        ["archyaml", *args], check=False, capture_output=True, text=True
+    )
+
+
+def test_cli(tmp_path):
+    p = tmp_path / "new.yaml"
+    assert cli("init", p).returncode == 0
+    assert p.read_bytes() == Path("base.yaml").read_bytes()
+    p.write_text("keep")
+    assert cli("init", p).returncode != 0
+    assert p.read_text() == "keep"
+    assert json.loads(cli("types").stdout)["version"] == "3.2"
+    source = "examples/orders.yaml"
+    assert cli("validate", source, "--strict").returncode == 0
+    assert (
+        cli("export", source, "--json").stdout
+        == Path("examples/orders.json").read_text()
+    )
+    assert (
+        json.loads(cli("view", source, "overview", "--json").stdout)["view"]["id"]
+        == "overview"
+    )
+    bad = cli("view", source, "nope")
+    assert bad.returncode and not bad.stdout and "nope" in bad.stderr
+    p.write_text(Path(source).read_text().replace("Serving", "Flow"))
+    assert cli("validate", p, "--strict").returncode
+    result = cli("export", p)
+    assert "unchecked" in result.stderr and json.loads(result.stdout)
+    p.write_text("bad: 1\nbad: 2")
+    result = cli("validate", p)
+    assert result.returncode and "duplicate" in result.stderr and not result.stdout
+
+
+def test_drift(tmp_path):
+    for name in ("catalog.yaml", "base.yaml", "examples/orders.yaml"):
+        target = tmp_path / name
+        target.parent.mkdir(exist_ok=True)
+        shutil.copy(name, target)
+    subprocess.run(
+        [sys.executable, ROOT / "tools/generate.py"],
+        cwd=tmp_path,
+        check=True,
+        env={**os.environ, "PYTHONPATH": str(ROOT / "src")},
+    )
+    generated = [
+        "*.schema.json",
+        "templates/**/*.yaml",
+        "docs/reference.md",
+        "examples/relationships.yaml",
+        "examples/orders.json",
+        "examples/overview.json",
+    ]
+
+    def files(root):
+        return {
+            p.relative_to(root): p.read_bytes()
+            for pattern in generated
+            for p in root.glob(pattern)
+        }
+
+    assert files(tmp_path) == files(ROOT)
+    assert len(list(tmp_path.glob("templates/**/*.yaml"))) == 73

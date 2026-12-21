@@ -1,0 +1,4 @@
+- id: course-of-action
+  type: CourseOfAction
+  group: strategy
+  name: Consolidate shipments

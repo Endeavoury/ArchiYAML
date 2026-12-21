@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "archimate": {
+      "$ref": "model.schema.json#/properties/archimate"
+    },
+    "elements": {
+      "$ref": "model.schema.json#/properties/elements"
+    },
+    "format": {
+      "$ref": "model.schema.json#/properties/format"
+    },
+    "model": {
+      "$ref": "model.schema.json#/properties/model"
+    },
+    "relationships": {
+      "$ref": "model.schema.json#/properties/relationships"
+    },
+    "view": {
+      "$ref": "model.schema.json#/properties/views/items"
+    }
+  },
+  "required": [
+    "format",
+    "archimate",
+    "model",
+    "elements",
+    "relationships",
+    "view"
+  ],
+  "type": "object"
+}
