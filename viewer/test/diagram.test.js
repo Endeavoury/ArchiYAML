@@ -158,3 +158,104 @@ test("every intelligence view renders its selected nodes and links", () => {
     assert.doesNotMatch(svg.node().outerHTML, /NaN|undefined/, view.id);
   }
 });
+
+test("published views navigate between architecture levels without an API", async () => {
+  const data = json("../examples/intelligence.json");
+  const { window } = new JSDOM(readFileSync("web/index.html", "utf8"), {
+    url: "https://example.org/ArchiYAML/#agencies",
+  });
+  const { document } = window;
+  document.body.dataset.example = "intelligence.yaml";
+  Object.assign(globalThis, {
+    document,
+    window,
+    Option: window.Option,
+    SVGElement: window.SVGElement,
+    ResizeObserver: class {
+      observe() {}
+    },
+    fetch: async (path) => {
+      assert.equal(path, "./model.json");
+      return { ok: true, json: async () => ({ data, kinds }) };
+    },
+  });
+  const $ = (s) => document.querySelector(s);
+  Object.defineProperties($("#map"), {
+    clientWidth: { value: 1024 },
+    clientHeight: { value: 600 },
+  });
+  await import("../web/main.js?published");
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.deepEqual(
+    [...document.querySelectorAll("#views summary span")].map(
+      (e) => e.textContent,
+    ),
+    ["Enterprise", "Domain", "Solution", "System"],
+  );
+  assert.equal(document.querySelectorAll(".shape").length, 18);
+  $('#map [data-id="fbi"]').dispatchEvent(
+    new window.MouseEvent("click", { bubbles: true }),
+  );
+  $("#content button:not(#shareItem)").click();
+  assert.equal(window.location.hash, "#element/fbi?view=security");
+  const copied = [];
+  Object.defineProperty(window.navigator, "clipboard", {
+    value: { writeText: async (url) => copied.push(url) },
+  });
+  $("#shareView").click();
+  $("#shareItem").click();
+  window.location.hash = "#relationship/fbi-assignment-fbi-role";
+  await new Promise((resolve) =>
+    window.addEventListener("hashchange", resolve, { once: true }),
+  );
+  assert.equal($("#content h3").textContent, "fbi-assignment-fbi-role");
+  $("#shareItem").click();
+  assert.deepEqual(copied, [
+    "https://example.org/ArchiYAML/#view/security",
+    "https://example.org/ArchiYAML/#element/fbi?view=security",
+    "https://example.org/ArchiYAML/#relationship/fbi-assignment-fbi-role?view=security",
+  ]);
+  assert.equal($("#views details[open] summary span").textContent, "Domain");
+  $("#search").value = "system";
+  $("#search").dispatchEvent(new window.Event("input"));
+  assert.equal($("#views summary span").textContent, "System");
+});
+
+test("links round-trip views, elements and relationships by stable ID", async () => {
+  const { linkFor, resolveLink } = await import("../web/links.js");
+  const data = json("../examples/intelligence.json");
+  const views = data.views;
+  const location = new URL("https://example.org/ArchiYAML/?unused=test");
+  for (const view of views) {
+    assert.equal(resolveLink("#" + view.id, data, views).view, view);
+    const link = new URL(linkFor(location, null, view));
+    assert.equal(link.hash, "#view/" + view.id);
+    assert.equal(resolveLink(link.hash, data, views).view, view);
+    for (const item of [...data.elements, ...data.relationships]) {
+      if (![...view.nodes, ...view.edges].some((r) => r.ref === item.id))
+        continue;
+      const target = new URL(
+        linkFor(location, "intel & policy.yaml", view, item),
+      );
+      assert.equal(target.searchParams.get("project"), "intel & policy.yaml");
+      assert.deepEqual(resolveLink(target.hash, data, views), { view, item });
+    }
+  }
+  assert.equal(resolveLink("#element/fbi", data, views).view.id, "agencies");
+  assert.equal(
+    resolveLink(
+      "#relationship/fbi-assignment-fbi-role?view=absent",
+      data,
+      views,
+    ).view.id,
+    "security",
+  );
+  for (const hash of [
+    "#view/fbi",
+    "#element/missing",
+    "#relationship/fbi",
+    "#other/fbi",
+  ]) {
+    assert.throws(() => resolveLink(hash, data, views));
+  }
+});

@@ -1,0 +1,10 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: space-force-role
+  title: Space intelligence
+  description: Supports Space Force decisions with analysis of the space environment.
+spec:
+  group: business
+  properties:
+    scope: Selected public mission

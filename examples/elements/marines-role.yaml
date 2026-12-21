@@ -1,0 +1,10 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: marines-role
+  title: Expeditionary intelligence
+  description: Supports Marine Corps planning and expeditionary operations.
+spec:
+  group: business
+  properties:
+    scope: Selected public mission

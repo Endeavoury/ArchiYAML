@@ -1,0 +1,16 @@
+apiVersion: archyaml/v1
+kind: BusinessActor
+metadata:
+  name: dhs
+  title: DHS / I&A
+  description: Department of Homeland Security Office of Intelligence and Analysis.
+    Shares homeland security intelligence with government and other partners.
+  links:
+  - title: ODNI member directory
+    url: https://www.dni.gov/index.php/what-we-do/members-of-the-ic
+  tags:
+  - public-mission
+spec:
+  group: business
+  properties:
+    fullName: Department of Homeland Security Office of Intelligence and Analysis

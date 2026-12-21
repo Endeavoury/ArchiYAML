@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-dea
+  title: Drug trend assessment
+  description: Interpret trafficking trends for national security customers.
+spec:
+  group: strategy
+  properties:
+    illustrativeMeasure: Trend reports with explicit time horizons
+    scope: Educational interpretation of public mission

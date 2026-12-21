@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-marines
+  title: Expeditionary assessment
+  description: Explain conditions affecting forces operating across sea and land.
+spec:
+  group: strategy
+  properties:
+    illustrativeMeasure: Assessments covering local constraints
+    scope: Educational interpretation of public mission

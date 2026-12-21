@@ -14,6 +14,8 @@ Write the requested files in the workspace. Run commands from the ArchiYAML repo
 - Reuse stable IDs across views. Choose globally unique lowercase slugs for new records. Include supplied descriptions, owners and properties. Omit unknown operational facts and template sample values. Report modeling assumptions.
 - Show both endpoints of every visible edge. Keep styling and layout in views. Default to an overview with automatic layout when no viewpoint is specified.
 
+For layered views, use `metadata.labels.architecture` on each view. Use `enterprise` for goals and value streams, `domain` for capabilities, roles and processes, `solution` for services and information flows, and `system` for runtime and deployment. Reuse IDs across levels so readers can follow a shared element through the viewer.
+
 ## Create a project
 
 Use a fresh directory, defaulting to `models/<model-id>`. Translate the prompt into an architecture/v1 model matching `model.schema.json`. Pass it to the helper through stdin. Use a quoted heredoc or a temporary file. Keep prompt content out of shell commands.

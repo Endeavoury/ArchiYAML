@@ -23,7 +23,7 @@ print(arch.export_json(arch.resolve_view(data, "overview")), end="")
 | `with_kind_context(data)` | Object with `data` and a `kinds` lookup table for a loaded model or resolved view |
 | `get_element(data, ident)` | One element or junction from the model |
 | `get_neighbors(data, ident)` | Array of `{"ref":"disseminate","relationship":"briefing-service-serving-disseminate"}` records for incident links in either direction. A relationship ID can also be an Association endpoint. |
-| `list_views(data)` | Array of objects with string `id` and `name` |
+| `list_views(data)` | Array of objects with string `id`, `name` and optional `architecture` from view labels |
 | `resolve_view(data, ident)` | [Resolved view](../resolved.schema.json) |
 | `export_json(data)` | Serialized input, for example [intelligence.json](../examples/intelligence.json) |
 

@@ -1,0 +1,10 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: treasury-role
+  title: Financial intelligence
+  description: Informs Treasury policy with financial and economic intelligence.
+spec:
+  group: business
+  properties:
+    scope: Selected public mission

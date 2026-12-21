@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-dhs
+  title: Homeland threat analysis
+  description: Assess threats relevant to homeland security partners.
+spec:
+  group: strategy
+  properties:
+    illustrativeMeasure: Partner needs addressed
+    scope: Educational interpretation of public mission

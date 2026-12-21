@@ -88,7 +88,7 @@ def create_server(root):
 
     @tool
     def list_views(path: str) -> Result:
-        """List named views, project metadata and model size without returning the full graph."""
+        """List named views with optional architecture levels, project metadata and model size without returning the full graph."""
         data, warnings = validated_project(root, path)
         return {
             "model": data["model"],

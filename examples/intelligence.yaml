@@ -1063,14 +1063,369 @@ spec:
     spec:
       source: cap-odni
       target: cap-inr
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: nro-assignment-nro-role
+    spec:
+      source: nro
+      target: nro-role
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: nro-role-association-nro-context
+    spec:
+      source: nro-role
+      target: nro-context
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: nro-role-realization-cap-nro
+    spec:
+      source: nro-role
+      target: cap-nro
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: cap-odni-serving-cap-nro
+    spec:
+      source: cap-odni
+      target: cap-nro
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: army-assignment-army-role
+    spec:
+      source: army
+      target: army-role
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: army-role-association-army-context
+    spec:
+      source: army-role
+      target: army-context
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: army-role-realization-cap-army
+    spec:
+      source: army-role
+      target: cap-army
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: cap-odni-serving-cap-army
+    spec:
+      source: cap-odni
+      target: cap-army
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: navy-assignment-navy-role
+    spec:
+      source: navy
+      target: navy-role
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: navy-role-association-navy-context
+    spec:
+      source: navy-role
+      target: navy-context
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: navy-role-realization-cap-navy
+    spec:
+      source: navy-role
+      target: cap-navy
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: cap-odni-serving-cap-navy
+    spec:
+      source: cap-odni
+      target: cap-navy
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: marines-assignment-marines-role
+    spec:
+      source: marines
+      target: marines-role
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: marines-role-association-marines-context
+    spec:
+      source: marines-role
+      target: marines-context
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: marines-role-realization-cap-marines
+    spec:
+      source: marines-role
+      target: cap-marines
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: cap-odni-serving-cap-marines
+    spec:
+      source: cap-odni
+      target: cap-marines
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: air-force-assignment-air-force-role
+    spec:
+      source: air-force
+      target: air-force-role
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: air-force-role-association-air-force-context
+    spec:
+      source: air-force-role
+      target: air-force-context
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: air-force-role-realization-cap-air-force
+    spec:
+      source: air-force-role
+      target: cap-air-force
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: cap-odni-serving-cap-air-force
+    spec:
+      source: cap-odni
+      target: cap-air-force
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: space-force-assignment-space-force-role
+    spec:
+      source: space-force
+      target: space-force-role
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: space-force-role-association-space-force-context
+    spec:
+      source: space-force-role
+      target: space-force-context
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: space-force-role-realization-cap-space-force
+    spec:
+      source: space-force-role
+      target: cap-space-force
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: cap-odni-serving-cap-space-force
+    spec:
+      source: cap-odni
+      target: cap-space-force
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: doe-assignment-doe-role
+    spec:
+      source: doe
+      target: doe-role
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: doe-role-association-doe-context
+    spec:
+      source: doe-role
+      target: doe-context
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: doe-role-realization-cap-doe
+    spec:
+      source: doe-role
+      target: cap-doe
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: cap-odni-serving-cap-doe
+    spec:
+      source: cap-odni
+      target: cap-doe
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: dhs-assignment-dhs-role
+    spec:
+      source: dhs
+      target: dhs-role
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: dhs-role-association-dhs-context
+    spec:
+      source: dhs-role
+      target: dhs-context
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: dhs-role-realization-cap-dhs
+    spec:
+      source: dhs-role
+      target: cap-dhs
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: cap-odni-serving-cap-dhs
+    spec:
+      source: cap-odni
+      target: cap-dhs
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: uscg-assignment-uscg-role
+    spec:
+      source: uscg
+      target: uscg-role
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: uscg-role-association-uscg-context
+    spec:
+      source: uscg-role
+      target: uscg-context
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: uscg-role-realization-cap-uscg
+    spec:
+      source: uscg-role
+      target: cap-uscg
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: cap-odni-serving-cap-uscg
+    spec:
+      source: cap-odni
+      target: cap-uscg
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: dea-assignment-dea-role
+    spec:
+      source: dea
+      target: dea-role
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: dea-role-association-dea-context
+    spec:
+      source: dea-role
+      target: dea-context
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: dea-role-realization-cap-dea
+    spec:
+      source: dea-role
+      target: cap-dea
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: cap-odni-serving-cap-dea
+    spec:
+      source: cap-odni
+      target: cap-dea
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: treasury-assignment-treasury-role
+    spec:
+      source: treasury
+      target: treasury-role
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: treasury-role-association-treasury-context
+    spec:
+      source: treasury-role
+      target: treasury-context
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: treasury-role-realization-cap-treasury
+    spec:
+      source: treasury-role
+      target: cap-treasury
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: cap-odni-serving-cap-treasury
+    spec:
+      source: cap-odni
+      target: cap-treasury
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: function-analyze-access-data-process
+    spec:
+      source: function-analyze
+      target: data-process
+      accessMode: read
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: function-disseminate-access-data-analyze
+    spec:
+      source: function-disseminate
+      target: data-analyze
+      accessMode: read
   views:
   - apiVersion: archyaml/v1
     kind: View
     metadata:
+      name: enterprise
+      title: Enterprise architecture
+      description: What outcome does the community support? Read from the policy need
+        and the value stream toward the shared decision goal.
+      labels:
+        architecture: enterprise
+    spec:
+      direction: LR
+      nodes:
+      - desk.yaml
+      - uncertainty.yaml
+      - decision.yaml
+      - mission.yaml
+      - option.yaml
+      - trust.yaml
+      - cap-analyze.yaml
+      - standard.yaml
+      edges:
+      - ref: desk-association-uncertainty
+      - ref: uncertainty-influence-decision
+      - ref: mission-realization-option
+      - ref: option-realization-decision
+      - ref: mission-association-trust
+      - ref: cap-analyze-realization-decision
+      - ref: standard-influence-decision
+      viewpoint: Enterprise architecture
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
       name: overview
-      title: 01 · Intelligence cycle
+      title: Intelligence cycle
       description: Follow stages clockwise from planning. Each supporting capability
         describes a repeatable ability. Feedback reopens the question.
+      labels:
+        architecture: enterprise
     spec:
       direction: TB
       edges:
@@ -1207,38 +1562,354 @@ spec:
         style:
           fill: '#ffefd2'
           stroke: '#b87828'
-      viewpoint: Intelligence cycle
+      viewpoint: Enterprise architecture
   - apiVersion: archyaml/v1
     kind: View
     metadata:
-      name: value
-      title: 02 · Value stages
-      description: What does each part of the end-to-end value stream add for the
-        decision maker? Inspect exit criteria on each stage.
+      name: agencies
+      title: Community members
+      description: Columns from left to right cover national intelligence, defense
+        and services, homeland and justice, then policy and science. Select an entry
+        to explore its domain view.
+      labels:
+        architecture: enterprise
+    spec:
+      nodes:
+      - file: odni.yaml
+        bounds:
+          x: 0
+          y: 0
+          width: 240
+          height: 88
+        style:
+          fill: '#ffe69f'
+      - file: cia.yaml
+        bounds:
+          x: 0
+          y: 112
+          width: 240
+          height: 88
+        style:
+          fill: '#ffe69f'
+      - file: nsa.yaml
+        bounds:
+          x: 0
+          y: 224
+          width: 240
+          height: 88
+        style:
+          fill: '#ffe69f'
+      - file: nga.yaml
+        bounds:
+          x: 0
+          y: 336
+          width: 240
+          height: 88
+        style:
+          fill: '#ffe69f'
+      - file: nro.yaml
+        bounds:
+          x: 0
+          y: 448
+          width: 240
+          height: 88
+        style:
+          fill: '#ffe69f'
+      - file: dia.yaml
+        bounds:
+          x: 268
+          y: 0
+          width: 240
+          height: 88
+        style:
+          fill: '#ffefc3'
+      - file: army.yaml
+        bounds:
+          x: 268
+          y: 112
+          width: 240
+          height: 88
+        style:
+          fill: '#ffefc3'
+      - file: navy.yaml
+        bounds:
+          x: 268
+          y: 224
+          width: 240
+          height: 88
+        style:
+          fill: '#ffefc3'
+      - file: marines.yaml
+        bounds:
+          x: 268
+          y: 336
+          width: 240
+          height: 88
+        style:
+          fill: '#ffefc3'
+      - file: air-force.yaml
+        bounds:
+          x: 268
+          y: 448
+          width: 240
+          height: 88
+        style:
+          fill: '#ffefc3'
+      - file: space-force.yaml
+        bounds:
+          x: 268
+          y: 560
+          width: 240
+          height: 88
+        style:
+          fill: '#ffefc3'
+      - file: dhs.yaml
+        bounds:
+          x: 536
+          y: 0
+          width: 240
+          height: 88
+        style:
+          fill: '#fff4d4'
+      - file: uscg.yaml
+        bounds:
+          x: 536
+          y: 112
+          width: 240
+          height: 88
+        style:
+          fill: '#fff4d4'
+      - file: fbi.yaml
+        bounds:
+          x: 536
+          y: 224
+          width: 240
+          height: 88
+        style:
+          fill: '#fff4d4'
+      - file: dea.yaml
+        bounds:
+          x: 536
+          y: 336
+          width: 240
+          height: 88
+        style:
+          fill: '#fff4d4'
+      - file: inr.yaml
+        bounds:
+          x: 804
+          y: 0
+          width: 240
+          height: 88
+        style:
+          fill: '#ffdd95'
+      - file: doe.yaml
+        bounds:
+          x: 804
+          y: 112
+          width: 240
+          height: 88
+        style:
+          fill: '#ffdd95'
+      - file: treasury.yaml
+        bounds:
+          x: 804
+          y: 224
+          width: 240
+          height: 88
+        style:
+          fill: '#ffdd95'
+      edges: []
+      viewpoint: Enterprise architecture
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: agency-capabilities
+      title: Agency capabilities
+      description: Columns from left to right cover national intelligence, defense
+        and services, homeland and justice, then policy and science. Select an entry
+        to explore its domain view.
+      labels:
+        architecture: enterprise
+    spec:
+      nodes:
+      - file: cap-odni.yaml
+        bounds:
+          x: 0
+          y: 0
+          width: 240
+          height: 88
+        style:
+          fill: '#ffcc91'
+      - file: cap-cia.yaml
+        bounds:
+          x: 0
+          y: 112
+          width: 240
+          height: 88
+        style:
+          fill: '#ffcc91'
+      - file: cap-nsa.yaml
+        bounds:
+          x: 0
+          y: 224
+          width: 240
+          height: 88
+        style:
+          fill: '#ffcc91'
+      - file: cap-nga.yaml
+        bounds:
+          x: 0
+          y: 336
+          width: 240
+          height: 88
+        style:
+          fill: '#ffcc91'
+      - file: cap-nro.yaml
+        bounds:
+          x: 0
+          y: 448
+          width: 240
+          height: 88
+        style:
+          fill: '#ffcc91'
+      - file: cap-dia.yaml
+        bounds:
+          x: 268
+          y: 0
+          width: 240
+          height: 88
+        style:
+          fill: '#ffe1bc'
+      - file: cap-army.yaml
+        bounds:
+          x: 268
+          y: 112
+          width: 240
+          height: 88
+        style:
+          fill: '#ffe1bc'
+      - file: cap-navy.yaml
+        bounds:
+          x: 268
+          y: 224
+          width: 240
+          height: 88
+        style:
+          fill: '#ffe1bc'
+      - file: cap-marines.yaml
+        bounds:
+          x: 268
+          y: 336
+          width: 240
+          height: 88
+        style:
+          fill: '#ffe1bc'
+      - file: cap-air-force.yaml
+        bounds:
+          x: 268
+          y: 448
+          width: 240
+          height: 88
+        style:
+          fill: '#ffe1bc'
+      - file: cap-space-force.yaml
+        bounds:
+          x: 268
+          y: 560
+          width: 240
+          height: 88
+        style:
+          fill: '#ffe1bc'
+      - file: cap-dhs.yaml
+        bounds:
+          x: 536
+          y: 0
+          width: 240
+          height: 88
+        style:
+          fill: '#ffefd2'
+      - file: cap-uscg.yaml
+        bounds:
+          x: 536
+          y: 112
+          width: 240
+          height: 88
+        style:
+          fill: '#ffefd2'
+      - file: cap-fbi.yaml
+        bounds:
+          x: 536
+          y: 224
+          width: 240
+          height: 88
+        style:
+          fill: '#ffefd2'
+      - file: cap-dea.yaml
+        bounds:
+          x: 536
+          y: 336
+          width: 240
+          height: 88
+        style:
+          fill: '#ffefd2'
+      - file: cap-inr.yaml
+        bounds:
+          x: 804
+          y: 0
+          width: 240
+          height: 88
+        style:
+          fill: '#ffd9ad'
+      - file: cap-doe.yaml
+        bounds:
+          x: 804
+          y: 112
+          width: 240
+          height: 88
+        style:
+          fill: '#ffd9ad'
+      - file: cap-treasury.yaml
+        bounds:
+          x: 804
+          y: 224
+          width: 240
+          height: 88
+        style:
+          fill: '#ffd9ad'
+      edges: []
+      viewpoint: Enterprise architecture
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: coordination
+      title: Community coordination
+      description: ODNI coordination supports the four illustrative portfolios. Each
+        domain view provides additional detail.
+      labels:
+        architecture: enterprise
     spec:
       direction: LR
-      edges:
-      - ref: mission-composition-stage-plan
-      - ref: mission-composition-stage-collect
-      - ref: mission-composition-stage-process
-      - ref: mission-composition-stage-analyze
-      - ref: mission-composition-stage-disseminate
-      - ref: mission-composition-stage-evaluate
       nodes:
-      - mission.yaml
-      - stage-plan.yaml
-      - stage-collect.yaml
-      - stage-process.yaml
-      - stage-analyze.yaml
-      - stage-disseminate.yaml
-      - stage-evaluate.yaml
-      viewpoint: Value stages
+      - cap-odni.yaml
+      - cap-cia.yaml
+      - cap-dia.yaml
+      - cap-dhs.yaml
+      - cap-inr.yaml
+      edges:
+      - ref: cap-odni-serving-cap-cia
+      - ref: cap-odni-serving-cap-dia
+      - ref: cap-odni-serving-cap-dhs
+      - ref: cap-odni-serving-cap-inr
+      viewpoint: Enterprise architecture
   - apiVersion: archyaml/v1
     kind: View
     metadata:
       name: purpose
-      title: 03 · Decision and safeguards
+      title: Decision and safeguards
       description: Why is the assessment needed and what constrains it?
+      labels:
+        architecture: enterprise
     spec:
       direction: TB
       edges:
@@ -1262,14 +1933,628 @@ spec:
       - standard.yaml
       - privacy.yaml
       - analyze.yaml
-      viewpoint: Decision and safeguards
+      viewpoint: Enterprise architecture
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: value
+      title: Value stages
+      description: What does each part of the end-to-end value stream add for the
+        decision maker? Inspect exit criteria on each stage.
+      labels:
+        architecture: enterprise
+    spec:
+      direction: LR
+      edges:
+      - ref: mission-composition-stage-plan
+      - ref: mission-composition-stage-collect
+      - ref: mission-composition-stage-process
+      - ref: mission-composition-stage-analyze
+      - ref: mission-composition-stage-disseminate
+      - ref: mission-composition-stage-evaluate
+      nodes:
+      - mission.yaml
+      - stage-plan.yaml
+      - stage-collect.yaml
+      - stage-process.yaml
+      - stage-analyze.yaml
+      - stage-disseminate.yaml
+      - stage-evaluate.yaml
+      viewpoint: Enterprise architecture
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: strategy
+      title: Analytic strategy
+      description: Why invest in review capacity? Trace the resource and the chosen
+        approach to the decision goal.
+      labels:
+        architecture: enterprise
+    spec:
+      direction: TB
+      edges:
+      - ref: pool-assignment-cap-analyze
+      - ref: approach-serving-cap-analyze
+      - ref: analyze-realization-cap-analyze
+      - ref: cap-analyze-serving-stage-analyze
+      - ref: cap-analyze-realization-decision
+      - ref: stage-analyze-realization-option
+      - ref: option-realization-decision
+      nodes:
+      - pool.yaml
+      - cap-analyze.yaml
+      - approach.yaml
+      - analyze.yaml
+      - stage-analyze.yaml
+      - decision.yaml
+      - option.yaml
+      viewpoint: Enterprise architecture
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: domain
+      title: Domain architecture
+      description: How do the assessment and dissemination domains coordinate independent
+        review and decision support?
+      labels:
+        architecture: domain
+    spec:
+      direction: LR
+      nodes:
+      - role-analyze.yaml
+      - analyze.yaml
+      - cap-analyze.yaml
+      - record-analyze.yaml
+      - reviewer.yaml
+      - challenge.yaml
+      - disseminate.yaml
+      - role-disseminate.yaml
+      - cap-disseminate.yaml
+      edges:
+      - ref: role-analyze-assignment-analyze
+      - ref: analyze-realization-cap-analyze
+      - ref: analyze-access-record-analyze
+      - ref: reviewer-assignment-challenge
+      - ref: challenge-access-record-analyze
+      - ref: challenge-triggering-disseminate
+      - ref: role-disseminate-assignment-disseminate
+      - ref: disseminate-realization-cap-disseminate
+      viewpoint: Domain architecture
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: national
+      title: National intelligence
+      description: Read each row from a public organization through its role to an
+        illustrative capability. Coordination links show support without implying
+        command authority.
+      labels:
+        architecture: domain
+    spec:
+      direction: LR
+      nodes:
+      - odni.yaml
+      - odni-role.yaml
+      - cap-odni.yaml
+      - cia.yaml
+      - cia-role.yaml
+      - cap-cia.yaml
+      - nsa.yaml
+      - nsa-role.yaml
+      - cap-nsa.yaml
+      - nga.yaml
+      - nga-role.yaml
+      - cap-nga.yaml
+      - nro.yaml
+      - nro-role.yaml
+      - cap-nro.yaml
+      edges:
+      - ref: odni-assignment-odni-role
+      - ref: odni-role-realization-cap-odni
+      - ref: cia-assignment-cia-role
+      - ref: cia-role-realization-cap-cia
+      - ref: nsa-assignment-nsa-role
+      - ref: nsa-role-realization-cap-nsa
+      - ref: nga-assignment-nga-role
+      - ref: nga-role-realization-cap-nga
+      - ref: nro-assignment-nro-role
+      - ref: nro-role-realization-cap-nro
+      - ref: cap-odni-serving-cap-nsa
+      - ref: cap-odni-serving-cap-nga
+      - ref: cap-odni-serving-cap-nro
+      - ref: cap-odni-serving-cap-cia
+      viewpoint: Domain architecture
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: military
+      title: Defense and services
+      description: Read each row from a public organization through its role to an
+        illustrative capability. Coordination links show support without implying
+        command authority.
+      labels:
+        architecture: domain
+    spec:
+      direction: LR
+      nodes:
+      - file: dia.yaml
+        bounds:
+          x: 0
+          y: 0
+          width: 218
+          height: 88
+      - file: dia-role.yaml
+        bounds:
+          x: 370
+          y: 0
+          width: 218
+          height: 88
+      - file: army.yaml
+        bounds:
+          x: 0
+          y: 150
+          width: 218
+          height: 88
+      - file: army-role.yaml
+        bounds:
+          x: 370
+          y: 150
+          width: 218
+          height: 88
+      - file: navy.yaml
+        bounds:
+          x: 0
+          y: 300
+          width: 218
+          height: 88
+      - file: navy-role.yaml
+        bounds:
+          x: 370
+          y: 300
+          width: 218
+          height: 88
+      - file: marines.yaml
+        bounds:
+          x: 0
+          y: 450
+          width: 218
+          height: 88
+      - file: marines-role.yaml
+        bounds:
+          x: 370
+          y: 450
+          width: 218
+          height: 88
+      - file: air-force.yaml
+        bounds:
+          x: 0
+          y: 600
+          width: 218
+          height: 88
+      - file: air-force-role.yaml
+        bounds:
+          x: 370
+          y: 600
+          width: 218
+          height: 88
+      - file: space-force.yaml
+        bounds:
+          x: 0
+          y: 750
+          width: 218
+          height: 88
+      - file: space-force-role.yaml
+        bounds:
+          x: 370
+          y: 750
+          width: 218
+          height: 88
+      - file: cap-dia.yaml
+        bounds:
+          x: 740
+          y: 0
+          width: 218
+          height: 88
+      - file: cap-army.yaml
+        bounds:
+          x: 740
+          y: 150
+          width: 218
+          height: 88
+      - file: cap-navy.yaml
+        bounds:
+          x: 740
+          y: 300
+          width: 218
+          height: 88
+      - file: cap-marines.yaml
+        bounds:
+          x: 740
+          y: 450
+          width: 218
+          height: 88
+      - file: cap-air-force.yaml
+        bounds:
+          x: 740
+          y: 600
+          width: 218
+          height: 88
+      - file: cap-space-force.yaml
+        bounds:
+          x: 740
+          y: 750
+          width: 218
+          height: 88
+      - file: cap-odni.yaml
+        bounds:
+          x: 1190
+          y: 375
+          width: 218
+          height: 88
+      edges:
+      - ref: dia-assignment-dia-role
+      - ref: dia-role-realization-cap-dia
+      - ref: army-assignment-army-role
+      - ref: army-role-realization-cap-army
+      - ref: navy-assignment-navy-role
+      - ref: navy-role-realization-cap-navy
+      - ref: marines-assignment-marines-role
+      - ref: marines-role-realization-cap-marines
+      - ref: air-force-assignment-air-force-role
+      - ref: air-force-role-realization-cap-air-force
+      - ref: space-force-assignment-space-force-role
+      - ref: space-force-role-realization-cap-space-force
+      - ref: cap-odni-serving-cap-army
+      - ref: cap-odni-serving-cap-navy
+      - ref: cap-odni-serving-cap-marines
+      - ref: cap-odni-serving-cap-air-force
+      - ref: cap-odni-serving-cap-space-force
+      - ref: cap-odni-serving-cap-dia
+      viewpoint: Domain architecture
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: security
+      title: Homeland and justice
+      description: Read each row from a public organization through its role to an
+        illustrative capability. Coordination links show support without implying
+        command authority.
+      labels:
+        architecture: domain
+    spec:
+      direction: LR
+      nodes:
+      - file: dhs.yaml
+        bounds:
+          x: 0
+          y: 0
+          width: 218
+          height: 88
+      - file: dhs-role.yaml
+        bounds:
+          x: 370
+          y: 0
+          width: 218
+          height: 88
+      - file: uscg.yaml
+        bounds:
+          x: 0
+          y: 150
+          width: 218
+          height: 88
+      - file: uscg-role.yaml
+        bounds:
+          x: 370
+          y: 150
+          width: 218
+          height: 88
+      - file: fbi.yaml
+        bounds:
+          x: 0
+          y: 300
+          width: 218
+          height: 88
+      - file: fbi-role.yaml
+        bounds:
+          x: 370
+          y: 300
+          width: 218
+          height: 88
+      - file: dea.yaml
+        bounds:
+          x: 0
+          y: 450
+          width: 218
+          height: 88
+      - file: dea-role.yaml
+        bounds:
+          x: 370
+          y: 450
+          width: 218
+          height: 88
+      - file: cap-dhs.yaml
+        bounds:
+          x: 740
+          y: 0
+          width: 218
+          height: 88
+      - file: cap-uscg.yaml
+        bounds:
+          x: 740
+          y: 150
+          width: 218
+          height: 88
+      - file: cap-fbi.yaml
+        bounds:
+          x: 740
+          y: 300
+          width: 218
+          height: 88
+      - file: cap-dea.yaml
+        bounds:
+          x: 740
+          y: 450
+          width: 218
+          height: 88
+      - file: cap-odni.yaml
+        bounds:
+          x: 1190
+          y: 225
+          width: 218
+          height: 88
+      edges:
+      - ref: dhs-assignment-dhs-role
+      - ref: dhs-role-realization-cap-dhs
+      - ref: uscg-assignment-uscg-role
+      - ref: uscg-role-realization-cap-uscg
+      - ref: fbi-assignment-fbi-role
+      - ref: fbi-role-realization-cap-fbi
+      - ref: dea-assignment-dea-role
+      - ref: dea-role-realization-cap-dea
+      - ref: cap-odni-serving-cap-uscg
+      - ref: cap-odni-serving-cap-fbi
+      - ref: cap-odni-serving-cap-dea
+      - ref: cap-odni-serving-cap-dhs
+      viewpoint: Domain architecture
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: policy
+      title: Policy and science
+      description: Read each row from a public organization through its role to an
+        illustrative capability. Coordination links show support without implying
+        command authority.
+      labels:
+        architecture: domain
+    spec:
+      direction: LR
+      nodes:
+      - file: inr.yaml
+        bounds:
+          x: 0
+          y: 0
+          width: 218
+          height: 88
+      - file: inr-role.yaml
+        bounds:
+          x: 370
+          y: 0
+          width: 218
+          height: 88
+      - file: doe.yaml
+        bounds:
+          x: 0
+          y: 150
+          width: 218
+          height: 88
+      - file: doe-role.yaml
+        bounds:
+          x: 370
+          y: 150
+          width: 218
+          height: 88
+      - file: treasury.yaml
+        bounds:
+          x: 0
+          y: 300
+          width: 218
+          height: 88
+      - file: treasury-role.yaml
+        bounds:
+          x: 370
+          y: 300
+          width: 218
+          height: 88
+      - file: cap-inr.yaml
+        bounds:
+          x: 740
+          y: 0
+          width: 218
+          height: 88
+      - file: cap-doe.yaml
+        bounds:
+          x: 740
+          y: 150
+          width: 218
+          height: 88
+      - file: cap-treasury.yaml
+        bounds:
+          x: 740
+          y: 300
+          width: 218
+          height: 88
+      - file: cap-odni.yaml
+        bounds:
+          x: 1190
+          y: 150
+          width: 218
+          height: 88
+      edges:
+      - ref: inr-assignment-inr-role
+      - ref: inr-role-realization-cap-inr
+      - ref: doe-assignment-doe-role
+      - ref: doe-role-realization-cap-doe
+      - ref: treasury-assignment-treasury-role
+      - ref: treasury-role-realization-cap-treasury
+      - ref: cap-odni-serving-cap-doe
+      - ref: cap-odni-serving-cap-treasury
+      - ref: cap-odni-serving-cap-inr
+      viewpoint: Domain architecture
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: national-reports
+      title: National reporting
+      description: Examples of subject areas for each mission. Relevance and authority
+        determine whether any information could contribute to a question.
+      labels:
+        architecture: domain
+    spec:
+      viewpoint: Domain architecture
+      direction: LR
+      nodes:
+      - odni.yaml
+      - odni-role.yaml
+      - odni-context.yaml
+      - cia.yaml
+      - cia-role.yaml
+      - cia-context.yaml
+      - nsa.yaml
+      - nsa-role.yaml
+      - nsa-context.yaml
+      - nga.yaml
+      - nga-role.yaml
+      - nga-context.yaml
+      - nro.yaml
+      - nro-role.yaml
+      - nro-context.yaml
+      edges:
+      - ref: odni-assignment-odni-role
+      - ref: odni-role-association-odni-context
+      - ref: cia-assignment-cia-role
+      - ref: cia-role-association-cia-context
+      - ref: nsa-assignment-nsa-role
+      - ref: nsa-role-association-nsa-context
+      - ref: nga-assignment-nga-role
+      - ref: nga-role-association-nga-context
+      - ref: nro-assignment-nro-role
+      - ref: nro-role-association-nro-context
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: military-reports
+      title: Service perspectives
+      description: Examples of subject areas for each mission. Relevance and authority
+        determine whether any information could contribute to a question.
+      labels:
+        architecture: domain
+    spec:
+      viewpoint: Domain architecture
+      direction: LR
+      nodes:
+      - dia.yaml
+      - dia-role.yaml
+      - dia-context.yaml
+      - army.yaml
+      - army-role.yaml
+      - army-context.yaml
+      - navy.yaml
+      - navy-role.yaml
+      - navy-context.yaml
+      - marines.yaml
+      - marines-role.yaml
+      - marines-context.yaml
+      - air-force.yaml
+      - air-force-role.yaml
+      - air-force-context.yaml
+      - space-force.yaml
+      - space-force-role.yaml
+      - space-force-context.yaml
+      edges:
+      - ref: dia-assignment-dia-role
+      - ref: dia-role-association-dia-context
+      - ref: army-assignment-army-role
+      - ref: army-role-association-army-context
+      - ref: navy-assignment-navy-role
+      - ref: navy-role-association-navy-context
+      - ref: marines-assignment-marines-role
+      - ref: marines-role-association-marines-context
+      - ref: air-force-assignment-air-force-role
+      - ref: air-force-role-association-air-force-context
+      - ref: space-force-assignment-space-force-role
+      - ref: space-force-role-association-space-force-context
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: security-reports
+      title: Security reporting
+      description: Examples of subject areas for each mission. Relevance and authority
+        determine whether any information could contribute to a question.
+      labels:
+        architecture: domain
+    spec:
+      viewpoint: Domain architecture
+      direction: LR
+      nodes:
+      - dhs.yaml
+      - dhs-role.yaml
+      - dhs-context.yaml
+      - uscg.yaml
+      - uscg-role.yaml
+      - uscg-context.yaml
+      - fbi.yaml
+      - fbi-role.yaml
+      - fbi-context.yaml
+      - dea.yaml
+      - dea-role.yaml
+      - dea-context.yaml
+      edges:
+      - ref: dhs-assignment-dhs-role
+      - ref: dhs-role-association-dhs-context
+      - ref: uscg-assignment-uscg-role
+      - ref: uscg-role-association-uscg-context
+      - ref: fbi-assignment-fbi-role
+      - ref: fbi-role-association-fbi-context
+      - ref: dea-assignment-dea-role
+      - ref: dea-role-association-dea-context
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: policy-reports
+      title: Policy perspectives
+      description: Examples of subject areas for each mission. Relevance and authority
+        determine whether any information could contribute to a question.
+      labels:
+        architecture: domain
+    spec:
+      viewpoint: Domain architecture
+      direction: LR
+      nodes:
+      - inr.yaml
+      - inr-role.yaml
+      - inr-context.yaml
+      - doe.yaml
+      - doe-role.yaml
+      - doe-context.yaml
+      - treasury.yaml
+      - treasury-role.yaml
+      - treasury-context.yaml
+      edges:
+      - ref: inr-assignment-inr-role
+      - ref: inr-role-association-inr-context
+      - ref: doe-assignment-doe-role
+      - ref: doe-role-association-doe-context
+      - ref: treasury-assignment-treasury-role
+      - ref: treasury-role-association-treasury-context
   - apiVersion: archyaml/v1
     kind: View
     metadata:
       name: capabilities
-      title: 04 · Capability map
+      title: Capability map
       description: Read across each row from the role performing the work to the ability
         it realizes and the stage it supports.
+      labels:
+        architecture: domain
     spec:
       direction: LR
       edges:
@@ -1316,62 +2601,17 @@ spec:
       - stage-analyze.yaml
       - stage-disseminate.yaml
       - stage-evaluate.yaml
-      viewpoint: Capability map
-  - apiVersion: archyaml/v1
-    kind: View
-    metadata:
-      name: agencies
-      title: 05 · U.S. intelligence community
-      description: Selected public missions and possible subject areas. These links
-        do not assign agencies to the fictional relief exercise.
-    spec:
-      direction: LR
-      edges:
-      - ref: odni-assignment-odni-role
-      - ref: fbi-assignment-fbi-role
-      - ref: nsa-assignment-nsa-role
-      - ref: cia-assignment-cia-role
-      - ref: nga-assignment-nga-role
-      - ref: dia-assignment-dia-role
-      - ref: inr-assignment-inr-role
-      - ref: odni-role-association-odni-context
-      - ref: fbi-role-association-fbi-context
-      - ref: nsa-role-association-nsa-context
-      - ref: cia-role-association-cia-context
-      - ref: nga-role-association-nga-context
-      - ref: dia-role-association-dia-context
-      - ref: inr-role-association-inr-context
-      nodes:
-      - odni.yaml
-      - odni-role.yaml
-      - fbi.yaml
-      - fbi-role.yaml
-      - nsa.yaml
-      - nsa-role.yaml
-      - cia.yaml
-      - cia-role.yaml
-      - nga.yaml
-      - nga-role.yaml
-      - dia.yaml
-      - dia-role.yaml
-      - inr.yaml
-      - inr-role.yaml
-      - odni-context.yaml
-      - fbi-context.yaml
-      - nsa-context.yaml
-      - cia-context.yaml
-      - nga-context.yaml
-      - dia-context.yaml
-      - inr-context.yaml
-      viewpoint: U.S. intelligence community
+      viewpoint: Domain architecture
   - apiVersion: archyaml/v1
     kind: View
     metadata:
       name: perspectives
-      title: 06 · Relevant perspectives
+      title: Relevant perspectives
       description: Which perspectives help answer a port question? Compare geography,
         foreign developments and diplomatic reporting. No domestic or signals reporting
         is assumed.
+      labels:
+        architecture: domain
     spec:
       direction: TB
       edges:
@@ -1397,14 +2637,16 @@ spec:
       - inr-context.yaml
       - relevance.yaml
       - collect.yaml
-      viewpoint: Relevant perspectives
+      viewpoint: Domain architecture
   - apiVersion: archyaml/v1
     kind: View
     metadata:
       name: handoffs
-      title: 07 · Information handoffs
+      title: Information handoffs
       description: Read the arrow labels to see what moves between teams. Evaluation
         returns feedback to planning.
+      labels:
+        architecture: domain
     spec:
       direction: TB
       edges:
@@ -1451,14 +2693,45 @@ spec:
           width: 232
           x: 0
           y: 344
-      viewpoint: Information handoffs
+      viewpoint: Domain architecture
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: solution
+      title: Solution architecture
+      description: How does a reviewed assessment become a versioned decision brief?
+        Trace the services and the business records they support.
+      labels:
+        architecture: solution
+    spec:
+      direction: TB
+      nodes:
+      - analysis-service.yaml
+      - analyze.yaml
+      - record-analyze.yaml
+      - disseminate.yaml
+      - briefing-service.yaml
+      - record-disseminate.yaml
+      - data-analyze.yaml
+      - data-disseminate.yaml
+      edges:
+      - ref: analysis-service-serving-analyze
+      - ref: analyze-access-record-analyze
+      - ref: analyze-flow-disseminate
+      - ref: briefing-service-serving-disseminate
+      - ref: disseminate-access-record-disseminate
+      - ref: data-analyze-realization-record-analyze
+      - ref: data-disseminate-realization-record-disseminate
+      viewpoint: Solution architecture
   - apiVersion: archyaml/v1
     kind: View
     metadata:
       name: sources
-      title: 08 · Request to evidence
+      title: Request to evidence
       description: Follow the products from writer to reader. A read arrow points
         from the record to the consuming process.
+      labels:
+        architecture: solution
     spec:
       direction: LR
       edges:
@@ -1482,14 +2755,16 @@ spec:
       - role-plan.yaml
       - role-collect.yaml
       - role-process.yaml
-      viewpoint: Request to evidence
+      viewpoint: Solution architecture
   - apiVersion: archyaml/v1
     kind: View
     metadata:
       name: products
-      title: 09 · Assessment to feedback
+      title: Assessment to feedback
       description: Follow the products from writer to reader. A read arrow points
         from the record to the consuming process.
+      labels:
+        architecture: solution
     spec:
       direction: LR
       edges:
@@ -1513,14 +2788,16 @@ spec:
       - role-analyze.yaml
       - role-disseminate.yaml
       - role-evaluate.yaml
-      viewpoint: Assessment to feedback
+      viewpoint: Solution architecture
   - apiVersion: archyaml/v1
     kind: View
     metadata:
       name: lineage
-      title: 10 · Evidence provenance
+      title: Evidence provenance
       description: Two publications share one origin. Count the bulletin once and
         retain the citation trail.
+      labels:
+        architecture: solution
     spec:
       direction: TB
       edges:
@@ -1543,14 +2820,16 @@ spec:
       - record-process.yaml
       - analyze.yaml
       - record-analyze.yaml
-      viewpoint: Evidence provenance
+      viewpoint: Solution architecture
   - apiVersion: archyaml/v1
     kind: View
     metadata:
       name: challenge-view
-      title: 11 · Competing judgments
+      title: Competing judgments
       description: Review the two explanations and their revision triggers before
         releasing a brief.
+      labels:
+        architecture: solution
     spec:
       direction: TB
       edges:
@@ -1575,14 +2854,16 @@ spec:
       - trace.yaml
       - disseminate.yaml
       - analyze.yaml
-      viewpoint: Competing judgments
+      viewpoint: Solution architecture
   - apiVersion: archyaml/v1
     kind: View
     metadata:
       name: services
-      title: 12 · Application support
+      title: Application support
       description: Each row traces the component through its function and exposed
         service to the business process.
+      labels:
+        architecture: solution
     spec:
       direction: LR
       edges:
@@ -1629,14 +2910,75 @@ spec:
       - analyze.yaml
       - disseminate.yaml
       - evaluate.yaml
-      viewpoint: Application support
+      viewpoint: Solution architecture
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: migration
+      title: Improvement roadmap
+      description: How can the exercise move from manual notes to reproducible assessments?
+      labels:
+        architecture: solution
+    spec:
+      direction: LR
+      edges:
+      - ref: before-association-gap
+      - ref: gap-association-after
+      - ref: before-triggering-pilot
+      - ref: pilot-realization-release
+      - ref: release-realization-package
+      - ref: package-realization-app-disseminate
+      - ref: pilot-triggering-test
+      - ref: test-realization-report
+      - ref: test-realization-after
+      - ref: after-aggregation-app-disseminate
+      nodes:
+      - before.yaml
+      - gap.yaml
+      - after.yaml
+      - pilot.yaml
+      - release.yaml
+      - package.yaml
+      - app-disseminate.yaml
+      - test.yaml
+      - report.yaml
+      viewpoint: Solution architecture
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: system
+      title: System architecture
+      description: Which runtime and deployed component publish the brief? Follow
+        the package to the function that writes the digital edition.
+      labels:
+        architecture: system
+    spec:
+      direction: TB
+      nodes:
+      - host.yaml
+      - package.yaml
+      - app-disseminate.yaml
+      - hosting.yaml
+      - function-disseminate.yaml
+      - data-disseminate.yaml
+      - briefing-service.yaml
+      edges:
+      - ref: host-assignment-package
+      - ref: package-realization-app-disseminate
+      - ref: hosting-serving-app-disseminate
+      - ref: app-disseminate-assignment-function-disseminate
+      - ref: function-disseminate-access-data-disseminate
+      - ref: function-disseminate-realization-briefing-service
+      viewpoint: System architecture
   - apiVersion: archyaml/v1
     kind: View
     metadata:
       name: information
-      title: 13 · Digital records
+      title: Digital records
       description: Map structured data to its business meaning. Inspect the fields
         used to preserve provenance.
+      labels:
+        architecture: system
     spec:
       direction: LR
       edges:
@@ -1668,14 +3010,41 @@ spec:
       - data-disseminate.yaml
       - record-disseminate.yaml
       - disseminate.yaml
-      viewpoint: Digital records
+      viewpoint: System architecture
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: edition
+      title: Edition history
+      description: Connect the evidence timeline, judgment and edition through the
+        functions that read their predecessors.
+      labels:
+        architecture: system
+    spec:
+      direction: TB
+      nodes:
+      - function-analyze.yaml
+      - data-process.yaml
+      - function-disseminate.yaml
+      - data-analyze.yaml
+      - function-process.yaml
+      - data-disseminate.yaml
+      edges:
+      - ref: function-analyze-access-data-process
+      - ref: function-disseminate-access-data-analyze
+      - ref: function-process-access-data-process
+      - ref: function-analyze-access-data-analyze
+      - ref: function-disseminate-access-data-disseminate
+      viewpoint: System architecture
   - apiVersion: archyaml/v1
     kind: View
     metadata:
       name: platform
-      title: 14 · Briefing platform
+      title: Briefing platform
       description: Follow the training deployment through to the decision desk. These
         systems are fictional.
+      labels:
+        architecture: system
     spec:
       direction: TB
       edges:
@@ -1700,132 +3069,4 @@ spec:
       - briefing-service.yaml
       - disseminate.yaml
       - record-disseminate.yaml
-      viewpoint: Briefing platform
-  - apiVersion: archyaml/v1
-    kind: View
-    metadata:
-      name: migration
-      title: 15 · Improvement roadmap
-      description: How can the exercise move from manual notes to reproducible assessments?
-    spec:
-      direction: LR
-      edges:
-      - ref: before-association-gap
-      - ref: gap-association-after
-      - ref: before-triggering-pilot
-      - ref: pilot-realization-release
-      - ref: release-realization-package
-      - ref: package-realization-app-disseminate
-      - ref: pilot-triggering-test
-      - ref: test-realization-report
-      - ref: test-realization-after
-      - ref: after-aggregation-app-disseminate
-      nodes:
-      - before.yaml
-      - gap.yaml
-      - after.yaml
-      - pilot.yaml
-      - release.yaml
-      - package.yaml
-      - app-disseminate.yaml
-      - test.yaml
-      - report.yaml
-      viewpoint: Improvement roadmap
-  - apiVersion: archyaml/v1
-    kind: View
-    metadata:
-      name: strategy
-      title: 16 · Analytic strategy
-      description: Why invest in review capacity? Trace the resource and the chosen
-        approach to the decision goal.
-    spec:
-      direction: TB
-      edges:
-      - ref: pool-assignment-cap-analyze
-      - ref: approach-serving-cap-analyze
-      - ref: analyze-realization-cap-analyze
-      - ref: cap-analyze-serving-stage-analyze
-      - ref: cap-analyze-realization-decision
-      - ref: stage-analyze-realization-option
-      - ref: option-realization-decision
-      nodes:
-      - pool.yaml
-      - cap-analyze.yaml
-      - approach.yaml
-      - analyze.yaml
-      - stage-analyze.yaml
-      - decision.yaml
-      - option.yaml
-      viewpoint: Analytic strategy
-  - apiVersion: archyaml/v1
-    kind: View
-    metadata:
-      name: agency-capabilities
-      title: 17 · Agency capabilities
-      description: Read each row as one public mission interpreted as an organizational
-        ability. Measures are suggestions for discussion.
-    spec:
-      direction: LR
-      viewpoint: Capability map
-      nodes:
-      - odni.yaml
-      - odni-role.yaml
-      - cap-odni.yaml
-      - fbi.yaml
-      - fbi-role.yaml
-      - cap-fbi.yaml
-      - nsa.yaml
-      - nsa-role.yaml
-      - cap-nsa.yaml
-      - cia.yaml
-      - cia-role.yaml
-      - cap-cia.yaml
-      - nga.yaml
-      - nga-role.yaml
-      - cap-nga.yaml
-      - dia.yaml
-      - dia-role.yaml
-      - cap-dia.yaml
-      - inr.yaml
-      - inr-role.yaml
-      - cap-inr.yaml
-      edges:
-      - ref: odni-assignment-odni-role
-      - ref: odni-role-realization-cap-odni
-      - ref: fbi-assignment-fbi-role
-      - ref: fbi-role-realization-cap-fbi
-      - ref: nsa-assignment-nsa-role
-      - ref: nsa-role-realization-cap-nsa
-      - ref: cia-assignment-cia-role
-      - ref: cia-role-realization-cap-cia
-      - ref: nga-assignment-nga-role
-      - ref: nga-role-realization-cap-nga
-      - ref: dia-assignment-dia-role
-      - ref: dia-role-realization-cap-dia
-      - ref: inr-assignment-inr-role
-      - ref: inr-role-realization-cap-inr
-  - apiVersion: archyaml/v1
-    kind: View
-    metadata:
-      name: coordination
-      title: 18 · Community coordination
-      description: Coordination supports distinct analytic capabilities. The arrows
-        do not represent command authority or reporting lines.
-    spec:
-      direction: LR
-      viewpoint: Strategy
-      nodes:
-      - cap-odni.yaml
-      - cap-fbi.yaml
-      - cap-nsa.yaml
-      - cap-cia.yaml
-      - cap-nga.yaml
-      - cap-dia.yaml
-      - cap-inr.yaml
-      edges:
-      - ref: cap-odni-serving-cap-fbi
-      - ref: cap-odni-serving-cap-nsa
-      - ref: cap-odni-serving-cap-cia
-      - ref: cap-odni-serving-cap-nga
-      - ref: cap-odni-serving-cap-dia
-      - ref: cap-odni-serving-cap-inr
+      viewpoint: System architecture

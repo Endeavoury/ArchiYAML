@@ -51,7 +51,14 @@ def get_neighbors(data, ident):
 
 
 def list_views(data):
-    return [{"id": v["id"], "name": v["name"]} for v in data["views"]]
+    result = []
+    for view in data["views"]:
+        item = {"id": view["id"], "name": view["name"]}
+        level = view.get("metadata", {}).get("labels", {}).get("architecture")
+        if level:
+            item["architecture"] = level
+        result.append(item)
+    return result
 
 
 def resolve_view(data, ident):

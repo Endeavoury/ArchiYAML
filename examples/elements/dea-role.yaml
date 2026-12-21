@@ -1,0 +1,10 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: dea-role
+  title: Drug intelligence
+  description: Provides national security intelligence about illicit drug trafficking.
+spec:
+  group: business
+  properties:
+    scope: Selected public mission

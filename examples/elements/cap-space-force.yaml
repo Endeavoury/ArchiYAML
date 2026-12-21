@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-space-force
+  title: Space domain assessment
+  description: Interpret events affecting space activities and services.
+spec:
+  group: strategy
+  properties:
+    illustrativeMeasure: Events with a documented assessment
+    scope: Educational interpretation of public mission

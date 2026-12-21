@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: dhs-context
+  title: Homeland implications
+  description: Illustrative subject area for homeland intelligence. Inclusion depends
+    on relevance and authority.
+spec:
+  group: business
+  properties:
+    requiredForExercise: false

@@ -1,0 +1,16 @@
+apiVersion: archyaml/v1
+kind: BusinessActor
+metadata:
+  name: dea
+  title: DEA / ONSI
+  description: Drug Enforcement Administration Office of National Security Intelligence.
+    Provides national security intelligence about illicit drug trafficking.
+  links:
+  - title: ODNI member directory
+    url: https://www.dni.gov/index.php/what-we-do/members-of-the-ic
+  tags:
+  - public-mission
+spec:
+  group: business
+  properties:
+    fullName: Drug Enforcement Administration Office of National Security Intelligence

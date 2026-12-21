@@ -1,0 +1,16 @@
+apiVersion: archyaml/v1
+kind: BusinessActor
+metadata:
+  name: marines
+  title: Marine Corps Intelligence
+  description: Marine Corps Intelligence. Supports Marine Corps planning and expeditionary
+    operations.
+  links:
+  - title: ODNI member directory
+    url: https://www.dni.gov/index.php/what-we-do/members-of-the-ic
+  tags:
+  - public-mission
+spec:
+  group: business
+  properties:
+    fullName: Marine Corps Intelligence

@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-nro
+  title: Space-based collection
+  description: Provide space-based observations for intelligence customers.
+spec:
+  group: strategy
+  properties:
+    illustrativeMeasure: Coverage requests fulfilled
+    scope: Educational interpretation of public mission

@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-treasury
+  title: Financial assessment
+  description: Explain financial developments and their policy implications.
+spec:
+  group: strategy
+  properties:
+    illustrativeMeasure: Economic judgments with evidence references
+    scope: Educational interpretation of public mission

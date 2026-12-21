@@ -1,0 +1,10 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: navy-role
+  title: Naval intelligence
+  description: Informs Navy decisions about foreign maritime developments.
+spec:
+  group: business
+  properties:
+    scope: Selected public mission

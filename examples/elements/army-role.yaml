@@ -1,0 +1,10 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: army-role
+  title: Land intelligence
+  description: Supports Army commanders with intelligence about land operations.
+spec:
+  group: business
+  properties:
+    scope: Selected public mission

@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: marines-context
+  title: Expeditionary conditions
+  description: Illustrative subject area for expeditionary intelligence. Inclusion
+    depends on relevance and authority.
+spec:
+  group: business
+  properties:
+    requiredForExercise: false

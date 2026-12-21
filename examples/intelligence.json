@@ -2,6 +2,76 @@
   "archimate": "3.2",
   "elements": [
     {
+      "description": "Needs a timely assessment before reserving cargo capacity.",
+      "group": "motivation",
+      "id": "desk",
+      "name": "Relief policy desk",
+      "type": "Stakeholder"
+    },
+    {
+      "description": "Reports disagree about what reopening means for relief cargo.",
+      "group": "motivation",
+      "id": "uncertainty",
+      "name": "Storm disruption",
+      "type": "Driver"
+    },
+    {
+      "description": "Provide a defensible assessment before the fictional booking deadline.",
+      "group": "motivation",
+      "id": "decision",
+      "name": "Decide before dispatch",
+      "properties": {
+        "deadline": "16:00 UTC"
+      },
+      "type": "Goal"
+    },
+    {
+      "description": "Turn uncertainty about Port Azure into a decision on when to dispatch relief cargo.",
+      "group": "strategy",
+      "id": "mission",
+      "name": "Inform a relief decision",
+      "properties": {
+        "beneficiary": "Relief policy desk",
+        "horizonHours": 72
+      },
+      "type": "ValueStream"
+    },
+    {
+      "description": "The desk keeps a diversion option open while waiting for berth confirmation.",
+      "group": "motivation",
+      "id": "option",
+      "name": "Fallback capacity reserved",
+      "properties": {
+        "evidence": "Reservation receipt in the exercise log"
+      },
+      "type": "Outcome"
+    },
+    {
+      "description": "The decision maker can explain which evidence would change the routing choice.",
+      "group": "motivation",
+      "id": "trust",
+      "name": "Decision confidence",
+      "type": "Value"
+    },
+    {
+      "description": "Ability to explain likely outcomes across missions.",
+      "group": "strategy",
+      "id": "cap-analyze",
+      "name": "All-source assessment",
+      "properties": {
+        "measure": "Judgments with explicit confidence rationale",
+        "qualityCheck": "Independent challenge complete and dissent preserved"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Separate observations, assumptions and judgments. Explain the confidence level.",
+      "group": "motivation",
+      "id": "standard",
+      "name": "Show uncertainty",
+      "type": "Principle"
+    },
+    {
       "description": "Define the decision. Will Port Azure accept a relief ship within 72 hours? Separate permission to enter from capacity to unload.",
       "group": "strategy",
       "id": "stage-plan",
@@ -107,17 +177,6 @@
       "type": "Capability"
     },
     {
-      "description": "Ability to explain likely outcomes across missions.",
-      "group": "strategy",
-      "id": "cap-analyze",
-      "name": "All-source assessment",
-      "properties": {
-        "measure": "Judgments with explicit confidence rationale",
-        "qualityCheck": "Independent challenge complete and dissent preserved"
-      },
-      "type": "Capability"
-    },
-    {
       "description": "Ability to deliver usable advice across missions.",
       "group": "strategy",
       "id": "cap-disseminate",
@@ -140,56 +199,580 @@
       "type": "Capability"
     },
     {
-      "description": "Turn uncertainty about Port Azure into a decision on when to dispatch relief cargo.",
+      "description": "Office of the Director of National Intelligence. Coordinates intelligence across the community.",
+      "group": "business",
+      "id": "odni",
+      "metadata": {
+        "links": [
+          {
+            "title": "ODNI member directory",
+            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
+          }
+        ],
+        "tags": [
+          "public-mission"
+        ]
+      },
+      "name": "ODNI",
+      "properties": {
+        "fullName": "Office of the Director of National Intelligence"
+      },
+      "type": "BusinessActor"
+    },
+    {
+      "description": "Central Intelligence Agency. Collects and analyzes foreign intelligence for national security customers.",
+      "group": "business",
+      "id": "cia",
+      "metadata": {
+        "links": [
+          {
+            "title": "ODNI member directory",
+            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
+          }
+        ],
+        "tags": [
+          "public-mission"
+        ]
+      },
+      "name": "CIA",
+      "properties": {
+        "fullName": "Central Intelligence Agency"
+      },
+      "type": "BusinessActor"
+    },
+    {
+      "description": "National Security Agency. Provides foreign signals intelligence and cybersecurity expertise.",
+      "group": "business",
+      "id": "nsa",
+      "metadata": {
+        "links": [
+          {
+            "title": "ODNI member directory",
+            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
+          }
+        ],
+        "tags": [
+          "public-mission"
+        ]
+      },
+      "name": "NSA",
+      "properties": {
+        "fullName": "National Security Agency"
+      },
+      "type": "BusinessActor"
+    },
+    {
+      "description": "National Geospatial-Intelligence Agency. Provides analysis of imagery and geographic information.",
+      "group": "business",
+      "id": "nga",
+      "metadata": {
+        "links": [
+          {
+            "title": "ODNI member directory",
+            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
+          }
+        ],
+        "tags": [
+          "public-mission"
+        ]
+      },
+      "name": "NGA",
+      "properties": {
+        "fullName": "National Geospatial-Intelligence Agency"
+      },
+      "type": "BusinessActor"
+    },
+    {
+      "description": "National Reconnaissance Office. Develops and operates U.S. reconnaissance satellites.",
+      "group": "business",
+      "id": "nro",
+      "metadata": {
+        "links": [
+          {
+            "title": "ODNI member directory",
+            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
+          }
+        ],
+        "tags": [
+          "public-mission"
+        ]
+      },
+      "name": "NRO",
+      "properties": {
+        "fullName": "National Reconnaissance Office"
+      },
+      "type": "BusinessActor"
+    },
+    {
+      "description": "Defense Intelligence Agency. Produces military intelligence for defense decision makers.",
+      "group": "business",
+      "id": "dia",
+      "metadata": {
+        "links": [
+          {
+            "title": "ODNI member directory",
+            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
+          }
+        ],
+        "tags": [
+          "public-mission"
+        ]
+      },
+      "name": "DIA",
+      "properties": {
+        "fullName": "Defense Intelligence Agency"
+      },
+      "type": "BusinessActor"
+    },
+    {
+      "description": "Army Intelligence. Supports Army commanders with intelligence about land operations.",
+      "group": "business",
+      "id": "army",
+      "metadata": {
+        "links": [
+          {
+            "title": "ODNI member directory",
+            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
+          }
+        ],
+        "tags": [
+          "public-mission"
+        ]
+      },
+      "name": "Army Intelligence",
+      "properties": {
+        "fullName": "Army Intelligence"
+      },
+      "type": "BusinessActor"
+    },
+    {
+      "description": "Navy Intelligence. Informs Navy decisions about foreign maritime developments.",
+      "group": "business",
+      "id": "navy",
+      "metadata": {
+        "links": [
+          {
+            "title": "ODNI member directory",
+            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
+          }
+        ],
+        "tags": [
+          "public-mission"
+        ]
+      },
+      "name": "Navy Intelligence",
+      "properties": {
+        "fullName": "Navy Intelligence"
+      },
+      "type": "BusinessActor"
+    },
+    {
+      "description": "Marine Corps Intelligence. Supports Marine Corps planning and expeditionary operations.",
+      "group": "business",
+      "id": "marines",
+      "metadata": {
+        "links": [
+          {
+            "title": "ODNI member directory",
+            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
+          }
+        ],
+        "tags": [
+          "public-mission"
+        ]
+      },
+      "name": "Marine Corps Intelligence",
+      "properties": {
+        "fullName": "Marine Corps Intelligence"
+      },
+      "type": "BusinessActor"
+    },
+    {
+      "description": "Air Force Intelligence. Supports air operations with intelligence and analysis.",
+      "group": "business",
+      "id": "air-force",
+      "metadata": {
+        "links": [
+          {
+            "title": "ODNI member directory",
+            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
+          }
+        ],
+        "tags": [
+          "public-mission"
+        ]
+      },
+      "name": "Air Force Intelligence",
+      "properties": {
+        "fullName": "Air Force Intelligence"
+      },
+      "type": "BusinessActor"
+    },
+    {
+      "description": "Space Force Intelligence. Supports Space Force decisions with analysis of the space environment.",
+      "group": "business",
+      "id": "space-force",
+      "metadata": {
+        "links": [
+          {
+            "title": "ODNI member directory",
+            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
+          }
+        ],
+        "tags": [
+          "public-mission"
+        ]
+      },
+      "name": "Space Force Intelligence",
+      "properties": {
+        "fullName": "Space Force Intelligence"
+      },
+      "type": "BusinessActor"
+    },
+    {
+      "description": "Department of Homeland Security Office of Intelligence and Analysis. Shares homeland security intelligence with government and other partners.",
+      "group": "business",
+      "id": "dhs",
+      "metadata": {
+        "links": [
+          {
+            "title": "ODNI member directory",
+            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
+          }
+        ],
+        "tags": [
+          "public-mission"
+        ]
+      },
+      "name": "DHS / I&A",
+      "properties": {
+        "fullName": "Department of Homeland Security Office of Intelligence and Analysis"
+      },
+      "type": "BusinessActor"
+    },
+    {
+      "description": "U.S. Coast Guard Intelligence. Provides intelligence for Coast Guard missions and maritime security.",
+      "group": "business",
+      "id": "uscg",
+      "metadata": {
+        "links": [
+          {
+            "title": "ODNI member directory",
+            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
+          }
+        ],
+        "tags": [
+          "public-mission"
+        ]
+      },
+      "name": "Coast Guard Intelligence",
+      "properties": {
+        "fullName": "U.S. Coast Guard Intelligence"
+      },
+      "type": "BusinessActor"
+    },
+    {
+      "description": "Federal Bureau of Investigation. Combines intelligence and law enforcement responsibilities in the United States.",
+      "group": "business",
+      "id": "fbi",
+      "metadata": {
+        "links": [
+          {
+            "title": "ODNI member directory",
+            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
+          }
+        ],
+        "tags": [
+          "public-mission"
+        ]
+      },
+      "name": "FBI",
+      "properties": {
+        "fullName": "Federal Bureau of Investigation"
+      },
+      "type": "BusinessActor"
+    },
+    {
+      "description": "Drug Enforcement Administration Office of National Security Intelligence. Provides national security intelligence about illicit drug trafficking.",
+      "group": "business",
+      "id": "dea",
+      "metadata": {
+        "links": [
+          {
+            "title": "ODNI member directory",
+            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
+          }
+        ],
+        "tags": [
+          "public-mission"
+        ]
+      },
+      "name": "DEA / ONSI",
+      "properties": {
+        "fullName": "Drug Enforcement Administration Office of National Security Intelligence"
+      },
+      "type": "BusinessActor"
+    },
+    {
+      "description": "Bureau of Intelligence and Research. Provides independent analysis for U.S. foreign policy.",
+      "group": "business",
+      "id": "inr",
+      "metadata": {
+        "links": [
+          {
+            "title": "ODNI member directory",
+            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
+          }
+        ],
+        "tags": [
+          "public-mission"
+        ]
+      },
+      "name": "State / INR",
+      "properties": {
+        "fullName": "Bureau of Intelligence and Research"
+      },
+      "type": "BusinessActor"
+    },
+    {
+      "description": "Department of Energy Office of Intelligence and Counterintelligence. Provides expertise on energy, nuclear and scientific issues.",
+      "group": "business",
+      "id": "doe",
+      "metadata": {
+        "links": [
+          {
+            "title": "ODNI member directory",
+            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
+          }
+        ],
+        "tags": [
+          "public-mission"
+        ]
+      },
+      "name": "DOE / IN",
+      "properties": {
+        "fullName": "Department of Energy Office of Intelligence and Counterintelligence"
+      },
+      "type": "BusinessActor"
+    },
+    {
+      "description": "Department of the Treasury Office of Intelligence and Analysis. Informs Treasury policy with financial and economic intelligence.",
+      "group": "business",
+      "id": "treasury",
+      "metadata": {
+        "links": [
+          {
+            "title": "ODNI member directory",
+            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
+          }
+        ],
+        "tags": [
+          "public-mission"
+        ]
+      },
+      "name": "Treasury / OIA",
+      "properties": {
+        "fullName": "Department of the Treasury Office of Intelligence and Analysis"
+      },
+      "type": "BusinessActor"
+    },
+    {
+      "description": "Align a shared question across contributors and identify unmet needs.",
       "group": "strategy",
-      "id": "mission",
-      "name": "Inform a relief decision",
+      "id": "cap-odni",
+      "name": "Community coordination",
       "properties": {
-        "beneficiary": "Relief policy desk",
-        "horizonHours": 72
+        "illustrativeMeasure": "Unresolved responsibility gaps",
+        "scope": "Educational interpretation of public mission"
       },
-      "type": "ValueStream"
+      "type": "Capability"
     },
     {
-      "description": "Needs a timely assessment before reserving cargo capacity.",
-      "group": "motivation",
-      "id": "desk",
-      "name": "Relief policy desk",
-      "type": "Stakeholder"
-    },
-    {
-      "description": "Reports disagree about what reopening means for relief cargo.",
-      "group": "motivation",
-      "id": "uncertainty",
-      "name": "Storm disruption",
-      "type": "Driver"
-    },
-    {
-      "description": "Provide a defensible assessment before the fictional booking deadline.",
-      "group": "motivation",
-      "id": "decision",
-      "name": "Decide before dispatch",
+      "description": "Integrate foreign reporting to explain developments abroad.",
+      "group": "strategy",
+      "id": "cap-cia",
+      "name": "Foreign affairs analysis",
       "properties": {
-        "deadline": "16:00 UTC"
+        "illustrativeMeasure": "Judgments tested against alternatives",
+        "scope": "Educational interpretation of public mission"
       },
-      "type": "Goal"
+      "type": "Capability"
     },
     {
-      "description": "The desk keeps a diversion option open while waiting for berth confirmation.",
-      "group": "motivation",
-      "id": "option",
-      "name": "Fallback capacity reserved",
+      "description": "Interpret authorized foreign signals reporting in context.",
+      "group": "strategy",
+      "id": "cap-nsa",
+      "name": "Signals analysis",
       "properties": {
-        "evidence": "Reservation receipt in the exercise log"
+        "illustrativeMeasure": "Reports with stated interpretive limitations",
+        "scope": "Educational interpretation of public mission"
       },
-      "type": "Outcome"
+      "type": "Capability"
     },
     {
-      "description": "The decision maker can explain which evidence would change the routing choice.",
-      "group": "motivation",
-      "id": "trust",
-      "name": "Decision confidence",
-      "type": "Value"
+      "description": "Explain geographic patterns and changes over time.",
+      "group": "strategy",
+      "id": "cap-nga",
+      "name": "Geospatial assessment",
+      "properties": {
+        "illustrativeMeasure": "Observations with location and time evidence",
+        "scope": "Educational interpretation of public mission"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Provide space-based observations for intelligence customers.",
+      "group": "strategy",
+      "id": "cap-nro",
+      "name": "Space-based collection",
+      "properties": {
+        "illustrativeMeasure": "Coverage requests fulfilled",
+        "scope": "Educational interpretation of public mission"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Evaluate military developments for defense decision makers.",
+      "group": "strategy",
+      "id": "cap-dia",
+      "name": "Defense assessment",
+      "properties": {
+        "illustrativeMeasure": "Assessments with stated uncertainty",
+        "scope": "Educational interpretation of public mission"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Assess terrain and developments affecting land forces.",
+      "group": "strategy",
+      "id": "cap-army",
+      "name": "Land assessment",
+      "properties": {
+        "illustrativeMeasure": "Products addressing terrain uncertainty",
+        "scope": "Educational interpretation of public mission"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Interpret developments at sea for naval decision makers.",
+      "group": "strategy",
+      "id": "cap-navy",
+      "name": "Naval assessment",
+      "properties": {
+        "illustrativeMeasure": "Maritime questions addressed",
+        "scope": "Educational interpretation of public mission"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Explain conditions affecting forces operating across sea and land.",
+      "group": "strategy",
+      "id": "cap-marines",
+      "name": "Expeditionary assessment",
+      "properties": {
+        "illustrativeMeasure": "Assessments covering local constraints",
+        "scope": "Educational interpretation of public mission"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Assess developments affecting air operations.",
+      "group": "strategy",
+      "id": "cap-air-force",
+      "name": "Air assessment",
+      "properties": {
+        "illustrativeMeasure": "Assessments delivered before planning reviews",
+        "scope": "Educational interpretation of public mission"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Interpret events affecting space activities and services.",
+      "group": "strategy",
+      "id": "cap-space-force",
+      "name": "Space domain assessment",
+      "properties": {
+        "illustrativeMeasure": "Events with a documented assessment",
+        "scope": "Educational interpretation of public mission"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Assess threats relevant to homeland security partners.",
+      "group": "strategy",
+      "id": "cap-dhs",
+      "name": "Homeland threat analysis",
+      "properties": {
+        "illustrativeMeasure": "Partner needs addressed",
+        "scope": "Educational interpretation of public mission"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Evaluate maritime risks to support Coast Guard decisions.",
+      "group": "strategy",
+      "id": "cap-uscg",
+      "name": "Maritime risk assessment",
+      "properties": {
+        "illustrativeMeasure": "Reports distinguishing safety and security risks",
+        "scope": "Educational interpretation of public mission"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Assess threats to U.S. national security within the domestic mission.",
+      "group": "strategy",
+      "id": "cap-fbi",
+      "name": "Domestic threat assessment",
+      "properties": {
+        "illustrativeMeasure": "Assessments with a documented scope",
+        "scope": "Educational interpretation of public mission"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Interpret trafficking trends for national security customers.",
+      "group": "strategy",
+      "id": "cap-dea",
+      "name": "Drug trend assessment",
+      "properties": {
+        "illustrativeMeasure": "Trend reports with explicit time horizons",
+        "scope": "Educational interpretation of public mission"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Explain the implications of international developments for diplomacy.",
+      "group": "strategy",
+      "id": "cap-inr",
+      "name": "Foreign policy assessment",
+      "properties": {
+        "illustrativeMeasure": "Policy questions addressed",
+        "scope": "Educational interpretation of public mission"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Explain energy and nuclear developments using scientific expertise.",
+      "group": "strategy",
+      "id": "cap-doe",
+      "name": "Energy assessment",
+      "properties": {
+        "illustrativeMeasure": "Technical judgments independently reviewed",
+        "scope": "Educational interpretation of public mission"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Explain financial developments and their policy implications.",
+      "group": "strategy",
+      "id": "cap-treasury",
+      "name": "Financial assessment",
+      "properties": {
+        "illustrativeMeasure": "Economic judgments with evidence references",
+        "scope": "Educational interpretation of public mission"
+      },
+      "type": "Capability"
     },
     {
       "description": "Record evidence references and an alternative explanation for each key judgment.",
@@ -200,13 +783,6 @@
         "acceptance": "Every key judgment links to at least one source family."
       },
       "type": "Requirement"
-    },
-    {
-      "description": "Separate observations, assumptions and judgments. Explain the confidence level.",
-      "group": "motivation",
-      "id": "standard",
-      "name": "Show uncertainty",
-      "type": "Principle"
     },
     {
       "description": "Exclude real personal information and operational reporting.",
@@ -225,6 +801,431 @@
         "output": "Analytic assessment"
       },
       "type": "BusinessProcess"
+    },
+    {
+      "description": "Exercise specialists who understand port operations and regional conditions.",
+      "group": "strategy",
+      "id": "pool",
+      "name": "Regional expertise",
+      "type": "Resource"
+    },
+    {
+      "description": "Seek an independent challenge before the decision deadline and capture what would change the judgment.",
+      "group": "strategy",
+      "id": "approach",
+      "name": "Test alternatives early",
+      "type": "CourseOfAction"
+    },
+    {
+      "description": "Accountable in this exercise for the following check. Independent challenge complete and dissent preserved.",
+      "group": "business",
+      "id": "role-analyze",
+      "name": "Lead analyst",
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Limited entry is plausible. Full unloading capacity remains uncertain.",
+      "group": "business",
+      "id": "record-analyze",
+      "name": "Analytic assessment",
+      "properties": {
+        "exercise": true,
+        "qualityCheck": "Independent challenge complete and dissent preserved",
+        "version": 1
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Tests whether a different interpretation of the same observations would change the decision.",
+      "group": "business",
+      "id": "reviewer",
+      "name": "Independent reviewer",
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Check for circular reporting, compare competing explanations and retain unresolved disagreements.",
+      "group": "business",
+      "id": "challenge",
+      "name": "Challenge the assessment",
+      "type": "BusinessProcess"
+    },
+    {
+      "description": "Communicate the assessment, limits and update triggers to the intended audience before route selection.",
+      "group": "business",
+      "id": "disseminate",
+      "name": "Brief the decision desk",
+      "properties": {
+        "completion": "Audience and version checked, receipt recorded",
+        "output": "Decision brief"
+      },
+      "type": "BusinessProcess"
+    },
+    {
+      "description": "Accountable in this exercise for the following check. Audience and version checked, receipt recorded.",
+      "group": "business",
+      "id": "role-disseminate",
+      "name": "Briefing officer",
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Coordinates intelligence across the community.",
+      "group": "business",
+      "id": "odni-role",
+      "name": "Community integration",
+      "properties": {
+        "scope": "Selected public mission"
+      },
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Collects and analyzes foreign intelligence for national security customers.",
+      "group": "business",
+      "id": "cia-role",
+      "name": "Foreign intelligence",
+      "properties": {
+        "scope": "Selected public mission"
+      },
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Provides foreign signals intelligence and cybersecurity expertise.",
+      "group": "business",
+      "id": "nsa-role",
+      "name": "Signals intelligence",
+      "properties": {
+        "scope": "Selected public mission"
+      },
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Provides analysis of imagery and geographic information.",
+      "group": "business",
+      "id": "nga-role",
+      "name": "Geospatial intelligence",
+      "properties": {
+        "scope": "Selected public mission"
+      },
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Develops and operates U.S. reconnaissance satellites.",
+      "group": "business",
+      "id": "nro-role",
+      "name": "Space reconnaissance",
+      "properties": {
+        "scope": "Selected public mission"
+      },
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Produces military intelligence for defense decision makers.",
+      "group": "business",
+      "id": "dia-role",
+      "name": "Defense intelligence",
+      "properties": {
+        "scope": "Selected public mission"
+      },
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Supports Army commanders with intelligence about land operations.",
+      "group": "business",
+      "id": "army-role",
+      "name": "Land intelligence",
+      "properties": {
+        "scope": "Selected public mission"
+      },
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Informs Navy decisions about foreign maritime developments.",
+      "group": "business",
+      "id": "navy-role",
+      "name": "Naval intelligence",
+      "properties": {
+        "scope": "Selected public mission"
+      },
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Supports Marine Corps planning and expeditionary operations.",
+      "group": "business",
+      "id": "marines-role",
+      "name": "Expeditionary intelligence",
+      "properties": {
+        "scope": "Selected public mission"
+      },
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Supports air operations with intelligence and analysis.",
+      "group": "business",
+      "id": "air-force-role",
+      "name": "Air intelligence",
+      "properties": {
+        "scope": "Selected public mission"
+      },
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Supports Space Force decisions with analysis of the space environment.",
+      "group": "business",
+      "id": "space-force-role",
+      "name": "Space intelligence",
+      "properties": {
+        "scope": "Selected public mission"
+      },
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Shares homeland security intelligence with government and other partners.",
+      "group": "business",
+      "id": "dhs-role",
+      "name": "Homeland intelligence",
+      "properties": {
+        "scope": "Selected public mission"
+      },
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Provides intelligence for Coast Guard missions and maritime security.",
+      "group": "business",
+      "id": "uscg-role",
+      "name": "Maritime security",
+      "properties": {
+        "scope": "Selected public mission"
+      },
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Combines intelligence and law enforcement responsibilities in the United States.",
+      "group": "business",
+      "id": "fbi-role",
+      "name": "Domestic security",
+      "properties": {
+        "scope": "Selected public mission"
+      },
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Provides national security intelligence about illicit drug trafficking.",
+      "group": "business",
+      "id": "dea-role",
+      "name": "Drug intelligence",
+      "properties": {
+        "scope": "Selected public mission"
+      },
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Provides independent analysis for U.S. foreign policy.",
+      "group": "business",
+      "id": "inr-role",
+      "name": "Diplomatic analysis",
+      "properties": {
+        "scope": "Selected public mission"
+      },
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Provides expertise on energy, nuclear and scientific issues.",
+      "group": "business",
+      "id": "doe-role",
+      "name": "Energy intelligence",
+      "properties": {
+        "scope": "Selected public mission"
+      },
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Informs Treasury policy with financial and economic intelligence.",
+      "group": "business",
+      "id": "treasury-role",
+      "name": "Financial intelligence",
+      "properties": {
+        "scope": "Selected public mission"
+      },
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Illustrative subject area for community integration. Inclusion depends on relevance and authority.",
+      "group": "business",
+      "id": "odni-context",
+      "name": "Cross-agency priorities",
+      "properties": {
+        "requiredForExercise": false
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Illustrative subject area for foreign intelligence. Inclusion depends on relevance and authority.",
+      "group": "business",
+      "id": "cia-context",
+      "name": "Foreign developments",
+      "properties": {
+        "requiredForExercise": false
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Illustrative subject area for signals intelligence. Inclusion depends on relevance and authority.",
+      "group": "business",
+      "id": "nsa-context",
+      "name": "Foreign signals context",
+      "properties": {
+        "requiredForExercise": false
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Illustrative subject area for geospatial intelligence. Inclusion depends on relevance and authority.",
+      "group": "business",
+      "id": "nga-context",
+      "name": "Geographic context",
+      "properties": {
+        "requiredForExercise": false
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Illustrative subject area for space reconnaissance. Inclusion depends on relevance and authority.",
+      "group": "business",
+      "id": "nro-context",
+      "name": "Satellite coverage",
+      "properties": {
+        "requiredForExercise": false
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Illustrative subject area for defense intelligence. Inclusion depends on relevance and authority.",
+      "group": "business",
+      "id": "dia-context",
+      "name": "Defense implications",
+      "properties": {
+        "requiredForExercise": false
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Illustrative subject area for land intelligence. Inclusion depends on relevance and authority.",
+      "group": "business",
+      "id": "army-context",
+      "name": "Land environment",
+      "properties": {
+        "requiredForExercise": false
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Illustrative subject area for naval intelligence. Inclusion depends on relevance and authority.",
+      "group": "business",
+      "id": "navy-context",
+      "name": "Naval activity",
+      "properties": {
+        "requiredForExercise": false
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Illustrative subject area for expeditionary intelligence. Inclusion depends on relevance and authority.",
+      "group": "business",
+      "id": "marines-context",
+      "name": "Expeditionary conditions",
+      "properties": {
+        "requiredForExercise": false
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Illustrative subject area for air intelligence. Inclusion depends on relevance and authority.",
+      "group": "business",
+      "id": "air-force-context",
+      "name": "Air environment",
+      "properties": {
+        "requiredForExercise": false
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Illustrative subject area for space intelligence. Inclusion depends on relevance and authority.",
+      "group": "business",
+      "id": "space-force-context",
+      "name": "Space environment",
+      "properties": {
+        "requiredForExercise": false
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Illustrative subject area for homeland intelligence. Inclusion depends on relevance and authority.",
+      "group": "business",
+      "id": "dhs-context",
+      "name": "Homeland implications",
+      "properties": {
+        "requiredForExercise": false
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Illustrative subject area for maritime security. Inclusion depends on relevance and authority.",
+      "group": "business",
+      "id": "uscg-context",
+      "name": "Maritime safety",
+      "properties": {
+        "requiredForExercise": false
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Illustrative subject area for domestic security. Inclusion depends on relevance and authority.",
+      "group": "business",
+      "id": "fbi-context",
+      "name": "Domestic threat context",
+      "properties": {
+        "requiredForExercise": false
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Illustrative subject area for drug intelligence. Inclusion depends on relevance and authority.",
+      "group": "business",
+      "id": "dea-context",
+      "name": "Trafficking trends",
+      "properties": {
+        "requiredForExercise": false
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Illustrative subject area for diplomatic analysis. Inclusion depends on relevance and authority.",
+      "group": "business",
+      "id": "inr-context",
+      "name": "Diplomatic implications",
+      "properties": {
+        "requiredForExercise": false
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Illustrative subject area for energy intelligence. Inclusion depends on relevance and authority.",
+      "group": "business",
+      "id": "doe-context",
+      "name": "Energy conditions",
+      "properties": {
+        "requiredForExercise": false
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Illustrative subject area for financial intelligence. Inclusion depends on relevance and authority.",
+      "group": "business",
+      "id": "treasury-context",
+      "name": "Financial implications",
+      "properties": {
+        "requiredForExercise": false
+      },
+      "type": "BusinessObject"
     },
     {
       "description": "Accountable in this exercise for the following check. Decision deadline, audience and alternatives recorded.",
@@ -281,31 +1282,6 @@
       "type": "BusinessProcess"
     },
     {
-      "description": "Accountable in this exercise for the following check. Independent challenge complete and dissent preserved.",
-      "group": "business",
-      "id": "role-analyze",
-      "name": "Lead analyst",
-      "type": "BusinessRole"
-    },
-    {
-      "description": "Accountable in this exercise for the following check. Audience and version checked, receipt recorded.",
-      "group": "business",
-      "id": "role-disseminate",
-      "name": "Briefing officer",
-      "type": "BusinessRole"
-    },
-    {
-      "description": "Communicate the assessment, limits and update triggers to the intended audience before route selection.",
-      "group": "business",
-      "id": "disseminate",
-      "name": "Brief the decision desk",
-      "properties": {
-        "completion": "Audience and version checked, receipt recorded",
-        "output": "Decision brief"
-      },
-      "type": "BusinessProcess"
-    },
-    {
       "description": "Accountable in this exercise for the following check. Follow-up owner and review date agreed.",
       "group": "business",
       "id": "role-evaluate",
@@ -324,298 +1300,89 @@
       "type": "BusinessProcess"
     },
     {
-      "description": "Office of the Director of National Intelligence. Coordinates intelligence across the community.",
-      "group": "business",
-      "id": "odni",
-      "metadata": {
-        "links": [
-          {
-            "title": "ODNI member directory",
-            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
-          }
-        ],
-        "tags": [
-          "public-mission"
-        ]
-      },
-      "name": "ODNI",
-      "properties": {
-        "fullName": "Office of the Director of National Intelligence"
-      },
-      "type": "BusinessActor"
-    },
-    {
-      "description": "Coordinates intelligence across the community.",
-      "group": "business",
-      "id": "odni-role",
-      "name": "Community integration",
-      "properties": {
-        "scope": "Selected public mission"
-      },
-      "type": "BusinessRole"
-    },
-    {
-      "description": "Federal Bureau of Investigation. Combines intelligence and law enforcement responsibilities in the United States.",
-      "group": "business",
-      "id": "fbi",
-      "metadata": {
-        "links": [
-          {
-            "title": "ODNI member directory",
-            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
-          }
-        ],
-        "tags": [
-          "public-mission"
-        ]
-      },
-      "name": "FBI",
-      "properties": {
-        "fullName": "Federal Bureau of Investigation"
-      },
-      "type": "BusinessActor"
-    },
-    {
-      "description": "Combines intelligence and law enforcement responsibilities in the United States.",
-      "group": "business",
-      "id": "fbi-role",
-      "name": "Domestic security",
-      "properties": {
-        "scope": "Selected public mission"
-      },
-      "type": "BusinessRole"
-    },
-    {
-      "description": "National Security Agency. Provides foreign signals intelligence and cybersecurity expertise.",
-      "group": "business",
-      "id": "nsa",
-      "metadata": {
-        "links": [
-          {
-            "title": "ODNI member directory",
-            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
-          }
-        ],
-        "tags": [
-          "public-mission"
-        ]
-      },
-      "name": "NSA",
-      "properties": {
-        "fullName": "National Security Agency"
-      },
-      "type": "BusinessActor"
-    },
-    {
-      "description": "Provides foreign signals intelligence and cybersecurity expertise.",
-      "group": "business",
-      "id": "nsa-role",
-      "name": "Signals intelligence",
-      "properties": {
-        "scope": "Selected public mission"
-      },
-      "type": "BusinessRole"
-    },
-    {
-      "description": "Central Intelligence Agency. Collects and analyzes foreign intelligence for national security customers.",
-      "group": "business",
-      "id": "cia",
-      "metadata": {
-        "links": [
-          {
-            "title": "ODNI member directory",
-            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
-          }
-        ],
-        "tags": [
-          "public-mission"
-        ]
-      },
-      "name": "CIA",
-      "properties": {
-        "fullName": "Central Intelligence Agency"
-      },
-      "type": "BusinessActor"
-    },
-    {
-      "description": "Collects and analyzes foreign intelligence for national security customers.",
-      "group": "business",
-      "id": "cia-role",
-      "name": "Foreign intelligence",
-      "properties": {
-        "scope": "Selected public mission"
-      },
-      "type": "BusinessRole"
-    },
-    {
-      "description": "National Geospatial-Intelligence Agency. Provides analysis of imagery and geographic information.",
-      "group": "business",
-      "id": "nga",
-      "metadata": {
-        "links": [
-          {
-            "title": "ODNI member directory",
-            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
-          }
-        ],
-        "tags": [
-          "public-mission"
-        ]
-      },
-      "name": "NGA",
-      "properties": {
-        "fullName": "National Geospatial-Intelligence Agency"
-      },
-      "type": "BusinessActor"
-    },
-    {
-      "description": "Provides analysis of imagery and geographic information.",
-      "group": "business",
-      "id": "nga-role",
-      "name": "Geospatial intelligence",
-      "properties": {
-        "scope": "Selected public mission"
-      },
-      "type": "BusinessRole"
-    },
-    {
-      "description": "Defense Intelligence Agency. Produces military intelligence for defense decision makers.",
-      "group": "business",
-      "id": "dia",
-      "metadata": {
-        "links": [
-          {
-            "title": "ODNI member directory",
-            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
-          }
-        ],
-        "tags": [
-          "public-mission"
-        ]
-      },
-      "name": "DIA",
-      "properties": {
-        "fullName": "Defense Intelligence Agency"
-      },
-      "type": "BusinessActor"
-    },
-    {
-      "description": "Produces military intelligence for defense decision makers.",
-      "group": "business",
-      "id": "dia-role",
-      "name": "Defense intelligence",
-      "properties": {
-        "scope": "Selected public mission"
-      },
-      "type": "BusinessRole"
-    },
-    {
-      "description": "Bureau of Intelligence and Research. Provides independent analysis for U.S. foreign policy.",
-      "group": "business",
-      "id": "inr",
-      "metadata": {
-        "links": [
-          {
-            "title": "ODNI member directory",
-            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
-          }
-        ],
-        "tags": [
-          "public-mission"
-        ]
-      },
-      "name": "State / INR",
-      "properties": {
-        "fullName": "Bureau of Intelligence and Research"
-      },
-      "type": "BusinessActor"
-    },
-    {
-      "description": "Provides independent analysis for U.S. foreign policy.",
-      "group": "business",
-      "id": "inr-role",
-      "name": "Diplomatic analysis",
-      "properties": {
-        "scope": "Selected public mission"
-      },
-      "type": "BusinessRole"
-    },
-    {
-      "description": "Illustrative subject area for community integration. Inclusion depends on relevance and authority.",
-      "group": "business",
-      "id": "odni-context",
-      "name": "Cross-agency priorities",
-      "properties": {
-        "requiredForExercise": false
-      },
-      "type": "BusinessObject"
-    },
-    {
-      "description": "Illustrative subject area for domestic security. Inclusion depends on relevance and authority.",
-      "group": "business",
-      "id": "fbi-context",
-      "name": "Domestic threat context",
-      "properties": {
-        "requiredForExercise": false
-      },
-      "type": "BusinessObject"
-    },
-    {
-      "description": "Illustrative subject area for signals intelligence. Inclusion depends on relevance and authority.",
-      "group": "business",
-      "id": "nsa-context",
-      "name": "Foreign signals context",
-      "properties": {
-        "requiredForExercise": false
-      },
-      "type": "BusinessObject"
-    },
-    {
-      "description": "Illustrative subject area for foreign intelligence. Inclusion depends on relevance and authority.",
-      "group": "business",
-      "id": "cia-context",
-      "name": "Foreign developments",
-      "properties": {
-        "requiredForExercise": false
-      },
-      "type": "BusinessObject"
-    },
-    {
-      "description": "Illustrative subject area for geospatial intelligence. Inclusion depends on relevance and authority.",
-      "group": "business",
-      "id": "nga-context",
-      "name": "Geographic context",
-      "properties": {
-        "requiredForExercise": false
-      },
-      "type": "BusinessObject"
-    },
-    {
-      "description": "Illustrative subject area for defense intelligence. Inclusion depends on relevance and authority.",
-      "group": "business",
-      "id": "dia-context",
-      "name": "Defense implications",
-      "properties": {
-        "requiredForExercise": false
-      },
-      "type": "BusinessObject"
-    },
-    {
-      "description": "Illustrative subject area for diplomatic analysis. Inclusion depends on relevance and authority.",
-      "group": "business",
-      "id": "inr-context",
-      "name": "Diplomatic implications",
-      "properties": {
-        "requiredForExercise": false
-      },
-      "type": "BusinessObject"
-    },
-    {
       "description": "Decide which perspectives could change the answer. Exclude unrelated reporting and document the reason.",
       "group": "business",
       "id": "relevance",
       "name": "Screen for relevance",
       "type": "BusinessProcess"
+    },
+    {
+      "description": "Provides evidence comparison to the lead analyst during analysis.",
+      "group": "application",
+      "id": "analysis-service",
+      "metadata": {
+        "owner": "exercise-team",
+        "system": "port-azure",
+        "tags": [
+          "exercise",
+          "analyze"
+        ]
+      },
+      "name": "Evidence comparison",
+      "properties": {
+        "output": "Analytic assessment"
+      },
+      "type": "ApplicationService"
+    },
+    {
+      "description": "Provides briefing delivery to the briefing officer during dissemination.",
+      "group": "application",
+      "id": "briefing-service",
+      "metadata": {
+        "owner": "exercise-team",
+        "system": "port-azure",
+        "tags": [
+          "exercise",
+          "disseminate"
+        ]
+      },
+      "name": "Briefing delivery",
+      "properties": {
+        "output": "Decision brief"
+      },
+      "type": "ApplicationService"
+    },
+    {
+      "description": "Reserve alternate capacity pending confirmation of a usable berth.",
+      "group": "business",
+      "id": "record-disseminate",
+      "name": "Decision brief",
+      "properties": {
+        "exercise": true,
+        "qualityCheck": "Audience and version checked, receipt recorded",
+        "version": 1
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Structured form of the analytic assessment.",
+      "group": "application",
+      "id": "data-analyze",
+      "name": "Judgment register",
+      "properties": {
+        "fields": [
+          "claim",
+          "confidence",
+          "alternative",
+          "evidenceIds"
+        ]
+      },
+      "type": "DataObject"
+    },
+    {
+      "description": "Structured form of the decision brief.",
+      "group": "application",
+      "id": "data-disseminate",
+      "name": "Brief edition",
+      "properties": {
+        "fields": [
+          "edition",
+          "audience",
+          "approvedAt",
+          "judgmentIds"
+        ]
+      },
+      "type": "DataObject"
     },
     {
       "description": "Decision due at 16:00 UTC. Compare direct delivery with an alternate port.",
@@ -649,30 +1416,6 @@
       "properties": {
         "exercise": true,
         "qualityCheck": "Duplicate reports grouped and times aligned",
-        "version": 1
-      },
-      "type": "BusinessObject"
-    },
-    {
-      "description": "Limited entry is plausible. Full unloading capacity remains uncertain.",
-      "group": "business",
-      "id": "record-analyze",
-      "name": "Analytic assessment",
-      "properties": {
-        "exercise": true,
-        "qualityCheck": "Independent challenge complete and dissent preserved",
-        "version": 1
-      },
-      "type": "BusinessObject"
-    },
-    {
-      "description": "Reserve alternate capacity pending confirmation of a usable berth.",
-      "group": "business",
-      "id": "record-disseminate",
-      "name": "Decision brief",
-      "properties": {
-        "exercise": true,
-        "qualityCheck": "Audience and version checked, receipt recorded",
         "version": 1
       },
       "type": "BusinessObject"
@@ -755,25 +1498,11 @@
       "type": "Assessment"
     },
     {
-      "description": "Tests whether a different interpretation of the same observations would change the decision.",
-      "group": "business",
-      "id": "reviewer",
-      "name": "Independent reviewer",
-      "type": "BusinessRole"
-    },
-    {
       "description": "Evaluates evidence, tests assumptions and communicates uncertainty.",
       "group": "business",
       "id": "analyst",
       "name": "Analyst",
       "type": "BusinessRole"
-    },
-    {
-      "description": "Check for circular reporting, compare competing explanations and retain unresolved disagreements.",
-      "group": "business",
-      "id": "challenge",
-      "name": "Challenge the assessment",
-      "type": "BusinessProcess"
     },
     {
       "description": "Illustrative application for the request manager. Will Port Azure accept a relief ship within 72 hours? Separate permission to enter from capacity to unload.",
@@ -950,42 +1679,6 @@
       "type": "ApplicationService"
     },
     {
-      "description": "Provides evidence comparison to the lead analyst during analysis.",
-      "group": "application",
-      "id": "analysis-service",
-      "metadata": {
-        "owner": "exercise-team",
-        "system": "port-azure",
-        "tags": [
-          "exercise",
-          "analyze"
-        ]
-      },
-      "name": "Evidence comparison",
-      "properties": {
-        "output": "Analytic assessment"
-      },
-      "type": "ApplicationService"
-    },
-    {
-      "description": "Provides briefing delivery to the briefing officer during dissemination.",
-      "group": "application",
-      "id": "briefing-service",
-      "metadata": {
-        "owner": "exercise-team",
-        "system": "port-azure",
-        "tags": [
-          "exercise",
-          "disseminate"
-        ]
-      },
-      "name": "Briefing delivery",
-      "properties": {
-        "output": "Decision brief"
-      },
-      "type": "ApplicationService"
-    },
-    {
       "description": "Provides feedback capture to the evaluation lead during evaluation.",
       "group": "application",
       "id": "feedback-service",
@@ -1002,88 +1695,6 @@
         "output": "Feedback record"
       },
       "type": "ApplicationService"
-    },
-    {
-      "description": "Structured form of the evidence timeline.",
-      "group": "application",
-      "id": "data-process",
-      "name": "Observation dataset",
-      "properties": {
-        "fields": [
-          "sourceFamily",
-          "observedAt",
-          "claim"
-        ]
-      },
-      "type": "DataObject"
-    },
-    {
-      "description": "Structured form of the analytic assessment.",
-      "group": "application",
-      "id": "data-analyze",
-      "name": "Judgment register",
-      "properties": {
-        "fields": [
-          "claim",
-          "confidence",
-          "alternative",
-          "evidenceIds"
-        ]
-      },
-      "type": "DataObject"
-    },
-    {
-      "description": "Structured form of the decision brief.",
-      "group": "application",
-      "id": "data-disseminate",
-      "name": "Brief edition",
-      "properties": {
-        "fields": [
-          "edition",
-          "audience",
-          "approvedAt",
-          "judgmentIds"
-        ]
-      },
-      "type": "DataObject"
-    },
-    {
-      "description": "Fictional site for the exercise environment.",
-      "group": "physical",
-      "id": "site",
-      "name": "Training center",
-      "type": "Facility"
-    },
-    {
-      "description": "Isolated training environment with synthetic information only.",
-      "group": "technology",
-      "id": "host",
-      "name": "Exercise runtime",
-      "type": "Node"
-    },
-    {
-      "description": "Versioned build of the exercise briefing portal.",
-      "group": "technology",
-      "id": "package",
-      "name": "Portal package",
-      "properties": {
-        "release": "1.0"
-      },
-      "type": "Artifact"
-    },
-    {
-      "description": "Start and stop the simulation applications for a workshop.",
-      "group": "technology",
-      "id": "runtime",
-      "name": "Run exercise workloads",
-      "type": "TechnologyFunction"
-    },
-    {
-      "description": "Run the exercise applications for the duration of a workshop.",
-      "group": "technology",
-      "id": "hosting",
-      "name": "Application hosting",
-      "type": "TechnologyService"
     },
     {
       "description": "The exercise starts with separate notes and unversioned briefing copies.",
@@ -1124,6 +1735,16 @@
       "type": "Deliverable"
     },
     {
+      "description": "Versioned build of the exercise briefing portal.",
+      "group": "technology",
+      "id": "package",
+      "name": "Portal package",
+      "properties": {
+        "release": "1.0"
+      },
+      "type": "Artifact"
+    },
+    {
       "description": "Check edition history and collect feedback from the exercise decision desk.",
       "group": "implementation_migration",
       "id": "test",
@@ -1138,95 +1759,46 @@
       "type": "Deliverable"
     },
     {
-      "description": "Exercise specialists who understand port operations and regional conditions.",
-      "group": "strategy",
-      "id": "pool",
-      "name": "Regional expertise",
-      "type": "Resource"
+      "description": "Isolated training environment with synthetic information only.",
+      "group": "technology",
+      "id": "host",
+      "name": "Exercise runtime",
+      "type": "Node"
     },
     {
-      "description": "Seek an independent challenge before the decision deadline and capture what would change the judgment.",
-      "group": "strategy",
-      "id": "approach",
-      "name": "Test alternatives early",
-      "type": "CourseOfAction"
+      "description": "Run the exercise applications for the duration of a workshop.",
+      "group": "technology",
+      "id": "hosting",
+      "name": "Application hosting",
+      "type": "TechnologyService"
     },
     {
-      "description": "Align a shared question across contributors and identify unmet needs.",
-      "group": "strategy",
-      "id": "cap-odni",
-      "name": "Community coordination",
+      "description": "Structured form of the evidence timeline.",
+      "group": "application",
+      "id": "data-process",
+      "name": "Observation dataset",
       "properties": {
-        "illustrativeMeasure": "Unresolved responsibility gaps",
-        "scope": "Educational interpretation of public mission"
+        "fields": [
+          "sourceFamily",
+          "observedAt",
+          "claim"
+        ]
       },
-      "type": "Capability"
+      "type": "DataObject"
     },
     {
-      "description": "Assess threats to U.S. national security within the domestic mission.",
-      "group": "strategy",
-      "id": "cap-fbi",
-      "name": "Domestic threat assessment",
-      "properties": {
-        "illustrativeMeasure": "Assessments with a documented scope",
-        "scope": "Educational interpretation of public mission"
-      },
-      "type": "Capability"
+      "description": "Fictional site for the exercise environment.",
+      "group": "physical",
+      "id": "site",
+      "name": "Training center",
+      "type": "Facility"
     },
     {
-      "description": "Interpret authorized foreign signals reporting in context.",
-      "group": "strategy",
-      "id": "cap-nsa",
-      "name": "Signals analysis",
-      "properties": {
-        "illustrativeMeasure": "Reports with stated interpretive limitations",
-        "scope": "Educational interpretation of public mission"
-      },
-      "type": "Capability"
-    },
-    {
-      "description": "Integrate foreign reporting to explain developments abroad.",
-      "group": "strategy",
-      "id": "cap-cia",
-      "name": "Foreign affairs analysis",
-      "properties": {
-        "illustrativeMeasure": "Judgments tested against alternatives",
-        "scope": "Educational interpretation of public mission"
-      },
-      "type": "Capability"
-    },
-    {
-      "description": "Explain geographic patterns and changes over time.",
-      "group": "strategy",
-      "id": "cap-nga",
-      "name": "Geospatial assessment",
-      "properties": {
-        "illustrativeMeasure": "Observations with location and time evidence",
-        "scope": "Educational interpretation of public mission"
-      },
-      "type": "Capability"
-    },
-    {
-      "description": "Evaluate military developments for defense decision makers.",
-      "group": "strategy",
-      "id": "cap-dia",
-      "name": "Defense assessment",
-      "properties": {
-        "illustrativeMeasure": "Assessments with stated uncertainty",
-        "scope": "Educational interpretation of public mission"
-      },
-      "type": "Capability"
-    },
-    {
-      "description": "Explain the implications of international developments for diplomacy.",
-      "group": "strategy",
-      "id": "cap-inr",
-      "name": "Foreign policy assessment",
-      "properties": {
-        "illustrativeMeasure": "Policy questions addressed",
-        "scope": "Educational interpretation of public mission"
-      },
-      "type": "Capability"
+      "description": "Start and stop the simulation applications for a workshop.",
+      "group": "technology",
+      "id": "runtime",
+      "name": "Run exercise workloads",
+      "type": "TechnologyFunction"
     }
   ],
   "format": "architecture/v1",
@@ -2152,9 +2724,348 @@
       "source": "cap-odni",
       "target": "cap-inr",
       "type": "Serving"
+    },
+    {
+      "id": "nro-assignment-nro-role",
+      "source": "nro",
+      "target": "nro-role",
+      "type": "Assignment"
+    },
+    {
+      "id": "nro-role-association-nro-context",
+      "source": "nro-role",
+      "target": "nro-context",
+      "type": "Association"
+    },
+    {
+      "id": "nro-role-realization-cap-nro",
+      "source": "nro-role",
+      "target": "cap-nro",
+      "type": "Realization"
+    },
+    {
+      "id": "cap-odni-serving-cap-nro",
+      "source": "cap-odni",
+      "target": "cap-nro",
+      "type": "Serving"
+    },
+    {
+      "id": "army-assignment-army-role",
+      "source": "army",
+      "target": "army-role",
+      "type": "Assignment"
+    },
+    {
+      "id": "army-role-association-army-context",
+      "source": "army-role",
+      "target": "army-context",
+      "type": "Association"
+    },
+    {
+      "id": "army-role-realization-cap-army",
+      "source": "army-role",
+      "target": "cap-army",
+      "type": "Realization"
+    },
+    {
+      "id": "cap-odni-serving-cap-army",
+      "source": "cap-odni",
+      "target": "cap-army",
+      "type": "Serving"
+    },
+    {
+      "id": "navy-assignment-navy-role",
+      "source": "navy",
+      "target": "navy-role",
+      "type": "Assignment"
+    },
+    {
+      "id": "navy-role-association-navy-context",
+      "source": "navy-role",
+      "target": "navy-context",
+      "type": "Association"
+    },
+    {
+      "id": "navy-role-realization-cap-navy",
+      "source": "navy-role",
+      "target": "cap-navy",
+      "type": "Realization"
+    },
+    {
+      "id": "cap-odni-serving-cap-navy",
+      "source": "cap-odni",
+      "target": "cap-navy",
+      "type": "Serving"
+    },
+    {
+      "id": "marines-assignment-marines-role",
+      "source": "marines",
+      "target": "marines-role",
+      "type": "Assignment"
+    },
+    {
+      "id": "marines-role-association-marines-context",
+      "source": "marines-role",
+      "target": "marines-context",
+      "type": "Association"
+    },
+    {
+      "id": "marines-role-realization-cap-marines",
+      "source": "marines-role",
+      "target": "cap-marines",
+      "type": "Realization"
+    },
+    {
+      "id": "cap-odni-serving-cap-marines",
+      "source": "cap-odni",
+      "target": "cap-marines",
+      "type": "Serving"
+    },
+    {
+      "id": "air-force-assignment-air-force-role",
+      "source": "air-force",
+      "target": "air-force-role",
+      "type": "Assignment"
+    },
+    {
+      "id": "air-force-role-association-air-force-context",
+      "source": "air-force-role",
+      "target": "air-force-context",
+      "type": "Association"
+    },
+    {
+      "id": "air-force-role-realization-cap-air-force",
+      "source": "air-force-role",
+      "target": "cap-air-force",
+      "type": "Realization"
+    },
+    {
+      "id": "cap-odni-serving-cap-air-force",
+      "source": "cap-odni",
+      "target": "cap-air-force",
+      "type": "Serving"
+    },
+    {
+      "id": "space-force-assignment-space-force-role",
+      "source": "space-force",
+      "target": "space-force-role",
+      "type": "Assignment"
+    },
+    {
+      "id": "space-force-role-association-space-force-context",
+      "source": "space-force-role",
+      "target": "space-force-context",
+      "type": "Association"
+    },
+    {
+      "id": "space-force-role-realization-cap-space-force",
+      "source": "space-force-role",
+      "target": "cap-space-force",
+      "type": "Realization"
+    },
+    {
+      "id": "cap-odni-serving-cap-space-force",
+      "source": "cap-odni",
+      "target": "cap-space-force",
+      "type": "Serving"
+    },
+    {
+      "id": "doe-assignment-doe-role",
+      "source": "doe",
+      "target": "doe-role",
+      "type": "Assignment"
+    },
+    {
+      "id": "doe-role-association-doe-context",
+      "source": "doe-role",
+      "target": "doe-context",
+      "type": "Association"
+    },
+    {
+      "id": "doe-role-realization-cap-doe",
+      "source": "doe-role",
+      "target": "cap-doe",
+      "type": "Realization"
+    },
+    {
+      "id": "cap-odni-serving-cap-doe",
+      "source": "cap-odni",
+      "target": "cap-doe",
+      "type": "Serving"
+    },
+    {
+      "id": "dhs-assignment-dhs-role",
+      "source": "dhs",
+      "target": "dhs-role",
+      "type": "Assignment"
+    },
+    {
+      "id": "dhs-role-association-dhs-context",
+      "source": "dhs-role",
+      "target": "dhs-context",
+      "type": "Association"
+    },
+    {
+      "id": "dhs-role-realization-cap-dhs",
+      "source": "dhs-role",
+      "target": "cap-dhs",
+      "type": "Realization"
+    },
+    {
+      "id": "cap-odni-serving-cap-dhs",
+      "source": "cap-odni",
+      "target": "cap-dhs",
+      "type": "Serving"
+    },
+    {
+      "id": "uscg-assignment-uscg-role",
+      "source": "uscg",
+      "target": "uscg-role",
+      "type": "Assignment"
+    },
+    {
+      "id": "uscg-role-association-uscg-context",
+      "source": "uscg-role",
+      "target": "uscg-context",
+      "type": "Association"
+    },
+    {
+      "id": "uscg-role-realization-cap-uscg",
+      "source": "uscg-role",
+      "target": "cap-uscg",
+      "type": "Realization"
+    },
+    {
+      "id": "cap-odni-serving-cap-uscg",
+      "source": "cap-odni",
+      "target": "cap-uscg",
+      "type": "Serving"
+    },
+    {
+      "id": "dea-assignment-dea-role",
+      "source": "dea",
+      "target": "dea-role",
+      "type": "Assignment"
+    },
+    {
+      "id": "dea-role-association-dea-context",
+      "source": "dea-role",
+      "target": "dea-context",
+      "type": "Association"
+    },
+    {
+      "id": "dea-role-realization-cap-dea",
+      "source": "dea-role",
+      "target": "cap-dea",
+      "type": "Realization"
+    },
+    {
+      "id": "cap-odni-serving-cap-dea",
+      "source": "cap-odni",
+      "target": "cap-dea",
+      "type": "Serving"
+    },
+    {
+      "id": "treasury-assignment-treasury-role",
+      "source": "treasury",
+      "target": "treasury-role",
+      "type": "Assignment"
+    },
+    {
+      "id": "treasury-role-association-treasury-context",
+      "source": "treasury-role",
+      "target": "treasury-context",
+      "type": "Association"
+    },
+    {
+      "id": "treasury-role-realization-cap-treasury",
+      "source": "treasury-role",
+      "target": "cap-treasury",
+      "type": "Realization"
+    },
+    {
+      "id": "cap-odni-serving-cap-treasury",
+      "source": "cap-odni",
+      "target": "cap-treasury",
+      "type": "Serving"
+    },
+    {
+      "accessMode": "read",
+      "id": "function-analyze-access-data-process",
+      "source": "function-analyze",
+      "target": "data-process",
+      "type": "Access"
+    },
+    {
+      "accessMode": "read",
+      "id": "function-disseminate-access-data-analyze",
+      "source": "function-disseminate",
+      "target": "data-analyze",
+      "type": "Access"
     }
   ],
   "views": [
+    {
+      "description": "What outcome does the community support? Read from the policy need and the value stream toward the shared decision goal.",
+      "direction": "LR",
+      "edges": [
+        {
+          "ref": "desk-association-uncertainty"
+        },
+        {
+          "ref": "uncertainty-influence-decision"
+        },
+        {
+          "ref": "mission-realization-option"
+        },
+        {
+          "ref": "option-realization-decision"
+        },
+        {
+          "ref": "mission-association-trust"
+        },
+        {
+          "ref": "cap-analyze-realization-decision"
+        },
+        {
+          "ref": "standard-influence-decision"
+        }
+      ],
+      "id": "enterprise",
+      "metadata": {
+        "labels": {
+          "architecture": "enterprise"
+        }
+      },
+      "name": "Enterprise architecture",
+      "nodes": [
+        {
+          "ref": "desk"
+        },
+        {
+          "ref": "uncertainty"
+        },
+        {
+          "ref": "decision"
+        },
+        {
+          "ref": "mission"
+        },
+        {
+          "ref": "option"
+        },
+        {
+          "ref": "trust"
+        },
+        {
+          "ref": "cap-analyze"
+        },
+        {
+          "ref": "standard"
+        }
+      ],
+      "viewpoint": "Enterprise architecture"
+    },
     {
       "description": "Follow stages clockwise from planning. Each supporting capability describes a repeatable ability. Feedback reopens the question.",
       "direction": "TB",
@@ -2215,7 +3126,12 @@
         }
       ],
       "id": "overview",
-      "name": "01 \u00b7 Intelligence cycle",
+      "metadata": {
+        "labels": {
+          "architecture": "enterprise"
+        }
+      },
+      "name": "Intelligence cycle",
       "nodes": [
         {
           "bounds": {
@@ -2374,57 +3290,510 @@
           }
         }
       ],
-      "viewpoint": "Intelligence cycle"
+      "viewpoint": "Enterprise architecture"
     },
     {
-      "description": "What does each part of the end-to-end value stream add for the decision maker? Inspect exit criteria on each stage.",
+      "description": "Columns from left to right cover national intelligence, defense and services, homeland and justice, then policy and science. Select an entry to explore its domain view.",
+      "edges": [],
+      "id": "agencies",
+      "metadata": {
+        "labels": {
+          "architecture": "enterprise"
+        }
+      },
+      "name": "Community members",
+      "nodes": [
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 0,
+            "y": 0
+          },
+          "ref": "odni",
+          "style": {
+            "fill": "#ffe69f"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 0,
+            "y": 112
+          },
+          "ref": "cia",
+          "style": {
+            "fill": "#ffe69f"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 0,
+            "y": 224
+          },
+          "ref": "nsa",
+          "style": {
+            "fill": "#ffe69f"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 0,
+            "y": 336
+          },
+          "ref": "nga",
+          "style": {
+            "fill": "#ffe69f"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 0,
+            "y": 448
+          },
+          "ref": "nro",
+          "style": {
+            "fill": "#ffe69f"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 268,
+            "y": 0
+          },
+          "ref": "dia",
+          "style": {
+            "fill": "#ffefc3"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 268,
+            "y": 112
+          },
+          "ref": "army",
+          "style": {
+            "fill": "#ffefc3"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 268,
+            "y": 224
+          },
+          "ref": "navy",
+          "style": {
+            "fill": "#ffefc3"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 268,
+            "y": 336
+          },
+          "ref": "marines",
+          "style": {
+            "fill": "#ffefc3"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 268,
+            "y": 448
+          },
+          "ref": "air-force",
+          "style": {
+            "fill": "#ffefc3"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 268,
+            "y": 560
+          },
+          "ref": "space-force",
+          "style": {
+            "fill": "#ffefc3"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 536,
+            "y": 0
+          },
+          "ref": "dhs",
+          "style": {
+            "fill": "#fff4d4"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 536,
+            "y": 112
+          },
+          "ref": "uscg",
+          "style": {
+            "fill": "#fff4d4"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 536,
+            "y": 224
+          },
+          "ref": "fbi",
+          "style": {
+            "fill": "#fff4d4"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 536,
+            "y": 336
+          },
+          "ref": "dea",
+          "style": {
+            "fill": "#fff4d4"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 804,
+            "y": 0
+          },
+          "ref": "inr",
+          "style": {
+            "fill": "#ffdd95"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 804,
+            "y": 112
+          },
+          "ref": "doe",
+          "style": {
+            "fill": "#ffdd95"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 804,
+            "y": 224
+          },
+          "ref": "treasury",
+          "style": {
+            "fill": "#ffdd95"
+          }
+        }
+      ],
+      "viewpoint": "Enterprise architecture"
+    },
+    {
+      "description": "Columns from left to right cover national intelligence, defense and services, homeland and justice, then policy and science. Select an entry to explore its domain view.",
+      "edges": [],
+      "id": "agency-capabilities",
+      "metadata": {
+        "labels": {
+          "architecture": "enterprise"
+        }
+      },
+      "name": "Agency capabilities",
+      "nodes": [
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 0,
+            "y": 0
+          },
+          "ref": "cap-odni",
+          "style": {
+            "fill": "#ffcc91"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 0,
+            "y": 112
+          },
+          "ref": "cap-cia",
+          "style": {
+            "fill": "#ffcc91"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 0,
+            "y": 224
+          },
+          "ref": "cap-nsa",
+          "style": {
+            "fill": "#ffcc91"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 0,
+            "y": 336
+          },
+          "ref": "cap-nga",
+          "style": {
+            "fill": "#ffcc91"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 0,
+            "y": 448
+          },
+          "ref": "cap-nro",
+          "style": {
+            "fill": "#ffcc91"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 268,
+            "y": 0
+          },
+          "ref": "cap-dia",
+          "style": {
+            "fill": "#ffe1bc"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 268,
+            "y": 112
+          },
+          "ref": "cap-army",
+          "style": {
+            "fill": "#ffe1bc"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 268,
+            "y": 224
+          },
+          "ref": "cap-navy",
+          "style": {
+            "fill": "#ffe1bc"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 268,
+            "y": 336
+          },
+          "ref": "cap-marines",
+          "style": {
+            "fill": "#ffe1bc"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 268,
+            "y": 448
+          },
+          "ref": "cap-air-force",
+          "style": {
+            "fill": "#ffe1bc"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 268,
+            "y": 560
+          },
+          "ref": "cap-space-force",
+          "style": {
+            "fill": "#ffe1bc"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 536,
+            "y": 0
+          },
+          "ref": "cap-dhs",
+          "style": {
+            "fill": "#ffefd2"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 536,
+            "y": 112
+          },
+          "ref": "cap-uscg",
+          "style": {
+            "fill": "#ffefd2"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 536,
+            "y": 224
+          },
+          "ref": "cap-fbi",
+          "style": {
+            "fill": "#ffefd2"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 536,
+            "y": 336
+          },
+          "ref": "cap-dea",
+          "style": {
+            "fill": "#ffefd2"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 804,
+            "y": 0
+          },
+          "ref": "cap-inr",
+          "style": {
+            "fill": "#ffd9ad"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 804,
+            "y": 112
+          },
+          "ref": "cap-doe",
+          "style": {
+            "fill": "#ffd9ad"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 240,
+            "x": 804,
+            "y": 224
+          },
+          "ref": "cap-treasury",
+          "style": {
+            "fill": "#ffd9ad"
+          }
+        }
+      ],
+      "viewpoint": "Enterprise architecture"
+    },
+    {
+      "description": "ODNI coordination supports the four illustrative portfolios. Each domain view provides additional detail.",
       "direction": "LR",
       "edges": [
         {
-          "ref": "mission-composition-stage-plan"
+          "ref": "cap-odni-serving-cap-cia"
         },
         {
-          "ref": "mission-composition-stage-collect"
+          "ref": "cap-odni-serving-cap-dia"
         },
         {
-          "ref": "mission-composition-stage-process"
+          "ref": "cap-odni-serving-cap-dhs"
         },
         {
-          "ref": "mission-composition-stage-analyze"
-        },
-        {
-          "ref": "mission-composition-stage-disseminate"
-        },
-        {
-          "ref": "mission-composition-stage-evaluate"
+          "ref": "cap-odni-serving-cap-inr"
         }
       ],
-      "id": "value",
-      "name": "02 \u00b7 Value stages",
+      "id": "coordination",
+      "metadata": {
+        "labels": {
+          "architecture": "enterprise"
+        }
+      },
+      "name": "Community coordination",
       "nodes": [
         {
-          "ref": "mission"
+          "ref": "cap-odni"
         },
         {
-          "ref": "stage-plan"
+          "ref": "cap-cia"
         },
         {
-          "ref": "stage-collect"
+          "ref": "cap-dia"
         },
         {
-          "ref": "stage-process"
+          "ref": "cap-dhs"
         },
         {
-          "ref": "stage-analyze"
-        },
-        {
-          "ref": "stage-disseminate"
-        },
-        {
-          "ref": "stage-evaluate"
+          "ref": "cap-inr"
         }
       ],
-      "viewpoint": "Value stages"
+      "viewpoint": "Enterprise architecture"
     },
     {
       "description": "Why is the assessment needed and what constrains it?",
@@ -2459,7 +3828,12 @@
         }
       ],
       "id": "purpose",
-      "name": "03 \u00b7 Decision and safeguards",
+      "metadata": {
+        "labels": {
+          "architecture": "enterprise"
+        }
+      },
+      "name": "Decision and safeguards",
       "nodes": [
         {
           "ref": "desk"
@@ -2492,7 +3866,1167 @@
           "ref": "analyze"
         }
       ],
-      "viewpoint": "Decision and safeguards"
+      "viewpoint": "Enterprise architecture"
+    },
+    {
+      "description": "What does each part of the end-to-end value stream add for the decision maker? Inspect exit criteria on each stage.",
+      "direction": "LR",
+      "edges": [
+        {
+          "ref": "mission-composition-stage-plan"
+        },
+        {
+          "ref": "mission-composition-stage-collect"
+        },
+        {
+          "ref": "mission-composition-stage-process"
+        },
+        {
+          "ref": "mission-composition-stage-analyze"
+        },
+        {
+          "ref": "mission-composition-stage-disseminate"
+        },
+        {
+          "ref": "mission-composition-stage-evaluate"
+        }
+      ],
+      "id": "value",
+      "metadata": {
+        "labels": {
+          "architecture": "enterprise"
+        }
+      },
+      "name": "Value stages",
+      "nodes": [
+        {
+          "ref": "mission"
+        },
+        {
+          "ref": "stage-plan"
+        },
+        {
+          "ref": "stage-collect"
+        },
+        {
+          "ref": "stage-process"
+        },
+        {
+          "ref": "stage-analyze"
+        },
+        {
+          "ref": "stage-disseminate"
+        },
+        {
+          "ref": "stage-evaluate"
+        }
+      ],
+      "viewpoint": "Enterprise architecture"
+    },
+    {
+      "description": "Why invest in review capacity? Trace the resource and the chosen approach to the decision goal.",
+      "direction": "TB",
+      "edges": [
+        {
+          "ref": "pool-assignment-cap-analyze"
+        },
+        {
+          "ref": "approach-serving-cap-analyze"
+        },
+        {
+          "ref": "analyze-realization-cap-analyze"
+        },
+        {
+          "ref": "cap-analyze-serving-stage-analyze"
+        },
+        {
+          "ref": "cap-analyze-realization-decision"
+        },
+        {
+          "ref": "stage-analyze-realization-option"
+        },
+        {
+          "ref": "option-realization-decision"
+        }
+      ],
+      "id": "strategy",
+      "metadata": {
+        "labels": {
+          "architecture": "enterprise"
+        }
+      },
+      "name": "Analytic strategy",
+      "nodes": [
+        {
+          "ref": "pool"
+        },
+        {
+          "ref": "cap-analyze"
+        },
+        {
+          "ref": "approach"
+        },
+        {
+          "ref": "analyze"
+        },
+        {
+          "ref": "stage-analyze"
+        },
+        {
+          "ref": "decision"
+        },
+        {
+          "ref": "option"
+        }
+      ],
+      "viewpoint": "Enterprise architecture"
+    },
+    {
+      "description": "How do the assessment and dissemination domains coordinate independent review and decision support?",
+      "direction": "LR",
+      "edges": [
+        {
+          "ref": "role-analyze-assignment-analyze"
+        },
+        {
+          "ref": "analyze-realization-cap-analyze"
+        },
+        {
+          "ref": "analyze-access-record-analyze"
+        },
+        {
+          "ref": "reviewer-assignment-challenge"
+        },
+        {
+          "ref": "challenge-access-record-analyze"
+        },
+        {
+          "ref": "challenge-triggering-disseminate"
+        },
+        {
+          "ref": "role-disseminate-assignment-disseminate"
+        },
+        {
+          "ref": "disseminate-realization-cap-disseminate"
+        }
+      ],
+      "id": "domain",
+      "metadata": {
+        "labels": {
+          "architecture": "domain"
+        }
+      },
+      "name": "Domain architecture",
+      "nodes": [
+        {
+          "ref": "role-analyze"
+        },
+        {
+          "ref": "analyze"
+        },
+        {
+          "ref": "cap-analyze"
+        },
+        {
+          "ref": "record-analyze"
+        },
+        {
+          "ref": "reviewer"
+        },
+        {
+          "ref": "challenge"
+        },
+        {
+          "ref": "disseminate"
+        },
+        {
+          "ref": "role-disseminate"
+        },
+        {
+          "ref": "cap-disseminate"
+        }
+      ],
+      "viewpoint": "Domain architecture"
+    },
+    {
+      "description": "Read each row from a public organization through its role to an illustrative capability. Coordination links show support without implying command authority.",
+      "direction": "LR",
+      "edges": [
+        {
+          "ref": "odni-assignment-odni-role"
+        },
+        {
+          "ref": "odni-role-realization-cap-odni"
+        },
+        {
+          "ref": "cia-assignment-cia-role"
+        },
+        {
+          "ref": "cia-role-realization-cap-cia"
+        },
+        {
+          "ref": "nsa-assignment-nsa-role"
+        },
+        {
+          "ref": "nsa-role-realization-cap-nsa"
+        },
+        {
+          "ref": "nga-assignment-nga-role"
+        },
+        {
+          "ref": "nga-role-realization-cap-nga"
+        },
+        {
+          "ref": "nro-assignment-nro-role"
+        },
+        {
+          "ref": "nro-role-realization-cap-nro"
+        },
+        {
+          "ref": "cap-odni-serving-cap-nsa"
+        },
+        {
+          "ref": "cap-odni-serving-cap-nga"
+        },
+        {
+          "ref": "cap-odni-serving-cap-nro"
+        },
+        {
+          "ref": "cap-odni-serving-cap-cia"
+        }
+      ],
+      "id": "national",
+      "metadata": {
+        "labels": {
+          "architecture": "domain"
+        }
+      },
+      "name": "National intelligence",
+      "nodes": [
+        {
+          "ref": "odni"
+        },
+        {
+          "ref": "odni-role"
+        },
+        {
+          "ref": "cap-odni"
+        },
+        {
+          "ref": "cia"
+        },
+        {
+          "ref": "cia-role"
+        },
+        {
+          "ref": "cap-cia"
+        },
+        {
+          "ref": "nsa"
+        },
+        {
+          "ref": "nsa-role"
+        },
+        {
+          "ref": "cap-nsa"
+        },
+        {
+          "ref": "nga"
+        },
+        {
+          "ref": "nga-role"
+        },
+        {
+          "ref": "cap-nga"
+        },
+        {
+          "ref": "nro"
+        },
+        {
+          "ref": "nro-role"
+        },
+        {
+          "ref": "cap-nro"
+        }
+      ],
+      "viewpoint": "Domain architecture"
+    },
+    {
+      "description": "Read each row from a public organization through its role to an illustrative capability. Coordination links show support without implying command authority.",
+      "direction": "LR",
+      "edges": [
+        {
+          "ref": "dia-assignment-dia-role"
+        },
+        {
+          "ref": "dia-role-realization-cap-dia"
+        },
+        {
+          "ref": "army-assignment-army-role"
+        },
+        {
+          "ref": "army-role-realization-cap-army"
+        },
+        {
+          "ref": "navy-assignment-navy-role"
+        },
+        {
+          "ref": "navy-role-realization-cap-navy"
+        },
+        {
+          "ref": "marines-assignment-marines-role"
+        },
+        {
+          "ref": "marines-role-realization-cap-marines"
+        },
+        {
+          "ref": "air-force-assignment-air-force-role"
+        },
+        {
+          "ref": "air-force-role-realization-cap-air-force"
+        },
+        {
+          "ref": "space-force-assignment-space-force-role"
+        },
+        {
+          "ref": "space-force-role-realization-cap-space-force"
+        },
+        {
+          "ref": "cap-odni-serving-cap-army"
+        },
+        {
+          "ref": "cap-odni-serving-cap-navy"
+        },
+        {
+          "ref": "cap-odni-serving-cap-marines"
+        },
+        {
+          "ref": "cap-odni-serving-cap-air-force"
+        },
+        {
+          "ref": "cap-odni-serving-cap-space-force"
+        },
+        {
+          "ref": "cap-odni-serving-cap-dia"
+        }
+      ],
+      "id": "military",
+      "metadata": {
+        "labels": {
+          "architecture": "domain"
+        }
+      },
+      "name": "Defense and services",
+      "nodes": [
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 0,
+            "y": 0
+          },
+          "ref": "dia"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 370,
+            "y": 0
+          },
+          "ref": "dia-role"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 0,
+            "y": 150
+          },
+          "ref": "army"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 370,
+            "y": 150
+          },
+          "ref": "army-role"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 0,
+            "y": 300
+          },
+          "ref": "navy"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 370,
+            "y": 300
+          },
+          "ref": "navy-role"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 0,
+            "y": 450
+          },
+          "ref": "marines"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 370,
+            "y": 450
+          },
+          "ref": "marines-role"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 0,
+            "y": 600
+          },
+          "ref": "air-force"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 370,
+            "y": 600
+          },
+          "ref": "air-force-role"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 0,
+            "y": 750
+          },
+          "ref": "space-force"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 370,
+            "y": 750
+          },
+          "ref": "space-force-role"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 740,
+            "y": 0
+          },
+          "ref": "cap-dia"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 740,
+            "y": 150
+          },
+          "ref": "cap-army"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 740,
+            "y": 300
+          },
+          "ref": "cap-navy"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 740,
+            "y": 450
+          },
+          "ref": "cap-marines"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 740,
+            "y": 600
+          },
+          "ref": "cap-air-force"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 740,
+            "y": 750
+          },
+          "ref": "cap-space-force"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 1190,
+            "y": 375
+          },
+          "ref": "cap-odni"
+        }
+      ],
+      "viewpoint": "Domain architecture"
+    },
+    {
+      "description": "Read each row from a public organization through its role to an illustrative capability. Coordination links show support without implying command authority.",
+      "direction": "LR",
+      "edges": [
+        {
+          "ref": "dhs-assignment-dhs-role"
+        },
+        {
+          "ref": "dhs-role-realization-cap-dhs"
+        },
+        {
+          "ref": "uscg-assignment-uscg-role"
+        },
+        {
+          "ref": "uscg-role-realization-cap-uscg"
+        },
+        {
+          "ref": "fbi-assignment-fbi-role"
+        },
+        {
+          "ref": "fbi-role-realization-cap-fbi"
+        },
+        {
+          "ref": "dea-assignment-dea-role"
+        },
+        {
+          "ref": "dea-role-realization-cap-dea"
+        },
+        {
+          "ref": "cap-odni-serving-cap-uscg"
+        },
+        {
+          "ref": "cap-odni-serving-cap-fbi"
+        },
+        {
+          "ref": "cap-odni-serving-cap-dea"
+        },
+        {
+          "ref": "cap-odni-serving-cap-dhs"
+        }
+      ],
+      "id": "security",
+      "metadata": {
+        "labels": {
+          "architecture": "domain"
+        }
+      },
+      "name": "Homeland and justice",
+      "nodes": [
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 0,
+            "y": 0
+          },
+          "ref": "dhs"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 370,
+            "y": 0
+          },
+          "ref": "dhs-role"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 0,
+            "y": 150
+          },
+          "ref": "uscg"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 370,
+            "y": 150
+          },
+          "ref": "uscg-role"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 0,
+            "y": 300
+          },
+          "ref": "fbi"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 370,
+            "y": 300
+          },
+          "ref": "fbi-role"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 0,
+            "y": 450
+          },
+          "ref": "dea"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 370,
+            "y": 450
+          },
+          "ref": "dea-role"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 740,
+            "y": 0
+          },
+          "ref": "cap-dhs"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 740,
+            "y": 150
+          },
+          "ref": "cap-uscg"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 740,
+            "y": 300
+          },
+          "ref": "cap-fbi"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 740,
+            "y": 450
+          },
+          "ref": "cap-dea"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 1190,
+            "y": 225
+          },
+          "ref": "cap-odni"
+        }
+      ],
+      "viewpoint": "Domain architecture"
+    },
+    {
+      "description": "Read each row from a public organization through its role to an illustrative capability. Coordination links show support without implying command authority.",
+      "direction": "LR",
+      "edges": [
+        {
+          "ref": "inr-assignment-inr-role"
+        },
+        {
+          "ref": "inr-role-realization-cap-inr"
+        },
+        {
+          "ref": "doe-assignment-doe-role"
+        },
+        {
+          "ref": "doe-role-realization-cap-doe"
+        },
+        {
+          "ref": "treasury-assignment-treasury-role"
+        },
+        {
+          "ref": "treasury-role-realization-cap-treasury"
+        },
+        {
+          "ref": "cap-odni-serving-cap-doe"
+        },
+        {
+          "ref": "cap-odni-serving-cap-treasury"
+        },
+        {
+          "ref": "cap-odni-serving-cap-inr"
+        }
+      ],
+      "id": "policy",
+      "metadata": {
+        "labels": {
+          "architecture": "domain"
+        }
+      },
+      "name": "Policy and science",
+      "nodes": [
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 0,
+            "y": 0
+          },
+          "ref": "inr"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 370,
+            "y": 0
+          },
+          "ref": "inr-role"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 0,
+            "y": 150
+          },
+          "ref": "doe"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 370,
+            "y": 150
+          },
+          "ref": "doe-role"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 0,
+            "y": 300
+          },
+          "ref": "treasury"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 370,
+            "y": 300
+          },
+          "ref": "treasury-role"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 740,
+            "y": 0
+          },
+          "ref": "cap-inr"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 740,
+            "y": 150
+          },
+          "ref": "cap-doe"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 740,
+            "y": 300
+          },
+          "ref": "cap-treasury"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 218,
+            "x": 1190,
+            "y": 150
+          },
+          "ref": "cap-odni"
+        }
+      ],
+      "viewpoint": "Domain architecture"
+    },
+    {
+      "description": "Examples of subject areas for each mission. Relevance and authority determine whether any information could contribute to a question.",
+      "direction": "LR",
+      "edges": [
+        {
+          "ref": "odni-assignment-odni-role"
+        },
+        {
+          "ref": "odni-role-association-odni-context"
+        },
+        {
+          "ref": "cia-assignment-cia-role"
+        },
+        {
+          "ref": "cia-role-association-cia-context"
+        },
+        {
+          "ref": "nsa-assignment-nsa-role"
+        },
+        {
+          "ref": "nsa-role-association-nsa-context"
+        },
+        {
+          "ref": "nga-assignment-nga-role"
+        },
+        {
+          "ref": "nga-role-association-nga-context"
+        },
+        {
+          "ref": "nro-assignment-nro-role"
+        },
+        {
+          "ref": "nro-role-association-nro-context"
+        }
+      ],
+      "id": "national-reports",
+      "metadata": {
+        "labels": {
+          "architecture": "domain"
+        }
+      },
+      "name": "National reporting",
+      "nodes": [
+        {
+          "ref": "odni"
+        },
+        {
+          "ref": "odni-role"
+        },
+        {
+          "ref": "odni-context"
+        },
+        {
+          "ref": "cia"
+        },
+        {
+          "ref": "cia-role"
+        },
+        {
+          "ref": "cia-context"
+        },
+        {
+          "ref": "nsa"
+        },
+        {
+          "ref": "nsa-role"
+        },
+        {
+          "ref": "nsa-context"
+        },
+        {
+          "ref": "nga"
+        },
+        {
+          "ref": "nga-role"
+        },
+        {
+          "ref": "nga-context"
+        },
+        {
+          "ref": "nro"
+        },
+        {
+          "ref": "nro-role"
+        },
+        {
+          "ref": "nro-context"
+        }
+      ],
+      "viewpoint": "Domain architecture"
+    },
+    {
+      "description": "Examples of subject areas for each mission. Relevance and authority determine whether any information could contribute to a question.",
+      "direction": "LR",
+      "edges": [
+        {
+          "ref": "dia-assignment-dia-role"
+        },
+        {
+          "ref": "dia-role-association-dia-context"
+        },
+        {
+          "ref": "army-assignment-army-role"
+        },
+        {
+          "ref": "army-role-association-army-context"
+        },
+        {
+          "ref": "navy-assignment-navy-role"
+        },
+        {
+          "ref": "navy-role-association-navy-context"
+        },
+        {
+          "ref": "marines-assignment-marines-role"
+        },
+        {
+          "ref": "marines-role-association-marines-context"
+        },
+        {
+          "ref": "air-force-assignment-air-force-role"
+        },
+        {
+          "ref": "air-force-role-association-air-force-context"
+        },
+        {
+          "ref": "space-force-assignment-space-force-role"
+        },
+        {
+          "ref": "space-force-role-association-space-force-context"
+        }
+      ],
+      "id": "military-reports",
+      "metadata": {
+        "labels": {
+          "architecture": "domain"
+        }
+      },
+      "name": "Service perspectives",
+      "nodes": [
+        {
+          "ref": "dia"
+        },
+        {
+          "ref": "dia-role"
+        },
+        {
+          "ref": "dia-context"
+        },
+        {
+          "ref": "army"
+        },
+        {
+          "ref": "army-role"
+        },
+        {
+          "ref": "army-context"
+        },
+        {
+          "ref": "navy"
+        },
+        {
+          "ref": "navy-role"
+        },
+        {
+          "ref": "navy-context"
+        },
+        {
+          "ref": "marines"
+        },
+        {
+          "ref": "marines-role"
+        },
+        {
+          "ref": "marines-context"
+        },
+        {
+          "ref": "air-force"
+        },
+        {
+          "ref": "air-force-role"
+        },
+        {
+          "ref": "air-force-context"
+        },
+        {
+          "ref": "space-force"
+        },
+        {
+          "ref": "space-force-role"
+        },
+        {
+          "ref": "space-force-context"
+        }
+      ],
+      "viewpoint": "Domain architecture"
+    },
+    {
+      "description": "Examples of subject areas for each mission. Relevance and authority determine whether any information could contribute to a question.",
+      "direction": "LR",
+      "edges": [
+        {
+          "ref": "dhs-assignment-dhs-role"
+        },
+        {
+          "ref": "dhs-role-association-dhs-context"
+        },
+        {
+          "ref": "uscg-assignment-uscg-role"
+        },
+        {
+          "ref": "uscg-role-association-uscg-context"
+        },
+        {
+          "ref": "fbi-assignment-fbi-role"
+        },
+        {
+          "ref": "fbi-role-association-fbi-context"
+        },
+        {
+          "ref": "dea-assignment-dea-role"
+        },
+        {
+          "ref": "dea-role-association-dea-context"
+        }
+      ],
+      "id": "security-reports",
+      "metadata": {
+        "labels": {
+          "architecture": "domain"
+        }
+      },
+      "name": "Security reporting",
+      "nodes": [
+        {
+          "ref": "dhs"
+        },
+        {
+          "ref": "dhs-role"
+        },
+        {
+          "ref": "dhs-context"
+        },
+        {
+          "ref": "uscg"
+        },
+        {
+          "ref": "uscg-role"
+        },
+        {
+          "ref": "uscg-context"
+        },
+        {
+          "ref": "fbi"
+        },
+        {
+          "ref": "fbi-role"
+        },
+        {
+          "ref": "fbi-context"
+        },
+        {
+          "ref": "dea"
+        },
+        {
+          "ref": "dea-role"
+        },
+        {
+          "ref": "dea-context"
+        }
+      ],
+      "viewpoint": "Domain architecture"
+    },
+    {
+      "description": "Examples of subject areas for each mission. Relevance and authority determine whether any information could contribute to a question.",
+      "direction": "LR",
+      "edges": [
+        {
+          "ref": "inr-assignment-inr-role"
+        },
+        {
+          "ref": "inr-role-association-inr-context"
+        },
+        {
+          "ref": "doe-assignment-doe-role"
+        },
+        {
+          "ref": "doe-role-association-doe-context"
+        },
+        {
+          "ref": "treasury-assignment-treasury-role"
+        },
+        {
+          "ref": "treasury-role-association-treasury-context"
+        }
+      ],
+      "id": "policy-reports",
+      "metadata": {
+        "labels": {
+          "architecture": "domain"
+        }
+      },
+      "name": "Policy perspectives",
+      "nodes": [
+        {
+          "ref": "inr"
+        },
+        {
+          "ref": "inr-role"
+        },
+        {
+          "ref": "inr-context"
+        },
+        {
+          "ref": "doe"
+        },
+        {
+          "ref": "doe-role"
+        },
+        {
+          "ref": "doe-context"
+        },
+        {
+          "ref": "treasury"
+        },
+        {
+          "ref": "treasury-role"
+        },
+        {
+          "ref": "treasury-context"
+        }
+      ],
+      "viewpoint": "Domain architecture"
     },
     {
       "description": "Read across each row from the role performing the work to the ability it realizes and the stage it supports.",
@@ -2554,7 +5088,12 @@
         }
       ],
       "id": "capabilities",
-      "name": "04 \u00b7 Capability map",
+      "metadata": {
+        "labels": {
+          "architecture": "domain"
+        }
+      },
+      "name": "Capability map",
       "nodes": [
         {
           "ref": "role-plan"
@@ -2629,123 +5168,7 @@
           "ref": "stage-evaluate"
         }
       ],
-      "viewpoint": "Capability map"
-    },
-    {
-      "description": "Selected public missions and possible subject areas. These links do not assign agencies to the fictional relief exercise.",
-      "direction": "LR",
-      "edges": [
-        {
-          "ref": "odni-assignment-odni-role"
-        },
-        {
-          "ref": "fbi-assignment-fbi-role"
-        },
-        {
-          "ref": "nsa-assignment-nsa-role"
-        },
-        {
-          "ref": "cia-assignment-cia-role"
-        },
-        {
-          "ref": "nga-assignment-nga-role"
-        },
-        {
-          "ref": "dia-assignment-dia-role"
-        },
-        {
-          "ref": "inr-assignment-inr-role"
-        },
-        {
-          "ref": "odni-role-association-odni-context"
-        },
-        {
-          "ref": "fbi-role-association-fbi-context"
-        },
-        {
-          "ref": "nsa-role-association-nsa-context"
-        },
-        {
-          "ref": "cia-role-association-cia-context"
-        },
-        {
-          "ref": "nga-role-association-nga-context"
-        },
-        {
-          "ref": "dia-role-association-dia-context"
-        },
-        {
-          "ref": "inr-role-association-inr-context"
-        }
-      ],
-      "id": "agencies",
-      "name": "05 \u00b7 U.S. intelligence community",
-      "nodes": [
-        {
-          "ref": "odni"
-        },
-        {
-          "ref": "odni-role"
-        },
-        {
-          "ref": "fbi"
-        },
-        {
-          "ref": "fbi-role"
-        },
-        {
-          "ref": "nsa"
-        },
-        {
-          "ref": "nsa-role"
-        },
-        {
-          "ref": "cia"
-        },
-        {
-          "ref": "cia-role"
-        },
-        {
-          "ref": "nga"
-        },
-        {
-          "ref": "nga-role"
-        },
-        {
-          "ref": "dia"
-        },
-        {
-          "ref": "dia-role"
-        },
-        {
-          "ref": "inr"
-        },
-        {
-          "ref": "inr-role"
-        },
-        {
-          "ref": "odni-context"
-        },
-        {
-          "ref": "fbi-context"
-        },
-        {
-          "ref": "nsa-context"
-        },
-        {
-          "ref": "cia-context"
-        },
-        {
-          "ref": "nga-context"
-        },
-        {
-          "ref": "dia-context"
-        },
-        {
-          "ref": "inr-context"
-        }
-      ],
-      "viewpoint": "U.S. intelligence community"
+      "viewpoint": "Domain architecture"
     },
     {
       "description": "Which perspectives help answer a port question? Compare geography, foreign developments and diplomatic reporting. No domestic or signals reporting is assumed.",
@@ -2783,7 +5206,12 @@
         }
       ],
       "id": "perspectives",
-      "name": "06 \u00b7 Relevant perspectives",
+      "metadata": {
+        "labels": {
+          "architecture": "domain"
+        }
+      },
+      "name": "Relevant perspectives",
       "nodes": [
         {
           "ref": "cia"
@@ -2819,7 +5247,7 @@
           "ref": "collect"
         }
       ],
-      "viewpoint": "Relevant perspectives"
+      "viewpoint": "Domain architecture"
     },
     {
       "description": "Read the arrow labels to see what moves between teams. Evaluation returns feedback to planning.",
@@ -2845,7 +5273,12 @@
         }
       ],
       "id": "handoffs",
-      "name": "07 \u00b7 Information handoffs",
+      "metadata": {
+        "labels": {
+          "architecture": "domain"
+        }
+      },
+      "name": "Information handoffs",
       "nodes": [
         {
           "bounds": {
@@ -2902,7 +5335,68 @@
           "ref": "evaluate"
         }
       ],
-      "viewpoint": "Information handoffs"
+      "viewpoint": "Domain architecture"
+    },
+    {
+      "description": "How does a reviewed assessment become a versioned decision brief? Trace the services and the business records they support.",
+      "direction": "TB",
+      "edges": [
+        {
+          "ref": "analysis-service-serving-analyze"
+        },
+        {
+          "ref": "analyze-access-record-analyze"
+        },
+        {
+          "ref": "analyze-flow-disseminate"
+        },
+        {
+          "ref": "briefing-service-serving-disseminate"
+        },
+        {
+          "ref": "disseminate-access-record-disseminate"
+        },
+        {
+          "ref": "data-analyze-realization-record-analyze"
+        },
+        {
+          "ref": "data-disseminate-realization-record-disseminate"
+        }
+      ],
+      "id": "solution",
+      "metadata": {
+        "labels": {
+          "architecture": "solution"
+        }
+      },
+      "name": "Solution architecture",
+      "nodes": [
+        {
+          "ref": "analysis-service"
+        },
+        {
+          "ref": "analyze"
+        },
+        {
+          "ref": "record-analyze"
+        },
+        {
+          "ref": "disseminate"
+        },
+        {
+          "ref": "briefing-service"
+        },
+        {
+          "ref": "record-disseminate"
+        },
+        {
+          "ref": "data-analyze"
+        },
+        {
+          "ref": "data-disseminate"
+        }
+      ],
+      "viewpoint": "Solution architecture"
     },
     {
       "description": "Follow the products from writer to reader. A read arrow points from the record to the consuming process.",
@@ -2937,7 +5431,12 @@
         }
       ],
       "id": "sources",
-      "name": "08 \u00b7 Request to evidence",
+      "metadata": {
+        "labels": {
+          "architecture": "solution"
+        }
+      },
+      "name": "Request to evidence",
       "nodes": [
         {
           "ref": "plan"
@@ -2970,7 +5469,7 @@
           "ref": "role-process"
         }
       ],
-      "viewpoint": "Request to evidence"
+      "viewpoint": "Solution architecture"
     },
     {
       "description": "Follow the products from writer to reader. A read arrow points from the record to the consuming process.",
@@ -3005,7 +5504,12 @@
         }
       ],
       "id": "products",
-      "name": "09 \u00b7 Assessment to feedback",
+      "metadata": {
+        "labels": {
+          "architecture": "solution"
+        }
+      },
+      "name": "Assessment to feedback",
       "nodes": [
         {
           "ref": "analyze"
@@ -3038,7 +5542,7 @@
           "ref": "role-evaluate"
         }
       ],
-      "viewpoint": "Assessment to feedback"
+      "viewpoint": "Solution architecture"
     },
     {
       "description": "Two publications share one origin. Count the bulletin once and retain the citation trail.",
@@ -3073,7 +5577,12 @@
         }
       ],
       "id": "lineage",
-      "name": "10 \u00b7 Evidence provenance",
+      "metadata": {
+        "labels": {
+          "architecture": "solution"
+        }
+      },
+      "name": "Evidence provenance",
       "nodes": [
         {
           "ref": "record-collect"
@@ -3103,7 +5612,7 @@
           "ref": "record-analyze"
         }
       ],
-      "viewpoint": "Evidence provenance"
+      "viewpoint": "Solution architecture"
     },
     {
       "description": "Review the two explanations and their revision triggers before releasing a brief.",
@@ -3141,7 +5650,12 @@
         }
       ],
       "id": "challenge-view",
-      "name": "11 \u00b7 Competing judgments",
+      "metadata": {
+        "labels": {
+          "architecture": "solution"
+        }
+      },
+      "name": "Competing judgments",
       "nodes": [
         {
           "ref": "partial"
@@ -3174,7 +5688,7 @@
           "ref": "analyze"
         }
       ],
-      "viewpoint": "Competing judgments"
+      "viewpoint": "Solution architecture"
     },
     {
       "description": "Each row traces the component through its function and exposed service to the business process.",
@@ -3236,7 +5750,12 @@
         }
       ],
       "id": "services",
-      "name": "12 \u00b7 Application support",
+      "metadata": {
+        "labels": {
+          "architecture": "solution"
+        }
+      },
+      "name": "Application support",
       "nodes": [
         {
           "ref": "app-plan"
@@ -3311,7 +5830,135 @@
           "ref": "evaluate"
         }
       ],
-      "viewpoint": "Application support"
+      "viewpoint": "Solution architecture"
+    },
+    {
+      "description": "How can the exercise move from manual notes to reproducible assessments?",
+      "direction": "LR",
+      "edges": [
+        {
+          "ref": "before-association-gap"
+        },
+        {
+          "ref": "gap-association-after"
+        },
+        {
+          "ref": "before-triggering-pilot"
+        },
+        {
+          "ref": "pilot-realization-release"
+        },
+        {
+          "ref": "release-realization-package"
+        },
+        {
+          "ref": "package-realization-app-disseminate"
+        },
+        {
+          "ref": "pilot-triggering-test"
+        },
+        {
+          "ref": "test-realization-report"
+        },
+        {
+          "ref": "test-realization-after"
+        },
+        {
+          "ref": "after-aggregation-app-disseminate"
+        }
+      ],
+      "id": "migration",
+      "metadata": {
+        "labels": {
+          "architecture": "solution"
+        }
+      },
+      "name": "Improvement roadmap",
+      "nodes": [
+        {
+          "ref": "before"
+        },
+        {
+          "ref": "gap"
+        },
+        {
+          "ref": "after"
+        },
+        {
+          "ref": "pilot"
+        },
+        {
+          "ref": "release"
+        },
+        {
+          "ref": "package"
+        },
+        {
+          "ref": "app-disseminate"
+        },
+        {
+          "ref": "test"
+        },
+        {
+          "ref": "report"
+        }
+      ],
+      "viewpoint": "Solution architecture"
+    },
+    {
+      "description": "Which runtime and deployed component publish the brief? Follow the package to the function that writes the digital edition.",
+      "direction": "TB",
+      "edges": [
+        {
+          "ref": "host-assignment-package"
+        },
+        {
+          "ref": "package-realization-app-disseminate"
+        },
+        {
+          "ref": "hosting-serving-app-disseminate"
+        },
+        {
+          "ref": "app-disseminate-assignment-function-disseminate"
+        },
+        {
+          "ref": "function-disseminate-access-data-disseminate"
+        },
+        {
+          "ref": "function-disseminate-realization-briefing-service"
+        }
+      ],
+      "id": "system",
+      "metadata": {
+        "labels": {
+          "architecture": "system"
+        }
+      },
+      "name": "System architecture",
+      "nodes": [
+        {
+          "ref": "host"
+        },
+        {
+          "ref": "package"
+        },
+        {
+          "ref": "app-disseminate"
+        },
+        {
+          "ref": "hosting"
+        },
+        {
+          "ref": "function-disseminate"
+        },
+        {
+          "ref": "data-disseminate"
+        },
+        {
+          "ref": "briefing-service"
+        }
+      ],
+      "viewpoint": "System architecture"
     },
     {
       "description": "Map structured data to its business meaning. Inspect the fields used to preserve provenance.",
@@ -3355,7 +6002,12 @@
         }
       ],
       "id": "information",
-      "name": "13 \u00b7 Digital records",
+      "metadata": {
+        "labels": {
+          "architecture": "system"
+        }
+      },
+      "name": "Digital records",
       "nodes": [
         {
           "ref": "app-process"
@@ -3403,7 +6055,56 @@
           "ref": "disseminate"
         }
       ],
-      "viewpoint": "Digital records"
+      "viewpoint": "System architecture"
+    },
+    {
+      "description": "Connect the evidence timeline, judgment and edition through the functions that read their predecessors.",
+      "direction": "TB",
+      "edges": [
+        {
+          "ref": "function-analyze-access-data-process"
+        },
+        {
+          "ref": "function-disseminate-access-data-analyze"
+        },
+        {
+          "ref": "function-process-access-data-process"
+        },
+        {
+          "ref": "function-analyze-access-data-analyze"
+        },
+        {
+          "ref": "function-disseminate-access-data-disseminate"
+        }
+      ],
+      "id": "edition",
+      "metadata": {
+        "labels": {
+          "architecture": "system"
+        }
+      },
+      "name": "Edition history",
+      "nodes": [
+        {
+          "ref": "function-analyze"
+        },
+        {
+          "ref": "data-process"
+        },
+        {
+          "ref": "function-disseminate"
+        },
+        {
+          "ref": "data-analyze"
+        },
+        {
+          "ref": "function-process"
+        },
+        {
+          "ref": "data-disseminate"
+        }
+      ],
+      "viewpoint": "System architecture"
     },
     {
       "description": "Follow the training deployment through to the decision desk. These systems are fictional.",
@@ -3441,7 +6142,12 @@
         }
       ],
       "id": "platform",
-      "name": "14 \u00b7 Briefing platform",
+      "metadata": {
+        "labels": {
+          "architecture": "system"
+        }
+      },
+      "name": "Briefing platform",
       "nodes": [
         {
           "ref": "site"
@@ -3474,294 +6180,7 @@
           "ref": "record-disseminate"
         }
       ],
-      "viewpoint": "Briefing platform"
-    },
-    {
-      "description": "How can the exercise move from manual notes to reproducible assessments?",
-      "direction": "LR",
-      "edges": [
-        {
-          "ref": "before-association-gap"
-        },
-        {
-          "ref": "gap-association-after"
-        },
-        {
-          "ref": "before-triggering-pilot"
-        },
-        {
-          "ref": "pilot-realization-release"
-        },
-        {
-          "ref": "release-realization-package"
-        },
-        {
-          "ref": "package-realization-app-disseminate"
-        },
-        {
-          "ref": "pilot-triggering-test"
-        },
-        {
-          "ref": "test-realization-report"
-        },
-        {
-          "ref": "test-realization-after"
-        },
-        {
-          "ref": "after-aggregation-app-disseminate"
-        }
-      ],
-      "id": "migration",
-      "name": "15 \u00b7 Improvement roadmap",
-      "nodes": [
-        {
-          "ref": "before"
-        },
-        {
-          "ref": "gap"
-        },
-        {
-          "ref": "after"
-        },
-        {
-          "ref": "pilot"
-        },
-        {
-          "ref": "release"
-        },
-        {
-          "ref": "package"
-        },
-        {
-          "ref": "app-disseminate"
-        },
-        {
-          "ref": "test"
-        },
-        {
-          "ref": "report"
-        }
-      ],
-      "viewpoint": "Improvement roadmap"
-    },
-    {
-      "description": "Why invest in review capacity? Trace the resource and the chosen approach to the decision goal.",
-      "direction": "TB",
-      "edges": [
-        {
-          "ref": "pool-assignment-cap-analyze"
-        },
-        {
-          "ref": "approach-serving-cap-analyze"
-        },
-        {
-          "ref": "analyze-realization-cap-analyze"
-        },
-        {
-          "ref": "cap-analyze-serving-stage-analyze"
-        },
-        {
-          "ref": "cap-analyze-realization-decision"
-        },
-        {
-          "ref": "stage-analyze-realization-option"
-        },
-        {
-          "ref": "option-realization-decision"
-        }
-      ],
-      "id": "strategy",
-      "name": "16 \u00b7 Analytic strategy",
-      "nodes": [
-        {
-          "ref": "pool"
-        },
-        {
-          "ref": "cap-analyze"
-        },
-        {
-          "ref": "approach"
-        },
-        {
-          "ref": "analyze"
-        },
-        {
-          "ref": "stage-analyze"
-        },
-        {
-          "ref": "decision"
-        },
-        {
-          "ref": "option"
-        }
-      ],
-      "viewpoint": "Analytic strategy"
-    },
-    {
-      "description": "Read each row as one public mission interpreted as an organizational ability. Measures are suggestions for discussion.",
-      "direction": "LR",
-      "edges": [
-        {
-          "ref": "odni-assignment-odni-role"
-        },
-        {
-          "ref": "odni-role-realization-cap-odni"
-        },
-        {
-          "ref": "fbi-assignment-fbi-role"
-        },
-        {
-          "ref": "fbi-role-realization-cap-fbi"
-        },
-        {
-          "ref": "nsa-assignment-nsa-role"
-        },
-        {
-          "ref": "nsa-role-realization-cap-nsa"
-        },
-        {
-          "ref": "cia-assignment-cia-role"
-        },
-        {
-          "ref": "cia-role-realization-cap-cia"
-        },
-        {
-          "ref": "nga-assignment-nga-role"
-        },
-        {
-          "ref": "nga-role-realization-cap-nga"
-        },
-        {
-          "ref": "dia-assignment-dia-role"
-        },
-        {
-          "ref": "dia-role-realization-cap-dia"
-        },
-        {
-          "ref": "inr-assignment-inr-role"
-        },
-        {
-          "ref": "inr-role-realization-cap-inr"
-        }
-      ],
-      "id": "agency-capabilities",
-      "name": "17 \u00b7 Agency capabilities",
-      "nodes": [
-        {
-          "ref": "odni"
-        },
-        {
-          "ref": "odni-role"
-        },
-        {
-          "ref": "cap-odni"
-        },
-        {
-          "ref": "fbi"
-        },
-        {
-          "ref": "fbi-role"
-        },
-        {
-          "ref": "cap-fbi"
-        },
-        {
-          "ref": "nsa"
-        },
-        {
-          "ref": "nsa-role"
-        },
-        {
-          "ref": "cap-nsa"
-        },
-        {
-          "ref": "cia"
-        },
-        {
-          "ref": "cia-role"
-        },
-        {
-          "ref": "cap-cia"
-        },
-        {
-          "ref": "nga"
-        },
-        {
-          "ref": "nga-role"
-        },
-        {
-          "ref": "cap-nga"
-        },
-        {
-          "ref": "dia"
-        },
-        {
-          "ref": "dia-role"
-        },
-        {
-          "ref": "cap-dia"
-        },
-        {
-          "ref": "inr"
-        },
-        {
-          "ref": "inr-role"
-        },
-        {
-          "ref": "cap-inr"
-        }
-      ],
-      "viewpoint": "Capability map"
-    },
-    {
-      "description": "Coordination supports distinct analytic capabilities. The arrows do not represent command authority or reporting lines.",
-      "direction": "LR",
-      "edges": [
-        {
-          "ref": "cap-odni-serving-cap-fbi"
-        },
-        {
-          "ref": "cap-odni-serving-cap-nsa"
-        },
-        {
-          "ref": "cap-odni-serving-cap-cia"
-        },
-        {
-          "ref": "cap-odni-serving-cap-nga"
-        },
-        {
-          "ref": "cap-odni-serving-cap-dia"
-        },
-        {
-          "ref": "cap-odni-serving-cap-inr"
-        }
-      ],
-      "id": "coordination",
-      "name": "18 \u00b7 Community coordination",
-      "nodes": [
-        {
-          "ref": "cap-odni"
-        },
-        {
-          "ref": "cap-fbi"
-        },
-        {
-          "ref": "cap-nsa"
-        },
-        {
-          "ref": "cap-cia"
-        },
-        {
-          "ref": "cap-nga"
-        },
-        {
-          "ref": "cap-dia"
-        },
-        {
-          "ref": "cap-inr"
-        }
-      ],
-      "viewpoint": "Strategy"
+      "viewpoint": "System architecture"
     }
   ]
 }

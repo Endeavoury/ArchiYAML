@@ -1,0 +1,10 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: doe-role
+  title: Energy intelligence
+  description: Provides expertise on energy, nuclear and scientific issues.
+spec:
+  group: business
+  properties:
+    scope: Selected public mission

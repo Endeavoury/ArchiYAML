@@ -51,7 +51,7 @@ All tools advertise read-only, non-destructive, idempotent and closed-world beha
 | Tool | Inputs | Structured result |
 | --- | --- | --- |
 | `list_projects` | None | Items with filenames and resource URIs |
-| `list_views` | path | Project metadata, element and relationship counts, view names and IDs |
+| `list_views` | path | Project metadata, element and relationship counts, view names, IDs and optional architecture levels |
 | `search_elements` | path, query?, kind?, owner?, offset?, limit? | Element summaries, total and offset. Text search covers ID, name, description and tags. Kind and owner use exact matches. |
 | `get_element` | path, id | Element, kind definition and IDs of containing views |
 | `get_neighbors` | path, id, offset?, limit? | One-hop links, directions, adjacent record summaries, total and offset |

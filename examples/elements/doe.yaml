@@ -1,0 +1,16 @@
+apiVersion: archyaml/v1
+kind: BusinessActor
+metadata:
+  name: doe
+  title: DOE / IN
+  description: Department of Energy Office of Intelligence and Counterintelligence.
+    Provides expertise on energy, nuclear and scientific issues.
+  links:
+  - title: ODNI member directory
+    url: https://www.dni.gov/index.php/what-we-do/members-of-the-ic
+  tags:
+  - public-mission
+spec:
+  group: business
+  properties:
+    fullName: Department of Energy Office of Intelligence and Counterintelligence

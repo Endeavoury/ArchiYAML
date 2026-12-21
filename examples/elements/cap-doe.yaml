@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-doe
+  title: Energy assessment
+  description: Explain energy and nuclear developments using scientific expertise.
+spec:
+  group: strategy
+  properties:
+    illustrativeMeasure: Technical judgments independently reviewed
+    scope: Educational interpretation of public mission

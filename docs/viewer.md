@@ -6,7 +6,7 @@ Run the following command at the repository root with Docker Compose installed.
 docker compose up --build -d --wait
 ```
 
-Open [http://127.0.0.1:8080](http://127.0.0.1:8080). The web service serves static files and forwards `/api` to the [standalone JSON API](api.md). The API mounts [examples](../examples) read-only. The first diagram is [U.S. intelligence cycle](../examples/intelligence.yaml).
+Open [http://127.0.0.1:8080](http://127.0.0.1:8080). The web service serves static files and forwards `/api` to the [standalone JSON API](api.md). The API mounts [examples](../examples) read-only. The [U.S. intelligence project](../examples/intelligence.yaml) opens at Enterprise architecture.
 
 ## Open your project
 
@@ -53,6 +53,22 @@ The HTTP service has no authentication. Keep the port local. Every visitor can r
 - Select the validation status for diagnostics. The server validates the complete model. Unknown relationship triples are marked unchecked according to the [coverage policy](sources.md).
 - **Export SVG** downloads the entire current diagram, including off-screen content. The viewer never edits source YAML.
 
+## Share a diagram or selection
+
+Use **Copy view link** in the toolbar for the diagram alone. Select a box or line, then use **Copy element link** or **Copy relationship link** in the details panel. The browser address also follows the current selection.
+
+| Target | Published link |
+| --- | --- |
+| View | [Homeland and justice](https://endeavoury.github.io/ArchiYAML/#view/security) |
+| Element | [FBI in that view](https://endeavoury.github.io/ArchiYAML/#element/fbi?view=security) |
+| Relationship | [FBI assignment to domestic security](https://endeavoury.github.io/ArchiYAML/#relationship/fbi-assignment-fbi-role?view=security) |
+
+Links use IDs and survive display renames. Without a matching view hint the viewer opens the first view containing the item. Existing links such as `#agencies` still work. Docker links also include the mounted project filename. Recipients need access to the same server and project. Temporary uploads have no persistent URL, so the copy buttons stay hidden.
+
+## Architecture levels
+
+Set `metadata.labels.architecture` on a view to `enterprise`, `domain`, `solution` or `system`. The sidebar groups labeled views in declaration order. Search a level name to display its views. Unlabeled views remain available individually. The label organizes views independently of ArchiMate groups and the optional viewpoint. The REST and MCP view lists expose this label as `architecture`.
+
 ## Styling
 
 The SVG renderer uses D3 for drawing and interactions, Dagre for directed layout, and hand-authored vector symbols based on the N221 cards. Colors are a display palette. Physical assets share Technology green. All 11 relationship types have marker and line conventions. Access arrows follow the access mode. An Association to another relationship attaches at its midpoint.
@@ -98,5 +114,3 @@ The development API serves REST and [MCP](mcp.md). Use Compose to run the websit
 ## GitHub Pages
 
 Run `npm ci --prefix viewer` and `npm run pages --prefix viewer` with the ArchiYAML CLI on PATH. The build validates the public exercise strictly and places the static site in `viewer/dist/pages`. Serve that directory over HTTP to preview. To update the hosted exercise, publish its contents including `.nojekyll` at the root of the `gh-pages` branch. Only the exercise and its kind definitions are bundled. REST, MCP and uploads require the Docker deployment.
-
-Share a view by copying the URL after selecting it. For example, [competing judgments](https://endeavoury.github.io/ArchiYAML/#challenge-view) opens the review step.

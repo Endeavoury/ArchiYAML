@@ -4,7 +4,9 @@ Store each ArchiMate 3.2 element in a separate YAML file and reuse it by filenam
 
 [**Explore the U.S. intelligence cycle**](https://endeavoury.github.io/ArchiYAML/) · [Agency roles](https://endeavoury.github.io/ArchiYAML/#agencies) · [Capability map](https://endeavoury.github.io/ArchiYAML/#capabilities)
 
-Can a relief ship unload at a storm-damaged port within 72 hours? The [Port Azure walkthrough](docs/intelligence.md) follows this fictional question across 18 views, 112 elements and 144 relationships. The project includes public mission profiles for ODNI, FBI, NSA, CIA, NGA, DIA and State/INR.
+Can a relief ship unload at a storm-damaged port within 72 hours? The [Port Azure walkthrough](docs/intelligence.md) follows this fictional question across 31 views, 156 elements and 190 relationships. Explore all 18 members of the U.S. Intelligence Community across [Enterprise](https://endeavoury.github.io/ArchiYAML/#enterprise), [Domain](https://endeavoury.github.io/ArchiYAML/#domain), [Solution](https://endeavoury.github.io/ArchiYAML/#solution) and [System](https://endeavoury.github.io/ArchiYAML/#system) architecture.
+
+[Share a view](https://endeavoury.github.io/ArchiYAML/#view/security), [an element](https://endeavoury.github.io/ArchiYAML/#element/fbi?view=security) or [a relationship](https://endeavoury.github.io/ArchiYAML/#relationship/fbi-assignment-fbi-role?view=security) using the copy buttons in the toolbar and details panel.
 
 ## Docker viewer and API
 
@@ -186,7 +188,7 @@ The `view` command checks the project structure, then reads only the element fil
 If you remove `stage-collect` from the overview while keeping the first Triggering edge, validation reports the missing target.
 
 ```text
-errors examples/intelligence.yaml: $.views[0].edges[0] (id=overview): Show target stage-collect or hide stage-plan-triggering-stage-collect
+errors examples/intelligence.yaml: $.views[1].edges[0] (id=overview): Show target stage-collect or hide stage-plan-triggering-stage-collect
 ```
 
 Restore `stage-collect.yaml` in that view's nodes or remove the edge from its edges. The underlying relationship can stay.

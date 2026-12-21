@@ -1,0 +1,10 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: air-force-role
+  title: Air intelligence
+  description: Supports air operations with intelligence and analysis.
+spec:
+  group: business
+  properties:
+    scope: Selected public mission

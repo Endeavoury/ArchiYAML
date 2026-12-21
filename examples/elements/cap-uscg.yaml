@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-uscg
+  title: Maritime risk assessment
+  description: Evaluate maritime risks to support Coast Guard decisions.
+spec:
+  group: strategy
+  properties:
+    illustrativeMeasure: Reports distinguishing safety and security risks
+    scope: Educational interpretation of public mission

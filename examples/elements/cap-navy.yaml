@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-navy
+  title: Naval assessment
+  description: Interpret developments at sea for naval decision makers.
+spec:
+  group: strategy
+  properties:
+    illustrativeMeasure: Maritime questions addressed
+    scope: Educational interpretation of public mission

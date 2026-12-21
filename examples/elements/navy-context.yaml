@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: navy-context
+  title: Naval activity
+  description: Illustrative subject area for naval intelligence. Inclusion depends
+    on relevance and authority.
+spec:
+  group: business
+  properties:
+    requiredForExercise: false

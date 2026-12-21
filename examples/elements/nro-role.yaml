@@ -1,0 +1,10 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: nro-role
+  title: Space reconnaissance
+  description: Develops and operates U.S. reconnaissance satellites.
+spec:
+  group: business
+  properties:
+    scope: Selected public mission

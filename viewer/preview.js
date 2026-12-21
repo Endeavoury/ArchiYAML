@@ -17,6 +17,10 @@ const { document } = new JSDOM('<svg xmlns="http://www.w3.org/2000/svg"></svg>')
 const svg = select(document.querySelector("svg"));
 const {
   box: [x, y, w, h],
-} = render(svg, data, data.views[0]);
+} = render(
+  svg,
+  data,
+  data.views.find((v) => v.id === "overview"),
+);
 svg.attr("viewBox", [x - 25, y - 25, w + 50, h + 50].join(" "));
 writeFileSync("../docs/intelligence.svg", svg.node().outerHTML + "\n");

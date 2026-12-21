@@ -4,6 +4,7 @@ import "d3-transition";
 import {
   createElement,
   FolderOpen,
+  Link2,
   PanelLeft,
   ChevronDown,
   ChevronRight,
@@ -26,6 +27,7 @@ import {
   ArrowRight,
   FileUp,
 } from "lucide";
+import { linkFor, resolveLink } from "./links.js";
 import { render, line, ink } from "./diagram.js";
 import { palette, relationshipTypes } from "./notation.js";
 
@@ -45,6 +47,7 @@ function button(title, icon, action, cls = "bordered") {
 }
 for (const [id, icon] of Object.entries({
   toggle: PanelLeft,
+  shareView: Link2,
   open: FolderOpen,
   export: Download,
   searchBox: Search,
@@ -128,7 +131,12 @@ svg
 function fit(scale) {
   if (!diagram) return;
   const [x, y, w, h] = diagram.box,
-    width = $("map").clientWidth,
+    available = $("map").clientWidth,
+    width =
+      available -
+      (available > 720 && !$("details").hidden
+        ? $("details").offsetWidth + 16
+        : 0),
     height = $("map").clientHeight;
   const k =
     scale ??
@@ -179,7 +187,38 @@ function showLegend() {
   }
 }
 $("legend").onclick = showLegend;
+function shareUrl(item) {
+  return linkFor(window.location, example ? null : project, view, item);
+}
+function address(item) {
+  if (!view || window.location.protocol === "about:") return;
+  const url = uploads ? window.location.pathname : shareUrl(item);
+  window.history.replaceState(null, "", url);
+}
+async function copyLink(control, item) {
+  const url = shareUrl(item);
+  try {
+    await window.navigator.clipboard.writeText(url);
+    const label = control.querySelector("span");
+    label.textContent = "Copied!";
+    control.classList.add("copied");
+    setTimeout(() => {
+      label.textContent = control.title;
+      control.classList.remove("copied");
+    }, 1800);
+  } catch {
+    modal("Copy link", "Select and copy the address below.");
+    const input = html("input");
+    input.value = url;
+    input.readOnly = true;
+    input.setAttribute("aria-label", "Share address");
+    modalBody.append(input);
+    input.select();
+  }
+}
+$("shareView").onclick = () => copyLink($("shareView"));
 function clearDetails() {
+  address();
   $("details").hidden = true;
   svg.selectAll(".selected").classed("selected", false);
   document
@@ -203,6 +242,13 @@ function inspect(item) {
     item.group ? layer(item.group) : html("p", "Relationship"),
     html("h3", item.name || item.id),
   );
+  if (!uploads) {
+    const title = item.group ? "Copy element link" : "Copy relationship link";
+    const share = button(title, Link2, () => copyLink(share, item));
+    share.id = "shareItem";
+    content.append(share);
+  }
+  address(item);
   if (item.description) content.append(html("p", item.description));
   content.append(html("h2", info.label), html("p", info.definition));
   function fields(name, obj) {
@@ -223,21 +269,26 @@ function inspect(item) {
   fields("Identity", details);
   fields("Metadata", metadata);
   fields("Properties", properties);
-  if (visible.empty()) {
-    content.append(html("h2", "Visible in"));
-    const matches = views.filter((v) =>
-      [...v.nodes, ...v.edges].some((r) => r.ref === item.id),
-    );
-    if (!matches.length) content.append(html("p", "No named views"));
-    for (const v of matches)
+  const related = views.filter(
+    (v) =>
+      v !== view && [...v.nodes, ...v.edges].some((r) => r.ref === item.id),
+  );
+  if (related.length || visible.empty()) {
+    content.append(html("h2", "Other views"));
+    if (!related.length) content.append(html("p", "No named views"));
+    for (const v of related) {
+      const group = architecture(v);
       content.append(
-        button(v.name, ArrowRight, () => {
+        button(group ? group + " · " + v.name : v.name, ArrowRight, () => {
+          $("search").value = "";
           choose(v);
           inspect(item);
         }),
       );
+    }
   }
   $("details").hidden = false;
+  $("details").scrollTop = 0;
   document.body.classList.remove("expanded");
 }
 function draw() {
@@ -270,6 +321,10 @@ $("labels").onclick = () => {
   labels = !labels;
   draw();
 };
+function architecture(v) {
+  const name = v.metadata?.labels?.architecture;
+  return name ? name[0].toUpperCase() + name.slice(1) : "";
+}
 function populate() {
   if (!data) return;
   const query = $("search").value.toLowerCase().trim();
@@ -277,12 +332,42 @@ function populate() {
     [item.name, item.id, item.type, item.group].some((v) =>
       v?.toLowerCase().includes(query),
     );
-  const found = views.filter(matches);
-  $("views").replaceChildren(
-    ...found.map((v) =>
-      button(v.name, Workflow, () => choose(v), v === view ? "active" : ""),
-    ),
+  const found = views.filter(
+    (v) => matches(v) || architecture(v).toLowerCase().includes(query),
   );
+  const nav = $("views");
+  nav.replaceChildren();
+  const levels = new Map();
+  for (const v of found) {
+    const group = architecture(v);
+    if (!levels.has(group)) levels.set(group, []);
+    levels.get(group).push(v);
+  }
+  for (const [group, items] of levels) {
+    let container = nav;
+    if (group) {
+      container = html("details");
+      container.open = !!query || items.includes(view);
+      const summary = html("summary");
+      summary.append(
+        createElement(ChevronRight),
+        html("span", group),
+        html("small", items.length),
+      );
+      container.append(summary);
+      nav.append(container);
+    }
+    for (const v of items) {
+      const entry = button(
+        v.name,
+        Workflow,
+        () => choose(v),
+        v === view ? "active" : "",
+      );
+      entry.title = v.description || v.name;
+      container.append(entry);
+    }
+  }
   $("viewCount").textContent = found.length;
   for (const [items, target, count] of [
     [data.elements, "tree", "elementCount"],
@@ -322,7 +407,7 @@ function populate() {
 $("search").oninput = populate;
 function choose(v) {
   view = v;
-  if (example) window.history.replaceState(null, "", "#" + view.id);
+  $("shareView").hidden = !!uploads;
   automatic = false;
   $("title").textContent = view.name;
   $("counts").textContent =
@@ -375,6 +460,23 @@ async function request(path, options) {
   if (!response.ok) throw Error(json.error || "Unable to load model.");
   return json;
 }
+function followLink() {
+  try {
+    const target = resolveLink(window.location.hash, data, views);
+    $("search").value = "";
+    choose(target.view);
+    if (target.item) {
+      inspect(target.item);
+      fit();
+    }
+  } catch (error) {
+    choose(views[0]);
+    fail(error);
+  }
+}
+window.addEventListener("hashchange", () => {
+  if (data && !uploads) followLink();
+});
 async function openProject(name, files = null) {
   const sequence = ++requestId;
   try {
@@ -388,7 +490,7 @@ async function openProject(name, files = null) {
           })
         : await request("/api/projects/" + encodeURIComponent(name));
     if (sequence !== requestId) return;
-    const previous = name === project ? view?.id : null;
+    const restore = !files && (!project || name === project);
     project = name;
     uploads = Boolean(files);
     ({ data, kinds, warnings } = result);
@@ -409,8 +511,8 @@ async function openProject(name, files = null) {
     );
     $("search").value = "";
     views = data.views.length ? data.views : [all()];
-    const selected = previous || (example && window.location.hash.slice(1));
-    choose(views.find((v) => v.id === selected) || views[0]);
+    if (restore) followLink();
+    else choose(views[0]);
   } catch (err) {
     if (sequence !== requestId) return;
     $("projects").value = uploads ? "local:" + project : project;
@@ -491,7 +593,11 @@ async function init() {
     }
     const names = example ? [example] : await request("/api/projects");
     for (const name of names) $("projects").add(new Option(name, name));
-    if (names.length) await openProject(names[0]);
+    const requested =
+      !example && new URL(window.location.href).searchParams.get("project");
+    if (requested && !names.includes(requested))
+      throw Error("This project is no longer available.");
+    if (names.length) await openProject(requested || names[0]);
     else {
       $("empty").hidden = false;
       $("empty").textContent =

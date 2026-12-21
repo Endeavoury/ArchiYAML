@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-army
+  title: Land assessment
+  description: Assess terrain and developments affecting land forces.
+spec:
+  group: strategy
+  properties:
+    illustrativeMeasure: Products addressing terrain uncertainty
+    scope: Educational interpretation of public mission

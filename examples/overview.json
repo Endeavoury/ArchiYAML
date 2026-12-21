@@ -304,7 +304,12 @@
       }
     ],
     "id": "overview",
-    "name": "01 \u00b7 Intelligence cycle",
+    "metadata": {
+      "labels": {
+        "architecture": "enterprise"
+      }
+    },
+    "name": "Intelligence cycle",
     "nodes": [
       {
         "bounds": {
@@ -463,6 +468,6 @@
         }
       }
     ],
-    "viewpoint": "Intelligence cycle"
+    "viewpoint": "Enterprise architecture"
   }
 }

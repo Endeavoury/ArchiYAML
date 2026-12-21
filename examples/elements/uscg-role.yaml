@@ -1,0 +1,10 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: uscg-role
+  title: Maritime security
+  description: Provides intelligence for Coast Guard missions and maritime security.
+spec:
+  group: business
+  properties:
+    scope: Selected public mission

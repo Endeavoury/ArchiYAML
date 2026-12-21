@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-air-force
+  title: Air assessment
+  description: Assess developments affecting air operations.
+spec:
+  group: strategy
+  properties:
+    illustrativeMeasure: Assessments delivered before planning reviews
+    scope: Educational interpretation of public mission

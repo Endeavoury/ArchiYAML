@@ -1,0 +1,10 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: dhs-role
+  title: Homeland intelligence
+  description: Shares homeland security intelligence with government and other partners.
+spec:
+  group: business
+  properties:
+    scope: Selected public mission

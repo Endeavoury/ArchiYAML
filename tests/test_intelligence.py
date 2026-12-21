@@ -43,6 +43,52 @@ def test_cycle_and_capabilities():
         assert ("cap-" + step, "Serving", stage) in edges
         assert (step, "Realization", "cap-" + step) in edges
         assert ("role-" + step, "Assignment", step) in edges
-    for agency in ["fbi", "nsa", "cia", "odni", "inr", "dia", "nga"]:
+    agencies = {
+        "odni",
+        "cia",
+        "dia",
+        "nsa",
+        "nga",
+        "nro",
+        "army",
+        "navy",
+        "marines",
+        "air-force",
+        "space-force",
+        "doe",
+        "dhs",
+        "uscg",
+        "fbi",
+        "dea",
+        "inr",
+        "treasury",
+    }
+    assert {
+        e["id"] for e in arch.resolve_view(model, "agencies")["elements"]
+    } == agencies
+    for agency in agencies:
         assert (agency, "Assignment", agency + "-role") in edges
         assert (agency + "-role", "Realization", "cap-" + agency) in edges
+
+
+def test_architecture_levels(monkeypatch):
+    monkeypatch.setitem(app.config, "MODELS", Path("examples"))
+    model = arch.load("examples/intelligence.yaml")
+    views = arch.list_views(model)
+    assert (
+        app.test_client().get("/api/projects/intelligence.yaml/views").json["data"]
+        == views
+    )
+    levels = ["enterprise", "domain", "solution", "system"]
+    assert list(dict.fromkeys(v["architecture"] for v in views)) == levels
+    for level in levels:
+        assert any(v["id"] == level and v["architecture"] == level for v in views)
+        assert arch.resolve_view(model, level)["relationships"]
+    for key in ["fbi", "nsa", "cia", "inr", "doe", "space-force"]:
+        assert any(
+            v["architecture"] == "domain"
+            and any(
+                e["id"] == key for e in arch.resolve_view(model, v["id"])["elements"]
+            )
+            for v in views
+        )
