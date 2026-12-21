@@ -3,12 +3,14 @@ kind: Meaning
 metadata:
   name: meaning
   title: Shipped means carrier accepted
-  description: Interpretation in context.
+  description: The interpretation or knowledge attached to a concept within a particular
+    context.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Meaning
   tags:
   - orders
   - motivation

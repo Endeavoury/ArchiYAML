@@ -3,12 +3,14 @@
   metadata:
     name: association
     title: Dispatcher → Sales order
-    description: Connect related concepts with optional source to target direction.
+    description: A connection whose meaning is unspecified or is outside the more
+      specific relationship kinds.
     labels:
       domain: logistics
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
+      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Association
     tags:
     - orders
     - dependency

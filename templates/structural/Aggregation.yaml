@@ -3,12 +3,14 @@
   metadata:
     name: aggregation
     title: Regional operations → North depot
-    description: Collection groups independent member.
+    description: A collection brings together members that can retain their independent
+      identities.
     labels:
       domain: logistics
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
+      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Aggregation
     tags:
     - orders
     - structural

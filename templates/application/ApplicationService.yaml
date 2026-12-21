@@ -3,12 +3,14 @@ kind: ApplicationService
 metadata:
   name: application-service
   title: Order tracking
-  description: Exposed application behavior.
+  description: Defined application behavior made available to consumers independently
+    of the component that implements it or the interface used to reach it.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationService
   tags:
   - orders
   - application

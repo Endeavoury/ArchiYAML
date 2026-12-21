@@ -3,12 +3,14 @@ kind: ApplicationComponent
 metadata:
   name: application-component
   title: Tracking backend
-  description: Modular application unit.
+  description: A replaceable software module that packages application functionality
+    along implementation boundaries.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationComponent
   tags:
   - orders
   - application

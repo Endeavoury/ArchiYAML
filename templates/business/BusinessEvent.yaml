@@ -3,12 +3,13 @@ kind: BusinessEvent
 metadata:
   name: business-event
   title: Order received
-  description: Business state change.
+  description: A change in a business situation that matters to the organization.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessEvent
   tags:
   - orders
   - business

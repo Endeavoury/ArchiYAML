@@ -3,12 +3,14 @@ kind: Driver
 metadata:
   name: driver
   title: Rising delivery costs
-  description: Condition that motivates change.
+  description: A condition inside or outside the organization that creates pressure
+    to set goals or make changes.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Driver
   tags:
   - orders
   - motivation

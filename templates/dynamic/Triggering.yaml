@@ -3,12 +3,13 @@
   metadata:
     name: triggering
     title: Order received → Fulfill order
-    description: Predecessor initiates successor.
+    description: One occurrence or behavior precedes or causes another in time.
     labels:
       domain: logistics
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
+      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Triggering
     tags:
     - orders
     - dynamic

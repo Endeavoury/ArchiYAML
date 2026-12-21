@@ -3,12 +3,13 @@ kind: ApplicationEvent
 metadata:
   name: application-event
   title: Shipment saved
-  description: Application state change.
+  description: A transition in application state that can be observed or acted upon.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationEvent
   tags:
   - orders
   - application

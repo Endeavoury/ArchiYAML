@@ -3,12 +3,13 @@ kind: Material
 metadata:
   name: material
   title: Packing paper
-  description: Physical matter or energy.
+  description: Physical matter or energy that can be handled, transferred or transformed.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Material
   tags:
   - orders
   - physical

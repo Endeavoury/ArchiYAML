@@ -3,12 +3,14 @@ kind: BusinessFunction
 metadata:
   name: business-function
   title: Logistics planning
-  description: Behavior grouped by business criteria.
+  description: Business activities grouped by a shared criterion such as skills, resources
+    or organizational responsibility.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessFunction
   tags:
   - orders
   - business

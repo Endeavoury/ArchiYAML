@@ -3,6 +3,8 @@
 import re
 from copy import deepcopy
 
+from .kinds import describe_kind, kind_uri
+
 API_VERSION = "archyaml/v1"
 CATALOG_FIELDS = ("owner", "lifecycle", "system")
 
@@ -13,6 +15,11 @@ def unpack(resource):
         return resource
     kind = resource["kind"]
     metadata = resource["metadata"].copy()
+    ref = metadata.get("annotations", {}).get("archyaml.io/kind-ref")
+    if ref is not None and ref != describe_kind(kind)["uri"]:
+        raise ValueError(
+            f"{metadata['name']}: metadata.annotations.archyaml.io/kind-ref must match {kind}. Use {describe_kind(kind)['uri']} or omit the annotation"
+        )
     spec = resource["spec"].copy()
     item = {"id": metadata.pop("name")}
     if "title" in metadata:
@@ -40,7 +47,7 @@ def template(catalog, kind):
         for group, entries in catalog[family].items():
             if kind not in entries:
                 continue
-            purpose, *values = entries[kind]
+            _, *values = entries[kind]
             defaults = catalog["templates"]
             ident = re.sub(r"(?<!^)([A-Z])", r"-\1", kind).lower()
             spec = {}
@@ -62,6 +69,9 @@ def template(catalog, kind):
                 properties=deepcopy(defaults["properties"][kind]),
             )
             metadata = deepcopy(defaults["metadata"])
+            metadata.setdefault("annotations", {})["archyaml.io/kind-ref"] = kind_uri(
+                kind, catalog["version"]
+            )
             metadata["tags"].append(group.replace("_", "-"))
             return {
                 "apiVersion": API_VERSION,
@@ -69,7 +79,7 @@ def template(catalog, kind):
                 "metadata": {
                     "name": ident,
                     "title": title,
-                    "description": purpose + ".",
+                    "description": catalog["semantics"][kind]["definition"],
                     **metadata,
                 },
                 "spec": spec,

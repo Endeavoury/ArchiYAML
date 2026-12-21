@@ -3,12 +3,14 @@ kind: Stakeholder
 metadata:
   name: stakeholder
   title: Operations director
-  description: Party with an interest in the architecture.
+  description: An interest represented by a person, team or organization affected
+    by architectural choices.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Stakeholder
   tags:
   - orders
   - motivation

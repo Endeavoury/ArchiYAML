@@ -19,11 +19,46 @@ print(arch.export_json(arch.resolve_view(data, "overview")), end="")
 | --- | --- |
 | `validate(data, strict=False, file="<memory>")` | Object with `errors` and `warnings` arrays of diagnostic strings |
 | `list_types()` | [Catalog](../catalog.schema.json) including examples and endpoints |
+| `describe_kind(kind)` | A single [kind description](../kinds.json) by name or exact catalog URI |
+| `with_kind_context(data)` | Object with `data` and a `kinds` lookup table for a loaded model or resolved view |
 | `get_element(data, ident)` | One element or junction from the model |
 | `get_neighbors(data, ident)` | Array of `{"ref":"fulfill","relationship":"supports"}` records for incident links in either direction. A relationship ID can also be an Association endpoint. |
 | `list_views(data)` | Array of objects with string `id` and `name` |
 | `resolve_view(data, ident)` | [Resolved view](../resolved.schema.json) |
 | `export_json(data)` | Serialized input, for example [orders.json](../examples/orders.json) |
+
+## Kind context
+
+A resource uses `kind: ApplicationService`. Its normalized record uses `type: ApplicationService`. Both values are keys into [kinds.json](../kinds.json). The index covers 60 elements, two junction variants, 11 relationships and the ArchiYAML resources `Architecture` and `View`.
+
+```python
+import archyaml as arch
+
+model = arch.load("examples/orders.yaml")
+assert not arch.validate(model, strict=True)["errors"]
+view = arch.resolve_view(model, "overview")
+bundle = arch.with_kind_context(view)
+for link in bundle["data"]["relationships"]:
+    info = bundle["kinds"][link["type"]]
+    print(link["source"], info["sourceRole"], link["target"], info["targetRole"])
+# tracking provider fulfill consumer
+```
+
+The `data` member retains the original model or resolved view. The `kinds` member contains each used kind once. Use `Architecture` for model metadata and `View` for view records. For a type comparison, `contrastDefinition` is available even when the comparison kind is absent from the model.
+
+| Fields | Interpretation |
+| --- | --- |
+| `kind`, `uri`, `language`, `version` | Exact name, offline identifier and vocabulary version |
+| `category`, `group`, `layer`, `role` | Record category, organizational grouping, applicable layer and ArchiYAML semantic label |
+| `label`, `definition`, `question`, `example` | Readable name, meaning, selection question and example |
+| `contrast`, `contrastDefinition` | A similar kind and its meaning, for disambiguation |
+| `source` | Publisher, N221 document code and one-based PDF page for ArchiMate kinds |
+| `sourceRole`, `targetRole`, `direction`, `attributes` | Relationship endpoint meanings, semantic direction and supported fields |
+| `sameRelationshipType` | Junction branches share a relationship type |
+
+Relationship direction describes the stored endpoints. Access always lists the accessor first, including reads. Association is undirected unless `directed` is true. Example endpoints illustrate one use. Consult [rules.yaml](../rules.yaml) and validation diagnostics for legality.
+
+Generated resource schemas include a titled, described constant and an `x-archyaml-kind` URI for each `kind` alternative. Generated templates also carry `metadata.annotations["archyaml.io/kind-ref"]`. The annotation is optional. When present it must match the declared kind. Pass that URI to `describe_kind` or `archyaml describe` for an offline lookup. Change the instance description freely without affecting the catalog definition. No network request or local PDF is needed.
 
 ## Rendering boundary
 

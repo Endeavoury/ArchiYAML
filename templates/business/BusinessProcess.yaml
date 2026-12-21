@@ -3,12 +3,14 @@ kind: BusinessProcess
 metadata:
   name: business-process
   title: Fulfill order
-  description: Sequence producing a business result.
+  description: An ordered set of business activities organized around producing a
+    particular business result.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessProcess
   tags:
   - orders
   - business

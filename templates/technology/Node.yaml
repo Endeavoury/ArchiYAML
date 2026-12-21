@@ -3,12 +3,14 @@ kind: Node
 metadata:
   name: node
   title: Depot server
-  description: Computational or physical host.
+  description: A computational or physical resource that hosts, manipulates or interacts
+    with other resources in the technology environment.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Node
   tags:
   - orders
   - technology

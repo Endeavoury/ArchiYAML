@@ -3,12 +3,14 @@ kind: ApplicationInteraction
 metadata:
   name: application-interaction
   title: Exchange manifests
-  description: Collective application behavior.
+  description: A unit of behavior that two or more application components perform
+    together.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationInteraction
   tags:
   - orders
   - application

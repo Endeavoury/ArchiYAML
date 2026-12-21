@@ -93,6 +93,19 @@ archyaml validate examples/relationships.yaml --strict
 
 Compare [model JSON](examples/orders.json) with [resolved view JSON](examples/overview.json). [Enterprise](examples/enterprise.yaml) follows delivery goals through a pilot deployment. [Relationships](examples/relationships.yaml) demonstrates all 11 types.
 
+## Look up what a kind means
+
+The [kind index](kinds.json) gives software a definition, modeling question, example, comparison and source page for each ArchiMate kind. Look up a single kind or send a model with its vocabulary to another tool.
+
+```sh
+archyaml describe ApplicationService
+archyaml describe archyaml://catalog/archimate/3.2/Serving
+archyaml export examples/orders.yaml --with-context > orders-context.json
+archyaml view examples/enterprise.yaml outcomes --with-context > outcomes-context.json
+```
+
+With `--with-context`, read the original JSON from `data` and look up each record's `type` in `kinds`. A view includes only the kinds it uses. See the [integration guide](docs/interfaces.md#kind-context) for field meanings.
+
 ## Element files and view loading
 
 The `spec.elements` field (`elements` in compact files) names a directory beside the project file. Each element or junction lives directly inside it as `<id>.yaml`. For example, [orders.yaml](examples/orders.yaml) names `orders-elements` and loads [fulfill.yaml](examples/orders-elements/fulfill.yaml) and [tracking.yaml](examples/orders-elements/tracking.yaml). Use plain filenames, without paths or symlinks. Change the display name in one file to update every view.

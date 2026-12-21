@@ -3,12 +3,14 @@ kind: Grouping
 metadata:
   name: grouping
   title: Dispatch domain
-  description: Concepts collected by a shared characteristic.
+  description: A collection of concepts that share a chosen characteristic and are
+    treated together.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Grouping
   tags:
   - orders
   - composite

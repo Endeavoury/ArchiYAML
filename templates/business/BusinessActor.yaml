@@ -3,12 +3,14 @@ kind: BusinessActor
 metadata:
   name: business-actor
   title: North depot
-  description: Entity that performs business behavior.
+  description: A person, organizational unit or other business entity able to carry
+    out business behavior.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessActor
   tags:
   - orders
   - business

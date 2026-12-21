@@ -3,12 +3,14 @@ kind: AndJunction
 metadata:
   name: and-junction
   title: Parallel checks
-  description: Join or split involving all branches.
+  description: A connector combining or splitting relationships of one type where
+    every participating branch applies.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/AndJunction
   tags:
   - orders
   - connector

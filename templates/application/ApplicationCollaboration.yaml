@@ -3,12 +3,14 @@ kind: ApplicationCollaboration
 metadata:
   name: application-collaboration
   title: Dispatch integration
-  description: Cooperating application components.
+  description: A combination of application participants that cooperate to carry out
+    shared application behavior.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationCollaboration
   tags:
   - orders
   - application

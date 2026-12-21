@@ -3,12 +3,14 @@ kind: Product
 metadata:
   name: product
   title: Express delivery subscription
-  description: Coherent offering with an agreement.
+  description: A bundle of services or other business items offered together to a
+    customer under agreed terms.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Product
   tags:
   - orders
   - business

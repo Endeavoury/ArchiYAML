@@ -3,12 +3,14 @@ kind: TechnologyCollaboration
 metadata:
   name: technology-collaboration
   title: Storage cluster
-  description: Cooperating technology structures.
+  description: A combination of infrastructure participants organized to perform technology
+    behavior together.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/TechnologyCollaboration
   tags:
   - orders
   - technology

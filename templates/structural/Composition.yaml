@@ -3,12 +3,13 @@
   metadata:
     name: composition
     title: Fulfill order → Pack order
-    description: Whole owns part.
+    description: A whole includes a constituent as an integral part of its structure.
     labels:
       domain: logistics
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
+      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Composition
     tags:
     - orders
     - structural

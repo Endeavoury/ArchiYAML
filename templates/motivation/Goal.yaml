@@ -3,12 +3,14 @@ kind: Goal
 metadata:
   name: goal
   title: Faster delivery
-  description: Desired future state.
+  description: A direction or future state that stakeholders want the organization
+    to pursue.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Goal
   tags:
   - orders
   - motivation

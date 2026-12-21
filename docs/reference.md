@@ -1,6 +1,6 @@
 # ArchiMate 3.2 type reference
 
-Generated from [catalog.yaml](../catalog.yaml). See [verification notes](sources.md).
+Generated from [catalog.yaml](../catalog.yaml). See the [machine-readable kind index](../kinds.json) and [verification notes](sources.md).
 
 Save each element or junction as its own file named `<id>.yaml` in the element directory. Copy relationship list items into `relationships`. Set `metadata.name` to a stable ID and edit `metadata.title` for display. See the [resource guide](resources.md) for field meanings and optional example data.
 
@@ -36,7 +36,9 @@ Relationships point from `spec.source` to `spec.target` by ID. Undirected Associ
 
 ### [Stakeholder](../templates/motivation/Stakeholder.yaml)
 
-Party with an interest in the architecture.
+An interest represented by a person, team or organization affected by architectural choices.
+
+Whose concerns should guide the change? Compare [`BusinessActor`](#businessactor). See N221, p. 3.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -44,12 +46,14 @@ kind: Stakeholder
 metadata:
   name: stakeholder
   title: Operations director
-  description: Party with an interest in the architecture.
+  description: An interest represented by a person, team or organization affected
+    by architectural choices.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Stakeholder
   tags:
   - orders
   - motivation
@@ -70,7 +74,9 @@ spec:
 
 ### [Driver](../templates/motivation/Driver.yaml)
 
-Condition that motivates change.
+A condition inside or outside the organization that creates pressure to set goals or make changes.
+
+What is prompting the organization to act? Compare [`Assessment`](#assessment). See N221, p. 3.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -78,12 +84,14 @@ kind: Driver
 metadata:
   name: driver
   title: Rising delivery costs
-  description: Condition that motivates change.
+  description: A condition inside or outside the organization that creates pressure
+    to set goals or make changes.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Driver
   tags:
   - orders
   - motivation
@@ -102,7 +110,9 @@ spec:
 
 ### [Assessment](../templates/motivation/Assessment.yaml)
 
-Finding about a driver.
+A conclusion reached by evaluating the enterprise in light of a driver.
+
+What did analysis of the current situation reveal? Compare [`Driver`](#driver). See N221, p. 3.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -110,12 +120,13 @@ kind: Assessment
 metadata:
   name: assessment
   title: Manual dispatch causes delays
-  description: Finding about a driver.
+  description: A conclusion reached by evaluating the enterprise in light of a driver.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Assessment
   tags:
   - orders
   - motivation
@@ -134,7 +145,9 @@ spec:
 
 ### [Goal](../templates/motivation/Goal.yaml)
 
-Desired future state.
+A direction or future state that stakeholders want the organization to pursue.
+
+What should the organization achieve? Compare [`Outcome`](#outcome). See N221, p. 3.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -142,12 +155,14 @@ kind: Goal
 metadata:
   name: goal
   title: Faster delivery
-  description: Desired future state.
+  description: A direction or future state that stakeholders want the organization
+    to pursue.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Goal
   tags:
   - orders
   - motivation
@@ -166,7 +181,9 @@ spec:
 
 ### [Outcome](../templates/motivation/Outcome.yaml)
 
-Concrete result.
+A consequence or result of a situation, decision or action, whether intended or incidental.
+
+What effect would we expect or observe? Compare [`Goal`](#goal). See N221, p. 3.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -174,12 +191,14 @@ kind: Outcome
 metadata:
   name: outcome
   title: Orders delivered within two days
-  description: Concrete result.
+  description: A consequence or result of a situation, decision or action, whether
+    intended or incidental.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Outcome
   tags:
   - orders
   - motivation
@@ -198,7 +217,9 @@ spec:
 
 ### [Principle](../templates/motivation/Principle.yaml)
 
-General rule for decisions.
+A general expectation that guides design decisions across systems in a defined context.
+
+Which rule should guide every design in scope? Compare [`Requirement`](#requirement). See N221, p. 4.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -206,12 +227,14 @@ kind: Principle
 metadata:
   name: principle
   title: Capture information once
-  description: General rule for decisions.
+  description: A general expectation that guides design decisions across systems in
+    a defined context.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Principle
   tags:
   - orders
   - motivation
@@ -230,7 +253,9 @@ spec:
 
 ### [Requirement](../templates/motivation/Requirement.yaml)
 
-Specific need to satisfy.
+A specific property or behavior needed from a particular system in the architecture.
+
+What must this system provide or satisfy? Compare [`Principle`](#principle). See N221, p. 4.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -238,12 +263,14 @@ kind: Requirement
 metadata:
   name: requirement
   title: Send dispatch notifications
-  description: Specific need to satisfy.
+  description: A specific property or behavior needed from a particular system in
+    the architecture.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Requirement
   tags:
   - orders
   - motivation
@@ -262,7 +289,9 @@ spec:
 
 ### [Constraint](../templates/motivation/Constraint.yaml)
 
-Restriction on a solution.
+A boundary on architectural choices, implementation work or the way a solution can be realized.
+
+Which options or conditions are ruled out? Compare [`Requirement`](#requirement). See N221, p. 4.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -270,12 +299,14 @@ kind: Constraint
 metadata:
   name: constraint
   title: No customer data outside the EU
-  description: Restriction on a solution.
+  description: A boundary on architectural choices, implementation work or the way
+    a solution can be realized.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Constraint
   tags:
   - orders
   - motivation
@@ -295,7 +326,9 @@ spec:
 
 ### [Meaning](../templates/motivation/Meaning.yaml)
 
-Interpretation in context.
+The interpretation or knowledge attached to a concept within a particular context.
+
+What does this term signify to this audience? Compare [`Value`](#value). See N221, p. 4.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -303,12 +336,14 @@ kind: Meaning
 metadata:
   name: meaning
   title: Shipped means carrier accepted
-  description: Interpretation in context.
+  description: The interpretation or knowledge attached to a concept within a particular
+    context.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Meaning
   tags:
   - orders
   - motivation
@@ -327,7 +362,9 @@ spec:
 
 ### [Value](../templates/motivation/Value.yaml)
 
-Perceived benefit or worth.
+The worth or usefulness that a party attributes to a concept in context.
+
+Why is this result valuable to its recipient? Compare [`Outcome`](#outcome). See N221, p. 4.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -335,12 +372,13 @@ kind: Value
 metadata:
   name: value
   title: Peace of mind
-  description: Perceived benefit or worth.
+  description: The worth or usefulness that a party attributes to a concept in context.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Value
   tags:
   - orders
   - motivation
@@ -361,7 +399,9 @@ spec:
 
 ### [Resource](../templates/strategy/Resource.yaml)
 
-Asset under organizational control.
+An asset a person or organization controls and can put to use in pursuit of a strategy.
+
+What do we have available to use? Compare [`Capability`](#capability). See N221, p. 5.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -369,12 +409,14 @@ kind: Resource
 metadata:
   name: resource
   title: Carrier fleet
-  description: Asset under organizational control.
+  description: An asset a person or organization controls and can put to use in pursuit
+    of a strategy.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Resource
   tags:
   - orders
   - strategy
@@ -393,7 +435,9 @@ spec:
 
 ### [Capability](../templates/strategy/Capability.yaml)
 
-Ability to perform.
+An ability possessed by an organization, person or system that can be exercised in different ways.
+
+What can this party or system do? Compare [`BusinessFunction`](#businessfunction). See N221, p. 5.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -401,12 +445,14 @@ kind: Capability
 metadata:
   name: capability
   title: Order management
-  description: Ability to perform.
+  description: An ability possessed by an organization, person or system that can
+    be exercised in different ways.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Capability
   tags:
   - orders
   - strategy
@@ -425,7 +471,9 @@ spec:
 
 ### [ValueStream](../templates/strategy/ValueStream.yaml)
 
-Stages creating value.
+A progression of activities whose combined result delivers value to a customer or other stakeholder.
+
+Through which stages is value created for the recipient? Compare [`BusinessProcess`](#businessprocess). See N221, p. 5.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -433,12 +481,14 @@ kind: ValueStream
 metadata:
   name: value-stream
   title: Order to cash
-  description: Stages creating value.
+  description: A progression of activities whose combined result delivers value to
+    a customer or other stakeholder.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ValueStream
   tags:
   - orders
   - strategy
@@ -460,7 +510,9 @@ spec:
 
 ### [CourseOfAction](../templates/strategy/CourseOfAction.yaml)
 
-Approach to a goal.
+A strategic approach that arranges resources and capabilities to pursue a goal.
+
+How will the organization use its abilities and assets to reach the goal? Compare [`WorkPackage`](#workpackage). See N221, p. 5.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -468,12 +520,14 @@ kind: CourseOfAction
 metadata:
   name: course-of-action
   title: Consolidate shipments
-  description: Approach to a goal.
+  description: A strategic approach that arranges resources and capabilities to pursue
+    a goal.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/CourseOfAction
   tags:
   - orders
   - strategy
@@ -494,7 +548,9 @@ spec:
 
 ### [BusinessActor](../templates/business/BusinessActor.yaml)
 
-Entity that performs business behavior.
+A person, organizational unit or other business entity able to carry out business behavior.
+
+Who performs the work? Compare [`BusinessRole`](#businessrole). See N221, p. 6.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -502,12 +558,14 @@ kind: BusinessActor
 metadata:
   name: business-actor
   title: North depot
-  description: Entity that performs business behavior.
+  description: A person, organizational unit or other business entity able to carry
+    out business behavior.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessActor
   tags:
   - orders
   - business
@@ -526,7 +584,9 @@ spec:
 
 ### [BusinessRole](../templates/business/BusinessRole.yaml)
 
-Responsibility for business behavior.
+A set of responsibilities or a part in an activity that a business actor can take on.
+
+In what capacity does the actor participate? Compare [`BusinessActor`](#businessactor). See N221, p. 6.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -534,12 +594,14 @@ kind: BusinessRole
 metadata:
   name: business-role
   title: Dispatcher
-  description: Responsibility for business behavior.
+  description: A set of responsibilities or a part in an activity that a business
+    actor can take on.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessRole
   tags:
   - orders
   - business
@@ -559,7 +621,9 @@ spec:
 
 ### [BusinessCollaboration](../templates/business/BusinessCollaboration.yaml)
 
-Business participants working together.
+Two or more business participants organized to perform behavior together.
+
+Which parties form the working partnership? Compare [`BusinessInteraction`](#businessinteraction). See N221, p. 6.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -567,12 +631,13 @@ kind: BusinessCollaboration
 metadata:
   name: business-collaboration
   title: Carrier alliance
-  description: Business participants working together.
+  description: Two or more business participants organized to perform behavior together.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessCollaboration
   tags:
   - orders
   - business
@@ -593,7 +658,9 @@ spec:
 
 ### [BusinessInterface](../templates/business/BusinessInterface.yaml)
 
-Point of access to business services.
+A channel or contact point through which consumers reach a business service.
+
+Where or how does the customer access the service? Compare [`BusinessService`](#businessservice). See N221, p. 6.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -601,12 +668,14 @@ kind: BusinessInterface
 metadata:
   name: business-interface
   title: Service desk
-  description: Point of access to business services.
+  description: A channel or contact point through which consumers reach a business
+    service.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessInterface
   tags:
   - orders
   - business
@@ -627,7 +696,9 @@ spec:
 
 ### [BusinessProcess](../templates/business/BusinessProcess.yaml)
 
-Sequence producing a business result.
+An ordered set of business activities organized around producing a particular business result.
+
+What happens in sequence to produce the result? Compare [`BusinessFunction`](#businessfunction). See N221, p. 6.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -635,12 +706,14 @@ kind: BusinessProcess
 metadata:
   name: business-process
   title: Fulfill order
-  description: Sequence producing a business result.
+  description: An ordered set of business activities organized around producing a
+    particular business result.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessProcess
   tags:
   - orders
   - business
@@ -660,7 +733,9 @@ spec:
 
 ### [BusinessFunction](../templates/business/BusinessFunction.yaml)
 
-Behavior grouped by business criteria.
+Business activities grouped by a shared criterion such as skills, resources or organizational responsibility.
+
+Which work belongs together because it uses the same expertise? Compare [`BusinessProcess`](#businessprocess). See N221, p. 6.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -668,12 +743,14 @@ kind: BusinessFunction
 metadata:
   name: business-function
   title: Logistics planning
-  description: Behavior grouped by business criteria.
+  description: Business activities grouped by a shared criterion such as skills, resources
+    or organizational responsibility.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessFunction
   tags:
   - orders
   - business
@@ -692,7 +769,9 @@ spec:
 
 ### [BusinessInteraction](../templates/business/BusinessInteraction.yaml)
 
-Collective business behavior.
+Business behavior carried out jointly by multiple actors, roles or collaborations.
+
+What do the business participants do together? Compare [`BusinessCollaboration`](#businesscollaboration). See N221, p. 7.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -700,12 +779,14 @@ kind: BusinessInteraction
 metadata:
   name: business-interaction
   title: Negotiate delivery slot
-  description: Collective business behavior.
+  description: Business behavior carried out jointly by multiple actors, roles or
+    collaborations.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessInteraction
   tags:
   - orders
   - business
@@ -726,7 +807,9 @@ spec:
 
 ### [BusinessEvent](../templates/business/BusinessEvent.yaml)
 
-Business state change.
+A change in a business situation that matters to the organization.
+
+What business fact just became true? Compare [`BusinessProcess`](#businessprocess). See N221, p. 7.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -734,12 +817,13 @@ kind: BusinessEvent
 metadata:
   name: business-event
   title: Order received
-  description: Business state change.
+  description: A change in a business situation that matters to the organization.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessEvent
   tags:
   - orders
   - business
@@ -758,7 +842,9 @@ spec:
 
 ### [BusinessService](../templates/business/BusinessService.yaml)
 
-Exposed business behavior.
+Defined business behavior made available by an actor, role or collaboration to its environment.
+
+What business behavior can a consumer request or receive? Compare [`BusinessInterface`](#businessinterface). See N221, p. 7.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -766,12 +852,14 @@ kind: BusinessService
 metadata:
   name: business-service
   title: Home delivery
-  description: Exposed business behavior.
+  description: Defined business behavior made available by an actor, role or collaboration
+    to its environment.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessService
   tags:
   - orders
   - business
@@ -791,7 +879,9 @@ spec:
 
 ### [BusinessObject](../templates/business/BusinessObject.yaml)
 
-Business domain concept.
+A concept in the business domain that participants reason about or act upon.
+
+Which business concept does the work concern? Compare [`DataObject`](#dataobject). See N221, p. 7.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -799,12 +889,14 @@ kind: BusinessObject
 metadata:
   name: business-object
   title: Sales order
-  description: Business domain concept.
+  description: A concept in the business domain that participants reason about or
+    act upon.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessObject
   tags:
   - orders
   - business
@@ -823,7 +915,9 @@ spec:
 
 ### [Contract](../templates/business/Contract.yaml)
 
-Agreement specifying rights and obligations.
+An agreement defining provider and consumer obligations, rights and terms of interaction for an offering.
+
+What terms govern the offering? Compare [`Product`](#product). See N221, p. 7.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -831,12 +925,14 @@ kind: Contract
 metadata:
   name: contract
   title: Carrier agreement
-  description: Agreement specifying rights and obligations.
+  description: An agreement defining provider and consumer obligations, rights and
+    terms of interaction for an offering.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Contract
   tags:
   - orders
   - business
@@ -855,7 +951,9 @@ spec:
 
 ### [Representation](../templates/business/Representation.yaml)
 
-Perceptible form of information.
+A form in which information about a business object can be perceived by a person.
+
+How is the business information presented to someone? Compare [`BusinessObject`](#businessobject). See N221, p. 7.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -863,12 +961,14 @@ kind: Representation
 metadata:
   name: representation
   title: Printed receipt
-  description: Perceptible form of information.
+  description: A form in which information about a business object can be perceived
+    by a person.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Representation
   tags:
   - orders
   - business
@@ -887,7 +987,9 @@ spec:
 
 ### [Product](../templates/business/Product.yaml)
 
-Coherent offering with an agreement.
+A bundle of services or other business items offered together to a customer under agreed terms.
+
+What does the customer obtain as one offering? Compare [`BusinessService`](#businessservice). See N221, p. 7.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -895,12 +997,14 @@ kind: Product
 metadata:
   name: product
   title: Express delivery subscription
-  description: Coherent offering with an agreement.
+  description: A bundle of services or other business items offered together to a
+    customer under agreed terms.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Product
   tags:
   - orders
   - business
@@ -921,7 +1025,9 @@ spec:
 
 ### [ApplicationComponent](../templates/application/ApplicationComponent.yaml)
 
-Modular application unit.
+A replaceable software module that packages application functionality along implementation boundaries.
+
+Which software unit implements this behavior? Compare [`ApplicationFunction`](#applicationfunction). See N221, p. 8.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -929,12 +1035,14 @@ kind: ApplicationComponent
 metadata:
   name: application-component
   title: Tracking backend
-  description: Modular application unit.
+  description: A replaceable software module that packages application functionality
+    along implementation boundaries.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationComponent
   tags:
   - orders
   - application
@@ -953,7 +1061,9 @@ spec:
 
 ### [ApplicationCollaboration](../templates/application/ApplicationCollaboration.yaml)
 
-Cooperating application components.
+A combination of application participants that cooperate to carry out shared application behavior.
+
+Which application components work as a unit? Compare [`ApplicationInteraction`](#applicationinteraction). See N221, p. 8.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -961,12 +1071,14 @@ kind: ApplicationCollaboration
 metadata:
   name: application-collaboration
   title: Dispatch integration
-  description: Cooperating application components.
+  description: A combination of application participants that cooperate to carry out
+    shared application behavior.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationCollaboration
   tags:
   - orders
   - application
@@ -987,7 +1099,9 @@ spec:
 
 ### [ApplicationInterface](../templates/application/ApplicationInterface.yaml)
 
-Access point for application services.
+A point where users, other applications or nodes can access application services.
+
+Through which API, screen or endpoint is functionality reached? Compare [`ApplicationService`](#applicationservice). See N221, p. 8.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -995,12 +1109,14 @@ kind: ApplicationInterface
 metadata:
   name: application-interface
   title: Tracking API
-  description: Access point for application services.
+  description: A point where users, other applications or nodes can access application
+    services.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationInterface
   tags:
   - orders
   - application
@@ -1020,7 +1136,9 @@ spec:
 
 ### [ApplicationFunction](../templates/application/ApplicationFunction.yaml)
 
-Automated behavior of a component.
+Automated behavior performed by an application component to carry out a responsibility.
+
+What does the component do internally? Compare [`ApplicationService`](#applicationservice). See N221, p. 8.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -1028,12 +1146,14 @@ kind: ApplicationFunction
 metadata:
   name: application-function
   title: Compute arrival time
-  description: Automated behavior of a component.
+  description: Automated behavior performed by an application component to carry out
+    a responsibility.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationFunction
   tags:
   - orders
   - application
@@ -1054,7 +1174,9 @@ spec:
 
 ### [ApplicationProcess](../templates/application/ApplicationProcess.yaml)
 
-Sequence of application behaviors.
+A sequence of application activities that produces a particular result.
+
+Which automated steps produce the result and in what order? Compare [`ApplicationFunction`](#applicationfunction). See N221, p. 8.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -1062,12 +1184,13 @@ kind: ApplicationProcess
 metadata:
   name: application-process
   title: Synchronize shipments
-  description: Sequence of application behaviors.
+  description: A sequence of application activities that produces a particular result.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationProcess
   tags:
   - orders
   - application
@@ -1086,7 +1209,9 @@ spec:
 
 ### [ApplicationInteraction](../templates/application/ApplicationInteraction.yaml)
 
-Collective application behavior.
+A unit of behavior that two or more application components perform together.
+
+What exchange or operation do the components perform jointly? Compare [`ApplicationCollaboration`](#applicationcollaboration). See N221, p. 8.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -1094,12 +1219,14 @@ kind: ApplicationInteraction
 metadata:
   name: application-interaction
   title: Exchange manifests
-  description: Collective application behavior.
+  description: A unit of behavior that two or more application components perform
+    together.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationInteraction
   tags:
   - orders
   - application
@@ -1120,7 +1247,9 @@ spec:
 
 ### [ApplicationEvent](../templates/application/ApplicationEvent.yaml)
 
-Application state change.
+A transition in application state that can be observed or acted upon.
+
+What changed in the application? Compare [`BusinessEvent`](#businessevent). See N221, p. 8.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -1128,12 +1257,13 @@ kind: ApplicationEvent
 metadata:
   name: application-event
   title: Shipment saved
-  description: Application state change.
+  description: A transition in application state that can be observed or acted upon.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationEvent
   tags:
   - orders
   - application
@@ -1152,7 +1282,9 @@ spec:
 
 ### [ApplicationService](../templates/application/ApplicationService.yaml)
 
-Exposed application behavior.
+Defined application behavior made available to consumers independently of the component that implements it or the interface used to reach it.
+
+What functionality can a user or another system consume? Compare [`ApplicationInterface`](#applicationinterface). See N221, p. 8.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -1160,12 +1292,14 @@ kind: ApplicationService
 metadata:
   name: application-service
   title: Order tracking
-  description: Exposed application behavior.
+  description: Defined application behavior made available to consumers independently
+    of the component that implements it or the interface used to reach it.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationService
   tags:
   - orders
   - application
@@ -1185,7 +1319,9 @@ spec:
 
 ### [DataObject](../templates/application/DataObject.yaml)
 
-Data structured for automated processing.
+Information arranged in a form that software can process automatically.
+
+Which logical data structure does the software process? Compare [`Artifact`](#artifact). See N221, p. 8.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -1193,12 +1329,13 @@ kind: DataObject
 metadata:
   name: data-object
   title: Tracking record
-  description: Data structured for automated processing.
+  description: Information arranged in a form that software can process automatically.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/DataObject
   tags:
   - orders
   - application
@@ -1220,7 +1357,9 @@ spec:
 
 ### [Node](../templates/technology/Node.yaml)
 
-Computational or physical host.
+A computational or physical resource that hosts, manipulates or interacts with other resources in the technology environment.
+
+What resource hosts or handles the deployed workload? Compare [`Device`](#device). See N221, p. 9.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -1228,12 +1367,14 @@ kind: Node
 metadata:
   name: node
   title: Depot server
-  description: Computational or physical host.
+  description: A computational or physical resource that hosts, manipulates or interacts
+    with other resources in the technology environment.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Node
   tags:
   - orders
   - technology
@@ -1252,7 +1393,9 @@ spec:
 
 ### [Device](../templates/technology/Device.yaml)
 
-Physical IT resource.
+Physical computing equipment capable of storing or running deployed software and artifacts.
+
+Which tangible IT hardware is involved? Compare [`Equipment`](#equipment). See N221, p. 9.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -1260,12 +1403,14 @@ kind: Device
 metadata:
   name: device
   title: Handheld scanner
-  description: Physical IT resource.
+  description: Physical computing equipment capable of storing or running deployed
+    software and artifacts.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Device
   tags:
   - orders
   - technology
@@ -1284,7 +1429,9 @@ spec:
 
 ### [SystemSoftware](../templates/technology/SystemSoftware.yaml)
 
-Software environment for execution or storage.
+Software that supplies an environment for executing other software or storing and using data.
+
+What software provides the operating or execution environment? Compare [`ApplicationComponent`](#applicationcomponent). See N221, p. 9.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -1292,12 +1439,14 @@ kind: SystemSoftware
 metadata:
   name: system-software
   title: Linux
-  description: Software environment for execution or storage.
+  description: Software that supplies an environment for executing other software
+    or storing and using data.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/SystemSoftware
   tags:
   - orders
   - technology
@@ -1316,7 +1465,9 @@ spec:
 
 ### [TechnologyCollaboration](../templates/technology/TechnologyCollaboration.yaml)
 
-Cooperating technology structures.
+A combination of infrastructure participants organized to perform technology behavior together.
+
+Which infrastructure resources cooperate as a unit? Compare [`TechnologyInteraction`](#technologyinteraction). See N221, p. 9.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -1324,12 +1475,14 @@ kind: TechnologyCollaboration
 metadata:
   name: technology-collaboration
   title: Storage cluster
-  description: Cooperating technology structures.
+  description: A combination of infrastructure participants organized to perform technology
+    behavior together.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/TechnologyCollaboration
   tags:
   - orders
   - technology
@@ -1348,7 +1501,9 @@ spec:
 
 ### [TechnologyInterface](../templates/technology/TechnologyInterface.yaml)
 
-Access point for technology services.
+An access point through which a consumer reaches an infrastructure service.
+
+Where does the consumer connect to the infrastructure service? Compare [`TechnologyService`](#technologyservice). See N221, p. 9.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -1356,12 +1511,14 @@ kind: TechnologyInterface
 metadata:
   name: technology-interface
   title: Storage endpoint
-  description: Access point for technology services.
+  description: An access point through which a consumer reaches an infrastructure
+    service.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/TechnologyInterface
   tags:
   - orders
   - technology
@@ -1380,7 +1537,9 @@ spec:
 
 ### [Path](../templates/technology/Path.yaml)
 
-Link for exchanging data or material.
+A connection through which technology participants can exchange data, energy or physical material.
+
+Which participants are connected for exchange? Compare [`CommunicationNetwork`](#communicationnetwork). See N221, p. 9.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -1388,12 +1547,14 @@ kind: Path
 metadata:
   name: path
   title: Depot uplink
-  description: Link for exchanging data or material.
+  description: A connection through which technology participants can exchange data,
+    energy or physical material.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Path
   tags:
   - orders
   - technology
@@ -1412,7 +1573,9 @@ spec:
 
 ### [CommunicationNetwork](../templates/technology/CommunicationNetwork.yaml)
 
-Infrastructure for transmitting data.
+The infrastructure and behavior connecting devices or system software to carry and route data.
+
+What network transports the data? Compare [`Path`](#path). See N221, p. 9.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -1420,12 +1583,14 @@ kind: CommunicationNetwork
 metadata:
   name: communication-network
   title: Depot LAN
-  description: Infrastructure for transmitting data.
+  description: The infrastructure and behavior connecting devices or system software
+    to carry and route data.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/CommunicationNetwork
   tags:
   - orders
   - technology
@@ -1444,7 +1609,9 @@ spec:
 
 ### [TechnologyFunction](../templates/technology/TechnologyFunction.yaml)
 
-Grouped technology behavior.
+A related set of infrastructure operations performed by a technology resource.
+
+What operational responsibility does the infrastructure perform? Compare [`TechnologyService`](#technologyservice). See N221, p. 10.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -1452,12 +1619,14 @@ kind: TechnologyFunction
 metadata:
   name: technology-function
   title: Packet filtering
-  description: Grouped technology behavior.
+  description: A related set of infrastructure operations performed by a technology
+    resource.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/TechnologyFunction
   tags:
   - orders
   - technology
@@ -1476,7 +1645,9 @@ spec:
 
 ### [TechnologyProcess](../templates/technology/TechnologyProcess.yaml)
 
-Sequence of technology behaviors.
+An ordered set of infrastructure activities that produces a defined operational result.
+
+Which infrastructure steps lead to the operational result? Compare [`TechnologyFunction`](#technologyfunction). See N221, p. 10.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -1484,12 +1655,14 @@ kind: TechnologyProcess
 metadata:
   name: technology-process
   title: Restore backup
-  description: Sequence of technology behaviors.
+  description: An ordered set of infrastructure activities that produces a defined
+    operational result.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/TechnologyProcess
   tags:
   - orders
   - technology
@@ -1508,7 +1681,9 @@ spec:
 
 ### [TechnologyInteraction](../templates/technology/TechnologyInteraction.yaml)
 
-Collective technology behavior.
+An infrastructure operation performed jointly by multiple technology participants.
+
+What do the infrastructure resources do together? Compare [`TechnologyCollaboration`](#technologycollaboration). See N221, p. 10.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -1516,12 +1691,14 @@ kind: TechnologyInteraction
 metadata:
   name: technology-interaction
   title: Replicate blocks
-  description: Collective technology behavior.
+  description: An infrastructure operation performed jointly by multiple technology
+    participants.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/TechnologyInteraction
   tags:
   - orders
   - technology
@@ -1542,7 +1719,9 @@ spec:
 
 ### [TechnologyEvent](../templates/technology/TechnologyEvent.yaml)
 
-Technology state change.
+A transition in the state of infrastructure or its operating environment.
+
+What changed in the infrastructure? Compare [`ApplicationEvent`](#applicationevent). See N221, p. 10.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -1550,12 +1729,13 @@ kind: TechnologyEvent
 metadata:
   name: technology-event
   title: Disk full
-  description: Technology state change.
+  description: A transition in the state of infrastructure or its operating environment.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/TechnologyEvent
   tags:
   - orders
   - technology
@@ -1574,7 +1754,9 @@ spec:
 
 ### [TechnologyService](../templates/technology/TechnologyService.yaml)
 
-Exposed technology behavior.
+Defined infrastructure behavior offered to consumers through the technology environment.
+
+What infrastructure functionality can another participant consume? Compare [`TechnologyInterface`](#technologyinterface). See N221, p. 10.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -1582,12 +1764,14 @@ kind: TechnologyService
 metadata:
   name: technology-service
   title: Object storage
-  description: Exposed technology behavior.
+  description: Defined infrastructure behavior offered to consumers through the technology
+    environment.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/TechnologyService
   tags:
   - orders
   - technology
@@ -1606,7 +1790,9 @@ spec:
 
 ### [Artifact](../templates/technology/Artifact.yaml)
 
-Concrete piece of data used or produced by IT.
+A concrete data item used or produced when software is built, deployed or operated.
+
+What file, image or other implementation item is built or deployed? Compare [`DataObject`](#dataobject). See N221, p. 10.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -1614,12 +1800,14 @@ kind: Artifact
 metadata:
   name: artifact
   title: Scanner firmware image
-  description: Concrete piece of data used or produced by IT.
+  description: A concrete data item used or produced when software is built, deployed
+    or operated.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Artifact
   tags:
   - orders
   - technology
@@ -1640,7 +1828,9 @@ spec:
 
 ### [Equipment](../templates/physical/Equipment.yaml)
 
-Machine for physical operations.
+A machine, tool or instrument used to handle, transform, move or store physical materials.
+
+Which machine performs the physical work? Compare [`Device`](#device). See N221, p. 11.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -1648,12 +1838,14 @@ kind: Equipment
 metadata:
   name: equipment
   title: Sorting belt
-  description: Machine for physical operations.
+  description: A machine, tool or instrument used to handle, transform, move or store
+    physical materials.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Equipment
   tags:
   - orders
   - physical
@@ -1672,7 +1864,9 @@ spec:
 
 ### [Facility](../templates/physical/Facility.yaml)
 
-Physical environment for activities.
+A physical structure or environment in which resources or activities can be situated.
+
+What physical structure accommodates the operation? Compare [`Location`](#location). See N221, p. 11.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -1680,12 +1874,14 @@ kind: Facility
 metadata:
   name: facility
   title: Distribution center
-  description: Physical environment for activities.
+  description: A physical structure or environment in which resources or activities
+    can be situated.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Facility
   tags:
   - orders
   - physical
@@ -1704,7 +1900,9 @@ spec:
 
 ### [DistributionNetwork](../templates/physical/DistributionNetwork.yaml)
 
-Infrastructure transporting physical matter.
+Physical infrastructure used to transport material or energy between places.
+
+What carries goods or energy between sites? Compare [`CommunicationNetwork`](#communicationnetwork). See N221, p. 11.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -1712,12 +1910,14 @@ kind: DistributionNetwork
 metadata:
   name: distribution-network
   title: Rail network
-  description: Infrastructure transporting physical matter.
+  description: Physical infrastructure used to transport material or energy between
+    places.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/DistributionNetwork
   tags:
   - orders
   - physical
@@ -1738,7 +1938,9 @@ spec:
 
 ### [Material](../templates/physical/Material.yaml)
 
-Physical matter or energy.
+Physical matter or energy that can be handled, transferred or transformed.
+
+What substance or energy is handled? Compare [`Equipment`](#equipment). See N221, p. 11.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -1746,12 +1948,13 @@ kind: Material
 metadata:
   name: material
   title: Packing paper
-  description: Physical matter or energy.
+  description: Physical matter or energy that can be handled, transferred or transformed.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Material
   tags:
   - orders
   - physical
@@ -1772,7 +1975,9 @@ spec:
 
 ### [WorkPackage](../templates/implementation_migration/WorkPackage.yaml)
 
-Bounded set of implementation tasks.
+A defined set of implementation activities with a specified result, timeframe and resource limits.
+
+What work is budgeted and scheduled to deliver the change? Compare [`Deliverable`](#deliverable). See N221, p. 12.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -1780,12 +1985,14 @@ kind: WorkPackage
 metadata:
   name: work-package
   title: Deploy tracking
-  description: Bounded set of implementation tasks.
+  description: A defined set of implementation activities with a specified result,
+    timeframe and resource limits.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/WorkPackage
   tags:
   - orders
   - implementation-migration
@@ -1805,7 +2012,9 @@ spec:
 
 ### [Deliverable](../templates/implementation_migration/Deliverable.yaml)
 
-Precisely defined work result.
+A precisely identified output that a work package must produce.
+
+What output can be handed over or accepted? Compare [`WorkPackage`](#workpackage). See N221, p. 12.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -1813,12 +2022,13 @@ kind: Deliverable
 metadata:
   name: deliverable
   title: Release package
-  description: Precisely defined work result.
+  description: A precisely identified output that a work package must produce.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Deliverable
   tags:
   - orders
   - implementation-migration
@@ -1837,7 +2047,9 @@ spec:
 
 ### [ImplementationEvent](../templates/implementation_migration/ImplementationEvent.yaml)
 
-State change during implementation.
+A change of state that matters to an implementation or migration effort.
+
+What milestone or transition has occurred in the change program? Compare [`Plateau`](#plateau). See N221, p. 12.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -1845,12 +2057,13 @@ kind: ImplementationEvent
 metadata:
   name: implementation-event
   title: Pilot completed
-  description: State change during implementation.
+  description: A change of state that matters to an implementation or migration effort.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ImplementationEvent
   tags:
   - orders
   - implementation-migration
@@ -1869,7 +2082,9 @@ spec:
 
 ### [Plateau](../templates/implementation_migration/Plateau.yaml)
 
-Relatively stable architecture state.
+An architecture configuration that remains relatively stable for a period of time.
+
+Which architecture state holds during this period? Compare [`Gap`](#gap). See N221, p. 12.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -1877,12 +2092,14 @@ kind: Plateau
 metadata:
   name: plateau
   title: Automated dispatch baseline
-  description: Relatively stable architecture state.
+  description: An architecture configuration that remains relatively stable for a
+    period of time.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Plateau
   tags:
   - orders
   - implementation-migration
@@ -1901,7 +2118,9 @@ spec:
 
 ### [Gap](../templates/implementation_migration/Gap.yaml)
 
-Difference between plateaus.
+A stated difference between two relatively stable architecture states.
+
+What differs between the baseline and target states? Compare [`Requirement`](#requirement). See N221, p. 12.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -1909,12 +2128,13 @@ kind: Gap
 metadata:
   name: gap
   title: Missing tracking integration
-  description: Difference between plateaus.
+  description: A stated difference between two relatively stable architecture states.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Gap
   tags:
   - orders
   - implementation-migration
@@ -1936,7 +2156,9 @@ spec:
 
 ### [Grouping](../templates/composite/Grouping.yaml)
 
-Concepts collected by a shared characteristic.
+A collection of concepts that share a chosen characteristic and are treated together.
+
+What concepts belong together for this analysis? Compare [`BusinessCollaboration`](#businesscollaboration). See N221, p. 13.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -1944,12 +2166,14 @@ kind: Grouping
 metadata:
   name: grouping
   title: Dispatch domain
-  description: Concepts collected by a shared characteristic.
+  description: A collection of concepts that share a chosen characteristic and are
+    treated together.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Grouping
   tags:
   - orders
   - composite
@@ -1968,7 +2192,9 @@ spec:
 
 ### [Location](../templates/composite/Location.yaml)
 
-Place or position.
+A conceptual or physical position where structures are situated or behavior occurs.
+
+Where is the concept situated or the activity performed? Compare [`Facility`](#facility). See N221, p. 13.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -1976,12 +2202,14 @@ kind: Location
 metadata:
   name: location
   title: Amsterdam
-  description: Place or position.
+  description: A conceptual or physical position where structures are situated or
+    behavior occurs.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Location
   tags:
   - orders
   - composite
@@ -2002,7 +2230,9 @@ spec:
 
 ### [AndJunction](../templates/connector/AndJunction.yaml)
 
-Join or split involving all branches.
+A connector combining or splitting relationships of one type where every participating branch applies.
+
+Must all branches participate? Compare [`OrJunction`](#orjunction). See N221, p. 2.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -2010,12 +2240,14 @@ kind: AndJunction
 metadata:
   name: and-junction
   title: Parallel checks
-  description: Join or split involving all branches.
+  description: A connector combining or splitting relationships of one type where
+    every participating branch applies.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/AndJunction
   tags:
   - orders
   - connector
@@ -2033,7 +2265,9 @@ spec:
 
 ### [OrJunction](../templates/connector/OrJunction.yaml)
 
-Join or split involving one or more branches.
+A connector combining or splitting relationships of one type where at least one branch applies.
+
+Can one or several branches participate? Compare [`AndJunction`](#andjunction). See N221, p. 2.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -2041,12 +2275,14 @@ kind: OrJunction
 metadata:
   name: or-junction
   title: Eligible carriers
-  description: Join or split involving one or more branches.
+  description: A connector combining or splitting relationships of one type where
+    at least one branch applies.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/OrJunction
   tags:
   - orders
   - connector
@@ -2066,7 +2302,9 @@ spec:
 
 ### [Composition](../templates/structural/Composition.yaml)
 
-Whole owns part. Fulfill order → Pack order.
+A whole includes a constituent as an integral part of its structure. Fulfill order → Pack order.
+
+Which concept forms an integral part of this whole? Compare [`Aggregation`](#aggregation). See N221, p. 2.
 
 ```yaml
 - apiVersion: archyaml/v1
@@ -2074,12 +2312,13 @@ Whole owns part. Fulfill order → Pack order.
   metadata:
     name: composition
     title: Fulfill order → Pack order
-    description: Whole owns part.
+    description: A whole includes a constituent as an integral part of its structure.
     labels:
       domain: logistics
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
+      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Composition
     tags:
     - orders
     - structural
@@ -2098,7 +2337,9 @@ Whole owns part. Fulfill order → Pack order.
 
 ### [Aggregation](../templates/structural/Aggregation.yaml)
 
-Collection groups independent member. Regional operations → North depot.
+A collection brings together members that can retain their independent identities. Regional operations → North depot.
+
+Which members are collected together? Compare [`Composition`](#composition). See N221, p. 2.
 
 ```yaml
 - apiVersion: archyaml/v1
@@ -2106,12 +2347,14 @@ Collection groups independent member. Regional operations → North depot.
   metadata:
     name: aggregation
     title: Regional operations → North depot
-    description: Collection groups independent member.
+    description: A collection brings together members that can retain their independent
+      identities.
     labels:
       domain: logistics
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
+      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Aggregation
     tags:
     - orders
     - structural
@@ -2130,7 +2373,9 @@ Collection groups independent member. Regional operations → North depot.
 
 ### [Assignment](../templates/structural/Assignment.yaml)
 
-Performer takes on responsibility. North depot → Dispatcher.
+A participant takes on responsibility for a role, behavior, storage or execution. North depot → Dispatcher.
+
+Who performs the work or what hosts the item? Compare [`Realization`](#realization). See N221, p. 2.
 
 ```yaml
 - apiVersion: archyaml/v1
@@ -2138,12 +2383,14 @@ Performer takes on responsibility. North depot → Dispatcher.
   metadata:
     name: assignment
     title: North depot → Dispatcher
-    description: Performer takes on responsibility.
+    description: A participant takes on responsibility for a role, behavior, storage
+      or execution.
     labels:
       domain: logistics
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
+      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Assignment
     tags:
     - orders
     - structural
@@ -2162,7 +2409,9 @@ Performer takes on responsibility. North depot → Dispatcher.
 
 ### [Realization](../templates/structural/Realization.yaml)
 
-Implementation makes abstraction possible. Compute arrival time → Order tracking.
+A concrete concept helps create, maintain or implement a more abstract concept. Compute arrival time → Order tracking.
+
+What concrete implementation makes this abstraction possible? Compare [`Serving`](#serving). See N221, p. 2.
 
 ```yaml
 - apiVersion: archyaml/v1
@@ -2170,12 +2419,14 @@ Implementation makes abstraction possible. Compute arrival time → Order tracki
   metadata:
     name: realization
     title: Compute arrival time → Order tracking
-    description: Implementation makes abstraction possible.
+    description: A concrete concept helps create, maintain or implement a more abstract
+      concept.
     labels:
       domain: logistics
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
+      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Realization
     tags:
     - orders
     - structural
@@ -2196,7 +2447,9 @@ Implementation makes abstraction possible. Compute arrival time → Order tracki
 
 ### [Serving](../templates/dependency/Serving.yaml)
 
-Provider supports consumer. Order tracking → Fulfill order.
+A provider makes its functionality available for use by a consumer. Order tracking → Fulfill order.
+
+Which provider supports this consumer? Compare [`Realization`](#realization). See N221, p. 2.
 
 ```yaml
 - apiVersion: archyaml/v1
@@ -2204,12 +2457,13 @@ Provider supports consumer. Order tracking → Fulfill order.
   metadata:
     name: serving
     title: Order tracking → Fulfill order
-    description: Provider supports consumer.
+    description: A provider makes its functionality available for use by a consumer.
     labels:
       domain: logistics
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
+      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Serving
     tags:
     - orders
     - dependency
@@ -2229,7 +2483,9 @@ Provider supports consumer. Order tracking → Fulfill order.
 
 ### [Access](../templates/dependency/Access.yaml)
 
-Accessor uses passive object. Fulfill order → Sales order. `accessMode` — How the source uses the target (`read`, `write`, `readWrite`, `unspecified`).
+An active participant or behavior observes or changes passive information or material. Fulfill order → Sales order. `accessMode` — How the source uses the target (`read`, `write`, `readWrite`, `unspecified`).
+
+What does the participant read or write? Compare [`Flow`](#flow). See N221, p. 2.
 
 ```yaml
 - apiVersion: archyaml/v1
@@ -2237,12 +2493,14 @@ Accessor uses passive object. Fulfill order → Sales order. `accessMode` — Ho
   metadata:
     name: access
     title: Fulfill order → Sales order
-    description: Accessor uses passive object.
+    description: An active participant or behavior observes or changes passive information
+      or material.
     labels:
       domain: logistics
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
+      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Access
     tags:
     - orders
     - dependency
@@ -2262,7 +2520,9 @@ Accessor uses passive object. Fulfill order → Sales order. `accessMode` — Ho
 
 ### [Influence](../templates/dependency/Influence.yaml)
 
-Factor affects achievement of motivation. Rising delivery costs → Faster delivery. `strength` — Qualitative effect on the target (`--`, `-`, `0`, `+`, `++`).
+A factor affects how a motivation element is achieved or implemented. Rising delivery costs → Faster delivery. `strength` — Qualitative effect on the target (`--`, `-`, `0`, `+`, `++`).
+
+What affects the attainment of the target? Compare [`Triggering`](#triggering). See N221, p. 2.
 
 ```yaml
 - apiVersion: archyaml/v1
@@ -2270,12 +2530,13 @@ Factor affects achievement of motivation. Rising delivery costs → Faster deliv
   metadata:
     name: influence
     title: Rising delivery costs → Faster delivery
-    description: Factor affects achievement of motivation.
+    description: A factor affects how a motivation element is achieved or implemented.
     labels:
       domain: logistics
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
+      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Influence
     tags:
     - orders
     - dependency
@@ -2295,7 +2556,9 @@ Factor affects achievement of motivation. Rising delivery costs → Faster deliv
 
 ### [Association](../templates/dependency/Association.yaml)
 
-Connect related concepts with optional source to target direction. Dispatcher → Sales order. `directed` — True for source to target direction (default undirected).
+A connection whose meaning is unspecified or is outside the more specific relationship kinds. Dispatcher → Sales order. `directed` — True for source to target direction (default undirected).
+
+Is there a relevant link without a more precise relationship type? Compare [`Serving`](#serving). See N221, p. 2.
 
 ```yaml
 - apiVersion: archyaml/v1
@@ -2303,12 +2566,14 @@ Connect related concepts with optional source to target direction. Dispatcher �
   metadata:
     name: association
     title: Dispatcher → Sales order
-    description: Connect related concepts with optional source to target direction.
+    description: A connection whose meaning is unspecified or is outside the more
+      specific relationship kinds.
     labels:
       domain: logistics
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
+      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Association
     tags:
     - orders
     - dependency
@@ -2330,7 +2595,9 @@ Connect related concepts with optional source to target direction. Dispatcher �
 
 ### [Triggering](../templates/dynamic/Triggering.yaml)
 
-Predecessor initiates successor. Order received → Fulfill order.
+One occurrence or behavior precedes or causes another in time. Order received → Fulfill order.
+
+What starts or precedes the next behavior? Compare [`Flow`](#flow). See N221, p. 2.
 
 ```yaml
 - apiVersion: archyaml/v1
@@ -2338,12 +2605,13 @@ Predecessor initiates successor. Order received → Fulfill order.
   metadata:
     name: triggering
     title: Order received → Fulfill order
-    description: Predecessor initiates successor.
+    description: One occurrence or behavior precedes or causes another in time.
     labels:
       domain: logistics
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
+      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Triggering
     tags:
     - orders
     - dynamic
@@ -2362,7 +2630,9 @@ Predecessor initiates successor. Order received → Fulfill order.
 
 ### [Flow](../templates/dynamic/Flow.yaml)
 
-Sender transfers something to receiver. Pack order → Ship order. `label` — Item transferred along the flow.
+Something passes from a sender to a receiver, such as a package, message or payment. Pack order → Ship order. `label` — Item transferred along the flow.
+
+What is transferred and between whom? Compare [`Triggering`](#triggering). See N221, p. 2.
 
 ```yaml
 - apiVersion: archyaml/v1
@@ -2370,12 +2640,14 @@ Sender transfers something to receiver. Pack order → Ship order. `label` — I
   metadata:
     name: flow
     title: Pack order → Ship order
-    description: Sender transfers something to receiver.
+    description: Something passes from a sender to a receiver, such as a package,
+      message or payment.
     labels:
       domain: logistics
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
+      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Flow
     tags:
     - orders
     - dynamic
@@ -2398,7 +2670,9 @@ Sender transfers something to receiver. Pack order → Ship order. `label` — I
 
 ### [Specialization](../templates/other/Specialization.yaml)
 
-Specific kind points to general kind. Senior dispatcher → Dispatcher.
+A specific concept is a particular kind of a more general concept. Senior dispatcher → Dispatcher.
+
+Which concept is the more specific case? Compare [`Composition`](#composition). See N221, p. 2.
 
 ```yaml
 - apiVersion: archyaml/v1
@@ -2406,12 +2680,13 @@ Specific kind points to general kind. Senior dispatcher → Dispatcher.
   metadata:
     name: specialization
     title: Senior dispatcher → Dispatcher
-    description: Specific kind points to general kind.
+    description: A specific concept is a particular kind of a more general concept.
     labels:
       domain: logistics
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
+      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Specialization
     tags:
     - orders
     - other

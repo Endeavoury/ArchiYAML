@@ -3,12 +3,13 @@ kind: Gap
 metadata:
   name: gap
   title: Missing tracking integration
-  description: Difference between plateaus.
+  description: A stated difference between two relatively stable architecture states.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Gap
   tags:
   - orders
   - implementation-migration

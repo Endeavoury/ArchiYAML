@@ -3,12 +3,14 @@ kind: OrJunction
 metadata:
   name: or-junction
   title: Eligible carriers
-  description: Join or split involving one or more branches.
+  description: A connector combining or splitting relationships of one type where
+    at least one branch applies.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/OrJunction
   tags:
   - orders
   - connector

@@ -3,12 +3,14 @@ kind: Constraint
 metadata:
   name: constraint
   title: No customer data outside the EU
-  description: Restriction on a solution.
+  description: A boundary on architectural choices, implementation work or the way
+    a solution can be realized.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Constraint
   tags:
   - orders
   - motivation

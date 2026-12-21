@@ -3,12 +3,14 @@ kind: Representation
 metadata:
   name: representation
   title: Printed receipt
-  description: Perceptible form of information.
+  description: A form in which information about a business object can be perceived
+    by a person.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Representation
   tags:
   - orders
   - business

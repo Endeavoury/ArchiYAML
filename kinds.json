@@ -1,0 +1,1718 @@
+{
+  "Access": {
+    "attributes": {
+      "accessMode": {
+        "description": "How the source uses the target",
+        "enum": [
+          "read",
+          "write",
+          "readWrite",
+          "unspecified"
+        ],
+        "example": "readWrite"
+      }
+    },
+    "category": "relationship",
+    "contrast": "Flow",
+    "contrastDefinition": "Something passes from a sender to a receiver, such as a package, message or payment.",
+    "definition": "An active participant or behavior observes or changes passive information or material.",
+    "direction": "source-to-target",
+    "example": {
+      "source": {
+        "kind": "BusinessProcess",
+        "title": "Fulfill order"
+      },
+      "target": {
+        "kind": "BusinessObject",
+        "title": "Sales order"
+      }
+    },
+    "group": "dependency",
+    "kind": "Access",
+    "label": "Access",
+    "language": "ArchiMate",
+    "question": "What does the participant read or write?",
+    "role": "accesses",
+    "source": {
+      "document": "N221",
+      "page": 2,
+      "publisher": "The Open Group"
+    },
+    "sourceRole": "accessor",
+    "targetRole": "passive item",
+    "uri": "archyaml://catalog/archimate/3.2/Access",
+    "version": "3.2"
+  },
+  "Aggregation": {
+    "attributes": {},
+    "category": "relationship",
+    "contrast": "Composition",
+    "contrastDefinition": "A whole includes a constituent as an integral part of its structure.",
+    "definition": "A collection brings together members that can retain their independent identities.",
+    "direction": "source-to-target",
+    "example": {
+      "source": {
+        "kind": "BusinessActor",
+        "title": "Regional operations"
+      },
+      "target": {
+        "kind": "BusinessActor",
+        "title": "North depot"
+      }
+    },
+    "group": "structural",
+    "kind": "Aggregation",
+    "label": "Aggregation",
+    "language": "ArchiMate",
+    "question": "Which members are collected together?",
+    "role": "groups",
+    "source": {
+      "document": "N221",
+      "page": 2,
+      "publisher": "The Open Group"
+    },
+    "sourceRole": "collection",
+    "targetRole": "member",
+    "uri": "archyaml://catalog/archimate/3.2/Aggregation",
+    "version": "3.2"
+  },
+  "AndJunction": {
+    "category": "connector",
+    "contrast": "OrJunction",
+    "contrastDefinition": "A connector combining or splitting relationships of one type where at least one branch applies.",
+    "definition": "A connector combining or splitting relationships of one type where every participating branch applies.",
+    "example": "Parallel checks",
+    "group": "connector",
+    "kind": "AndJunction",
+    "label": "And Junction",
+    "language": "ArchiMate",
+    "question": "Must all branches participate?",
+    "role": "all",
+    "sameRelationshipType": true,
+    "source": {
+      "document": "N221",
+      "entry": "Junction",
+      "page": 2,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/AndJunction",
+    "version": "3.2"
+  },
+  "ApplicationCollaboration": {
+    "category": "element",
+    "contrast": "ApplicationInteraction",
+    "contrastDefinition": "A unit of behavior that two or more application components perform together.",
+    "definition": "A combination of application participants that cooperate to carry out shared application behavior.",
+    "example": "Dispatch integration",
+    "group": "application",
+    "kind": "ApplicationCollaboration",
+    "label": "Application Collaboration",
+    "language": "ArchiMate",
+    "layer": "application",
+    "question": "Which application components work as a unit?",
+    "role": "collective",
+    "source": {
+      "document": "N221",
+      "page": 8,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/ApplicationCollaboration",
+    "version": "3.2"
+  },
+  "ApplicationComponent": {
+    "category": "element",
+    "contrast": "ApplicationFunction",
+    "contrastDefinition": "Automated behavior performed by an application component to carry out a responsibility.",
+    "definition": "A replaceable software module that packages application functionality along implementation boundaries.",
+    "example": "Tracking backend",
+    "group": "application",
+    "kind": "ApplicationComponent",
+    "label": "Application Component",
+    "language": "ArchiMate",
+    "layer": "application",
+    "question": "Which software unit implements this behavior?",
+    "role": "software-unit",
+    "source": {
+      "document": "N221",
+      "page": 8,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/ApplicationComponent",
+    "version": "3.2"
+  },
+  "ApplicationEvent": {
+    "category": "element",
+    "contrast": "BusinessEvent",
+    "contrastDefinition": "A change in a business situation that matters to the organization.",
+    "definition": "A transition in application state that can be observed or acted upon.",
+    "example": "Shipment saved",
+    "group": "application",
+    "kind": "ApplicationEvent",
+    "label": "Application Event",
+    "language": "ArchiMate",
+    "layer": "application",
+    "question": "What changed in the application?",
+    "role": "state-change",
+    "source": {
+      "document": "N221",
+      "page": 8,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/ApplicationEvent",
+    "version": "3.2"
+  },
+  "ApplicationFunction": {
+    "category": "element",
+    "contrast": "ApplicationService",
+    "contrastDefinition": "Defined application behavior made available to consumers independently of the component that implements it or the interface used to reach it.",
+    "definition": "Automated behavior performed by an application component to carry out a responsibility.",
+    "example": "Compute arrival time",
+    "group": "application",
+    "kind": "ApplicationFunction",
+    "label": "Application Function",
+    "language": "ArchiMate",
+    "layer": "application",
+    "question": "What does the component do internally?",
+    "role": "function",
+    "source": {
+      "document": "N221",
+      "page": 8,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/ApplicationFunction",
+    "version": "3.2"
+  },
+  "ApplicationInteraction": {
+    "category": "element",
+    "contrast": "ApplicationCollaboration",
+    "contrastDefinition": "A combination of application participants that cooperate to carry out shared application behavior.",
+    "definition": "A unit of behavior that two or more application components perform together.",
+    "example": "Exchange manifests",
+    "group": "application",
+    "kind": "ApplicationInteraction",
+    "label": "Application Interaction",
+    "language": "ArchiMate",
+    "layer": "application",
+    "question": "What exchange or operation do the components perform jointly?",
+    "role": "joint-behavior",
+    "source": {
+      "document": "N221",
+      "page": 8,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/ApplicationInteraction",
+    "version": "3.2"
+  },
+  "ApplicationInterface": {
+    "category": "element",
+    "contrast": "ApplicationService",
+    "contrastDefinition": "Defined application behavior made available to consumers independently of the component that implements it or the interface used to reach it.",
+    "definition": "A point where users, other applications or nodes can access application services.",
+    "example": "Tracking API",
+    "group": "application",
+    "kind": "ApplicationInterface",
+    "label": "Application Interface",
+    "language": "ArchiMate",
+    "layer": "application",
+    "question": "Through which API, screen or endpoint is functionality reached?",
+    "role": "access-point",
+    "source": {
+      "document": "N221",
+      "page": 8,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/ApplicationInterface",
+    "version": "3.2"
+  },
+  "ApplicationProcess": {
+    "category": "element",
+    "contrast": "ApplicationFunction",
+    "contrastDefinition": "Automated behavior performed by an application component to carry out a responsibility.",
+    "definition": "A sequence of application activities that produces a particular result.",
+    "example": "Synchronize shipments",
+    "group": "application",
+    "kind": "ApplicationProcess",
+    "label": "Application Process",
+    "language": "ArchiMate",
+    "layer": "application",
+    "question": "Which automated steps produce the result and in what order?",
+    "role": "sequence",
+    "source": {
+      "document": "N221",
+      "page": 8,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/ApplicationProcess",
+    "version": "3.2"
+  },
+  "ApplicationService": {
+    "category": "element",
+    "contrast": "ApplicationInterface",
+    "contrastDefinition": "A point where users, other applications or nodes can access application services.",
+    "definition": "Defined application behavior made available to consumers independently of the component that implements it or the interface used to reach it.",
+    "example": "Order tracking",
+    "group": "application",
+    "kind": "ApplicationService",
+    "label": "Application Service",
+    "language": "ArchiMate",
+    "layer": "application",
+    "question": "What functionality can a user or another system consume?",
+    "role": "exposed-behavior",
+    "source": {
+      "document": "N221",
+      "page": 8,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/ApplicationService",
+    "version": "3.2"
+  },
+  "Architecture": {
+    "category": "resource",
+    "contrast": "View",
+    "contrastDefinition": "A named selection of model elements and relationships with optional layout and styling for a particular audience.",
+    "definition": "An ArchiYAML project that declares the language version, element directory, relationships and views sharing one ID space.",
+    "example": "Order fulfillment",
+    "kind": "Architecture",
+    "label": "Architecture",
+    "language": "ArchiYAML",
+    "question": "Which concepts and relationships belong to this model?",
+    "role": "model",
+    "uri": "archyaml://catalog/archyaml/v1/Architecture",
+    "version": "v1"
+  },
+  "Artifact": {
+    "category": "element",
+    "contrast": "DataObject",
+    "contrastDefinition": "Information arranged in a form that software can process automatically.",
+    "definition": "A concrete data item used or produced when software is built, deployed or operated.",
+    "example": "Scanner firmware image",
+    "group": "technology",
+    "kind": "Artifact",
+    "label": "Artifact",
+    "language": "ArchiMate",
+    "layer": "technology",
+    "question": "What file, image or other implementation item is built or deployed?",
+    "role": "implementation-data",
+    "source": {
+      "document": "N221",
+      "page": 10,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/Artifact",
+    "version": "3.2"
+  },
+  "Assessment": {
+    "category": "element",
+    "contrast": "Driver",
+    "contrastDefinition": "A condition inside or outside the organization that creates pressure to set goals or make changes.",
+    "definition": "A conclusion reached by evaluating the enterprise in light of a driver.",
+    "example": "Manual dispatch causes delays",
+    "group": "motivation",
+    "kind": "Assessment",
+    "label": "Assessment",
+    "language": "ArchiMate",
+    "question": "What did analysis of the current situation reveal?",
+    "role": "finding",
+    "source": {
+      "document": "N221",
+      "page": 3,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/Assessment",
+    "version": "3.2"
+  },
+  "Assignment": {
+    "attributes": {},
+    "category": "relationship",
+    "contrast": "Realization",
+    "contrastDefinition": "A concrete concept helps create, maintain or implement a more abstract concept.",
+    "definition": "A participant takes on responsibility for a role, behavior, storage or execution.",
+    "direction": "source-to-target",
+    "example": {
+      "source": {
+        "kind": "BusinessActor",
+        "title": "North depot"
+      },
+      "target": {
+        "kind": "BusinessRole",
+        "title": "Dispatcher"
+      }
+    },
+    "group": "structural",
+    "kind": "Assignment",
+    "label": "Assignment",
+    "language": "ArchiMate",
+    "question": "Who performs the work or what hosts the item?",
+    "role": "assigns",
+    "source": {
+      "document": "N221",
+      "page": 2,
+      "publisher": "The Open Group"
+    },
+    "sourceRole": "responsible participant or host",
+    "targetRole": "role, behavior or hosted item",
+    "uri": "archyaml://catalog/archimate/3.2/Assignment",
+    "version": "3.2"
+  },
+  "Association": {
+    "attributes": {
+      "directed": {
+        "description": "True for source to target direction (default undirected)",
+        "example": true
+      }
+    },
+    "category": "relationship",
+    "contrast": "Serving",
+    "contrastDefinition": "A provider makes its functionality available for use by a consumer.",
+    "definition": "A connection whose meaning is unspecified or is outside the more specific relationship kinds.",
+    "direction": "undirected-unless-directed",
+    "example": {
+      "source": {
+        "kind": "BusinessRole",
+        "title": "Dispatcher"
+      },
+      "target": {
+        "kind": "BusinessObject",
+        "title": "Sales order"
+      }
+    },
+    "group": "dependency",
+    "kind": "Association",
+    "label": "Association",
+    "language": "ArchiMate",
+    "question": "Is there a relevant link without a more precise relationship type?",
+    "role": "associates",
+    "source": {
+      "document": "N221",
+      "page": 2,
+      "publisher": "The Open Group"
+    },
+    "sourceRole": "first concept",
+    "targetRole": "second concept",
+    "uri": "archyaml://catalog/archimate/3.2/Association",
+    "version": "3.2"
+  },
+  "BusinessActor": {
+    "category": "element",
+    "contrast": "BusinessRole",
+    "contrastDefinition": "A set of responsibilities or a part in an activity that a business actor can take on.",
+    "definition": "A person, organizational unit or other business entity able to carry out business behavior.",
+    "example": "North depot",
+    "group": "business",
+    "kind": "BusinessActor",
+    "label": "Business Actor",
+    "language": "ArchiMate",
+    "layer": "business",
+    "question": "Who performs the work?",
+    "role": "performer",
+    "source": {
+      "document": "N221",
+      "page": 6,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/BusinessActor",
+    "version": "3.2"
+  },
+  "BusinessCollaboration": {
+    "category": "element",
+    "contrast": "BusinessInteraction",
+    "contrastDefinition": "Business behavior carried out jointly by multiple actors, roles or collaborations.",
+    "definition": "Two or more business participants organized to perform behavior together.",
+    "example": "Carrier alliance",
+    "group": "business",
+    "kind": "BusinessCollaboration",
+    "label": "Business Collaboration",
+    "language": "ArchiMate",
+    "layer": "business",
+    "question": "Which parties form the working partnership?",
+    "role": "collective",
+    "source": {
+      "document": "N221",
+      "page": 6,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/BusinessCollaboration",
+    "version": "3.2"
+  },
+  "BusinessEvent": {
+    "category": "element",
+    "contrast": "BusinessProcess",
+    "contrastDefinition": "An ordered set of business activities organized around producing a particular business result.",
+    "definition": "A change in a business situation that matters to the organization.",
+    "example": "Order received",
+    "group": "business",
+    "kind": "BusinessEvent",
+    "label": "Business Event",
+    "language": "ArchiMate",
+    "layer": "business",
+    "question": "What business fact just became true?",
+    "role": "state-change",
+    "source": {
+      "document": "N221",
+      "page": 7,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/BusinessEvent",
+    "version": "3.2"
+  },
+  "BusinessFunction": {
+    "category": "element",
+    "contrast": "BusinessProcess",
+    "contrastDefinition": "An ordered set of business activities organized around producing a particular business result.",
+    "definition": "Business activities grouped by a shared criterion such as skills, resources or organizational responsibility.",
+    "example": "Logistics planning",
+    "group": "business",
+    "kind": "BusinessFunction",
+    "label": "Business Function",
+    "language": "ArchiMate",
+    "layer": "business",
+    "question": "Which work belongs together because it uses the same expertise?",
+    "role": "function",
+    "source": {
+      "document": "N221",
+      "page": 6,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/BusinessFunction",
+    "version": "3.2"
+  },
+  "BusinessInteraction": {
+    "category": "element",
+    "contrast": "BusinessCollaboration",
+    "contrastDefinition": "Two or more business participants organized to perform behavior together.",
+    "definition": "Business behavior carried out jointly by multiple actors, roles or collaborations.",
+    "example": "Negotiate delivery slot",
+    "group": "business",
+    "kind": "BusinessInteraction",
+    "label": "Business Interaction",
+    "language": "ArchiMate",
+    "layer": "business",
+    "question": "What do the business participants do together?",
+    "role": "joint-behavior",
+    "source": {
+      "document": "N221",
+      "page": 7,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/BusinessInteraction",
+    "version": "3.2"
+  },
+  "BusinessInterface": {
+    "category": "element",
+    "contrast": "BusinessService",
+    "contrastDefinition": "Defined business behavior made available by an actor, role or collaboration to its environment.",
+    "definition": "A channel or contact point through which consumers reach a business service.",
+    "example": "Service desk",
+    "group": "business",
+    "kind": "BusinessInterface",
+    "label": "Business Interface",
+    "language": "ArchiMate",
+    "layer": "business",
+    "question": "Where or how does the customer access the service?",
+    "role": "access-point",
+    "source": {
+      "document": "N221",
+      "page": 6,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/BusinessInterface",
+    "version": "3.2"
+  },
+  "BusinessObject": {
+    "category": "element",
+    "contrast": "DataObject",
+    "contrastDefinition": "Information arranged in a form that software can process automatically.",
+    "definition": "A concept in the business domain that participants reason about or act upon.",
+    "example": "Sales order",
+    "group": "business",
+    "kind": "BusinessObject",
+    "label": "Business Object",
+    "language": "ArchiMate",
+    "layer": "business",
+    "question": "Which business concept does the work concern?",
+    "role": "domain-concept",
+    "source": {
+      "document": "N221",
+      "page": 7,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/BusinessObject",
+    "version": "3.2"
+  },
+  "BusinessProcess": {
+    "category": "element",
+    "contrast": "BusinessFunction",
+    "contrastDefinition": "Business activities grouped by a shared criterion such as skills, resources or organizational responsibility.",
+    "definition": "An ordered set of business activities organized around producing a particular business result.",
+    "example": "Fulfill order",
+    "group": "business",
+    "kind": "BusinessProcess",
+    "label": "Business Process",
+    "language": "ArchiMate",
+    "layer": "business",
+    "question": "What happens in sequence to produce the result?",
+    "role": "sequence",
+    "source": {
+      "document": "N221",
+      "page": 6,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/BusinessProcess",
+    "version": "3.2"
+  },
+  "BusinessRole": {
+    "category": "element",
+    "contrast": "BusinessActor",
+    "contrastDefinition": "A person, organizational unit or other business entity able to carry out business behavior.",
+    "definition": "A set of responsibilities or a part in an activity that a business actor can take on.",
+    "example": "Dispatcher",
+    "group": "business",
+    "kind": "BusinessRole",
+    "label": "Business Role",
+    "language": "ArchiMate",
+    "layer": "business",
+    "question": "In what capacity does the actor participate?",
+    "role": "responsibility",
+    "source": {
+      "document": "N221",
+      "page": 6,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/BusinessRole",
+    "version": "3.2"
+  },
+  "BusinessService": {
+    "category": "element",
+    "contrast": "BusinessInterface",
+    "contrastDefinition": "A channel or contact point through which consumers reach a business service.",
+    "definition": "Defined business behavior made available by an actor, role or collaboration to its environment.",
+    "example": "Home delivery",
+    "group": "business",
+    "kind": "BusinessService",
+    "label": "Business Service",
+    "language": "ArchiMate",
+    "layer": "business",
+    "question": "What business behavior can a consumer request or receive?",
+    "role": "exposed-behavior",
+    "source": {
+      "document": "N221",
+      "page": 7,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/BusinessService",
+    "version": "3.2"
+  },
+  "Capability": {
+    "category": "element",
+    "contrast": "BusinessFunction",
+    "contrastDefinition": "Business activities grouped by a shared criterion such as skills, resources or organizational responsibility.",
+    "definition": "An ability possessed by an organization, person or system that can be exercised in different ways.",
+    "example": "Order management",
+    "group": "strategy",
+    "kind": "Capability",
+    "label": "Capability",
+    "language": "ArchiMate",
+    "layer": "strategy",
+    "question": "What can this party or system do?",
+    "role": "ability",
+    "source": {
+      "document": "N221",
+      "page": 5,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/Capability",
+    "version": "3.2"
+  },
+  "CommunicationNetwork": {
+    "category": "element",
+    "contrast": "Path",
+    "contrastDefinition": "A connection through which technology participants can exchange data, energy or physical material.",
+    "definition": "The infrastructure and behavior connecting devices or system software to carry and route data.",
+    "example": "Depot LAN",
+    "group": "technology",
+    "kind": "CommunicationNetwork",
+    "label": "Communication Network",
+    "language": "ArchiMate",
+    "layer": "technology",
+    "question": "What network transports the data?",
+    "role": "data-network",
+    "source": {
+      "document": "N221",
+      "page": 9,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/CommunicationNetwork",
+    "version": "3.2"
+  },
+  "Composition": {
+    "attributes": {},
+    "category": "relationship",
+    "contrast": "Aggregation",
+    "contrastDefinition": "A collection brings together members that can retain their independent identities.",
+    "definition": "A whole includes a constituent as an integral part of its structure.",
+    "direction": "source-to-target",
+    "example": {
+      "source": {
+        "kind": "BusinessProcess",
+        "title": "Fulfill order"
+      },
+      "target": {
+        "kind": "BusinessProcess",
+        "title": "Pack order"
+      }
+    },
+    "group": "structural",
+    "kind": "Composition",
+    "label": "Composition",
+    "language": "ArchiMate",
+    "question": "Which concept forms an integral part of this whole?",
+    "role": "contains",
+    "source": {
+      "document": "N221",
+      "page": 2,
+      "publisher": "The Open Group"
+    },
+    "sourceRole": "whole",
+    "targetRole": "integral part",
+    "uri": "archyaml://catalog/archimate/3.2/Composition",
+    "version": "3.2"
+  },
+  "Constraint": {
+    "category": "element",
+    "contrast": "Requirement",
+    "contrastDefinition": "A specific property or behavior needed from a particular system in the architecture.",
+    "definition": "A boundary on architectural choices, implementation work or the way a solution can be realized.",
+    "example": "No customer data outside the EU",
+    "group": "motivation",
+    "kind": "Constraint",
+    "label": "Constraint",
+    "language": "ArchiMate",
+    "question": "Which options or conditions are ruled out?",
+    "role": "restriction",
+    "source": {
+      "document": "N221",
+      "page": 4,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/Constraint",
+    "version": "3.2"
+  },
+  "Contract": {
+    "category": "element",
+    "contrast": "Product",
+    "contrastDefinition": "A bundle of services or other business items offered together to a customer under agreed terms.",
+    "definition": "An agreement defining provider and consumer obligations, rights and terms of interaction for an offering.",
+    "example": "Carrier agreement",
+    "group": "business",
+    "kind": "Contract",
+    "label": "Contract",
+    "language": "ArchiMate",
+    "layer": "business",
+    "question": "What terms govern the offering?",
+    "role": "agreement",
+    "source": {
+      "document": "N221",
+      "page": 7,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/Contract",
+    "version": "3.2"
+  },
+  "CourseOfAction": {
+    "category": "element",
+    "contrast": "WorkPackage",
+    "contrastDefinition": "A defined set of implementation activities with a specified result, timeframe and resource limits.",
+    "definition": "A strategic approach that arranges resources and capabilities to pursue a goal.",
+    "example": "Consolidate shipments",
+    "group": "strategy",
+    "kind": "CourseOfAction",
+    "label": "Course Of Action",
+    "language": "ArchiMate",
+    "layer": "strategy",
+    "question": "How will the organization use its abilities and assets to reach the goal?",
+    "role": "plan",
+    "source": {
+      "document": "N221",
+      "page": 5,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/CourseOfAction",
+    "version": "3.2"
+  },
+  "DataObject": {
+    "category": "element",
+    "contrast": "Artifact",
+    "contrastDefinition": "A concrete data item used or produced when software is built, deployed or operated.",
+    "definition": "Information arranged in a form that software can process automatically.",
+    "example": "Tracking record",
+    "group": "application",
+    "kind": "DataObject",
+    "label": "Data Object",
+    "language": "ArchiMate",
+    "layer": "application",
+    "question": "Which logical data structure does the software process?",
+    "role": "structured-data",
+    "source": {
+      "document": "N221",
+      "page": 8,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/DataObject",
+    "version": "3.2"
+  },
+  "Deliverable": {
+    "category": "element",
+    "contrast": "WorkPackage",
+    "contrastDefinition": "A defined set of implementation activities with a specified result, timeframe and resource limits.",
+    "definition": "A precisely identified output that a work package must produce.",
+    "example": "Release package",
+    "group": "implementation_migration",
+    "kind": "Deliverable",
+    "label": "Deliverable",
+    "language": "ArchiMate",
+    "layer": "implementation_migration",
+    "question": "What output can be handed over or accepted?",
+    "role": "work-result",
+    "source": {
+      "document": "N221",
+      "page": 12,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/Deliverable",
+    "version": "3.2"
+  },
+  "Device": {
+    "category": "element",
+    "contrast": "Equipment",
+    "contrastDefinition": "A machine, tool or instrument used to handle, transform, move or store physical materials.",
+    "definition": "Physical computing equipment capable of storing or running deployed software and artifacts.",
+    "example": "Handheld scanner",
+    "group": "technology",
+    "kind": "Device",
+    "label": "Device",
+    "language": "ArchiMate",
+    "layer": "technology",
+    "question": "Which tangible IT hardware is involved?",
+    "role": "hardware",
+    "source": {
+      "document": "N221",
+      "page": 9,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/Device",
+    "version": "3.2"
+  },
+  "DistributionNetwork": {
+    "category": "element",
+    "contrast": "CommunicationNetwork",
+    "contrastDefinition": "The infrastructure and behavior connecting devices or system software to carry and route data.",
+    "definition": "Physical infrastructure used to transport material or energy between places.",
+    "example": "Rail network",
+    "group": "physical",
+    "kind": "DistributionNetwork",
+    "label": "Distribution Network",
+    "language": "ArchiMate",
+    "layer": "technology",
+    "question": "What carries goods or energy between sites?",
+    "role": "physical-network",
+    "source": {
+      "document": "N221",
+      "page": 11,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/DistributionNetwork",
+    "version": "3.2"
+  },
+  "Driver": {
+    "category": "element",
+    "contrast": "Assessment",
+    "contrastDefinition": "A conclusion reached by evaluating the enterprise in light of a driver.",
+    "definition": "A condition inside or outside the organization that creates pressure to set goals or make changes.",
+    "example": "Rising delivery costs",
+    "group": "motivation",
+    "kind": "Driver",
+    "label": "Driver",
+    "language": "ArchiMate",
+    "question": "What is prompting the organization to act?",
+    "role": "motivation",
+    "source": {
+      "document": "N221",
+      "page": 3,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/Driver",
+    "version": "3.2"
+  },
+  "Equipment": {
+    "category": "element",
+    "contrast": "Device",
+    "contrastDefinition": "Physical computing equipment capable of storing or running deployed software and artifacts.",
+    "definition": "A machine, tool or instrument used to handle, transform, move or store physical materials.",
+    "example": "Sorting belt",
+    "group": "physical",
+    "kind": "Equipment",
+    "label": "Equipment",
+    "language": "ArchiMate",
+    "layer": "technology",
+    "question": "Which machine performs the physical work?",
+    "role": "physical-tool",
+    "source": {
+      "document": "N221",
+      "page": 11,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/Equipment",
+    "version": "3.2"
+  },
+  "Facility": {
+    "category": "element",
+    "contrast": "Location",
+    "contrastDefinition": "A conceptual or physical position where structures are situated or behavior occurs.",
+    "definition": "A physical structure or environment in which resources or activities can be situated.",
+    "example": "Distribution center",
+    "group": "physical",
+    "kind": "Facility",
+    "label": "Facility",
+    "language": "ArchiMate",
+    "layer": "technology",
+    "question": "What physical structure accommodates the operation?",
+    "role": "physical-environment",
+    "source": {
+      "document": "N221",
+      "page": 11,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/Facility",
+    "version": "3.2"
+  },
+  "Flow": {
+    "attributes": {
+      "label": {
+        "description": "Item transferred along the flow",
+        "example": "Packed goods"
+      }
+    },
+    "category": "relationship",
+    "contrast": "Triggering",
+    "contrastDefinition": "One occurrence or behavior precedes or causes another in time.",
+    "definition": "Something passes from a sender to a receiver, such as a package, message or payment.",
+    "direction": "source-to-target",
+    "example": {
+      "source": {
+        "kind": "BusinessProcess",
+        "title": "Pack order"
+      },
+      "target": {
+        "kind": "BusinessProcess",
+        "title": "Ship order"
+      }
+    },
+    "group": "dynamic",
+    "kind": "Flow",
+    "label": "Flow",
+    "language": "ArchiMate",
+    "question": "What is transferred and between whom?",
+    "role": "transfers",
+    "source": {
+      "document": "N221",
+      "page": 2,
+      "publisher": "The Open Group"
+    },
+    "sourceRole": "sender",
+    "targetRole": "receiver",
+    "uri": "archyaml://catalog/archimate/3.2/Flow",
+    "version": "3.2"
+  },
+  "Gap": {
+    "category": "element",
+    "contrast": "Requirement",
+    "contrastDefinition": "A specific property or behavior needed from a particular system in the architecture.",
+    "definition": "A stated difference between two relatively stable architecture states.",
+    "example": "Missing tracking integration",
+    "group": "implementation_migration",
+    "kind": "Gap",
+    "label": "Gap",
+    "language": "ArchiMate",
+    "layer": "implementation_migration",
+    "question": "What differs between the baseline and target states?",
+    "role": "difference",
+    "source": {
+      "document": "N221",
+      "page": 12,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/Gap",
+    "version": "3.2"
+  },
+  "Goal": {
+    "category": "element",
+    "contrast": "Outcome",
+    "contrastDefinition": "A consequence or result of a situation, decision or action, whether intended or incidental.",
+    "definition": "A direction or future state that stakeholders want the organization to pursue.",
+    "example": "Faster delivery",
+    "group": "motivation",
+    "kind": "Goal",
+    "label": "Goal",
+    "language": "ArchiMate",
+    "question": "What should the organization achieve?",
+    "role": "intent",
+    "source": {
+      "document": "N221",
+      "page": 3,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/Goal",
+    "version": "3.2"
+  },
+  "Grouping": {
+    "category": "element",
+    "contrast": "BusinessCollaboration",
+    "contrastDefinition": "Two or more business participants organized to perform behavior together.",
+    "definition": "A collection of concepts that share a chosen characteristic and are treated together.",
+    "example": "Dispatch domain",
+    "group": "composite",
+    "kind": "Grouping",
+    "label": "Grouping",
+    "language": "ArchiMate",
+    "question": "What concepts belong together for this analysis?",
+    "role": "collection",
+    "source": {
+      "document": "N221",
+      "page": 13,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/Grouping",
+    "version": "3.2"
+  },
+  "ImplementationEvent": {
+    "category": "element",
+    "contrast": "Plateau",
+    "contrastDefinition": "An architecture configuration that remains relatively stable for a period of time.",
+    "definition": "A change of state that matters to an implementation or migration effort.",
+    "example": "Pilot completed",
+    "group": "implementation_migration",
+    "kind": "ImplementationEvent",
+    "label": "Implementation Event",
+    "language": "ArchiMate",
+    "layer": "implementation_migration",
+    "question": "What milestone or transition has occurred in the change program?",
+    "role": "state-change",
+    "source": {
+      "document": "N221",
+      "page": 12,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/ImplementationEvent",
+    "version": "3.2"
+  },
+  "Influence": {
+    "attributes": {
+      "strength": {
+        "description": "Qualitative effect on the target",
+        "enum": [
+          "--",
+          "-",
+          "0",
+          "+",
+          "++"
+        ],
+        "example": "+"
+      }
+    },
+    "category": "relationship",
+    "contrast": "Triggering",
+    "contrastDefinition": "One occurrence or behavior precedes or causes another in time.",
+    "definition": "A factor affects how a motivation element is achieved or implemented.",
+    "direction": "source-to-target",
+    "example": {
+      "source": {
+        "kind": "Driver",
+        "title": "Rising delivery costs"
+      },
+      "target": {
+        "kind": "Goal",
+        "title": "Faster delivery"
+      }
+    },
+    "group": "dependency",
+    "kind": "Influence",
+    "label": "Influence",
+    "language": "ArchiMate",
+    "question": "What affects the attainment of the target?",
+    "role": "influences",
+    "source": {
+      "document": "N221",
+      "page": 2,
+      "publisher": "The Open Group"
+    },
+    "sourceRole": "influencing factor",
+    "targetRole": "affected motivation",
+    "uri": "archyaml://catalog/archimate/3.2/Influence",
+    "version": "3.2"
+  },
+  "Location": {
+    "category": "element",
+    "contrast": "Facility",
+    "contrastDefinition": "A physical structure or environment in which resources or activities can be situated.",
+    "definition": "A conceptual or physical position where structures are situated or behavior occurs.",
+    "example": "Amsterdam",
+    "group": "composite",
+    "kind": "Location",
+    "label": "Location",
+    "language": "ArchiMate",
+    "question": "Where is the concept situated or the activity performed?",
+    "role": "place",
+    "source": {
+      "document": "N221",
+      "page": 13,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/Location",
+    "version": "3.2"
+  },
+  "Material": {
+    "category": "element",
+    "contrast": "Equipment",
+    "contrastDefinition": "A machine, tool or instrument used to handle, transform, move or store physical materials.",
+    "definition": "Physical matter or energy that can be handled, transferred or transformed.",
+    "example": "Packing paper",
+    "group": "physical",
+    "kind": "Material",
+    "label": "Material",
+    "language": "ArchiMate",
+    "layer": "technology",
+    "question": "What substance or energy is handled?",
+    "role": "physical-substance",
+    "source": {
+      "document": "N221",
+      "page": 11,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/Material",
+    "version": "3.2"
+  },
+  "Meaning": {
+    "category": "element",
+    "contrast": "Value",
+    "contrastDefinition": "The worth or usefulness that a party attributes to a concept in context.",
+    "definition": "The interpretation or knowledge attached to a concept within a particular context.",
+    "example": "Shipped means carrier accepted",
+    "group": "motivation",
+    "kind": "Meaning",
+    "label": "Meaning",
+    "language": "ArchiMate",
+    "question": "What does this term signify to this audience?",
+    "role": "interpretation",
+    "source": {
+      "document": "N221",
+      "page": 4,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/Meaning",
+    "version": "3.2"
+  },
+  "Node": {
+    "category": "element",
+    "contrast": "Device",
+    "contrastDefinition": "Physical computing equipment capable of storing or running deployed software and artifacts.",
+    "definition": "A computational or physical resource that hosts, manipulates or interacts with other resources in the technology environment.",
+    "example": "Depot server",
+    "group": "technology",
+    "kind": "Node",
+    "label": "Node",
+    "language": "ArchiMate",
+    "layer": "technology",
+    "question": "What resource hosts or handles the deployed workload?",
+    "role": "host",
+    "source": {
+      "document": "N221",
+      "page": 9,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/Node",
+    "version": "3.2"
+  },
+  "OrJunction": {
+    "category": "connector",
+    "contrast": "AndJunction",
+    "contrastDefinition": "A connector combining or splitting relationships of one type where every participating branch applies.",
+    "definition": "A connector combining or splitting relationships of one type where at least one branch applies.",
+    "example": "Eligible carriers",
+    "group": "connector",
+    "kind": "OrJunction",
+    "label": "Or Junction",
+    "language": "ArchiMate",
+    "question": "Can one or several branches participate?",
+    "role": "one-or-more",
+    "sameRelationshipType": true,
+    "source": {
+      "document": "N221",
+      "entry": "Junction",
+      "page": 2,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/OrJunction",
+    "version": "3.2"
+  },
+  "Outcome": {
+    "category": "element",
+    "contrast": "Goal",
+    "contrastDefinition": "A direction or future state that stakeholders want the organization to pursue.",
+    "definition": "A consequence or result of a situation, decision or action, whether intended or incidental.",
+    "example": "Orders delivered within two days",
+    "group": "motivation",
+    "kind": "Outcome",
+    "label": "Outcome",
+    "language": "ArchiMate",
+    "question": "What effect would we expect or observe?",
+    "role": "result",
+    "source": {
+      "document": "N221",
+      "page": 3,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/Outcome",
+    "version": "3.2"
+  },
+  "Path": {
+    "category": "element",
+    "contrast": "CommunicationNetwork",
+    "contrastDefinition": "The infrastructure and behavior connecting devices or system software to carry and route data.",
+    "definition": "A connection through which technology participants can exchange data, energy or physical material.",
+    "example": "Depot uplink",
+    "group": "technology",
+    "kind": "Path",
+    "label": "Path",
+    "language": "ArchiMate",
+    "layer": "technology",
+    "question": "Which participants are connected for exchange?",
+    "role": "connection",
+    "source": {
+      "document": "N221",
+      "page": 9,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/Path",
+    "version": "3.2"
+  },
+  "Plateau": {
+    "category": "element",
+    "contrast": "Gap",
+    "contrastDefinition": "A stated difference between two relatively stable architecture states.",
+    "definition": "An architecture configuration that remains relatively stable for a period of time.",
+    "example": "Automated dispatch baseline",
+    "group": "implementation_migration",
+    "kind": "Plateau",
+    "label": "Plateau",
+    "language": "ArchiMate",
+    "layer": "implementation_migration",
+    "question": "Which architecture state holds during this period?",
+    "role": "architecture-state",
+    "source": {
+      "document": "N221",
+      "page": 12,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/Plateau",
+    "version": "3.2"
+  },
+  "Principle": {
+    "category": "element",
+    "contrast": "Requirement",
+    "contrastDefinition": "A specific property or behavior needed from a particular system in the architecture.",
+    "definition": "A general expectation that guides design decisions across systems in a defined context.",
+    "example": "Capture information once",
+    "group": "motivation",
+    "kind": "Principle",
+    "label": "Principle",
+    "language": "ArchiMate",
+    "question": "Which rule should guide every design in scope?",
+    "role": "guidance",
+    "source": {
+      "document": "N221",
+      "page": 4,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/Principle",
+    "version": "3.2"
+  },
+  "Product": {
+    "category": "element",
+    "contrast": "BusinessService",
+    "contrastDefinition": "Defined business behavior made available by an actor, role or collaboration to its environment.",
+    "definition": "A bundle of services or other business items offered together to a customer under agreed terms.",
+    "example": "Express delivery subscription",
+    "group": "business",
+    "kind": "Product",
+    "label": "Product",
+    "language": "ArchiMate",
+    "layer": "business",
+    "question": "What does the customer obtain as one offering?",
+    "role": "offering",
+    "source": {
+      "document": "N221",
+      "page": 7,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/Product",
+    "version": "3.2"
+  },
+  "Realization": {
+    "attributes": {},
+    "category": "relationship",
+    "contrast": "Serving",
+    "contrastDefinition": "A provider makes its functionality available for use by a consumer.",
+    "definition": "A concrete concept helps create, maintain or implement a more abstract concept.",
+    "direction": "source-to-target",
+    "example": {
+      "source": {
+        "kind": "ApplicationFunction",
+        "title": "Compute arrival time"
+      },
+      "target": {
+        "kind": "ApplicationService",
+        "title": "Order tracking"
+      }
+    },
+    "group": "structural",
+    "kind": "Realization",
+    "label": "Realization",
+    "language": "ArchiMate",
+    "question": "What concrete implementation makes this abstraction possible?",
+    "role": "realizes",
+    "source": {
+      "document": "N221",
+      "page": 2,
+      "publisher": "The Open Group"
+    },
+    "sourceRole": "concrete implementation",
+    "targetRole": "abstraction",
+    "uri": "archyaml://catalog/archimate/3.2/Realization",
+    "version": "3.2"
+  },
+  "Representation": {
+    "category": "element",
+    "contrast": "BusinessObject",
+    "contrastDefinition": "A concept in the business domain that participants reason about or act upon.",
+    "definition": "A form in which information about a business object can be perceived by a person.",
+    "example": "Printed receipt",
+    "group": "business",
+    "kind": "Representation",
+    "label": "Representation",
+    "language": "ArchiMate",
+    "layer": "business",
+    "question": "How is the business information presented to someone?",
+    "role": "perceptible-form",
+    "source": {
+      "document": "N221",
+      "page": 7,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/Representation",
+    "version": "3.2"
+  },
+  "Requirement": {
+    "category": "element",
+    "contrast": "Principle",
+    "contrastDefinition": "A general expectation that guides design decisions across systems in a defined context.",
+    "definition": "A specific property or behavior needed from a particular system in the architecture.",
+    "example": "Send dispatch notifications",
+    "group": "motivation",
+    "kind": "Requirement",
+    "label": "Requirement",
+    "language": "ArchiMate",
+    "question": "What must this system provide or satisfy?",
+    "role": "need",
+    "source": {
+      "document": "N221",
+      "page": 4,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/Requirement",
+    "version": "3.2"
+  },
+  "Resource": {
+    "category": "element",
+    "contrast": "Capability",
+    "contrastDefinition": "An ability possessed by an organization, person or system that can be exercised in different ways.",
+    "definition": "An asset a person or organization controls and can put to use in pursuit of a strategy.",
+    "example": "Carrier fleet",
+    "group": "strategy",
+    "kind": "Resource",
+    "label": "Resource",
+    "language": "ArchiMate",
+    "layer": "strategy",
+    "question": "What do we have available to use?",
+    "role": "asset",
+    "source": {
+      "document": "N221",
+      "page": 5,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/Resource",
+    "version": "3.2"
+  },
+  "Serving": {
+    "attributes": {},
+    "category": "relationship",
+    "contrast": "Realization",
+    "contrastDefinition": "A concrete concept helps create, maintain or implement a more abstract concept.",
+    "definition": "A provider makes its functionality available for use by a consumer.",
+    "direction": "source-to-target",
+    "example": {
+      "source": {
+        "kind": "ApplicationService",
+        "title": "Order tracking"
+      },
+      "target": {
+        "kind": "BusinessProcess",
+        "title": "Fulfill order"
+      }
+    },
+    "group": "dependency",
+    "kind": "Serving",
+    "label": "Serving",
+    "language": "ArchiMate",
+    "question": "Which provider supports this consumer?",
+    "role": "serves",
+    "source": {
+      "document": "N221",
+      "page": 2,
+      "publisher": "The Open Group"
+    },
+    "sourceRole": "provider",
+    "targetRole": "consumer",
+    "uri": "archyaml://catalog/archimate/3.2/Serving",
+    "version": "3.2"
+  },
+  "Specialization": {
+    "attributes": {},
+    "category": "relationship",
+    "contrast": "Composition",
+    "contrastDefinition": "A whole includes a constituent as an integral part of its structure.",
+    "definition": "A specific concept is a particular kind of a more general concept.",
+    "direction": "source-to-target",
+    "example": {
+      "source": {
+        "kind": "BusinessRole",
+        "title": "Senior dispatcher"
+      },
+      "target": {
+        "kind": "BusinessRole",
+        "title": "Dispatcher"
+      }
+    },
+    "group": "other",
+    "kind": "Specialization",
+    "label": "Specialization",
+    "language": "ArchiMate",
+    "question": "Which concept is the more specific case?",
+    "role": "specializes",
+    "source": {
+      "document": "N221",
+      "page": 2,
+      "publisher": "The Open Group"
+    },
+    "sourceRole": "specific concept",
+    "targetRole": "general concept",
+    "uri": "archyaml://catalog/archimate/3.2/Specialization",
+    "version": "3.2"
+  },
+  "Stakeholder": {
+    "category": "element",
+    "contrast": "BusinessActor",
+    "contrastDefinition": "A person, organizational unit or other business entity able to carry out business behavior.",
+    "definition": "An interest represented by a person, team or organization affected by architectural choices.",
+    "example": "Operations director",
+    "group": "motivation",
+    "kind": "Stakeholder",
+    "label": "Stakeholder",
+    "language": "ArchiMate",
+    "question": "Whose concerns should guide the change?",
+    "role": "interested-party",
+    "source": {
+      "document": "N221",
+      "page": 3,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/Stakeholder",
+    "version": "3.2"
+  },
+  "SystemSoftware": {
+    "category": "element",
+    "contrast": "ApplicationComponent",
+    "contrastDefinition": "A replaceable software module that packages application functionality along implementation boundaries.",
+    "definition": "Software that supplies an environment for executing other software or storing and using data.",
+    "example": "Linux",
+    "group": "technology",
+    "kind": "SystemSoftware",
+    "label": "System Software",
+    "language": "ArchiMate",
+    "layer": "technology",
+    "question": "What software provides the operating or execution environment?",
+    "role": "runtime",
+    "source": {
+      "document": "N221",
+      "page": 9,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/SystemSoftware",
+    "version": "3.2"
+  },
+  "TechnologyCollaboration": {
+    "category": "element",
+    "contrast": "TechnologyInteraction",
+    "contrastDefinition": "An infrastructure operation performed jointly by multiple technology participants.",
+    "definition": "A combination of infrastructure participants organized to perform technology behavior together.",
+    "example": "Storage cluster",
+    "group": "technology",
+    "kind": "TechnologyCollaboration",
+    "label": "Technology Collaboration",
+    "language": "ArchiMate",
+    "layer": "technology",
+    "question": "Which infrastructure resources cooperate as a unit?",
+    "role": "collective",
+    "source": {
+      "document": "N221",
+      "page": 9,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/TechnologyCollaboration",
+    "version": "3.2"
+  },
+  "TechnologyEvent": {
+    "category": "element",
+    "contrast": "ApplicationEvent",
+    "contrastDefinition": "A transition in application state that can be observed or acted upon.",
+    "definition": "A transition in the state of infrastructure or its operating environment.",
+    "example": "Disk full",
+    "group": "technology",
+    "kind": "TechnologyEvent",
+    "label": "Technology Event",
+    "language": "ArchiMate",
+    "layer": "technology",
+    "question": "What changed in the infrastructure?",
+    "role": "state-change",
+    "source": {
+      "document": "N221",
+      "page": 10,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/TechnologyEvent",
+    "version": "3.2"
+  },
+  "TechnologyFunction": {
+    "category": "element",
+    "contrast": "TechnologyService",
+    "contrastDefinition": "Defined infrastructure behavior offered to consumers through the technology environment.",
+    "definition": "A related set of infrastructure operations performed by a technology resource.",
+    "example": "Packet filtering",
+    "group": "technology",
+    "kind": "TechnologyFunction",
+    "label": "Technology Function",
+    "language": "ArchiMate",
+    "layer": "technology",
+    "question": "What operational responsibility does the infrastructure perform?",
+    "role": "function",
+    "source": {
+      "document": "N221",
+      "page": 10,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/TechnologyFunction",
+    "version": "3.2"
+  },
+  "TechnologyInteraction": {
+    "category": "element",
+    "contrast": "TechnologyCollaboration",
+    "contrastDefinition": "A combination of infrastructure participants organized to perform technology behavior together.",
+    "definition": "An infrastructure operation performed jointly by multiple technology participants.",
+    "example": "Replicate blocks",
+    "group": "technology",
+    "kind": "TechnologyInteraction",
+    "label": "Technology Interaction",
+    "language": "ArchiMate",
+    "layer": "technology",
+    "question": "What do the infrastructure resources do together?",
+    "role": "joint-behavior",
+    "source": {
+      "document": "N221",
+      "page": 10,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/TechnologyInteraction",
+    "version": "3.2"
+  },
+  "TechnologyInterface": {
+    "category": "element",
+    "contrast": "TechnologyService",
+    "contrastDefinition": "Defined infrastructure behavior offered to consumers through the technology environment.",
+    "definition": "An access point through which a consumer reaches an infrastructure service.",
+    "example": "Storage endpoint",
+    "group": "technology",
+    "kind": "TechnologyInterface",
+    "label": "Technology Interface",
+    "language": "ArchiMate",
+    "layer": "technology",
+    "question": "Where does the consumer connect to the infrastructure service?",
+    "role": "access-point",
+    "source": {
+      "document": "N221",
+      "page": 9,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/TechnologyInterface",
+    "version": "3.2"
+  },
+  "TechnologyProcess": {
+    "category": "element",
+    "contrast": "TechnologyFunction",
+    "contrastDefinition": "A related set of infrastructure operations performed by a technology resource.",
+    "definition": "An ordered set of infrastructure activities that produces a defined operational result.",
+    "example": "Restore backup",
+    "group": "technology",
+    "kind": "TechnologyProcess",
+    "label": "Technology Process",
+    "language": "ArchiMate",
+    "layer": "technology",
+    "question": "Which infrastructure steps lead to the operational result?",
+    "role": "sequence",
+    "source": {
+      "document": "N221",
+      "page": 10,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/TechnologyProcess",
+    "version": "3.2"
+  },
+  "TechnologyService": {
+    "category": "element",
+    "contrast": "TechnologyInterface",
+    "contrastDefinition": "An access point through which a consumer reaches an infrastructure service.",
+    "definition": "Defined infrastructure behavior offered to consumers through the technology environment.",
+    "example": "Object storage",
+    "group": "technology",
+    "kind": "TechnologyService",
+    "label": "Technology Service",
+    "language": "ArchiMate",
+    "layer": "technology",
+    "question": "What infrastructure functionality can another participant consume?",
+    "role": "exposed-behavior",
+    "source": {
+      "document": "N221",
+      "page": 10,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/TechnologyService",
+    "version": "3.2"
+  },
+  "Triggering": {
+    "attributes": {},
+    "category": "relationship",
+    "contrast": "Flow",
+    "contrastDefinition": "Something passes from a sender to a receiver, such as a package, message or payment.",
+    "definition": "One occurrence or behavior precedes or causes another in time.",
+    "direction": "source-to-target",
+    "example": {
+      "source": {
+        "kind": "BusinessEvent",
+        "title": "Order received"
+      },
+      "target": {
+        "kind": "BusinessProcess",
+        "title": "Fulfill order"
+      }
+    },
+    "group": "dynamic",
+    "kind": "Triggering",
+    "label": "Triggering",
+    "language": "ArchiMate",
+    "question": "What starts or precedes the next behavior?",
+    "role": "triggers",
+    "source": {
+      "document": "N221",
+      "page": 2,
+      "publisher": "The Open Group"
+    },
+    "sourceRole": "predecessor",
+    "targetRole": "successor",
+    "uri": "archyaml://catalog/archimate/3.2/Triggering",
+    "version": "3.2"
+  },
+  "Value": {
+    "category": "element",
+    "contrast": "Outcome",
+    "contrastDefinition": "A consequence or result of a situation, decision or action, whether intended or incidental.",
+    "definition": "The worth or usefulness that a party attributes to a concept in context.",
+    "example": "Peace of mind",
+    "group": "motivation",
+    "kind": "Value",
+    "label": "Value",
+    "language": "ArchiMate",
+    "question": "Why is this result valuable to its recipient?",
+    "role": "benefit",
+    "source": {
+      "document": "N221",
+      "page": 4,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/Value",
+    "version": "3.2"
+  },
+  "ValueStream": {
+    "category": "element",
+    "contrast": "BusinessProcess",
+    "contrastDefinition": "An ordered set of business activities organized around producing a particular business result.",
+    "definition": "A progression of activities whose combined result delivers value to a customer or other stakeholder.",
+    "example": "Order to cash",
+    "group": "strategy",
+    "kind": "ValueStream",
+    "label": "Value Stream",
+    "language": "ArchiMate",
+    "layer": "strategy",
+    "question": "Through which stages is value created for the recipient?",
+    "role": "value-creation",
+    "source": {
+      "document": "N221",
+      "page": 5,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/ValueStream",
+    "version": "3.2"
+  },
+  "View": {
+    "category": "resource",
+    "contrast": "Architecture",
+    "contrastDefinition": "An ArchiYAML project that declares the language version, element directory, relationships and views sharing one ID space.",
+    "definition": "A named selection of model elements and relationships with optional layout and styling for a particular audience.",
+    "example": "Business support",
+    "kind": "View",
+    "label": "View",
+    "language": "ArchiYAML",
+    "question": "Which existing concepts and links should this audience see?",
+    "role": "presentation",
+    "uri": "archyaml://catalog/archyaml/v1/View",
+    "version": "v1"
+  },
+  "WorkPackage": {
+    "category": "element",
+    "contrast": "Deliverable",
+    "contrastDefinition": "A precisely identified output that a work package must produce.",
+    "definition": "A defined set of implementation activities with a specified result, timeframe and resource limits.",
+    "example": "Deploy tracking",
+    "group": "implementation_migration",
+    "kind": "WorkPackage",
+    "label": "Work Package",
+    "language": "ArchiMate",
+    "layer": "implementation_migration",
+    "question": "What work is budgeted and scheduled to deliver the change?",
+    "role": "bounded-work",
+    "source": {
+      "document": "N221",
+      "page": 12,
+      "publisher": "The Open Group"
+    },
+    "uri": "archyaml://catalog/archimate/3.2/WorkPackage",
+    "version": "3.2"
+  }
+}

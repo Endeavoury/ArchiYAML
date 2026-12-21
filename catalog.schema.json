@@ -123,6 +123,131 @@
       },
       "type": "object"
     },
+    "resources": {
+      "additionalProperties": false,
+      "properties": {
+        "Architecture": {
+          "additionalProperties": false,
+          "properties": {
+            "contrast": {
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "definition": {
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "example": {
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "question": {
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "role": {
+              "pattern": "\\S",
+              "type": "string"
+            }
+          },
+          "required": [
+            "role",
+            "definition",
+            "question",
+            "contrast",
+            "example"
+          ],
+          "type": "object"
+        },
+        "View": {
+          "additionalProperties": false,
+          "properties": {
+            "contrast": {
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "definition": {
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "example": {
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "question": {
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "role": {
+              "pattern": "\\S",
+              "type": "string"
+            }
+          },
+          "required": [
+            "role",
+            "definition",
+            "question",
+            "contrast",
+            "example"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "Architecture",
+        "View"
+      ],
+      "type": "object"
+    },
+    "semantics": {
+      "additionalProperties": {
+        "additionalProperties": false,
+        "properties": {
+          "contrast": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "definition": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "page": {
+            "maximum": 13,
+            "minimum": 2,
+            "type": "integer"
+          },
+          "question": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "role": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "sourceRole": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "targetRole": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "role",
+          "definition",
+          "question",
+          "contrast",
+          "page"
+        ],
+        "type": "object"
+      },
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[A-Z][A-Za-z]+$"
+      },
+      "type": "object"
+    },
     "templates": {
       "additionalProperties": false,
       "properties": {
@@ -238,7 +363,9 @@
     "relationships",
     "attributes",
     "endpoints",
-    "templates"
+    "templates",
+    "semantics",
+    "resources"
   ],
   "type": "object"
 }

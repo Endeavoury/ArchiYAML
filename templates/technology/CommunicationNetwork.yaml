@@ -3,12 +3,14 @@ kind: CommunicationNetwork
 metadata:
   name: communication-network
   title: Depot LAN
-  description: Infrastructure for transmitting data.
+  description: The infrastructure and behavior connecting devices or system software
+    to carry and route data.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/CommunicationNetwork
   tags:
   - orders
   - technology

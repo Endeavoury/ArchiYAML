@@ -3,12 +3,13 @@
   metadata:
     name: specialization
     title: Senior dispatcher → Dispatcher
-    description: Specific kind points to general kind.
+    description: A specific concept is a particular kind of a more general concept.
     labels:
       domain: logistics
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
+      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Specialization
     tags:
     - orders
     - other

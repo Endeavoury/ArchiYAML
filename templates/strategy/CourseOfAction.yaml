@@ -3,12 +3,14 @@ kind: CourseOfAction
 metadata:
   name: course-of-action
   title: Consolidate shipments
-  description: Approach to a goal.
+  description: A strategic approach that arranges resources and capabilities to pursue
+    a goal.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/CourseOfAction
   tags:
   - orders
   - strategy

@@ -3,12 +3,14 @@ kind: BusinessRole
 metadata:
   name: business-role
   title: Dispatcher
-  description: Responsibility for business behavior.
+  description: A set of responsibilities or a part in an activity that a business
+    actor can take on.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessRole
   tags:
   - orders
   - business

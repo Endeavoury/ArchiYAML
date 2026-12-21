@@ -6,6 +6,7 @@ import yaml
 
 from . import export_json, list_types, load, resolve_view, validate
 from .io import DATA
+from .kinds import describe_kind, with_kind_context
 from .project import check_document
 from .resources import template
 
@@ -41,6 +42,9 @@ def main():
     parser = argparse.ArgumentParser(prog="archyaml")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("types")
+    commands.add_parser(
+        "describe", help="Print a machine-readable kind definition"
+    ).add_argument("kind")
     commands.add_parser("init").add_argument("file", type=Path)
     scaffold = commands.add_parser(
         "template",
@@ -61,6 +65,11 @@ def main():
         if name == "view":
             cmd.add_argument("id")
         if name != "validate":
+            cmd.add_argument(
+                "--with-context",
+                action="store_true",
+                help="Include definitions for the kinds used in the output",
+            )
             cmd.add_argument("--json", action="store_true", help="emit JSON (default)")
     args = parser.parse_args()
     try:
@@ -76,7 +85,9 @@ def main():
             with args.file.open("xb") as out:
                 out.write(content)
             return 0
-        if args.command == "types":
+        if args.command == "describe":
+            result = describe_kind(args.kind)
+        elif args.command == "types":
             result = list_types()
         else:
             selected = getattr(args, "id", None)
@@ -94,6 +105,8 @@ def main():
                 return 0
             if args.command == "view":
                 result = resolve_view(result, args.id)
+            if args.with_context:
+                result = with_kind_context(result)
         sys.stdout.write(export_json(result))
         return 0
     except (OSError, ValueError, KeyError) as exc:

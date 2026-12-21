@@ -3,12 +3,14 @@ kind: Equipment
 metadata:
   name: equipment
   title: Sorting belt
-  description: Machine for physical operations.
+  description: A machine, tool or instrument used to handle, transform, move or store
+    physical materials.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Equipment
   tags:
   - orders
   - physical

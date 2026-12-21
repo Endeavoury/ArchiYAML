@@ -3,12 +3,14 @@ kind: Location
 metadata:
   name: location
   title: Amsterdam
-  description: Place or position.
+  description: A conceptual or physical position where structures are situated or
+    behavior occurs.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Location
   tags:
   - orders
   - composite

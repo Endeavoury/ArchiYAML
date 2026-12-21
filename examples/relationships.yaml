@@ -12,12 +12,13 @@ spec:
     metadata:
       name: composition
       title: Fulfill order → Pack order
-      description: Whole owns part.
+      description: A whole includes a constituent as an integral part of its structure.
       labels:
         domain: logistics
         portfolio: delivery
       annotations:
         example.org/review-cycle: quarterly
+        archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Composition
       tags:
       - orders
       - structural
@@ -37,12 +38,14 @@ spec:
     metadata:
       name: aggregation
       title: Regional operations → North depot
-      description: Collection groups independent member.
+      description: A collection brings together members that can retain their independent
+        identities.
       labels:
         domain: logistics
         portfolio: delivery
       annotations:
         example.org/review-cycle: quarterly
+        archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Aggregation
       tags:
       - orders
       - structural
@@ -62,12 +65,14 @@ spec:
     metadata:
       name: assignment
       title: North depot → Dispatcher
-      description: Performer takes on responsibility.
+      description: A participant takes on responsibility for a role, behavior, storage
+        or execution.
       labels:
         domain: logistics
         portfolio: delivery
       annotations:
         example.org/review-cycle: quarterly
+        archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Assignment
       tags:
       - orders
       - structural
@@ -87,12 +92,14 @@ spec:
     metadata:
       name: realization
       title: Compute arrival time → Order tracking
-      description: Implementation makes abstraction possible.
+      description: A concrete concept helps create, maintain or implement a more abstract
+        concept.
       labels:
         domain: logistics
         portfolio: delivery
       annotations:
         example.org/review-cycle: quarterly
+        archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Realization
       tags:
       - orders
       - structural
@@ -112,12 +119,13 @@ spec:
     metadata:
       name: serving
       title: Order tracking → Fulfill order
-      description: Provider supports consumer.
+      description: A provider makes its functionality available for use by a consumer.
       labels:
         domain: logistics
         portfolio: delivery
       annotations:
         example.org/review-cycle: quarterly
+        archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Serving
       tags:
       - orders
       - dependency
@@ -138,12 +146,14 @@ spec:
     metadata:
       name: access
       title: Fulfill order → Sales order
-      description: Accessor uses passive object.
+      description: An active participant or behavior observes or changes passive information
+        or material.
       labels:
         domain: logistics
         portfolio: delivery
       annotations:
         example.org/review-cycle: quarterly
+        archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Access
       tags:
       - orders
       - dependency
@@ -164,12 +174,13 @@ spec:
     metadata:
       name: influence
       title: Rising delivery costs → Faster delivery
-      description: Factor affects achievement of motivation.
+      description: A factor affects how a motivation element is achieved or implemented.
       labels:
         domain: logistics
         portfolio: delivery
       annotations:
         example.org/review-cycle: quarterly
+        archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Influence
       tags:
       - orders
       - dependency
@@ -190,12 +201,14 @@ spec:
     metadata:
       name: association
       title: Dispatcher → Sales order
-      description: Connect related concepts with optional source to target direction.
+      description: A connection whose meaning is unspecified or is outside the more
+        specific relationship kinds.
       labels:
         domain: logistics
         portfolio: delivery
       annotations:
         example.org/review-cycle: quarterly
+        archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Association
       tags:
       - orders
       - dependency
@@ -216,12 +229,13 @@ spec:
     metadata:
       name: triggering
       title: Order received → Fulfill order
-      description: Predecessor initiates successor.
+      description: One occurrence or behavior precedes or causes another in time.
       labels:
         domain: logistics
         portfolio: delivery
       annotations:
         example.org/review-cycle: quarterly
+        archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Triggering
       tags:
       - orders
       - dynamic
@@ -241,12 +255,14 @@ spec:
     metadata:
       name: flow
       title: Pack order → Ship order
-      description: Sender transfers something to receiver.
+      description: Something passes from a sender to a receiver, such as a package,
+        message or payment.
       labels:
         domain: logistics
         portfolio: delivery
       annotations:
         example.org/review-cycle: quarterly
+        archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Flow
       tags:
       - orders
       - dynamic
@@ -268,12 +284,13 @@ spec:
     metadata:
       name: specialization
       title: Senior dispatcher → Dispatcher
-      description: Specific kind points to general kind.
+      description: A specific concept is a particular kind of a more general concept.
       labels:
         domain: logistics
         portfolio: delivery
       annotations:
         example.org/review-cycle: quarterly
+        archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Specialization
       tags:
       - orders
       - other

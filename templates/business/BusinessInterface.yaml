@@ -3,12 +3,14 @@ kind: BusinessInterface
 metadata:
   name: business-interface
   title: Service desk
-  description: Point of access to business services.
+  description: A channel or contact point through which consumers reach a business
+    service.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessInterface
   tags:
   - orders
   - business

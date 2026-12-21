@@ -3,12 +3,13 @@ kind: Deliverable
 metadata:
   name: deliverable
   title: Release package
-  description: Precisely defined work result.
+  description: A precisely identified output that a work package must produce.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Deliverable
   tags:
   - orders
   - implementation-migration

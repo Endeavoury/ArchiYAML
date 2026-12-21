@@ -3,12 +3,14 @@ kind: TechnologyFunction
 metadata:
   name: technology-function
   title: Packet filtering
-  description: Grouped technology behavior.
+  description: A related set of infrastructure operations performed by a technology
+    resource.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/TechnologyFunction
   tags:
   - orders
   - technology

@@ -3,12 +3,14 @@ kind: Principle
 metadata:
   name: principle
   title: Capture information once
-  description: General rule for decisions.
+  description: A general expectation that guides design decisions across systems in
+    a defined context.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Principle
   tags:
   - orders
   - motivation

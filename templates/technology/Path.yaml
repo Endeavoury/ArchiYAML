@@ -3,12 +3,14 @@ kind: Path
 metadata:
   name: path
   title: Depot uplink
-  description: Link for exchanging data or material.
+  description: A connection through which technology participants can exchange data,
+    energy or physical material.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Path
   tags:
   - orders
   - technology

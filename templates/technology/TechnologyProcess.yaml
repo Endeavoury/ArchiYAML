@@ -3,12 +3,14 @@ kind: TechnologyProcess
 metadata:
   name: technology-process
   title: Restore backup
-  description: Sequence of technology behaviors.
+  description: An ordered set of infrastructure activities that produces a defined
+    operational result.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/TechnologyProcess
   tags:
   - orders
   - technology

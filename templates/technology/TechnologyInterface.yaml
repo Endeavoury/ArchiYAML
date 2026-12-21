@@ -3,12 +3,14 @@ kind: TechnologyInterface
 metadata:
   name: technology-interface
   title: Storage endpoint
-  description: Access point for technology services.
+  description: An access point through which a consumer reaches an infrastructure
+    service.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/TechnologyInterface
   tags:
   - orders
   - technology

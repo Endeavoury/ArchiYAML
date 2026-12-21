@@ -3,12 +3,14 @@ kind: Requirement
 metadata:
   name: requirement
   title: Send dispatch notifications
-  description: Specific need to satisfy.
+  description: A specific property or behavior needed from a particular system in
+    the architecture.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Requirement
   tags:
   - orders
   - motivation

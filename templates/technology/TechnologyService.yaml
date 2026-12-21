@@ -3,12 +3,14 @@ kind: TechnologyService
 metadata:
   name: technology-service
   title: Object storage
-  description: Exposed technology behavior.
+  description: Defined infrastructure behavior offered to consumers through the technology
+    environment.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/TechnologyService
   tags:
   - orders
   - technology

@@ -3,12 +3,13 @@ kind: ApplicationProcess
 metadata:
   name: application-process
   title: Synchronize shipments
-  description: Sequence of application behaviors.
+  description: A sequence of application activities that produces a particular result.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationProcess
   tags:
   - orders
   - application

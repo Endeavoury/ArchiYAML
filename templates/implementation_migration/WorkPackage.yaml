@@ -3,12 +3,14 @@ kind: WorkPackage
 metadata:
   name: work-package
   title: Deploy tracking
-  description: Bounded set of implementation tasks.
+  description: A defined set of implementation activities with a specified result,
+    timeframe and resource limits.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/WorkPackage
   tags:
   - orders
   - implementation-migration

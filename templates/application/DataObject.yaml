@@ -3,12 +3,13 @@ kind: DataObject
 metadata:
   name: data-object
   title: Tracking record
-  description: Data structured for automated processing.
+  description: Information arranged in a form that software can process automatically.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/DataObject
   tags:
   - orders
   - application

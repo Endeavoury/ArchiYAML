@@ -3,12 +3,14 @@ kind: TechnologyInteraction
 metadata:
   name: technology-interaction
   title: Replicate blocks
-  description: Collective technology behavior.
+  description: An infrastructure operation performed jointly by multiple technology
+    participants.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/TechnologyInteraction
   tags:
   - orders
   - technology

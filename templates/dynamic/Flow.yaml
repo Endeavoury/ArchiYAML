@@ -3,12 +3,14 @@
   metadata:
     name: flow
     title: Pack order → Ship order
-    description: Sender transfers something to receiver.
+    description: Something passes from a sender to a receiver, such as a package,
+      message or payment.
     labels:
       domain: logistics
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
+      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Flow
     tags:
     - orders
     - dynamic

@@ -3,12 +3,14 @@ kind: Artifact
 metadata:
   name: artifact
   title: Scanner firmware image
-  description: Concrete piece of data used or produced by IT.
+  description: A concrete data item used or produced when software is built, deployed
+    or operated.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Artifact
   tags:
   - orders
   - technology

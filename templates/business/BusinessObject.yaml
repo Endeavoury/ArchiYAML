@@ -3,12 +3,14 @@ kind: BusinessObject
 metadata:
   name: business-object
   title: Sales order
-  description: Business domain concept.
+  description: A concept in the business domain that participants reason about or
+    act upon.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessObject
   tags:
   - orders
   - business

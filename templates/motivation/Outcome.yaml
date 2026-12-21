@@ -3,12 +3,14 @@ kind: Outcome
 metadata:
   name: outcome
   title: Orders delivered within two days
-  description: Concrete result.
+  description: A consequence or result of a situation, decision or action, whether
+    intended or incidental.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Outcome
   tags:
   - orders
   - motivation

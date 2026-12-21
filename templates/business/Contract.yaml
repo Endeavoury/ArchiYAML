@@ -3,12 +3,14 @@ kind: Contract
 metadata:
   name: contract
   title: Carrier agreement
-  description: Agreement specifying rights and obligations.
+  description: An agreement defining provider and consumer obligations, rights and
+    terms of interaction for an offering.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Contract
   tags:
   - orders
   - business

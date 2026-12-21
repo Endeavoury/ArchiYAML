@@ -3,12 +3,14 @@ kind: Resource
 metadata:
   name: resource
   title: Carrier fleet
-  description: Asset under organizational control.
+  description: An asset a person or organization controls and can put to use in pursuit
+    of a strategy.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Resource
   tags:
   - orders
   - strategy

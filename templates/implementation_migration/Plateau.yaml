@@ -3,12 +3,14 @@ kind: Plateau
 metadata:
   name: plateau
   title: Automated dispatch baseline
-  description: Relatively stable architecture state.
+  description: An architecture configuration that remains relatively stable for a
+    period of time.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Plateau
   tags:
   - orders
   - implementation-migration

@@ -8,6 +8,7 @@ from schema import element, model, project, registry, relationship_snippet, reso
 
 from archyaml import export_json, resolve_view
 from archyaml.io import load
+from archyaml.kinds import build_index
 from archyaml.project import load as load_project
 from archyaml.resources import template
 
@@ -31,6 +32,8 @@ def generate():
     ):
         Draft202012Validator.check_schema(schema)
         write(f"{name}.schema.json", export_json(schema))
+    index = build_index(c)
+    write("kinds.json", export_json(index))
     groups = {k: g for g, items in c["elements"].items() for k in items}
     endpoints = [
         {"id": k, "group": groups[t], "type": t, "name": n}
@@ -38,7 +41,7 @@ def generate():
     ]
     doc = [
         "# ArchiMate 3.2 type reference",
-        "Generated from [catalog.yaml](../catalog.yaml). See [verification notes](sources.md).",
+        "Generated from [catalog.yaml](../catalog.yaml). See the [machine-readable kind index](../kinds.json) and [verification notes](sources.md).",
         "Save each element or junction as its own file named `<id>.yaml` in the element directory. Copy relationship list items into `relationships`. Set `metadata.name` to a stable ID and edit `metadata.title` for display. See the [resource guide](resources.md) for field meanings and optional example data.",
         "Relationships point from `spec.source` to `spec.target` by ID. Undirected Association has no semantic order. The examples share these endpoint elements.",
     ]
@@ -59,8 +62,10 @@ def generate():
         for group, items in c[family].items():
             section = "relationships" if family == "relationships" else "elements"
             doc.append(f"## {group} in `{section}`")
-            for kind, (purpose, *example) in items.items():
+            for kind, (_, *example) in items.items():
                 item = template(c, kind)
+                context = index[kind]
+                purpose = context["definition"].removesuffix(".")
                 if section == "relationships":
                     src, dst, *fields = example
                     purpose += f". {c['endpoints'][src][1]} → {c['endpoints'][dst][1]}"
@@ -79,6 +84,7 @@ def generate():
                     [
                         f"### [{kind}](../{path})",
                         purpose + ".",
+                        f"{context['question']} Compare [`{context['contrast']}`](#{context['contrast'].lower()}). See N221, p. {context['source']['page']}.",
                         f"```yaml\n{snippet}```",
                     ]
                 )

@@ -3,12 +3,13 @@ kind: BusinessCollaboration
 metadata:
   name: business-collaboration
   title: Carrier alliance
-  description: Business participants working together.
+  description: Two or more business participants organized to perform behavior together.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessCollaboration
   tags:
   - orders
   - business

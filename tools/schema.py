@@ -1,3 +1,4 @@
+from archyaml.kinds import build_index
 from archyaml.resources import API_VERSION, CATALOG_FIELDS
 
 DRAFT = "https://json-schema.org/draft/2020-12/schema"
@@ -40,6 +41,19 @@ def pair(low, high):
 
 def registry():
     groups = r"^[a-z_]+$"
+    guidance = {"role": text, "definition": text, "question": text, "contrast": text}
+    semantic = obj(
+        {
+            **guidance,
+            "page": {"type": "integer", "minimum": 2, "maximum": 13},
+            "sourceRole": text,
+            "targetRole": text,
+        },
+        "role definition question contrast page",
+    )
+    local = obj(
+        {**guidance, "example": text}, "role definition question contrast example"
+    )
     group_map = mapping(mapping(pair(2, 2)), groups)
     attr = obj(
         {
@@ -54,6 +68,10 @@ def registry():
         **obj(
             {
                 "version": {"const": "3.2"},
+                "semantics": mapping(semantic),
+                "resources": obj(
+                    {"Architecture": local, "View": local}, "Architecture View"
+                ),
                 "elements": group_map,
                 "connectors": obj({"connector": mapping(pair(2, 2))}, "connector"),
                 "relationships": mapping(mapping(pair(3, 4)), groups),
@@ -70,7 +88,7 @@ def registry():
                     "owners properties metadata system lifecycle",
                 ),
             },
-            "version elements connectors relationships attributes endpoints templates",
+            "version elements connectors relationships attributes endpoints templates semantics resources",
         ),
     }
 
@@ -186,6 +204,22 @@ def resolved():
     return {"$schema": DRAFT, **obj(props, " ".join(props))}
 
 
+def kind_choices(c, names):
+    index = build_index(c)
+    options = []
+    for name in names:
+        info = index[name]
+        options.append(
+            {
+                "const": name,
+                "title": info["label"],
+                "description": info["definition"] + " " + info["question"],
+                "x-archyaml-kind": info["uri"],
+            }
+        )
+    return {"oneOf": options}
+
+
 def project(c):
     """The on-disk project expands into the existing model interchange schema."""
     schema = model(c)
@@ -207,7 +241,7 @@ def project(c):
         for key in ("nodes", "edges", "style", "direction", "viewpoint")
     }
     props["views"]["items"] = either(
-        view, resource({"const": "View"}, obj(fields, "nodes edges"))
+        view, resource(kind_choices(c, ["View"]), obj(fields, "nodes edges"))
     )
     definitions = {}
     for key in ("relationships", "views"):
@@ -217,7 +251,8 @@ def project(c):
         key: props[key] for key in ("archimate", "elements", "relationships", "views")
     }
     rich = resource(
-        {"const": "Architecture"}, obj(fields, "archimate elements relationships views")
+        kind_choices(c, ["Architecture"]),
+        obj(fields, "archimate elements relationships views"),
     )
     schema.pop("$schema")
     return {"$schema": DRAFT, "$defs": definitions, **either(schema, rich)}
@@ -226,7 +261,11 @@ def project(c):
 def element(c):
     compact = model(c)["properties"]["elements"]["items"]
     types = compact["properties"]
-    rich = resource(types["type"], obj({"group": types["group"]}, "group"), False)
+    rich = resource(
+        kind_choices(c, types["type"]["enum"]),
+        obj({"group": types["group"]}, "group"),
+        False,
+    )
     rich["allOf"] = []
     for group, kinds in {**c["elements"], **c["connectors"]}.items():
         fields = {"spec": {"properties": {"group": {"const": group}}}}
@@ -312,7 +351,7 @@ def relationship_snippet(c):
 def relationship_resource(c, compact):
     attrs = {key: compact["properties"][key] for key in c["attributes"]}
     schema = resource(
-        compact["properties"]["type"],
+        kind_choices(c, compact["properties"]["type"]["enum"]),
         obj({"source": identifier, "target": identifier, **attrs}, "source target"),
         False,
     )

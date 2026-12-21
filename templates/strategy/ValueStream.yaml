@@ -3,12 +3,14 @@ kind: ValueStream
 metadata:
   name: value-stream
   title: Order to cash
-  description: Stages creating value.
+  description: A progression of activities whose combined result delivers value to
+    a customer or other stakeholder.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ValueStream
   tags:
   - orders
   - strategy

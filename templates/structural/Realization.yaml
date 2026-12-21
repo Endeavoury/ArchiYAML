@@ -3,12 +3,14 @@
   metadata:
     name: realization
     title: Compute arrival time → Order tracking
-    description: Implementation makes abstraction possible.
+    description: A concrete concept helps create, maintain or implement a more abstract
+      concept.
     labels:
       domain: logistics
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
+      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Realization
     tags:
     - orders
     - structural

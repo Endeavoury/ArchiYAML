@@ -3,12 +3,13 @@
   metadata:
     name: serving
     title: Order tracking → Fulfill order
-    description: Provider supports consumer.
+    description: A provider makes its functionality available for use by a consumer.
     labels:
       domain: logistics
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
+      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Serving
     tags:
     - orders
     - dependency

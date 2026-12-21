@@ -3,12 +3,14 @@ kind: Facility
 metadata:
   name: facility
   title: Distribution center
-  description: Physical environment for activities.
+  description: A physical structure or environment in which resources or activities
+    can be situated.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Facility
   tags:
   - orders
   - physical

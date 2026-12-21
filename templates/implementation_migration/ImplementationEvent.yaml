@@ -3,12 +3,13 @@ kind: ImplementationEvent
 metadata:
   name: implementation-event
   title: Pilot completed
-  description: State change during implementation.
+  description: A change of state that matters to an implementation or migration effort.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ImplementationEvent
   tags:
   - orders
   - implementation-migration

@@ -3,12 +3,13 @@ kind: Assessment
 metadata:
   name: assessment
   title: Manual dispatch causes delays
-  description: Finding about a driver.
+  description: A conclusion reached by evaluating the enterprise in light of a driver.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Assessment
   tags:
   - orders
   - motivation

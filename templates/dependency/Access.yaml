@@ -3,12 +3,14 @@
   metadata:
     name: access
     title: Fulfill order → Sales order
-    description: Accessor uses passive object.
+    description: An active participant or behavior observes or changes passive information
+      or material.
     labels:
       domain: logistics
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
+      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Access
     tags:
     - orders
     - dependency

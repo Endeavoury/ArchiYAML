@@ -3,12 +3,14 @@ kind: SystemSoftware
 metadata:
   name: system-software
   title: Linux
-  description: Software environment for execution or storage.
+  description: Software that supplies an environment for executing other software
+    or storing and using data.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/SystemSoftware
   tags:
   - orders
   - technology

@@ -3,12 +3,13 @@
   metadata:
     name: influence
     title: Rising delivery costs → Faster delivery
-    description: Factor affects achievement of motivation.
+    description: A factor affects how a motivation element is achieved or implemented.
     labels:
       domain: logistics
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
+      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Influence
     tags:
     - orders
     - dependency

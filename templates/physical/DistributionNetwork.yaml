@@ -3,12 +3,14 @@ kind: DistributionNetwork
 metadata:
   name: distribution-network
   title: Rail network
-  description: Infrastructure transporting physical matter.
+  description: Physical infrastructure used to transport material or energy between
+    places.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/DistributionNetwork
   tags:
   - orders
   - physical

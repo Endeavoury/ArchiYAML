@@ -58,6 +58,7 @@ def test_drift(tmp_path):
     )
     generated = [
         "*.schema.json",
+        "kinds.json",
         "templates/**/*.yaml",
         "docs/reference.md",
         "examples/relationships.yaml",
@@ -161,3 +162,22 @@ def test_template_command(tmp_path):
     wrong = tmp_path / "wrong.yaml"
     assert cli("template", "Goal", "--output", wrong).returncode != 0
     assert not wrong.exists()
+
+
+def test_kind_cli():
+    result = cli("describe", "ApplicationService")
+    assert result.returncode == 0
+    definition = json.loads(result.stdout)
+    assert definition["category"] == "element"
+    assert cli("describe", definition["uri"]).stdout == result.stdout
+    bad = cli("describe", "MissingKind")
+    assert bad.returncode != 0 and not bad.stdout and "MissingKind" in bad.stderr
+    for args, sample in [
+        (("export", "examples/orders.yaml"), "orders"),
+        (("view", "examples/orders.yaml", "overview"), "overview"),
+    ]:
+        result = cli(*args, "--with-context", "--strict")
+        assert result.returncode == 0, result.stderr
+        bundle = json.loads(result.stdout)
+        assert bundle["data"] == json.loads(Path(f"examples/{sample}.json").read_text())
+        assert bundle["kinds"]["ApplicationService"] == definition

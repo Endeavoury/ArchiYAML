@@ -4,11 +4,13 @@ from copy import deepcopy
 from typing import Protocol
 
 from .io import DATA, dump
+from .kinds import describe_kind, with_kind_context
 from .project import load
 from .validation import validate
 
 __all__ = [
     "Renderer",
+    "describe_kind",
     "export_json",
     "get_element",
     "get_neighbors",
@@ -17,6 +19,7 @@ __all__ = [
     "load",
     "resolve_view",
     "validate",
+    "with_kind_context",
 ]
 
 

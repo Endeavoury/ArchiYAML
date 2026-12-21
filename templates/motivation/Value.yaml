@@ -3,12 +3,13 @@ kind: Value
 metadata:
   name: value
   title: Peace of mind
-  description: Perceived benefit or worth.
+  description: The worth or usefulness that a party attributes to a concept in context.
   labels:
     domain: logistics
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
+    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Value
   tags:
   - orders
   - motivation
