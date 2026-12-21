@@ -1,4 +1,4 @@
-- id: technology-function
-  type: TechnologyFunction
-  group: technology
-  name: Packet filtering
+id: technology-function
+type: TechnologyFunction
+group: technology
+name: Packet filtering

@@ -1,4 +1,4 @@
-- id: constraint
-  type: Constraint
-  group: motivation
-  name: No customer data outside the EU
+id: constraint
+type: Constraint
+group: motivation
+name: No customer data outside the EU

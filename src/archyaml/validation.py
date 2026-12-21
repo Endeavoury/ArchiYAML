@@ -37,7 +37,7 @@ def check_rule(source, relationship, target, path, report):
     )
 
 
-def validate(data, strict=False, file="<memory>"):
+def validate(data, strict=False, file="<memory>", *, partial=False):
     result = {"errors": [], "warnings": []}
 
     def report(path, ident, fix, unchecked=False):
@@ -116,7 +116,7 @@ def validate(data, strict=False, file="<memory>"):
             check_rule(types[0], r, types[1], path, report)
 
     for ident, kinds in junctions.items():
-        if len(kinds) < 2 or len(set(kinds.values())) != 1:
+        if (not partial and len(kinds) < 2) or len(set(kinds.values())) > 1:
             report(
                 seen[ident], ident, "Join at least two relationships of the same type"
             )

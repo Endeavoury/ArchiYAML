@@ -1,0 +1,78 @@
+"""Expand file-based projects into the self-contained v1 interchange format."""
+
+from functools import cache
+from pathlib import Path
+
+from jsonschema import Draft202012Validator
+
+from .io import DATA
+from .io import load as read_yaml
+
+
+@cache
+def _schema(name):
+    return Draft202012Validator(read_yaml(DATA / f"{name}.schema.json"))
+
+
+def _check(name, path, data):
+    error = next(_schema(name).iter_errors(data), None)
+    if error:
+        raise ValueError(
+            f"{path}: {error.json_path}: correct {name} field. {error.message}"
+        )
+
+
+def _element(directory, filename):
+    path = directory / filename
+    if path.is_symlink() or not path.is_file():
+        raise ValueError(f"{path}: provide a regular element file without symlinks")
+    item = read_yaml(path)
+    _check("element", path, item)
+    if item["id"] != path.stem:
+        raise ValueError(
+            f"{path}: $.id: {item['id']!r} must match filename stem {path.stem!r}"
+        )
+    return item
+
+
+def load(path, *, view=None):
+    """Load a full project, a selected view's dependencies, or legacy YAML."""
+    path = Path(path)
+    data = read_yaml(path)
+    if not isinstance(data, dict) or data.get("format") != "architecture/v2":
+        return data
+    _check("project", path, data)
+    directory = path.parent / data["elements"]
+    if directory.is_symlink() or (directory.exists() and not directory.is_dir()):
+        raise ValueError(f"{directory}: use a local element directory without symlinks")
+
+    if view is not None:
+        selected = [v for v in data["views"] if v["id"] == view]
+        if len(selected) != 1:
+            raise ValueError(
+                f"{path}: $.views: choose a unique existing view ID, got {view!r}"
+            )
+        data["views"] = selected
+        edges = {edge["ref"] for edge in selected[0]["edges"]}
+        data["relationships"] = [r for r in data["relationships"] if r["id"] in edges]
+
+    files = {}
+    for i, current in enumerate(data["views"]):
+        for j, entry in enumerate(current["nodes"]):
+            node = {"file": entry} if isinstance(entry, str) else entry
+            filename = node.pop("file")
+            files.setdefault(filename, f"$.views[{i}].nodes[{j}] (id={current['id']})")
+            node["ref"] = Path(filename).stem
+            current["nodes"][j] = node
+
+    if view is None:
+        for child in sorted(directory.glob("*.yaml")):
+            files.setdefault(child.name, "$.elements")
+    data["elements"] = []
+    for filename, origin in files.items():
+        try:
+            data["elements"].append(_element(directory, filename))
+        except (ValueError, OSError) as exc:
+            raise ValueError(f"{path}: {origin}: {exc}") from exc
+    data["format"] = "architecture/v1"
+    return data

@@ -1,4 +1,4 @@
-- id: goal
-  type: Goal
-  group: motivation
-  name: Faster delivery
+id: goal
+type: Goal
+group: motivation
+name: Faster delivery

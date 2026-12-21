@@ -1,4 +1,4 @@
-- id: path
-  type: Path
-  group: technology
-  name: Depot uplink
+id: path
+type: Path
+group: technology
+name: Depot uplink

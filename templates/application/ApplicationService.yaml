@@ -1,4 +1,4 @@
-- id: application-service
-  type: ApplicationService
-  group: application
-  name: Order tracking
+id: application-service
+type: ApplicationService
+group: application
+name: Order tracking

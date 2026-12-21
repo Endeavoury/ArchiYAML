@@ -1,6 +1,6 @@
-format: architecture/v1
+format: architecture/v2
 archimate: '3.2'
 model: {id: architecture, name: New architecture}
-elements: []
+elements: elements
 relationships: []
 views: []

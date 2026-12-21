@@ -1,4 +1,4 @@
-- id: gap
-  type: Gap
-  group: implementation_migration
-  name: Missing tracking integration
+id: gap
+type: Gap
+group: implementation_migration
+name: Missing tracking integration

@@ -23,14 +23,21 @@ def main():
     try:
         if args.command == "init":
             content = (DATA / "base.yaml").read_bytes()
+            directory = args.file.parent / "elements"
+            if directory.is_symlink():
+                raise ValueError(f"{directory}: use a directory without symlinks")
+            directory.mkdir(exist_ok=True)
             with args.file.open("xb") as out:
                 out.write(content)
             return 0
         if args.command == "types":
             result = list_types()
         else:
-            result = load(args.file)
-            diagnostics = validate(result, args.strict, args.file)
+            selected = getattr(args, "id", None)
+            result = load(args.file, view=selected)
+            diagnostics = validate(
+                result, args.strict, args.file, partial=selected is not None
+            )
             for level, messages in diagnostics.items():
                 for message in messages:
                     print(level, message, file=sys.stderr)

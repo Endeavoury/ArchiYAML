@@ -1,4 +1,4 @@
-- id: business-interface
-  type: BusinessInterface
-  group: business
-  name: Service desk
+id: business-interface
+type: BusinessInterface
+group: business
+name: Service desk

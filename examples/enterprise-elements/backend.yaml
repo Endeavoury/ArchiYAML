@@ -1,0 +1,4 @@
+id: backend
+group: application
+type: ApplicationComponent
+name: Tracking backend

@@ -1,21 +1,10 @@
-format: architecture/v1
+format: architecture/v2
 archimate: '3.2'
 model:
   id: logistics
   name: Delivery modernization
   properties: {owner: Operations}
-elements:
-  - {id: speed, group: motivation, type: Goal, name: Faster delivery}
-  - {id: dispatch, group: strategy, type: Capability, name: Automated dispatch}
-  - {id: fulfill, group: business, type: BusinessProcess, name: Fulfill order}
-  - {id: tracking, group: application, type: ApplicationService, name: Order tracking}
-  - {id: compute, group: application, type: ApplicationFunction, name: Compute arrival time}
-  - {id: backend, group: application, type: ApplicationComponent, name: Tracking backend}
-  - {id: host, group: technology, type: Node, name: Depot server}
-  - {id: release, group: technology, type: Artifact, name: Tracking image}
-  - {id: depot, group: physical, type: Facility, name: North depot}
-  - {id: pilot, group: implementation_migration, type: WorkPackage, name: Deploy tracking}
-  - {id: package, group: implementation_migration, type: Deliverable, name: Pilot release}
+elements: enterprise-elements
 relationships:
   - {id: achieve, type: Realization, source: dispatch, target: speed}
   - {id: supports, type: Serving, source: tracking, target: fulfill}
@@ -32,22 +21,22 @@ views:
     name: Business outcomes
     viewpoint: Stakeholder overview
     direction: LR
-    nodes: [{ref: speed}, {ref: dispatch}, {ref: fulfill}, {ref: tracking}]
+    nodes: [speed.yaml, dispatch.yaml, fulfill.yaml, tracking.yaml]
     edges: [{ref: achieve}, {ref: enable}, {ref: supports}]
   - id: rollout
     name: Pilot implementation
     nodes:
-      - ref: tracking
+      - file: tracking.yaml
         bounds: {x: 100, y: 80, width: 140, height: 50}
         style: {fill: '#bde'}
-      - {ref: fulfill}
-      - {ref: compute}
-      - {ref: backend}
-      - {ref: host}
-      - {ref: release}
-      - {ref: depot}
-      - {ref: pilot}
-      - {ref: package}
+      - fulfill.yaml
+      - compute.yaml
+      - backend.yaml
+      - host.yaml
+      - release.yaml
+      - depot.yaml
+      - pilot.yaml
+      - package.yaml
     edges:
       - {ref: supports, bendpoints: [{x: 220, y: 240}]}
       - {ref: expose}

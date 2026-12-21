@@ -1,4 +1,4 @@
-- id: application-interface
-  type: ApplicationInterface
-  group: application
-  name: Tracking API
+id: application-interface
+type: ApplicationInterface
+group: application
+name: Tracking API

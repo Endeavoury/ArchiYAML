@@ -1,4 +1,4 @@
-- id: business-function
-  type: BusinessFunction
-  group: business
-  name: Logistics planning
+id: business-function
+type: BusinessFunction
+group: business
+name: Logistics planning

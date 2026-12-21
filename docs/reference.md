@@ -2,65 +2,35 @@
 
 Generated from [catalog.yaml](../catalog.yaml). See [verification notes](sources.md).
 
-Copy each list item into the indicated array. Give each concept a unique stable `id`. Keep the listed `type` and organizational `group`. Set `name` to a display label (optional on links and junctions). Add optional `description` text and a `properties` object for custom data.
+Save each element or junction as its own file named `<id>.yaml` in the element directory. Copy relationship list items into `relationships`. Give each concept a unique stable `id`. Keep the listed `type` and organizational `group`. Set `name` to a display label (optional on links and junctions). Add optional `description` text and a `properties` object for custom data.
 
 Relationships point from `source` to `target` by ID. Undirected Association has no semantic order. The examples share these endpoint elements.
 
-```yaml
-elements:
-- id: fulfill
-  group: business
-  type: BusinessProcess
-  name: Fulfill order
-- id: pack
-  group: business
-  type: BusinessProcess
-  name: Pack order
-- id: ship
-  group: business
-  type: BusinessProcess
-  name: Ship order
-- id: team
-  group: business
-  type: BusinessActor
-  name: Regional operations
-- id: depot
-  group: business
-  type: BusinessActor
-  name: North depot
-- id: dispatcher
-  group: business
-  type: BusinessRole
-  name: Dispatcher
-- id: senior
-  group: business
-  type: BusinessRole
-  name: Senior dispatcher
-- id: compute
-  group: application
-  type: ApplicationFunction
-  name: Compute arrival time
-- id: tracking
-  group: application
-  type: ApplicationService
-  name: Order tracking
-- id: order
-  group: business
-  type: BusinessObject
-  name: Sales order
-- id: cost
-  group: motivation
-  type: Driver
-  name: Rising delivery costs
-- id: speed
-  group: motivation
-  type: Goal
-  name: Faster delivery
-- id: received
-  group: business
-  type: BusinessEvent
-  name: Order received
-```
+- [Fulfill order](../examples/relationship-elements/fulfill.yaml)
+
+- [Pack order](../examples/relationship-elements/pack.yaml)
+
+- [Ship order](../examples/relationship-elements/ship.yaml)
+
+- [Regional operations](../examples/relationship-elements/team.yaml)
+
+- [North depot](../examples/relationship-elements/depot.yaml)
+
+- [Dispatcher](../examples/relationship-elements/dispatcher.yaml)
+
+- [Senior dispatcher](../examples/relationship-elements/senior.yaml)
+
+- [Compute arrival time](../examples/relationship-elements/compute.yaml)
+
+- [Order tracking](../examples/relationship-elements/tracking.yaml)
+
+- [Sales order](../examples/relationship-elements/order.yaml)
+
+- [Rising delivery costs](../examples/relationship-elements/cost.yaml)
+
+- [Faster delivery](../examples/relationship-elements/speed.yaml)
+
+- [Order received](../examples/relationship-elements/received.yaml)
 
 ## motivation in `elements`
 
@@ -69,10 +39,10 @@ elements:
 Party with an interest in the architecture.
 
 ```yaml
-- id: stakeholder
-  type: Stakeholder
-  group: motivation
-  name: Operations director
+id: stakeholder
+type: Stakeholder
+group: motivation
+name: Operations director
 ```
 
 ### [Driver](../templates/motivation/Driver.yaml)
@@ -80,10 +50,10 @@ Party with an interest in the architecture.
 Condition that motivates change.
 
 ```yaml
-- id: driver
-  type: Driver
-  group: motivation
-  name: Rising delivery costs
+id: driver
+type: Driver
+group: motivation
+name: Rising delivery costs
 ```
 
 ### [Assessment](../templates/motivation/Assessment.yaml)
@@ -91,10 +61,10 @@ Condition that motivates change.
 Finding about a driver.
 
 ```yaml
-- id: assessment
-  type: Assessment
-  group: motivation
-  name: Manual dispatch causes delays
+id: assessment
+type: Assessment
+group: motivation
+name: Manual dispatch causes delays
 ```
 
 ### [Goal](../templates/motivation/Goal.yaml)
@@ -102,10 +72,10 @@ Finding about a driver.
 Desired future state.
 
 ```yaml
-- id: goal
-  type: Goal
-  group: motivation
-  name: Faster delivery
+id: goal
+type: Goal
+group: motivation
+name: Faster delivery
 ```
 
 ### [Outcome](../templates/motivation/Outcome.yaml)
@@ -113,10 +83,10 @@ Desired future state.
 Concrete result.
 
 ```yaml
-- id: outcome
-  type: Outcome
-  group: motivation
-  name: Orders delivered within two days
+id: outcome
+type: Outcome
+group: motivation
+name: Orders delivered within two days
 ```
 
 ### [Principle](../templates/motivation/Principle.yaml)
@@ -124,10 +94,10 @@ Concrete result.
 General rule for decisions.
 
 ```yaml
-- id: principle
-  type: Principle
-  group: motivation
-  name: Capture information once
+id: principle
+type: Principle
+group: motivation
+name: Capture information once
 ```
 
 ### [Requirement](../templates/motivation/Requirement.yaml)
@@ -135,10 +105,10 @@ General rule for decisions.
 Specific need to satisfy.
 
 ```yaml
-- id: requirement
-  type: Requirement
-  group: motivation
-  name: Send dispatch notifications
+id: requirement
+type: Requirement
+group: motivation
+name: Send dispatch notifications
 ```
 
 ### [Constraint](../templates/motivation/Constraint.yaml)
@@ -146,10 +116,10 @@ Specific need to satisfy.
 Restriction on a solution.
 
 ```yaml
-- id: constraint
-  type: Constraint
-  group: motivation
-  name: No customer data outside the EU
+id: constraint
+type: Constraint
+group: motivation
+name: No customer data outside the EU
 ```
 
 ### [Meaning](../templates/motivation/Meaning.yaml)
@@ -157,10 +127,10 @@ Restriction on a solution.
 Interpretation in context.
 
 ```yaml
-- id: meaning
-  type: Meaning
-  group: motivation
-  name: Shipped means carrier accepted
+id: meaning
+type: Meaning
+group: motivation
+name: Shipped means carrier accepted
 ```
 
 ### [Value](../templates/motivation/Value.yaml)
@@ -168,10 +138,10 @@ Interpretation in context.
 Perceived benefit or worth.
 
 ```yaml
-- id: value
-  type: Value
-  group: motivation
-  name: Peace of mind
+id: value
+type: Value
+group: motivation
+name: Peace of mind
 ```
 
 ## strategy in `elements`
@@ -181,10 +151,10 @@ Perceived benefit or worth.
 Asset under organizational control.
 
 ```yaml
-- id: resource
-  type: Resource
-  group: strategy
-  name: Carrier fleet
+id: resource
+type: Resource
+group: strategy
+name: Carrier fleet
 ```
 
 ### [Capability](../templates/strategy/Capability.yaml)
@@ -192,10 +162,10 @@ Asset under organizational control.
 Ability to perform.
 
 ```yaml
-- id: capability
-  type: Capability
-  group: strategy
-  name: Order management
+id: capability
+type: Capability
+group: strategy
+name: Order management
 ```
 
 ### [ValueStream](../templates/strategy/ValueStream.yaml)
@@ -203,10 +173,10 @@ Ability to perform.
 Stages creating value.
 
 ```yaml
-- id: value-stream
-  type: ValueStream
-  group: strategy
-  name: Order to cash
+id: value-stream
+type: ValueStream
+group: strategy
+name: Order to cash
 ```
 
 ### [CourseOfAction](../templates/strategy/CourseOfAction.yaml)
@@ -214,10 +184,10 @@ Stages creating value.
 Approach to a goal.
 
 ```yaml
-- id: course-of-action
-  type: CourseOfAction
-  group: strategy
-  name: Consolidate shipments
+id: course-of-action
+type: CourseOfAction
+group: strategy
+name: Consolidate shipments
 ```
 
 ## business in `elements`
@@ -227,10 +197,10 @@ Approach to a goal.
 Entity that performs business behavior.
 
 ```yaml
-- id: business-actor
-  type: BusinessActor
-  group: business
-  name: North depot
+id: business-actor
+type: BusinessActor
+group: business
+name: North depot
 ```
 
 ### [BusinessRole](../templates/business/BusinessRole.yaml)
@@ -238,10 +208,10 @@ Entity that performs business behavior.
 Responsibility for business behavior.
 
 ```yaml
-- id: business-role
-  type: BusinessRole
-  group: business
-  name: Dispatcher
+id: business-role
+type: BusinessRole
+group: business
+name: Dispatcher
 ```
 
 ### [BusinessCollaboration](../templates/business/BusinessCollaboration.yaml)
@@ -249,10 +219,10 @@ Responsibility for business behavior.
 Business participants working together.
 
 ```yaml
-- id: business-collaboration
-  type: BusinessCollaboration
-  group: business
-  name: Carrier alliance
+id: business-collaboration
+type: BusinessCollaboration
+group: business
+name: Carrier alliance
 ```
 
 ### [BusinessInterface](../templates/business/BusinessInterface.yaml)
@@ -260,10 +230,10 @@ Business participants working together.
 Point of access to business services.
 
 ```yaml
-- id: business-interface
-  type: BusinessInterface
-  group: business
-  name: Service desk
+id: business-interface
+type: BusinessInterface
+group: business
+name: Service desk
 ```
 
 ### [BusinessProcess](../templates/business/BusinessProcess.yaml)
@@ -271,10 +241,10 @@ Point of access to business services.
 Sequence producing a business result.
 
 ```yaml
-- id: business-process
-  type: BusinessProcess
-  group: business
-  name: Fulfill order
+id: business-process
+type: BusinessProcess
+group: business
+name: Fulfill order
 ```
 
 ### [BusinessFunction](../templates/business/BusinessFunction.yaml)
@@ -282,10 +252,10 @@ Sequence producing a business result.
 Behavior grouped by business criteria.
 
 ```yaml
-- id: business-function
-  type: BusinessFunction
-  group: business
-  name: Logistics planning
+id: business-function
+type: BusinessFunction
+group: business
+name: Logistics planning
 ```
 
 ### [BusinessInteraction](../templates/business/BusinessInteraction.yaml)
@@ -293,10 +263,10 @@ Behavior grouped by business criteria.
 Collective business behavior.
 
 ```yaml
-- id: business-interaction
-  type: BusinessInteraction
-  group: business
-  name: Negotiate delivery slot
+id: business-interaction
+type: BusinessInteraction
+group: business
+name: Negotiate delivery slot
 ```
 
 ### [BusinessEvent](../templates/business/BusinessEvent.yaml)
@@ -304,10 +274,10 @@ Collective business behavior.
 Business state change.
 
 ```yaml
-- id: business-event
-  type: BusinessEvent
-  group: business
-  name: Order received
+id: business-event
+type: BusinessEvent
+group: business
+name: Order received
 ```
 
 ### [BusinessService](../templates/business/BusinessService.yaml)
@@ -315,10 +285,10 @@ Business state change.
 Exposed business behavior.
 
 ```yaml
-- id: business-service
-  type: BusinessService
-  group: business
-  name: Home delivery
+id: business-service
+type: BusinessService
+group: business
+name: Home delivery
 ```
 
 ### [BusinessObject](../templates/business/BusinessObject.yaml)
@@ -326,10 +296,10 @@ Exposed business behavior.
 Business domain concept.
 
 ```yaml
-- id: business-object
-  type: BusinessObject
-  group: business
-  name: Sales order
+id: business-object
+type: BusinessObject
+group: business
+name: Sales order
 ```
 
 ### [Contract](../templates/business/Contract.yaml)
@@ -337,10 +307,10 @@ Business domain concept.
 Agreement specifying rights and obligations.
 
 ```yaml
-- id: contract
-  type: Contract
-  group: business
-  name: Carrier agreement
+id: contract
+type: Contract
+group: business
+name: Carrier agreement
 ```
 
 ### [Representation](../templates/business/Representation.yaml)
@@ -348,10 +318,10 @@ Agreement specifying rights and obligations.
 Perceptible form of information.
 
 ```yaml
-- id: representation
-  type: Representation
-  group: business
-  name: Printed receipt
+id: representation
+type: Representation
+group: business
+name: Printed receipt
 ```
 
 ### [Product](../templates/business/Product.yaml)
@@ -359,10 +329,10 @@ Perceptible form of information.
 Coherent offering with an agreement.
 
 ```yaml
-- id: product
-  type: Product
-  group: business
-  name: Express delivery subscription
+id: product
+type: Product
+group: business
+name: Express delivery subscription
 ```
 
 ## application in `elements`
@@ -372,10 +342,10 @@ Coherent offering with an agreement.
 Modular application unit.
 
 ```yaml
-- id: application-component
-  type: ApplicationComponent
-  group: application
-  name: Tracking backend
+id: application-component
+type: ApplicationComponent
+group: application
+name: Tracking backend
 ```
 
 ### [ApplicationCollaboration](../templates/application/ApplicationCollaboration.yaml)
@@ -383,10 +353,10 @@ Modular application unit.
 Cooperating application components.
 
 ```yaml
-- id: application-collaboration
-  type: ApplicationCollaboration
-  group: application
-  name: Dispatch integration
+id: application-collaboration
+type: ApplicationCollaboration
+group: application
+name: Dispatch integration
 ```
 
 ### [ApplicationInterface](../templates/application/ApplicationInterface.yaml)
@@ -394,10 +364,10 @@ Cooperating application components.
 Access point for application services.
 
 ```yaml
-- id: application-interface
-  type: ApplicationInterface
-  group: application
-  name: Tracking API
+id: application-interface
+type: ApplicationInterface
+group: application
+name: Tracking API
 ```
 
 ### [ApplicationFunction](../templates/application/ApplicationFunction.yaml)
@@ -405,10 +375,10 @@ Access point for application services.
 Automated behavior of a component.
 
 ```yaml
-- id: application-function
-  type: ApplicationFunction
-  group: application
-  name: Compute arrival time
+id: application-function
+type: ApplicationFunction
+group: application
+name: Compute arrival time
 ```
 
 ### [ApplicationProcess](../templates/application/ApplicationProcess.yaml)
@@ -416,10 +386,10 @@ Automated behavior of a component.
 Sequence of application behaviors.
 
 ```yaml
-- id: application-process
-  type: ApplicationProcess
-  group: application
-  name: Synchronize shipments
+id: application-process
+type: ApplicationProcess
+group: application
+name: Synchronize shipments
 ```
 
 ### [ApplicationInteraction](../templates/application/ApplicationInteraction.yaml)
@@ -427,10 +397,10 @@ Sequence of application behaviors.
 Collective application behavior.
 
 ```yaml
-- id: application-interaction
-  type: ApplicationInteraction
-  group: application
-  name: Exchange manifests
+id: application-interaction
+type: ApplicationInteraction
+group: application
+name: Exchange manifests
 ```
 
 ### [ApplicationEvent](../templates/application/ApplicationEvent.yaml)
@@ -438,10 +408,10 @@ Collective application behavior.
 Application state change.
 
 ```yaml
-- id: application-event
-  type: ApplicationEvent
-  group: application
-  name: Shipment saved
+id: application-event
+type: ApplicationEvent
+group: application
+name: Shipment saved
 ```
 
 ### [ApplicationService](../templates/application/ApplicationService.yaml)
@@ -449,10 +419,10 @@ Application state change.
 Exposed application behavior.
 
 ```yaml
-- id: application-service
-  type: ApplicationService
-  group: application
-  name: Order tracking
+id: application-service
+type: ApplicationService
+group: application
+name: Order tracking
 ```
 
 ### [DataObject](../templates/application/DataObject.yaml)
@@ -460,10 +430,10 @@ Exposed application behavior.
 Data structured for automated processing.
 
 ```yaml
-- id: data-object
-  type: DataObject
-  group: application
-  name: Tracking record
+id: data-object
+type: DataObject
+group: application
+name: Tracking record
 ```
 
 ## technology in `elements`
@@ -473,10 +443,10 @@ Data structured for automated processing.
 Computational or physical host.
 
 ```yaml
-- id: node
-  type: Node
-  group: technology
-  name: Depot server
+id: node
+type: Node
+group: technology
+name: Depot server
 ```
 
 ### [Device](../templates/technology/Device.yaml)
@@ -484,10 +454,10 @@ Computational or physical host.
 Physical IT resource.
 
 ```yaml
-- id: device
-  type: Device
-  group: technology
-  name: Handheld scanner
+id: device
+type: Device
+group: technology
+name: Handheld scanner
 ```
 
 ### [SystemSoftware](../templates/technology/SystemSoftware.yaml)
@@ -495,10 +465,10 @@ Physical IT resource.
 Software environment for execution or storage.
 
 ```yaml
-- id: system-software
-  type: SystemSoftware
-  group: technology
-  name: Linux
+id: system-software
+type: SystemSoftware
+group: technology
+name: Linux
 ```
 
 ### [TechnologyCollaboration](../templates/technology/TechnologyCollaboration.yaml)
@@ -506,10 +476,10 @@ Software environment for execution or storage.
 Cooperating technology structures.
 
 ```yaml
-- id: technology-collaboration
-  type: TechnologyCollaboration
-  group: technology
-  name: Storage cluster
+id: technology-collaboration
+type: TechnologyCollaboration
+group: technology
+name: Storage cluster
 ```
 
 ### [TechnologyInterface](../templates/technology/TechnologyInterface.yaml)
@@ -517,10 +487,10 @@ Cooperating technology structures.
 Access point for technology services.
 
 ```yaml
-- id: technology-interface
-  type: TechnologyInterface
-  group: technology
-  name: Storage endpoint
+id: technology-interface
+type: TechnologyInterface
+group: technology
+name: Storage endpoint
 ```
 
 ### [Path](../templates/technology/Path.yaml)
@@ -528,10 +498,10 @@ Access point for technology services.
 Link for exchanging data or material.
 
 ```yaml
-- id: path
-  type: Path
-  group: technology
-  name: Depot uplink
+id: path
+type: Path
+group: technology
+name: Depot uplink
 ```
 
 ### [CommunicationNetwork](../templates/technology/CommunicationNetwork.yaml)
@@ -539,10 +509,10 @@ Link for exchanging data or material.
 Infrastructure for transmitting data.
 
 ```yaml
-- id: communication-network
-  type: CommunicationNetwork
-  group: technology
-  name: Depot LAN
+id: communication-network
+type: CommunicationNetwork
+group: technology
+name: Depot LAN
 ```
 
 ### [TechnologyFunction](../templates/technology/TechnologyFunction.yaml)
@@ -550,10 +520,10 @@ Infrastructure for transmitting data.
 Grouped technology behavior.
 
 ```yaml
-- id: technology-function
-  type: TechnologyFunction
-  group: technology
-  name: Packet filtering
+id: technology-function
+type: TechnologyFunction
+group: technology
+name: Packet filtering
 ```
 
 ### [TechnologyProcess](../templates/technology/TechnologyProcess.yaml)
@@ -561,10 +531,10 @@ Grouped technology behavior.
 Sequence of technology behaviors.
 
 ```yaml
-- id: technology-process
-  type: TechnologyProcess
-  group: technology
-  name: Restore backup
+id: technology-process
+type: TechnologyProcess
+group: technology
+name: Restore backup
 ```
 
 ### [TechnologyInteraction](../templates/technology/TechnologyInteraction.yaml)
@@ -572,10 +542,10 @@ Sequence of technology behaviors.
 Collective technology behavior.
 
 ```yaml
-- id: technology-interaction
-  type: TechnologyInteraction
-  group: technology
-  name: Replicate blocks
+id: technology-interaction
+type: TechnologyInteraction
+group: technology
+name: Replicate blocks
 ```
 
 ### [TechnologyEvent](../templates/technology/TechnologyEvent.yaml)
@@ -583,10 +553,10 @@ Collective technology behavior.
 Technology state change.
 
 ```yaml
-- id: technology-event
-  type: TechnologyEvent
-  group: technology
-  name: Disk full
+id: technology-event
+type: TechnologyEvent
+group: technology
+name: Disk full
 ```
 
 ### [TechnologyService](../templates/technology/TechnologyService.yaml)
@@ -594,10 +564,10 @@ Technology state change.
 Exposed technology behavior.
 
 ```yaml
-- id: technology-service
-  type: TechnologyService
-  group: technology
-  name: Object storage
+id: technology-service
+type: TechnologyService
+group: technology
+name: Object storage
 ```
 
 ### [Artifact](../templates/technology/Artifact.yaml)
@@ -605,10 +575,10 @@ Exposed technology behavior.
 Concrete piece of data used or produced by IT.
 
 ```yaml
-- id: artifact
-  type: Artifact
-  group: technology
-  name: Scanner firmware image
+id: artifact
+type: Artifact
+group: technology
+name: Scanner firmware image
 ```
 
 ## physical in `elements`
@@ -618,10 +588,10 @@ Concrete piece of data used or produced by IT.
 Machine for physical operations.
 
 ```yaml
-- id: equipment
-  type: Equipment
-  group: physical
-  name: Sorting belt
+id: equipment
+type: Equipment
+group: physical
+name: Sorting belt
 ```
 
 ### [Facility](../templates/physical/Facility.yaml)
@@ -629,10 +599,10 @@ Machine for physical operations.
 Physical environment for activities.
 
 ```yaml
-- id: facility
-  type: Facility
-  group: physical
-  name: Distribution center
+id: facility
+type: Facility
+group: physical
+name: Distribution center
 ```
 
 ### [DistributionNetwork](../templates/physical/DistributionNetwork.yaml)
@@ -640,10 +610,10 @@ Physical environment for activities.
 Infrastructure transporting physical matter.
 
 ```yaml
-- id: distribution-network
-  type: DistributionNetwork
-  group: physical
-  name: Rail network
+id: distribution-network
+type: DistributionNetwork
+group: physical
+name: Rail network
 ```
 
 ### [Material](../templates/physical/Material.yaml)
@@ -651,10 +621,10 @@ Infrastructure transporting physical matter.
 Physical matter or energy.
 
 ```yaml
-- id: material
-  type: Material
-  group: physical
-  name: Packing paper
+id: material
+type: Material
+group: physical
+name: Packing paper
 ```
 
 ## implementation_migration in `elements`
@@ -664,10 +634,10 @@ Physical matter or energy.
 Bounded set of implementation tasks.
 
 ```yaml
-- id: work-package
-  type: WorkPackage
-  group: implementation_migration
-  name: Deploy tracking
+id: work-package
+type: WorkPackage
+group: implementation_migration
+name: Deploy tracking
 ```
 
 ### [Deliverable](../templates/implementation_migration/Deliverable.yaml)
@@ -675,10 +645,10 @@ Bounded set of implementation tasks.
 Precisely defined work result.
 
 ```yaml
-- id: deliverable
-  type: Deliverable
-  group: implementation_migration
-  name: Release package
+id: deliverable
+type: Deliverable
+group: implementation_migration
+name: Release package
 ```
 
 ### [ImplementationEvent](../templates/implementation_migration/ImplementationEvent.yaml)
@@ -686,10 +656,10 @@ Precisely defined work result.
 State change during implementation.
 
 ```yaml
-- id: implementation-event
-  type: ImplementationEvent
-  group: implementation_migration
-  name: Pilot completed
+id: implementation-event
+type: ImplementationEvent
+group: implementation_migration
+name: Pilot completed
 ```
 
 ### [Plateau](../templates/implementation_migration/Plateau.yaml)
@@ -697,10 +667,10 @@ State change during implementation.
 Relatively stable architecture state.
 
 ```yaml
-- id: plateau
-  type: Plateau
-  group: implementation_migration
-  name: Automated dispatch baseline
+id: plateau
+type: Plateau
+group: implementation_migration
+name: Automated dispatch baseline
 ```
 
 ### [Gap](../templates/implementation_migration/Gap.yaml)
@@ -708,10 +678,10 @@ Relatively stable architecture state.
 Difference between plateaus.
 
 ```yaml
-- id: gap
-  type: Gap
-  group: implementation_migration
-  name: Missing tracking integration
+id: gap
+type: Gap
+group: implementation_migration
+name: Missing tracking integration
 ```
 
 ## composite in `elements`
@@ -721,10 +691,10 @@ Difference between plateaus.
 Concepts collected by a shared characteristic.
 
 ```yaml
-- id: grouping
-  type: Grouping
-  group: composite
-  name: Dispatch domain
+id: grouping
+type: Grouping
+group: composite
+name: Dispatch domain
 ```
 
 ### [Location](../templates/composite/Location.yaml)
@@ -732,10 +702,10 @@ Concepts collected by a shared characteristic.
 Place or position.
 
 ```yaml
-- id: location
-  type: Location
-  group: composite
-  name: Amsterdam
+id: location
+type: Location
+group: composite
+name: Amsterdam
 ```
 
 ## connector in `elements`
@@ -745,10 +715,10 @@ Place or position.
 Join or split involving all branches.
 
 ```yaml
-- id: and-junction
-  type: AndJunction
-  group: connector
-  name: Parallel checks
+id: and-junction
+type: AndJunction
+group: connector
+name: Parallel checks
 ```
 
 ### [OrJunction](../templates/connector/OrJunction.yaml)
@@ -756,10 +726,10 @@ Join or split involving all branches.
 Join or split involving one or more branches.
 
 ```yaml
-- id: or-junction
-  type: OrJunction
-  group: connector
-  name: Eligible carriers
+id: or-junction
+type: OrJunction
+group: connector
+name: Eligible carriers
 ```
 
 ## structural in `relationships`

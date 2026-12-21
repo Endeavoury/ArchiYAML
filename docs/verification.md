@@ -20,10 +20,12 @@ source "$work/release/bin/activate"
 python -m pytest -q
 cp -r examples README.md "$work"
 cd "$work"
+cp -r examples/orders-elements .
 cp -n examples/orders.yaml first.yaml
 archyaml validate first.yaml --strict
 archyaml view first.yaml overview --json > first.json
 archyaml init my-model.yaml
+cp examples/orders-elements/*.yaml elements/
 archyaml types > types.json
 python - <<'PY'
 from pathlib import Path

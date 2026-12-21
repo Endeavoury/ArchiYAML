@@ -1,4 +1,4 @@
-- id: material
-  type: Material
-  group: physical
-  name: Packing paper
+id: material
+type: Material
+group: physical
+name: Packing paper

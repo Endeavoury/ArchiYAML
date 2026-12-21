@@ -1,4 +1,4 @@
-- id: meaning
-  type: Meaning
-  group: motivation
-  name: Shipped means carrier accepted
+id: meaning
+type: Meaning
+group: motivation
+name: Shipped means carrier accepted

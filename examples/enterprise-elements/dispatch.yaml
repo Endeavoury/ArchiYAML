@@ -1,0 +1,4 @@
+id: dispatch
+group: strategy
+type: Capability
+name: Automated dispatch

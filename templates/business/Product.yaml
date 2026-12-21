@@ -1,4 +1,4 @@
-- id: product
-  type: Product
-  group: business
-  name: Express delivery subscription
+id: product
+type: Product
+group: business
+name: Express delivery subscription

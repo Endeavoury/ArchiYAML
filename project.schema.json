@@ -1,0 +1,361 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "archimate": {
+      "const": "3.2"
+    },
+    "elements": {
+      "not": {
+        "pattern": "\\s"
+      },
+      "pattern": "^[a-z][a-z0-9._-]*$",
+      "type": "string"
+    },
+    "format": {
+      "const": "architecture/v2"
+    },
+    "model": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "id": {
+          "not": {
+            "pattern": "\\s"
+          },
+          "pattern": "^[a-z][a-z0-9._-]*$",
+          "type": "string"
+        },
+        "name": {
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "properties": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "type": "object"
+    },
+    "relationships": {
+      "items": {
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "accessMode"
+              ]
+            },
+            "then": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "Access"
+                  ],
+                  "title": "accessMode"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "strength"
+              ]
+            },
+            "then": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "Influence"
+                  ],
+                  "title": "strength"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "directed"
+              ]
+            },
+            "then": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "Association"
+                  ],
+                  "title": "directed"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "label"
+              ]
+            },
+            "then": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "Flow"
+                  ],
+                  "title": "label"
+                }
+              }
+            }
+          }
+        ],
+        "properties": {
+          "accessMode": {
+            "description": "How the source uses the target",
+            "enum": [
+              "read",
+              "write",
+              "readWrite",
+              "unspecified"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "directed": {
+            "description": "True for source to target direction (default undirected)",
+            "type": "boolean"
+          },
+          "id": {
+            "not": {
+              "pattern": "\\s"
+            },
+            "pattern": "^[a-z][a-z0-9._-]*$",
+            "type": "string"
+          },
+          "label": {
+            "description": "Item transferred along the flow",
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "name": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "properties": {
+            "type": "object"
+          },
+          "source": {
+            "not": {
+              "pattern": "\\s"
+            },
+            "pattern": "^[a-z][a-z0-9._-]*$",
+            "type": "string"
+          },
+          "strength": {
+            "description": "Qualitative effect on the target",
+            "enum": [
+              "--",
+              "-",
+              "0",
+              "+",
+              "++"
+            ]
+          },
+          "target": {
+            "not": {
+              "pattern": "\\s"
+            },
+            "pattern": "^[a-z][a-z0-9._-]*$",
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "Composition",
+              "Aggregation",
+              "Assignment",
+              "Realization",
+              "Serving",
+              "Access",
+              "Influence",
+              "Association",
+              "Triggering",
+              "Flow",
+              "Specialization"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "source",
+          "target"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "views": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "direction": {
+            "enum": [
+              "TB",
+              "BT",
+              "LR",
+              "RL"
+            ]
+          },
+          "edges": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "bendpoints": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "ref": {
+                  "not": {
+                    "pattern": "\\s"
+                  },
+                  "pattern": "^[a-z][a-z0-9._-]*$",
+                  "type": "string"
+                },
+                "style": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "ref"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "id": {
+            "not": {
+              "pattern": "\\s"
+            },
+            "pattern": "^[a-z][a-z0-9._-]*$",
+            "type": "string"
+          },
+          "name": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "nodes": {
+            "items": {
+              "oneOf": [
+                {
+                  "not": {
+                    "pattern": "\\s"
+                  },
+                  "pattern": "^[a-z][a-z0-9._-]*\\.yaml$",
+                  "type": "string"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "bounds": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "height": {
+                          "exclusiveMinimum": 0,
+                          "type": "number"
+                        },
+                        "width": {
+                          "exclusiveMinimum": 0,
+                          "type": "number"
+                        },
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y",
+                        "width",
+                        "height"
+                      ],
+                      "type": "object"
+                    },
+                    "file": {
+                      "not": {
+                        "pattern": "\\s"
+                      },
+                      "pattern": "^[a-z][a-z0-9._-]*\\.yaml$",
+                      "type": "string"
+                    },
+                    "style": {
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "file"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "properties": {
+            "type": "object"
+          },
+          "style": {
+            "type": "object"
+          },
+          "viewpoint": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "nodes",
+          "edges"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "format",
+    "archimate",
+    "model",
+    "elements",
+    "relationships",
+    "views"
+  ],
+  "type": "object"
+}

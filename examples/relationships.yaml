@@ -1,61 +1,9 @@
-format: architecture/v1
+format: architecture/v2
 archimate: '3.2'
 model:
   id: architecture
   name: New architecture
-elements:
-- id: fulfill
-  group: business
-  type: BusinessProcess
-  name: Fulfill order
-- id: pack
-  group: business
-  type: BusinessProcess
-  name: Pack order
-- id: ship
-  group: business
-  type: BusinessProcess
-  name: Ship order
-- id: team
-  group: business
-  type: BusinessActor
-  name: Regional operations
-- id: depot
-  group: business
-  type: BusinessActor
-  name: North depot
-- id: dispatcher
-  group: business
-  type: BusinessRole
-  name: Dispatcher
-- id: senior
-  group: business
-  type: BusinessRole
-  name: Senior dispatcher
-- id: compute
-  group: application
-  type: ApplicationFunction
-  name: Compute arrival time
-- id: tracking
-  group: application
-  type: ApplicationService
-  name: Order tracking
-- id: order
-  group: business
-  type: BusinessObject
-  name: Sales order
-- id: cost
-  group: motivation
-  type: Driver
-  name: Rising delivery costs
-- id: speed
-  group: motivation
-  type: Goal
-  name: Faster delivery
-- id: received
-  group: business
-  type: BusinessEvent
-  name: Order received
+elements: relationship-elements
 relationships:
 - id: composition
   type: Composition

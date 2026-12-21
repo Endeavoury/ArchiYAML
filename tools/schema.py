@@ -171,3 +171,23 @@ def resolved():
     }
     props["view"] = {"$ref": "model.schema.json#/properties/views/items"}
     return {"$schema": DRAFT, **obj(props, " ".join(props))}
+
+
+def project(c):
+    """The on-disk project expands into the existing model interchange schema."""
+    schema = model(c)
+    props = schema["properties"]
+    props["format"] = {"const": "architecture/v2"}
+    props["elements"] = identifier
+    nodes = props["views"]["items"]["properties"]["nodes"]
+    node = nodes["items"]
+    filename = {**identifier, "pattern": r"^[a-z][a-z0-9._-]*\.yaml$"}
+    del node["properties"]["ref"]
+    node["properties"]["file"] = filename
+    node["required"] = ["file"]
+    nodes["items"] = {"oneOf": [filename, node]}
+    return schema
+
+
+def element(c):
+    return {"$schema": DRAFT, **model(c)["properties"]["elements"]["items"]}

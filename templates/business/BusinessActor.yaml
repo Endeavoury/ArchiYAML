@@ -1,4 +1,4 @@
-- id: business-actor
-  type: BusinessActor
-  group: business
-  name: North depot
+id: business-actor
+type: BusinessActor
+group: business
+name: North depot

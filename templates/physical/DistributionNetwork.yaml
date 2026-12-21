@@ -1,4 +1,4 @@
-- id: distribution-network
-  type: DistributionNetwork
-  group: physical
-  name: Rail network
+id: distribution-network
+type: DistributionNetwork
+group: physical
+name: Rail network

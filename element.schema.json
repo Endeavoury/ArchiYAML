@@ -1,0 +1,349 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "group": {
+            "const": "motivation"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "type": {
+            "enum": [
+              "Stakeholder",
+              "Driver",
+              "Assessment",
+              "Goal",
+              "Outcome",
+              "Principle",
+              "Requirement",
+              "Constraint",
+              "Meaning",
+              "Value"
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "group": {
+            "const": "strategy"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "type": {
+            "enum": [
+              "Resource",
+              "Capability",
+              "ValueStream",
+              "CourseOfAction"
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "group": {
+            "const": "business"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "type": {
+            "enum": [
+              "BusinessActor",
+              "BusinessRole",
+              "BusinessCollaboration",
+              "BusinessInterface",
+              "BusinessProcess",
+              "BusinessFunction",
+              "BusinessInteraction",
+              "BusinessEvent",
+              "BusinessService",
+              "BusinessObject",
+              "Contract",
+              "Representation",
+              "Product"
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "group": {
+            "const": "application"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "type": {
+            "enum": [
+              "ApplicationComponent",
+              "ApplicationCollaboration",
+              "ApplicationInterface",
+              "ApplicationFunction",
+              "ApplicationProcess",
+              "ApplicationInteraction",
+              "ApplicationEvent",
+              "ApplicationService",
+              "DataObject"
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "group": {
+            "const": "technology"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "type": {
+            "enum": [
+              "Node",
+              "Device",
+              "SystemSoftware",
+              "TechnologyCollaboration",
+              "TechnologyInterface",
+              "Path",
+              "CommunicationNetwork",
+              "TechnologyFunction",
+              "TechnologyProcess",
+              "TechnologyInteraction",
+              "TechnologyEvent",
+              "TechnologyService",
+              "Artifact"
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "group": {
+            "const": "physical"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "type": {
+            "enum": [
+              "Equipment",
+              "Facility",
+              "DistributionNetwork",
+              "Material"
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "group": {
+            "const": "implementation_migration"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "type": {
+            "enum": [
+              "WorkPackage",
+              "Deliverable",
+              "ImplementationEvent",
+              "Plateau",
+              "Gap"
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "group": {
+            "const": "composite"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "type": {
+            "enum": [
+              "Grouping",
+              "Location"
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "group": {
+            "const": "connector"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "type": {
+            "enum": [
+              "AndJunction",
+              "OrJunction"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "description": {
+      "type": "string"
+    },
+    "group": {
+      "enum": [
+        "motivation",
+        "strategy",
+        "business",
+        "application",
+        "technology",
+        "physical",
+        "implementation_migration",
+        "composite",
+        "connector"
+      ]
+    },
+    "id": {
+      "not": {
+        "pattern": "\\s"
+      },
+      "pattern": "^[a-z][a-z0-9._-]*$",
+      "type": "string"
+    },
+    "name": {
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "properties": {
+      "type": "object"
+    },
+    "type": {
+      "enum": [
+        "Stakeholder",
+        "Driver",
+        "Assessment",
+        "Goal",
+        "Outcome",
+        "Principle",
+        "Requirement",
+        "Constraint",
+        "Meaning",
+        "Value",
+        "Resource",
+        "Capability",
+        "ValueStream",
+        "CourseOfAction",
+        "BusinessActor",
+        "BusinessRole",
+        "BusinessCollaboration",
+        "BusinessInterface",
+        "BusinessProcess",
+        "BusinessFunction",
+        "BusinessInteraction",
+        "BusinessEvent",
+        "BusinessService",
+        "BusinessObject",
+        "Contract",
+        "Representation",
+        "Product",
+        "ApplicationComponent",
+        "ApplicationCollaboration",
+        "ApplicationInterface",
+        "ApplicationFunction",
+        "ApplicationProcess",
+        "ApplicationInteraction",
+        "ApplicationEvent",
+        "ApplicationService",
+        "DataObject",
+        "Node",
+        "Device",
+        "SystemSoftware",
+        "TechnologyCollaboration",
+        "TechnologyInterface",
+        "Path",
+        "CommunicationNetwork",
+        "TechnologyFunction",
+        "TechnologyProcess",
+        "TechnologyInteraction",
+        "TechnologyEvent",
+        "TechnologyService",
+        "Artifact",
+        "Equipment",
+        "Facility",
+        "DistributionNetwork",
+        "Material",
+        "WorkPackage",
+        "Deliverable",
+        "ImplementationEvent",
+        "Plateau",
+        "Gap",
+        "Grouping",
+        "Location",
+        "AndJunction",
+        "OrJunction"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "group",
+    "type"
+  ],
+  "type": "object"
+}

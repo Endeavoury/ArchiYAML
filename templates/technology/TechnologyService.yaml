@@ -1,4 +1,4 @@
-- id: technology-service
-  type: TechnologyService
-  group: technology
-  name: Object storage
+id: technology-service
+type: TechnologyService
+group: technology
+name: Object storage

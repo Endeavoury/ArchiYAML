@@ -1,4 +1,4 @@
-- id: data-object
-  type: DataObject
-  group: application
-  name: Tracking record
+id: data-object
+type: DataObject
+group: application
+name: Tracking record

@@ -1,0 +1,4 @@
+id: order
+group: business
+type: BusinessObject
+name: Sales order

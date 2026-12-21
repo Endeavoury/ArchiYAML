@@ -1,4 +1,4 @@
-- id: facility
-  type: Facility
-  group: physical
-  name: Distribution center
+id: facility
+type: Facility
+group: physical
+name: Distribution center

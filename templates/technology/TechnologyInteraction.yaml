@@ -1,4 +1,4 @@
-- id: technology-interaction
-  type: TechnologyInteraction
-  group: technology
-  name: Replicate blocks
+id: technology-interaction
+type: TechnologyInteraction
+group: technology
+name: Replicate blocks

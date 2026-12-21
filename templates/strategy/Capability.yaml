@@ -1,4 +1,4 @@
-- id: capability
-  type: Capability
-  group: strategy
-  name: Order management
+id: capability
+type: Capability
+group: strategy
+name: Order management

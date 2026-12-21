@@ -1,4 +1,4 @@
-- id: business-role
-  type: BusinessRole
-  group: business
-  name: Dispatcher
+id: business-role
+type: BusinessRole
+group: business
+name: Dispatcher

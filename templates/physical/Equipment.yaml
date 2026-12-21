@@ -1,4 +1,4 @@
-- id: equipment
-  type: Equipment
-  group: physical
-  name: Sorting belt
+id: equipment
+type: Equipment
+group: physical
+name: Sorting belt

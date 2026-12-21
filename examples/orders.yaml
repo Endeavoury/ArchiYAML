@@ -1,14 +1,12 @@
-format: architecture/v1
+format: architecture/v2
 archimate: '3.2'
 model: {id: orders, name: Order fulfillment}
-elements:
-  - {id: fulfill, group: business, type: BusinessProcess, name: Fulfill order}
-  - {id: tracking, group: application, type: ApplicationService, name: Order tracking}
+elements: orders-elements
 relationships:
   - {id: supports, type: Serving, source: tracking, target: fulfill}
 views:
   - id: overview
     name: Business support
     direction: TB
-    nodes: [{ref: fulfill}, {ref: tracking}]
+    nodes: [fulfill.yaml, tracking.yaml]
     edges: [{ref: supports}]

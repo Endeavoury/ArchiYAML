@@ -13,7 +13,7 @@ if report["errors"]:
 print(arch.export_json(arch.resolve_view(data, "overview")), end="")
 ```
 
-`load(path)` parses one document and checks JSON compatibility. It raises `ValueError` on invalid input or `OSError` on file errors. Validate the returned data before calling queries. Missing lookup IDs raise `KeyError`. Lists preserve input order. `export_json(data)` returns JSON text with sorted keys, two-space indentation and a final newline.
+`load(path)` expands a [v2 project](../project.schema.json) and its [element files](../element.schema.json) into the self-contained [v1 model](../model.schema.json). It converts node filenames to ID references and preserves presentation metadata. For a single view, use `data = arch.load(path, view="overview")`, then `arch.validate(data, partial=True)` and `arch.resolve_view(data, "overview")`. Partial validation skips the minimum junction degree because the view can hide incident edges. Use full validation for global checks. It raises `ValueError` on invalid input or `OSError` on file errors. Validate the returned data before calling queries. Missing lookup IDs raise `KeyError`. Lists preserve input order. `export_json(data)` returns JSON text with sorted keys, two-space indentation and a final newline.
 
 | Call | JSON result |
 | --- | --- |
@@ -53,6 +53,6 @@ Use closed input objects. In the following signatures, `path` is a required work
 | `resolve_view` | `{path, id}` | Resolved view |
 | `export_json` | `{path}` | Model object decoded from exported text |
 
-Allow only regular `.yaml` and `.yml` files under a configured workspace root. Decode URI paths once, reject absolute paths, traversal, backslashes, symlinks, remote URLs and unsupported schemes. Open relative to a trusted directory handle without following links and enforce size and nesting limits. Never execute model contents or expose write operations.
+Allow only regular `.yaml` and `.yml` files under a configured workspace root. Apply the same restrictions to every referenced element file. Decode URI paths once, reject absolute paths, traversal, backslashes, symlinks, remote URLs and unsupported schemes. Open relative to a trusted directory handle without following links and enforce size and nesting limits. Never execute model contents or expose write operations.
 
 Reject malformed arguments as invalid parameters. Return tool execution failures with `isError: true` and a structured `{code, message, path?, field?, id?}` payload. Use `access_denied`, `not_found`, `invalid_yaml` or `invalid_model`. Include only relative paths. For validation calls return the diagnostic arrays so callers can display multiple issues. Surface unchecked warnings alongside query results in response metadata.

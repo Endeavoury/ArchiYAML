@@ -150,7 +150,9 @@ def test_registry():
     "path", sorted(Path("templates").glob("*/*.yaml")), ids=lambda p: p.stem
 )
 def test_snippet(model, path):
-    (item,) = api.load(path)
+    item = api.load(path)
+    if isinstance(item, list):
+        (item,) = item
     assert item["type"] == path.stem
     if "source" in item:
         model = api.load("examples/relationships.yaml")

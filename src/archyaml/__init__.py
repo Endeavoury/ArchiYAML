@@ -3,7 +3,8 @@
 from copy import deepcopy
 from typing import Protocol
 
-from .io import DATA, dump, load
+from .io import DATA, dump
+from .project import load
 from .validation import validate
 
 __all__ = [

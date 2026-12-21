@@ -1,4 +1,4 @@
-- id: business-collaboration
-  type: BusinessCollaboration
-  group: business
-  name: Carrier alliance
+id: business-collaboration
+type: BusinessCollaboration
+group: business
+name: Carrier alliance

@@ -1,4 +1,4 @@
-- id: business-object
-  type: BusinessObject
-  group: business
-  name: Sales order
+id: business-object
+type: BusinessObject
+group: business
+name: Sales order

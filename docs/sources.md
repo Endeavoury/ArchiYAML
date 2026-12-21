@@ -6,7 +6,7 @@ The Open Group's [ArchiMate 3.2 Specification Reference Cards, N221](https://bar
 
 The catalog uses compact PascalCase type names. Its element entries hold a purpose and example name. Relationship entries hold a direction explanation, example source and target IDs, and optionally an attribute key. The endpoint map supplies type and display name. Attribute records define suggested values and any closed enumeration.
 
-The organizational `physical` group belongs to Technology. Junctions are relationship connectors in the language. The YAML stores them in the node collection `elements` under `group: connector` with explicit `AndJunction` and `OrJunction` variants. The reference cards identify the common Junction concept. The split into two YAML names, ID syntax, attribute spellings and restricted strength scale are serialization choices. This format is independent of the Open Group exchange format.
+The organizational `physical` group belongs to Technology. Junctions are relationship connectors in the language. The project stores them in separate element files under `group: connector` with explicit `AndJunction` and `OrJunction` variants. The reference cards identify the common Junction concept. The split into two YAML names, ID syntax, attribute spellings and restricted strength scale are serialization choices. This format is independent of the Open Group exchange format.
 
 ## Relationship evidence
 

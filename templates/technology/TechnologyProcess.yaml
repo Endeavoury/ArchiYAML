@@ -1,4 +1,4 @@
-- id: technology-process
-  type: TechnologyProcess
-  group: technology
-  name: Restore backup
+id: technology-process
+type: TechnologyProcess
+group: technology
+name: Restore backup

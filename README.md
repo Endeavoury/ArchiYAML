@@ -1,6 +1,6 @@
 # ArchiYAML
 
-Define ArchiMate 3.2 concepts once in YAML and reuse their IDs across diagram views. Archiyaml validates definitions and exports JSON. This release has no graphics engine, MCP server, web UI or database.
+Store each ArchiMate 3.2 element in a separate YAML file and reuse it by filename in any view. Archiyaml validates definitions and exports JSON. This release has no graphics engine, MCP server, web UI or database.
 
 ## Quick start
 
@@ -15,6 +15,7 @@ python -m pip install .
 For a first diagram, copy [orders.yaml](examples/orders.yaml), change the display names and resolve the overview. The output contains everything a future renderer needs to select the concepts.
 
 ```sh
+cp -r examples/orders-elements .
 cp -n examples/orders.yaml first.yaml
 archyaml validate first.yaml --strict
 archyaml view first.yaml overview --json > first.json
@@ -27,27 +28,25 @@ archyaml init my-model.yaml
 archyaml types
 ```
 
-`init` copies [base.yaml](base.yaml) and refuses to replace a file. `types` prints the [catalog](catalog.yaml) as JSON. Keep the two version fields and the model header. Replace the three empty arrays with the following content.
+`init` creates a [project file](base.yaml) and an adjacent `elements/` directory. It refuses to overwrite a project file. Use a separate project directory for each independent model. `types` prints the [catalog](catalog.yaml) as JSON.
 
-1. Copy the [business process](templates/business/BusinessProcess.yaml) and [application service](templates/application/ApplicationService.yaml) list items into `elements`. Set their IDs to `fulfill` and `tracking`.
-2. Add the [Serving](templates/dependency/Serving.yaml) item to `relationships`. Its source provides functionality to its target.
-3. Add two views. The second selects only the service. Changes to its name appear in both views.
+1. Copy [BusinessProcess.yaml](templates/business/BusinessProcess.yaml) to `elements/fulfill.yaml` and set `id: fulfill`.
+2. Copy [ApplicationService.yaml](templates/application/ApplicationService.yaml) to `elements/tracking.yaml` and set `id: tracking`. Each file contains a single mapping. See the [finished service](examples/orders-elements/tracking.yaml).
+3. Keep the two version fields and model header. Replace the rest of `my-model.yaml` with the following lines. The [Serving](templates/dependency/Serving.yaml) relationship uses IDs. Both views load the same service file.
 
 ```yaml
-elements:
-  - {id: fulfill, group: business, type: BusinessProcess, name: Fulfill order}
-  - {id: tracking, group: application, type: ApplicationService, name: Order tracking}
+elements: elements
 relationships:
   - {id: serving, type: Serving, source: tracking, target: fulfill}
 views:
   - id: overview
     name: Business support
     direction: TB
-    nodes: [{ref: fulfill}, {ref: tracking}]
+    nodes: [fulfill.yaml, tracking.yaml]
     edges: [{ref: serving}]
   - id: services
     name: Service inventory
-    nodes: [{ref: tracking}]
+    nodes: [tracking.yaml]
     edges: []
 ```
 
@@ -70,6 +69,14 @@ archyaml validate examples/relationships.yaml --strict
 
 Compare [model JSON](examples/orders.json) with [resolved view JSON](examples/overview.json). [Enterprise](examples/enterprise.yaml) follows delivery goals through a pilot deployment. [Relationships](examples/relationships.yaml) demonstrates all 11 types.
 
+## Element files and view loading
+
+The `elements` field names a directory beside the project file. Each element or junction lives directly inside it as `<id>.yaml`. For example, [orders.yaml](examples/orders.yaml) names `orders-elements` and loads [fulfill.yaml](examples/orders-elements/fulfill.yaml) and [tracking.yaml](examples/orders-elements/tracking.yaml). Use plain filenames, without paths or symlinks. Change the display name in one file to update every view.
+
+For custom presentation, replace a filename in `nodes` with a mapping such as `{file: tracking.yaml, style: {fill: '#bde'}}`. The [enterprise example](examples/enterprise.yaml) also sets bounds.
+
+The `view` command checks the project structure, then reads only the element files named by that view. It checks the selected edges and their visible endpoints. Run `validate` before committing. It checks every `.yaml` file in the element directory, all relationships and all views, including global IDs and junction degree. `export` also loads the complete project.
+
 ## Contract and assumptions
 
 - Use UTF-8 YAML with unique string keys. Quote dates, numeric-looking strings and YAML booleans such as `'on'`. PyYAML resolves plain scalars before validation. Aliases, explicit tags, duplicate keys and non-JSON values are rejected.
@@ -77,7 +84,7 @@ Compare [model JSON](examples/orders.json) with [resolved view JSON](examples/ov
 - Model, elements, relationships and views accept optional `description` text and a `properties` object containing JSON values. Keep presentation in views. See the [type reference](docs/reference.md) for all 73 snippets, directions and relationship attributes.
 - Each view requires `nodes` and `edges` arrays. Include each reference once per view. Show both endpoints for every displayed edge. Supply optional `viewpoint` text, `direction` (`TB`, `BT`, `LR`, `RL`) and JSON object `style` on views, with optional style overrides on nodes and edges.
 - Omit coordinates for automatic layout by a future renderer. Node `bounds` contain numeric `x`, `y`, positive `width` and `height`. Edge `bendpoints` are ordered `{x, y}` pairs. Coordinates use logical units with the origin at top left.
-- For editor completion, add `# yaml-language-server: $schema=./model.schema.json` atop a root model. Adjust the relative path for other directories. Reference checks and legality checks run in the CLI.
+- For editor completion, add `# yaml-language-server: $schema=./project.schema.json` atop a root project and `# yaml-language-server: $schema=../element.schema.json` atop an element file. Adjust the relative path for other directories. Reference checks and legality checks run in the CLI.
 
 ## Troubleshooting
 
@@ -87,13 +94,15 @@ If you remove `fulfill` from the orders overview while keeping `supports`, valid
 errors examples/orders.yaml: $.views[0].edges[0] (id=overview): Show target fulfill or hide supports
 ```
 
-Restore `{ref: fulfill}` in that view's nodes or remove the edge from its edges. The underlying relationship can stay.
+Restore `fulfill.yaml` in that view's nodes or remove the edge from its edges. The underlying relationship can stay.
 
 Errors return nonzero. JSON goes to stdout and diagnostics to stderr. Unknown triples produce `unchecked` warnings. Pass `--strict` to validate, export or view to make these fatal. Verified denials always fail. Read the [coverage limits](docs/sources.md) before relying on strict mode.
 
 ## Version migration
 
-`architecture/v1` identifies this custom serialization. `archimate: '3.2'` selects the language version. Both are required. No legacy converter ships with v1. For a future change, branch from a validated model, map changed fields and types using the target registry, preserve IDs and update the headers together. Validate against the target rules and compare each resolved view with its previous JSON before merging.
+New projects use `architecture/v2` and `archimate: '3.2'`. The CLI still reads self-contained v1 models and exports self-contained v1 JSON so consumers can work without the source directory.
+
+To migrate v1, move each item in `elements` into `elements/<id>.yaml` as a single mapping without the list dash. Set `elements: elements` and `format: architecture/v2`. Replace node entries like `{ref: tracking}` with `tracking.yaml`. For styled nodes replace `ref: tracking` with `file: tracking.yaml` and keep other fields. Preserve relationship IDs, endpoints and edge references. Validate the migrated project and compare its resolved views with the originals.
 
 ## Development
 

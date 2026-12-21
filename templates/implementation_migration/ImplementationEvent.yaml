@@ -1,4 +1,4 @@
-- id: implementation-event
-  type: ImplementationEvent
-  group: implementation_migration
-  name: Pilot completed
+id: implementation-event
+type: ImplementationEvent
+group: implementation_migration
+name: Pilot completed

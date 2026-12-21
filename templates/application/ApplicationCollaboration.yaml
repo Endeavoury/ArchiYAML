@@ -1,4 +1,4 @@
-- id: application-collaboration
-  type: ApplicationCollaboration
-  group: application
-  name: Dispatch integration
+id: application-collaboration
+type: ApplicationCollaboration
+group: application
+name: Dispatch integration

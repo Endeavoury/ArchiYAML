@@ -1,4 +1,4 @@
-- id: assessment
-  type: Assessment
-  group: motivation
-  name: Manual dispatch causes delays
+id: assessment
+type: Assessment
+group: motivation
+name: Manual dispatch causes delays

@@ -34,6 +34,7 @@ def test_cli(tmp_path):
     )
     bad = cli("view", source, "nope")
     assert bad.returncode and not bad.stdout and "nope" in bad.stderr
+    shutil.copytree("examples/orders-elements", tmp_path / "orders-elements")
     p.write_text(Path(source).read_text().replace("Serving", "Flow"))
     assert cli("validate", p, "--strict").returncode
     result = cli("export", p)
@@ -44,6 +45,7 @@ def test_cli(tmp_path):
 
 
 def test_drift(tmp_path):
+    shutil.copytree("examples/orders-elements", tmp_path / "examples/orders-elements")
     for name in ("catalog.yaml", "base.yaml", "examples/orders.yaml"):
         target = tmp_path / name
         target.parent.mkdir(exist_ok=True)
@@ -59,6 +61,7 @@ def test_drift(tmp_path):
         "templates/**/*.yaml",
         "docs/reference.md",
         "examples/relationships.yaml",
+        "examples/relationship-elements/*.yaml",
         "examples/orders.json",
         "examples/overview.json",
     ]
@@ -72,3 +75,26 @@ def test_drift(tmp_path):
 
     assert files(tmp_path) == files(ROOT)
     assert len(list(tmp_path.glob("templates/**/*.yaml"))) == 73
+
+
+def test_selective_loading(tmp_path):
+    project = tmp_path / "model.yaml"
+    shutil.copy("examples/enterprise.yaml", project)
+    directory = tmp_path / "enterprise-elements"
+    shutil.copytree("examples/enterprise-elements", directory)
+    (directory / "host.yaml").write_text("bad: [")
+    result = cli("view", project, "outcomes", "--strict")
+    assert result.returncode == 0, result.stderr
+    assert [n["id"] for n in json.loads(result.stdout)["elements"]] == [
+        "speed",
+        "dispatch",
+        "fulfill",
+        "tracking",
+    ]
+    for args in [
+        ("view", project, "rollout"),
+        ("validate", project),
+        ("export", project),
+    ]:
+        result = cli(*args)
+        assert result.returncode and "host.yaml" in result.stderr and not result.stdout

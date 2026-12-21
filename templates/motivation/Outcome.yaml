@@ -1,4 +1,4 @@
-- id: outcome
-  type: Outcome
-  group: motivation
-  name: Orders delivered within two days
+id: outcome
+type: Outcome
+group: motivation
+name: Orders delivered within two days

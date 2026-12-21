@@ -1,4 +1,4 @@
-- id: principle
-  type: Principle
-  group: motivation
-  name: Capture information once
+id: principle
+type: Principle
+group: motivation
+name: Capture information once

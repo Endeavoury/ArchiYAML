@@ -1,4 +1,4 @@
-- id: system-software
-  type: SystemSoftware
-  group: technology
-  name: Linux
+id: system-software
+type: SystemSoftware
+group: technology
+name: Linux

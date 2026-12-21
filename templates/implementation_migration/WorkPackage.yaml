@@ -1,4 +1,4 @@
-- id: work-package
-  type: WorkPackage
-  group: implementation_migration
-  name: Deploy tracking
+id: work-package
+type: WorkPackage
+group: implementation_migration
+name: Deploy tracking

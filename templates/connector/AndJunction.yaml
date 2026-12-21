@@ -1,4 +1,4 @@
-- id: and-junction
-  type: AndJunction
-  group: connector
-  name: Parallel checks
+id: and-junction
+type: AndJunction
+group: connector
+name: Parallel checks

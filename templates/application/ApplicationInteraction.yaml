@@ -1,4 +1,4 @@
-- id: application-interaction
-  type: ApplicationInteraction
-  group: application
-  name: Exchange manifests
+id: application-interaction
+type: ApplicationInteraction
+group: application
+name: Exchange manifests
