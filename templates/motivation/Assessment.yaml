@@ -1,4 +1,25 @@
-id: assessment
-type: Assessment
-group: motivation
-name: Manual dispatch causes delays
+apiVersion: archyaml/v1
+kind: Assessment
+metadata:
+  name: assessment
+  title: Manual dispatch causes delays
+  description: Finding about a driver.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - motivation
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: motivation
+  owner: portfolio-office
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    evidence: dispatch-time-study
+    impact: high

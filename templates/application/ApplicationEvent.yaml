@@ -1,4 +1,25 @@
-id: application-event
-type: ApplicationEvent
-group: application
-name: Shipment saved
+apiVersion: archyaml/v1
+kind: ApplicationEvent
+metadata:
+  name: application-event
+  title: Shipment saved
+  description: Application state change.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - application
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: application
+  owner: order-platform
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    topic: shipments.saved
+    schemaVersion: 1

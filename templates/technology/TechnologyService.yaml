@@ -1,4 +1,25 @@
-id: technology-service
-type: TechnologyService
-group: technology
-name: Object storage
+apiVersion: archyaml/v1
+kind: TechnologyService
+metadata:
+  name: technology-service
+  title: Object storage
+  description: Exposed technology behavior.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - technology
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: technology
+  owner: infrastructure
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    storageClass: standard
+    versioning: true

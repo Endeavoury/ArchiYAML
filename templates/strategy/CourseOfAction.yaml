@@ -1,4 +1,25 @@
-id: course-of-action
-type: CourseOfAction
-group: strategy
-name: Consolidate shipments
+apiVersion: archyaml/v1
+kind: CourseOfAction
+metadata:
+  name: course-of-action
+  title: Consolidate shipments
+  description: Approach to a goal.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - strategy
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: strategy
+  owner: strategy-team
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    horizonMonths: 6
+    expectedSavingsPercent: 8

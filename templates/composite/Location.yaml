@@ -1,4 +1,25 @@
-id: location
-type: Location
-group: composite
-name: Amsterdam
+apiVersion: archyaml/v1
+kind: Location
+metadata:
+  name: location
+  title: Amsterdam
+  description: Place or position.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - composite
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: composite
+  owner: enterprise-architecture
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    country: NL
+    timezone: Europe/Amsterdam

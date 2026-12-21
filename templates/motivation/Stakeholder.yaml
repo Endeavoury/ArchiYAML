@@ -1,4 +1,27 @@
-id: stakeholder
-type: Stakeholder
-group: motivation
-name: Operations director
+apiVersion: archyaml/v1
+kind: Stakeholder
+metadata:
+  name: stakeholder
+  title: Operations director
+  description: Party with an interest in the architecture.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - motivation
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: motivation
+  owner: portfolio-office
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    concerns:
+    - delivery time
+    - unit cost
+    reviewCadence: monthly

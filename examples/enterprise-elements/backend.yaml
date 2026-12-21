@@ -1,4 +1,11 @@
-id: backend
-group: application
-type: ApplicationComponent
-name: Tracking backend
+apiVersion: archyaml/v1
+kind: ApplicationComponent
+metadata:
+  name: backend
+  title: Tracking backend
+spec:
+  group: application
+  owner: order-platform
+  properties:
+    runtime: python
+    release: 2.1.0

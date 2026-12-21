@@ -1,4 +1,27 @@
-id: application-function
-type: ApplicationFunction
-group: application
-name: Compute arrival time
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: application-function
+  title: Compute arrival time
+  description: Automated behavior of a component.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - application
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: application
+  owner: order-platform
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    inputs:
+    - route
+    - departure
+    output: estimated-arrival

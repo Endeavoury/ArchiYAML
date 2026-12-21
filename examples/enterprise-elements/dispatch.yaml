@@ -1,4 +1,11 @@
-id: dispatch
-group: strategy
-type: Capability
-name: Automated dispatch
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: dispatch
+  title: Automated dispatch
+spec:
+  group: strategy
+  owner: strategy-team
+  properties:
+    currentMaturity: 2
+    targetMaturity: 4

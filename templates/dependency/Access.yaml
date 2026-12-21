@@ -1,5 +1,26 @@
-- id: access
-  type: Access
-  source: fulfill
-  target: order
-  accessMode: readWrite
+- apiVersion: archyaml/v1
+  kind: Access
+  metadata:
+    name: access
+    title: Fulfill order → Sales order
+    description: Accessor uses passive object.
+    labels:
+      domain: logistics
+      portfolio: delivery
+    annotations:
+      example.org/review-cycle: quarterly
+    tags:
+    - orders
+    - dependency
+    links:
+    - title: Architecture handbook
+      url: https://example.org/docs/fulfillment
+  spec:
+    source: fulfill
+    target: order
+    accessMode: readWrite
+    owner: enterprise-architecture
+    system: order-fulfillment
+    lifecycle: production
+    properties:
+      purpose: update-fulfillment-status

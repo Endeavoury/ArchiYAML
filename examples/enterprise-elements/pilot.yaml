@@ -1,4 +1,12 @@
-id: pilot
-group: implementation_migration
-type: WorkPackage
-name: Deploy tracking
+apiVersion: archyaml/v1
+kind: WorkPackage
+metadata:
+  name: pilot
+  title: Deploy tracking
+spec:
+  group: implementation_migration
+  owner: delivery-program
+  properties:
+    start: '2026-03-01'
+    finish: '2026-05-31'
+    budgetEUR: 45000

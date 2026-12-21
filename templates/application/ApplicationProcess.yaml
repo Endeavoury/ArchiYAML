@@ -1,4 +1,25 @@
-id: application-process
-type: ApplicationProcess
-group: application
-name: Synchronize shipments
+apiVersion: archyaml/v1
+kind: ApplicationProcess
+metadata:
+  name: application-process
+  title: Synchronize shipments
+  description: Sequence of application behaviors.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - application
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: application
+  owner: order-platform
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    schedule: '*/15 * * * *'
+    retryLimit: 3

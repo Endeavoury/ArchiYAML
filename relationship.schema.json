@@ -1,0 +1,408 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "items": {
+    "additionalProperties": false,
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "Composition"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "spec": {
+              "properties": {
+                "accessMode": false,
+                "directed": false,
+                "label": false,
+                "strength": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "Aggregation"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "spec": {
+              "properties": {
+                "accessMode": false,
+                "directed": false,
+                "label": false,
+                "strength": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "Assignment"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "spec": {
+              "properties": {
+                "accessMode": false,
+                "directed": false,
+                "label": false,
+                "strength": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "Realization"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "spec": {
+              "properties": {
+                "accessMode": false,
+                "directed": false,
+                "label": false,
+                "strength": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "Serving"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "spec": {
+              "properties": {
+                "accessMode": false,
+                "directed": false,
+                "label": false,
+                "strength": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "Access"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "spec": {
+              "properties": {
+                "directed": false,
+                "label": false,
+                "strength": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "Influence"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "spec": {
+              "properties": {
+                "accessMode": false,
+                "directed": false,
+                "label": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "Association"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "spec": {
+              "properties": {
+                "accessMode": false,
+                "label": false,
+                "strength": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "Triggering"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "spec": {
+              "properties": {
+                "accessMode": false,
+                "directed": false,
+                "label": false,
+                "strength": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "Flow"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "spec": {
+              "properties": {
+                "accessMode": false,
+                "directed": false,
+                "strength": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "Specialization"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "spec": {
+              "properties": {
+                "accessMode": false,
+                "directed": false,
+                "label": false,
+                "strength": false
+              }
+            }
+          }
+        }
+      }
+    ],
+    "properties": {
+      "apiVersion": {
+        "const": "archyaml/v1"
+      },
+      "kind": {
+        "enum": [
+          "Composition",
+          "Aggregation",
+          "Assignment",
+          "Realization",
+          "Serving",
+          "Access",
+          "Influence",
+          "Association",
+          "Triggering",
+          "Flow",
+          "Specialization"
+        ]
+      },
+      "metadata": {
+        "additionalProperties": false,
+        "properties": {
+          "annotations": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "description": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "labels": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "links": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "icon": {
+                  "pattern": "\\S",
+                  "type": "string"
+                },
+                "title": {
+                  "pattern": "\\S",
+                  "type": "string"
+                },
+                "url": {
+                  "pattern": "^https?://[^/\\s]+(?:/[^\\s]*)?$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "url"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "name": {
+            "description": "Stable ID matching the filename stem for elements.",
+            "not": {
+              "pattern": "\\s"
+            },
+            "pattern": "^[a-z][a-z0-9._-]*$",
+            "type": "string"
+          },
+          "tags": {
+            "items": {
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "type": "array",
+            "uniqueItems": true
+          },
+          "title": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "spec": {
+        "additionalProperties": false,
+        "properties": {
+          "accessMode": {
+            "description": "How the source uses the target",
+            "enum": [
+              "read",
+              "write",
+              "readWrite",
+              "unspecified"
+            ]
+          },
+          "directed": {
+            "description": "True for source to target direction (default undirected)",
+            "type": "boolean"
+          },
+          "label": {
+            "description": "Item transferred along the flow",
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "lifecycle": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "owner": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "properties": {
+            "type": "object"
+          },
+          "source": {
+            "not": {
+              "pattern": "\\s"
+            },
+            "pattern": "^[a-z][a-z0-9._-]*$",
+            "type": "string"
+          },
+          "strength": {
+            "description": "Qualitative effect on the target",
+            "enum": [
+              "--",
+              "-",
+              "0",
+              "+",
+              "++"
+            ]
+          },
+          "system": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "target": {
+            "not": {
+              "pattern": "\\s"
+            },
+            "pattern": "^[a-z][a-z0-9._-]*$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "target"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "apiVersion",
+      "kind",
+      "metadata",
+      "spec"
+    ],
+    "type": "object"
+  },
+  "type": "array"
+}

@@ -1,48 +1,102 @@
-format: architecture/v2
-archimate: '3.2'
-model:
-  id: logistics
-  name: Delivery modernization
-  properties: {owner: Operations}
-elements: enterprise-elements
-relationships:
-  - {id: achieve, type: Realization, source: dispatch, target: speed}
-  - {id: supports, type: Serving, source: tracking, target: fulfill}
-  - {id: expose, type: Realization, source: compute, target: tracking}
-  - {id: perform, type: Assignment, source: backend, target: compute}
-  - {id: deploy, type: Assignment, source: host, target: release}
-  - {id: deliver, type: Realization, source: pilot, target: package}
-  - {id: enable, type: Realization, source: fulfill, target: dispatch}
-  - {id: contain, type: Aggregation, source: depot, target: host}
-  - {id: implement, type: Realization, source: release, target: backend}
-  - {id: supply, type: Realization, source: package, target: release}
-views:
-  - id: outcomes
-    name: Business outcomes
-    viewpoint: Stakeholder overview
-    direction: LR
-    nodes: [speed.yaml, dispatch.yaml, fulfill.yaml, tracking.yaml]
-    edges: [{ref: achieve}, {ref: enable}, {ref: supports}]
-  - id: rollout
-    name: Pilot implementation
-    nodes:
-      - file: tracking.yaml
-        bounds: {x: 100, y: 80, width: 140, height: 50}
-        style: {fill: '#bde'}
-      - fulfill.yaml
-      - compute.yaml
-      - backend.yaml
-      - host.yaml
-      - release.yaml
-      - depot.yaml
-      - pilot.yaml
-      - package.yaml
-    edges:
-      - {ref: supports, bendpoints: [{x: 220, y: 240}]}
-      - {ref: expose}
-      - {ref: perform}
-      - {ref: deploy}
-      - {ref: deliver}
-      - {ref: contain}
-      - {ref: implement}
-      - {ref: supply}
+apiVersion: archyaml/v1
+kind: Architecture
+metadata:
+  name: logistics
+  title: Delivery modernization
+  description: Connect dispatch goals to the tracking pilot.
+  labels: {domain: logistics}
+  tags: [orders, modernization]
+spec:
+  archimate: '3.2'
+  owner: fulfillment-operations
+  lifecycle: pilot
+  elements: enterprise-elements
+  relationships:
+    - apiVersion: archyaml/v1
+      kind: Realization
+      metadata: {name: achieve}
+      spec: {source: dispatch, target: speed}
+    - apiVersion: archyaml/v1
+      kind: Serving
+      metadata:
+        name: supports
+        title: Provide live shipment updates
+        labels: {criticality: high}
+      spec:
+        source: tracking
+        target: fulfill
+        owner: order-platform
+        properties: {fallback: manual-tracking}
+    - apiVersion: archyaml/v1
+      kind: Realization
+      metadata: {name: expose}
+      spec: {source: compute, target: tracking}
+    - apiVersion: archyaml/v1
+      kind: Assignment
+      metadata: {name: perform}
+      spec: {source: backend, target: compute}
+    - apiVersion: archyaml/v1
+      kind: Assignment
+      metadata: {name: deploy}
+      spec: {source: host, target: release}
+    - apiVersion: archyaml/v1
+      kind: Realization
+      metadata: {name: deliver}
+      spec: {source: pilot, target: package}
+    - apiVersion: archyaml/v1
+      kind: Realization
+      metadata: {name: enable}
+      spec: {source: fulfill, target: dispatch}
+    - apiVersion: archyaml/v1
+      kind: Aggregation
+      metadata: {name: contain}
+      spec: {source: depot, target: host}
+    - apiVersion: archyaml/v1
+      kind: Realization
+      metadata: {name: implement}
+      spec: {source: release, target: backend}
+    - apiVersion: archyaml/v1
+      kind: Realization
+      metadata: {name: supply}
+      spec: {source: package, target: release}
+  views:
+    - apiVersion: archyaml/v1
+      kind: View
+      metadata:
+        name: outcomes
+        title: Business outcomes
+        description: Show how shipment tracking supports delivery speed.
+      spec:
+        owner: portfolio-office
+        viewpoint: Stakeholder overview
+        direction: LR
+        nodes: [speed.yaml, dispatch.yaml, fulfill.yaml, tracking.yaml]
+        edges: [{ref: achieve}, {ref: enable}, {ref: supports}]
+    - apiVersion: archyaml/v1
+      kind: View
+      metadata:
+        name: rollout
+        title: Pilot implementation
+      spec:
+        owner: delivery-program
+        nodes:
+          - file: tracking.yaml
+            bounds: {x: 100, y: 80, width: 140, height: 50}
+            style: {fill: '#bde'}
+          - fulfill.yaml
+          - compute.yaml
+          - backend.yaml
+          - host.yaml
+          - release.yaml
+          - depot.yaml
+          - pilot.yaml
+          - package.yaml
+        edges:
+          - {ref: supports, bendpoints: [{x: 220, y: 240}]}
+          - {ref: expose}
+          - {ref: perform}
+          - {ref: deploy}
+          - {ref: deliver}
+          - {ref: contain}
+          - {ref: implement}
+          - {ref: supply}

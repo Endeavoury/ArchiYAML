@@ -1,4 +1,25 @@
-- id: assignment
-  type: Assignment
-  source: depot
-  target: dispatcher
+- apiVersion: archyaml/v1
+  kind: Assignment
+  metadata:
+    name: assignment
+    title: North depot → Dispatcher
+    description: Performer takes on responsibility.
+    labels:
+      domain: logistics
+      portfolio: delivery
+    annotations:
+      example.org/review-cycle: quarterly
+    tags:
+    - orders
+    - structural
+    links:
+    - title: Architecture handbook
+      url: https://example.org/docs/fulfillment
+  spec:
+    source: depot
+    target: dispatcher
+    owner: enterprise-architecture
+    system: order-fulfillment
+    lifecycle: production
+    properties:
+      coverage: weekday-shift

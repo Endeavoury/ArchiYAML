@@ -1,4 +1,11 @@
-id: package
-group: implementation_migration
-type: Deliverable
-name: Pilot release
+apiVersion: archyaml/v1
+kind: Deliverable
+metadata:
+  name: package
+  title: Pilot release
+spec:
+  group: implementation_migration
+  owner: delivery-program
+  properties:
+    acceptance: Sign-off from the depot manager
+    revision: 2.1.0

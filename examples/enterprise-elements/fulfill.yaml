@@ -1,4 +1,11 @@
-id: fulfill
-group: business
-type: BusinessProcess
-name: Fulfill order
+apiVersion: archyaml/v1
+kind: BusinessProcess
+metadata:
+  name: fulfill
+  title: Fulfill order
+spec:
+  group: business
+  owner: fulfillment-operations
+  properties:
+    trigger: Order received
+    completion: Carrier accepts parcel

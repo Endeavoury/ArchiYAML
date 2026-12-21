@@ -1,3 +1,5 @@
+from archyaml.resources import API_VERSION, CATALOG_FIELDS
+
 DRAFT = "https://json-schema.org/draft/2020-12/schema"
 text = {"type": "string", "pattern": r"\S"}
 identifier = {
@@ -57,8 +59,18 @@ def registry():
                 "relationships": mapping(mapping(pair(3, 4)), groups),
                 "attributes": mapping(attr, r"^[a-z][A-Za-z]+$"),
                 "endpoints": mapping(pair(2, 2), identifier["pattern"]),
+                "templates": obj(
+                    {
+                        "owners": mapping(text, groups),
+                        "properties": mapping(bag),
+                        "metadata": obj(catalog_metadata(), "tags"),
+                        "system": text,
+                        "lifecycle": text,
+                    },
+                    "owners properties metadata system lifecycle",
+                ),
             },
-            "version elements connectors relationships attributes endpoints",
+            "version elements connectors relationships attributes endpoints templates",
         ),
     }
 
@@ -69,6 +81,7 @@ def model(c):
         "name": text,
         "description": {"type": "string"},
         "properties": bag,
+        "metadata": obj({**catalog_metadata(), **ownership()}),
     }
     groups = {**c["elements"], **c["connectors"]}
     rels = {k: v for group in c["relationships"].values() for k, v in group.items()}
@@ -186,8 +199,131 @@ def project(c):
     node["properties"]["file"] = filename
     node["required"] = ["file"]
     nodes["items"] = {"oneOf": [filename, node]}
-    return schema
+    links = props["relationships"]
+    links["items"] = either(links["items"], relationship_resource(c, links["items"]))
+    view = props["views"]["items"]
+    fields = {
+        key: view["properties"][key]
+        for key in ("nodes", "edges", "style", "direction", "viewpoint")
+    }
+    props["views"]["items"] = either(
+        view, resource({"const": "View"}, obj(fields, "nodes edges"))
+    )
+    definitions = {}
+    for key in ("relationships", "views"):
+        definitions[key] = props[key]
+        props[key] = {"$ref": f"#/$defs/{key}"}
+    fields = {
+        key: props[key] for key in ("archimate", "elements", "relationships", "views")
+    }
+    rich = resource(
+        {"const": "Architecture"}, obj(fields, "archimate elements relationships views")
+    )
+    schema.pop("$schema")
+    return {"$schema": DRAFT, "$defs": definitions, **either(schema, rich)}
 
 
 def element(c):
-    return {"$schema": DRAFT, **model(c)["properties"]["elements"]["items"]}
+    compact = model(c)["properties"]["elements"]["items"]
+    types = compact["properties"]
+    rich = resource(types["type"], obj({"group": types["group"]}, "group"), False)
+    rich["allOf"] = []
+    for group, kinds in {**c["elements"], **c["connectors"]}.items():
+        fields = {"spec": {"properties": {"group": {"const": group}}}}
+        if group in c["elements"]:
+            fields["metadata"] = {"required": ["title"]}
+        rich["allOf"].append(
+            {
+                "if": {"properties": {"kind": {"enum": list(kinds)}}},
+                "then": {"properties": fields},
+            }
+        )
+    return {"$schema": DRAFT, **either(compact, rich)}
+
+
+def catalog_metadata():
+    labels = {
+        "type": "object",
+        "propertyNames": text,
+        "additionalProperties": {"type": "string"},
+    }
+    return {
+        "labels": labels,
+        "annotations": labels,
+        "tags": {**array(text), "uniqueItems": True},
+        "links": array(
+            obj(
+                {
+                    "title": text,
+                    "url": {
+                        "type": "string",
+                        "pattern": r"^https?://[^/\s]+(?:/[^\s]*)?$",
+                    },
+                    "icon": text,
+                },
+                "title url",
+            )
+        ),
+    }
+
+
+def ownership():
+    return {key: text for key in CATALOG_FIELDS}
+
+
+def resource(kind, spec, title=True):
+    metadata = obj(
+        {
+            "name": {
+                **identifier,
+                "description": "Stable ID matching the filename stem for elements.",
+            },
+            "title": text,
+            "description": text,
+            **catalog_metadata(),
+        },
+        "name title" if title else "name",
+    )
+    spec["properties"].update(ownership(), properties=bag)
+    return obj(
+        {
+            "apiVersion": {"const": API_VERSION},
+            "kind": kind,
+            "metadata": metadata,
+            "spec": spec,
+        },
+        "apiVersion kind metadata spec",
+    )
+
+
+def either(compact, rich):
+    return {
+        "if": {"type": "object", "required": ["apiVersion"]},
+        "then": rich,
+        "else": compact,
+    }
+
+
+def relationship_snippet(c):
+    compact = model(c)["properties"]["relationships"]["items"]
+    return {"$schema": DRAFT, **array(relationship_resource(c, compact))}
+
+
+def relationship_resource(c, compact):
+    attrs = {key: compact["properties"][key] for key in c["attributes"]}
+    schema = resource(
+        compact["properties"]["type"],
+        obj({"source": identifier, "target": identifier, **attrs}, "source target"),
+        False,
+    )
+    schema["allOf"] = []
+    for group in c["relationships"].values():
+        for kind, entry in group.items():
+            disallowed = {field: False for field in attrs if field not in entry[3:]}
+            schema["allOf"].append(
+                {
+                    "if": {"properties": {"kind": {"const": kind}}},
+                    "then": {"properties": {"spec": {"properties": disallowed}}},
+                }
+            )
+    return schema

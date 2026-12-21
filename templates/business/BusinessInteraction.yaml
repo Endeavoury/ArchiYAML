@@ -1,4 +1,27 @@
-id: business-interaction
-type: BusinessInteraction
-group: business
-name: Negotiate delivery slot
+apiVersion: archyaml/v1
+kind: BusinessInteraction
+metadata:
+  name: business-interaction
+  title: Negotiate delivery slot
+  description: Collective business behavior.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - business
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: business
+  owner: fulfillment-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    participants:
+    - customer
+    - dispatcher
+    result: confirmed-slot

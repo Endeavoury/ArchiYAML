@@ -1,4 +1,27 @@
-id: business-interface
-type: BusinessInterface
-group: business
-name: Service desk
+apiVersion: archyaml/v1
+kind: BusinessInterface
+metadata:
+  name: business-interface
+  title: Service desk
+  description: Point of access to business services.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - business
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: business
+  owner: fulfillment-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    channel: phone
+    languages:
+    - en
+    - nl

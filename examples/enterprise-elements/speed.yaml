@@ -1,4 +1,11 @@
-id: speed
-group: motivation
-type: Goal
-name: Faster delivery
+apiVersion: archyaml/v1
+kind: Goal
+metadata:
+  name: speed
+  title: Faster delivery
+spec:
+  group: motivation
+  owner: portfolio-office
+  properties:
+    targetHours: 48
+    measure: order-to-delivery

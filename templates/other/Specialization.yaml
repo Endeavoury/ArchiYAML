@@ -1,4 +1,25 @@
-- id: specialization
-  type: Specialization
-  source: senior
-  target: dispatcher
+- apiVersion: archyaml/v1
+  kind: Specialization
+  metadata:
+    name: specialization
+    title: Senior dispatcher → Dispatcher
+    description: Specific kind points to general kind.
+    labels:
+      domain: logistics
+      portfolio: delivery
+    annotations:
+      example.org/review-cycle: quarterly
+    tags:
+    - orders
+    - other
+    links:
+    - title: Architecture handbook
+      url: https://example.org/docs/fulfillment
+  spec:
+    source: senior
+    target: dispatcher
+    owner: enterprise-architecture
+    system: order-fulfillment
+    lifecycle: production
+    properties:
+      additionalAuthority: approve-exceptions

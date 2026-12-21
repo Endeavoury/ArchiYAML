@@ -1,4 +1,25 @@
-id: principle
-type: Principle
-group: motivation
-name: Capture information once
+apiVersion: archyaml/v1
+kind: Principle
+metadata:
+  name: principle
+  title: Capture information once
+  description: General rule for decisions.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - motivation
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: motivation
+  owner: portfolio-office
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    rationale: Reduce rekeying
+    exceptionAuthority: data-governance

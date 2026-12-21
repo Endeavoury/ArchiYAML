@@ -1,6 +1,10 @@
-format: architecture/v2
-archimate: '3.2'
-model: {id: architecture, name: New architecture}
-elements: elements
-relationships: []
-views: []
+apiVersion: archyaml/v1
+kind: Architecture
+metadata:
+  name: architecture
+  title: New architecture
+spec:
+  archimate: '3.2'
+  elements: elements
+  relationships: []
+  views: []

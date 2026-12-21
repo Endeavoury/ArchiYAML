@@ -1,4 +1,25 @@
-id: business-event
-type: BusinessEvent
-group: business
-name: Order received
+apiVersion: archyaml/v1
+kind: BusinessEvent
+metadata:
+  name: business-event
+  title: Order received
+  description: Business state change.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - business
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: business
+  owner: fulfillment-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    publisher: sales
+    eventCode: ORDER_RECEIVED

@@ -2,9 +2,9 @@
 
 Generated from [catalog.yaml](../catalog.yaml). See [verification notes](sources.md).
 
-Save each element or junction as its own file named `<id>.yaml` in the element directory. Copy relationship list items into `relationships`. Give each concept a unique stable `id`. Keep the listed `type` and organizational `group`. Set `name` to a display label (optional on links and junctions). Add optional `description` text and a `properties` object for custom data.
+Save each element or junction as its own file named `<id>.yaml` in the element directory. Copy relationship list items into `relationships`. Set `metadata.name` to a stable ID and edit `metadata.title` for display. See the [resource guide](resources.md) for field meanings and optional example data.
 
-Relationships point from `source` to `target` by ID. Undirected Association has no semantic order. The examples share these endpoint elements.
+Relationships point from `spec.source` to `spec.target` by ID. Undirected Association has no semantic order. The examples share these endpoint elements.
 
 - [Fulfill order](../examples/relationship-elements/fulfill.yaml)
 
@@ -39,10 +39,33 @@ Relationships point from `source` to `target` by ID. Undirected Association has 
 Party with an interest in the architecture.
 
 ```yaml
-id: stakeholder
-type: Stakeholder
-group: motivation
-name: Operations director
+apiVersion: archyaml/v1
+kind: Stakeholder
+metadata:
+  name: stakeholder
+  title: Operations director
+  description: Party with an interest in the architecture.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - motivation
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: motivation
+  owner: portfolio-office
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    concerns:
+    - delivery time
+    - unit cost
+    reviewCadence: monthly
 ```
 
 ### [Driver](../templates/motivation/Driver.yaml)
@@ -50,10 +73,31 @@ name: Operations director
 Condition that motivates change.
 
 ```yaml
-id: driver
-type: Driver
-group: motivation
-name: Rising delivery costs
+apiVersion: archyaml/v1
+kind: Driver
+metadata:
+  name: driver
+  title: Rising delivery costs
+  description: Condition that motivates change.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - motivation
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: motivation
+  owner: portfolio-office
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    metric: cost-per-shipment
+    annualIncreasePercent: 12
 ```
 
 ### [Assessment](../templates/motivation/Assessment.yaml)
@@ -61,10 +105,31 @@ name: Rising delivery costs
 Finding about a driver.
 
 ```yaml
-id: assessment
-type: Assessment
-group: motivation
-name: Manual dispatch causes delays
+apiVersion: archyaml/v1
+kind: Assessment
+metadata:
+  name: assessment
+  title: Manual dispatch causes delays
+  description: Finding about a driver.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - motivation
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: motivation
+  owner: portfolio-office
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    evidence: dispatch-time-study
+    impact: high
 ```
 
 ### [Goal](../templates/motivation/Goal.yaml)
@@ -72,10 +137,31 @@ name: Manual dispatch causes delays
 Desired future state.
 
 ```yaml
-id: goal
-type: Goal
-group: motivation
-name: Faster delivery
+apiVersion: archyaml/v1
+kind: Goal
+metadata:
+  name: goal
+  title: Faster delivery
+  description: Desired future state.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - motivation
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: motivation
+  owner: portfolio-office
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    measure: delivery-hours
+    target: 48
 ```
 
 ### [Outcome](../templates/motivation/Outcome.yaml)
@@ -83,10 +169,31 @@ name: Faster delivery
 Concrete result.
 
 ```yaml
-id: outcome
-type: Outcome
-group: motivation
-name: Orders delivered within two days
+apiVersion: archyaml/v1
+kind: Outcome
+metadata:
+  name: outcome
+  title: Orders delivered within two days
+  description: Concrete result.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - motivation
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: motivation
+  owner: portfolio-office
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    observedPercent: 96
+    period: 2026-Q3
 ```
 
 ### [Principle](../templates/motivation/Principle.yaml)
@@ -94,10 +201,31 @@ name: Orders delivered within two days
 General rule for decisions.
 
 ```yaml
-id: principle
-type: Principle
-group: motivation
-name: Capture information once
+apiVersion: archyaml/v1
+kind: Principle
+metadata:
+  name: principle
+  title: Capture information once
+  description: General rule for decisions.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - motivation
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: motivation
+  owner: portfolio-office
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    rationale: Reduce rekeying
+    exceptionAuthority: data-governance
 ```
 
 ### [Requirement](../templates/motivation/Requirement.yaml)
@@ -105,10 +233,31 @@ name: Capture information once
 Specific need to satisfy.
 
 ```yaml
-id: requirement
-type: Requirement
-group: motivation
-name: Send dispatch notifications
+apiVersion: archyaml/v1
+kind: Requirement
+metadata:
+  name: requirement
+  title: Send dispatch notifications
+  description: Specific need to satisfy.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - motivation
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: motivation
+  owner: portfolio-office
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    priority: must
+    acceptance: Notify the customer within five minutes
 ```
 
 ### [Constraint](../templates/motivation/Constraint.yaml)
@@ -116,10 +265,32 @@ name: Send dispatch notifications
 Restriction on a solution.
 
 ```yaml
-id: constraint
-type: Constraint
-group: motivation
-name: No customer data outside the EU
+apiVersion: archyaml/v1
+kind: Constraint
+metadata:
+  name: constraint
+  title: No customer data outside the EU
+  description: Restriction on a solution.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - motivation
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: motivation
+  owner: portfolio-office
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    scope: customer-records
+    permittedRegions:
+    - EU
 ```
 
 ### [Meaning](../templates/motivation/Meaning.yaml)
@@ -127,10 +298,31 @@ name: No customer data outside the EU
 Interpretation in context.
 
 ```yaml
-id: meaning
-type: Meaning
-group: motivation
-name: Shipped means carrier accepted
+apiVersion: archyaml/v1
+kind: Meaning
+metadata:
+  name: meaning
+  title: Shipped means carrier accepted
+  description: Interpretation in context.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - motivation
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: motivation
+  owner: portfolio-office
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    context: order-status
+    code: SHIPPED
 ```
 
 ### [Value](../templates/motivation/Value.yaml)
@@ -138,10 +330,31 @@ name: Shipped means carrier accepted
 Perceived benefit or worth.
 
 ```yaml
-id: value
-type: Value
-group: motivation
-name: Peace of mind
+apiVersion: archyaml/v1
+kind: Value
+metadata:
+  name: value
+  title: Peace of mind
+  description: Perceived benefit or worth.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - motivation
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: motivation
+  owner: portfolio-office
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    beneficiary: customer
+    indicator: satisfaction-score
 ```
 
 ## strategy in `elements`
@@ -151,10 +364,31 @@ name: Peace of mind
 Asset under organizational control.
 
 ```yaml
-id: resource
-type: Resource
-group: strategy
-name: Carrier fleet
+apiVersion: archyaml/v1
+kind: Resource
+metadata:
+  name: resource
+  title: Carrier fleet
+  description: Asset under organizational control.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - strategy
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: strategy
+  owner: strategy-team
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    vehicles: 24
+    availability: weekdays
 ```
 
 ### [Capability](../templates/strategy/Capability.yaml)
@@ -162,10 +396,31 @@ name: Carrier fleet
 Ability to perform.
 
 ```yaml
-id: capability
-type: Capability
-group: strategy
-name: Order management
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: capability
+  title: Order management
+  description: Ability to perform.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - strategy
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: strategy
+  owner: strategy-team
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    currentMaturity: 2
+    targetMaturity: 4
 ```
 
 ### [ValueStream](../templates/strategy/ValueStream.yaml)
@@ -173,10 +428,34 @@ name: Order management
 Stages creating value.
 
 ```yaml
-id: value-stream
-type: ValueStream
-group: strategy
-name: Order to cash
+apiVersion: archyaml/v1
+kind: ValueStream
+metadata:
+  name: value-stream
+  title: Order to cash
+  description: Stages creating value.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - strategy
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: strategy
+  owner: strategy-team
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    stages:
+    - capture
+    - fulfill
+    - invoice
+    beneficiary: buyer
 ```
 
 ### [CourseOfAction](../templates/strategy/CourseOfAction.yaml)
@@ -184,10 +463,31 @@ name: Order to cash
 Approach to a goal.
 
 ```yaml
-id: course-of-action
-type: CourseOfAction
-group: strategy
-name: Consolidate shipments
+apiVersion: archyaml/v1
+kind: CourseOfAction
+metadata:
+  name: course-of-action
+  title: Consolidate shipments
+  description: Approach to a goal.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - strategy
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: strategy
+  owner: strategy-team
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    horizonMonths: 6
+    expectedSavingsPercent: 8
 ```
 
 ## business in `elements`
@@ -197,10 +497,31 @@ name: Consolidate shipments
 Entity that performs business behavior.
 
 ```yaml
-id: business-actor
-type: BusinessActor
-group: business
-name: North depot
+apiVersion: archyaml/v1
+kind: BusinessActor
+metadata:
+  name: business-actor
+  title: North depot
+  description: Entity that performs business behavior.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - business
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: business
+  owner: fulfillment-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    department: logistics
+    region: north
 ```
 
 ### [BusinessRole](../templates/business/BusinessRole.yaml)
@@ -208,10 +529,32 @@ name: North depot
 Responsibility for business behavior.
 
 ```yaml
-id: business-role
-type: BusinessRole
-group: business
-name: Dispatcher
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: business-role
+  title: Dispatcher
+  description: Responsibility for business behavior.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - business
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: business
+  owner: fulfillment-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    responsibilities:
+    - allocate carrier
+    - confirm departure
 ```
 
 ### [BusinessCollaboration](../templates/business/BusinessCollaboration.yaml)
@@ -219,10 +562,33 @@ name: Dispatcher
 Business participants working together.
 
 ```yaml
-id: business-collaboration
-type: BusinessCollaboration
-group: business
-name: Carrier alliance
+apiVersion: archyaml/v1
+kind: BusinessCollaboration
+metadata:
+  name: business-collaboration
+  title: Carrier alliance
+  description: Business participants working together.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - business
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: business
+  owner: fulfillment-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    participants:
+    - depot
+    - carrier
+    agreement: joint-dispatch
 ```
 
 ### [BusinessInterface](../templates/business/BusinessInterface.yaml)
@@ -230,10 +596,33 @@ name: Carrier alliance
 Point of access to business services.
 
 ```yaml
-id: business-interface
-type: BusinessInterface
-group: business
-name: Service desk
+apiVersion: archyaml/v1
+kind: BusinessInterface
+metadata:
+  name: business-interface
+  title: Service desk
+  description: Point of access to business services.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - business
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: business
+  owner: fulfillment-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    channel: phone
+    languages:
+    - en
+    - nl
 ```
 
 ### [BusinessProcess](../templates/business/BusinessProcess.yaml)
@@ -241,10 +630,32 @@ name: Service desk
 Sequence producing a business result.
 
 ```yaml
-id: business-process
-type: BusinessProcess
-group: business
-name: Fulfill order
+apiVersion: archyaml/v1
+kind: BusinessProcess
+metadata:
+  name: business-process
+  title: Fulfill order
+  description: Sequence producing a business result.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - business
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: business
+  owner: fulfillment-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    trigger: Order received
+    completion: Parcel handed to carrier
+    targetHours: 8
 ```
 
 ### [BusinessFunction](../templates/business/BusinessFunction.yaml)
@@ -252,10 +663,31 @@ name: Fulfill order
 Behavior grouped by business criteria.
 
 ```yaml
-id: business-function
-type: BusinessFunction
-group: business
-name: Logistics planning
+apiVersion: archyaml/v1
+kind: BusinessFunction
+metadata:
+  name: business-function
+  title: Logistics planning
+  description: Behavior grouped by business criteria.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - business
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: business
+  owner: fulfillment-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    scope: regional-dispatch
+    planningHorizonDays: 7
 ```
 
 ### [BusinessInteraction](../templates/business/BusinessInteraction.yaml)
@@ -263,10 +695,33 @@ name: Logistics planning
 Collective business behavior.
 
 ```yaml
-id: business-interaction
-type: BusinessInteraction
-group: business
-name: Negotiate delivery slot
+apiVersion: archyaml/v1
+kind: BusinessInteraction
+metadata:
+  name: business-interaction
+  title: Negotiate delivery slot
+  description: Collective business behavior.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - business
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: business
+  owner: fulfillment-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    participants:
+    - customer
+    - dispatcher
+    result: confirmed-slot
 ```
 
 ### [BusinessEvent](../templates/business/BusinessEvent.yaml)
@@ -274,10 +729,31 @@ name: Negotiate delivery slot
 Business state change.
 
 ```yaml
-id: business-event
-type: BusinessEvent
-group: business
-name: Order received
+apiVersion: archyaml/v1
+kind: BusinessEvent
+metadata:
+  name: business-event
+  title: Order received
+  description: Business state change.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - business
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: business
+  owner: fulfillment-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    publisher: sales
+    eventCode: ORDER_RECEIVED
 ```
 
 ### [BusinessService](../templates/business/BusinessService.yaml)
@@ -285,10 +761,32 @@ name: Order received
 Exposed business behavior.
 
 ```yaml
-id: business-service
-type: BusinessService
-group: business
-name: Home delivery
+apiVersion: archyaml/v1
+kind: BusinessService
+metadata:
+  name: business-service
+  title: Home delivery
+  description: Exposed business behavior.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - business
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: business
+  owner: fulfillment-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    customers:
+    - households
+    serviceWindow: weekdays
 ```
 
 ### [BusinessObject](../templates/business/BusinessObject.yaml)
@@ -296,10 +794,31 @@ name: Home delivery
 Business domain concept.
 
 ```yaml
-id: business-object
-type: BusinessObject
-group: business
-name: Sales order
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: business-object
+  title: Sales order
+  description: Business domain concept.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - business
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: business
+  owner: fulfillment-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    identifier: orderNumber
+    classification: confidential
 ```
 
 ### [Contract](../templates/business/Contract.yaml)
@@ -307,10 +826,31 @@ name: Sales order
 Agreement specifying rights and obligations.
 
 ```yaml
-id: contract
-type: Contract
-group: business
-name: Carrier agreement
+apiVersion: archyaml/v1
+kind: Contract
+metadata:
+  name: contract
+  title: Carrier agreement
+  description: Agreement specifying rights and obligations.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - business
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: business
+  owner: fulfillment-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    renewalMonths: 12
+    noticeDays: 30
 ```
 
 ### [Representation](../templates/business/Representation.yaml)
@@ -318,10 +858,31 @@ name: Carrier agreement
 Perceptible form of information.
 
 ```yaml
-id: representation
-type: Representation
-group: business
-name: Printed receipt
+apiVersion: archyaml/v1
+kind: Representation
+metadata:
+  name: representation
+  title: Printed receipt
+  description: Perceptible form of information.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - business
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: business
+  owner: fulfillment-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    mediaType: application/pdf
+    paperSize: A5
 ```
 
 ### [Product](../templates/business/Product.yaml)
@@ -329,10 +890,31 @@ name: Printed receipt
 Coherent offering with an agreement.
 
 ```yaml
-id: product
-type: Product
-group: business
-name: Express delivery subscription
+apiVersion: archyaml/v1
+kind: Product
+metadata:
+  name: product
+  title: Express delivery subscription
+  description: Coherent offering with an agreement.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - business
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: business
+  owner: fulfillment-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    market: retail
+    billingCycle: monthly
 ```
 
 ## application in `elements`
@@ -342,10 +924,31 @@ name: Express delivery subscription
 Modular application unit.
 
 ```yaml
-id: application-component
-type: ApplicationComponent
-group: application
-name: Tracking backend
+apiVersion: archyaml/v1
+kind: ApplicationComponent
+metadata:
+  name: application-component
+  title: Tracking backend
+  description: Modular application unit.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - application
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: application
+  owner: order-platform
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    runtime: python
+    repository: https://example.org/orders/backend
 ```
 
 ### [ApplicationCollaboration](../templates/application/ApplicationCollaboration.yaml)
@@ -353,10 +956,33 @@ name: Tracking backend
 Cooperating application components.
 
 ```yaml
-id: application-collaboration
-type: ApplicationCollaboration
-group: application
-name: Dispatch integration
+apiVersion: archyaml/v1
+kind: ApplicationCollaboration
+metadata:
+  name: application-collaboration
+  title: Dispatch integration
+  description: Cooperating application components.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - application
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: application
+  owner: order-platform
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    integrationStyle: asynchronous
+    participants:
+    - orders
+    - dispatch
 ```
 
 ### [ApplicationInterface](../templates/application/ApplicationInterface.yaml)
@@ -364,10 +990,32 @@ name: Dispatch integration
 Access point for application services.
 
 ```yaml
-id: application-interface
-type: ApplicationInterface
-group: application
-name: Tracking API
+apiVersion: archyaml/v1
+kind: ApplicationInterface
+metadata:
+  name: application-interface
+  title: Tracking API
+  description: Access point for application services.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - application
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: application
+  owner: order-platform
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    protocol: HTTPS
+    specification: OpenAPI
+    path: /v1/shipments
 ```
 
 ### [ApplicationFunction](../templates/application/ApplicationFunction.yaml)
@@ -375,10 +1023,33 @@ name: Tracking API
 Automated behavior of a component.
 
 ```yaml
-id: application-function
-type: ApplicationFunction
-group: application
-name: Compute arrival time
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: application-function
+  title: Compute arrival time
+  description: Automated behavior of a component.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - application
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: application
+  owner: order-platform
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    inputs:
+    - route
+    - departure
+    output: estimated-arrival
 ```
 
 ### [ApplicationProcess](../templates/application/ApplicationProcess.yaml)
@@ -386,10 +1057,31 @@ name: Compute arrival time
 Sequence of application behaviors.
 
 ```yaml
-id: application-process
-type: ApplicationProcess
-group: application
-name: Synchronize shipments
+apiVersion: archyaml/v1
+kind: ApplicationProcess
+metadata:
+  name: application-process
+  title: Synchronize shipments
+  description: Sequence of application behaviors.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - application
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: application
+  owner: order-platform
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    schedule: '*/15 * * * *'
+    retryLimit: 3
 ```
 
 ### [ApplicationInteraction](../templates/application/ApplicationInteraction.yaml)
@@ -397,10 +1089,33 @@ name: Synchronize shipments
 Collective application behavior.
 
 ```yaml
-id: application-interaction
-type: ApplicationInteraction
-group: application
-name: Exchange manifests
+apiVersion: archyaml/v1
+kind: ApplicationInteraction
+metadata:
+  name: application-interaction
+  title: Exchange manifests
+  description: Collective application behavior.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - application
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: application
+  owner: order-platform
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    participants:
+    - depot
+    - carrier
+    transport: AMQP
 ```
 
 ### [ApplicationEvent](../templates/application/ApplicationEvent.yaml)
@@ -408,10 +1123,31 @@ name: Exchange manifests
 Application state change.
 
 ```yaml
-id: application-event
-type: ApplicationEvent
-group: application
-name: Shipment saved
+apiVersion: archyaml/v1
+kind: ApplicationEvent
+metadata:
+  name: application-event
+  title: Shipment saved
+  description: Application state change.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - application
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: application
+  owner: order-platform
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    topic: shipments.saved
+    schemaVersion: 1
 ```
 
 ### [ApplicationService](../templates/application/ApplicationService.yaml)
@@ -419,10 +1155,32 @@ name: Shipment saved
 Exposed application behavior.
 
 ```yaml
-id: application-service
-type: ApplicationService
-group: application
-name: Order tracking
+apiVersion: archyaml/v1
+kind: ApplicationService
+metadata:
+  name: application-service
+  title: Order tracking
+  description: Exposed application behavior.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - application
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: application
+  owner: order-platform
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    availabilityPercent: 99.9
+    latencyP95Ms: 250
+    supportWindow: 24x7
 ```
 
 ### [DataObject](../templates/application/DataObject.yaml)
@@ -430,10 +1188,32 @@ name: Order tracking
 Data structured for automated processing.
 
 ```yaml
-id: data-object
-type: DataObject
-group: application
-name: Tracking record
+apiVersion: archyaml/v1
+kind: DataObject
+metadata:
+  name: data-object
+  title: Tracking record
+  description: Data structured for automated processing.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - application
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: application
+  owner: order-platform
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    format: JSON
+    retentionDays: 90
+    classification: internal
 ```
 
 ## technology in `elements`
@@ -443,10 +1223,31 @@ name: Tracking record
 Computational or physical host.
 
 ```yaml
-id: node
-type: Node
-group: technology
-name: Depot server
+apiVersion: archyaml/v1
+kind: Node
+metadata:
+  name: node
+  title: Depot server
+  description: Computational or physical host.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - technology
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: technology
+  owner: infrastructure
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    cpuCores: 8
+    memoryGiB: 32
 ```
 
 ### [Device](../templates/technology/Device.yaml)
@@ -454,10 +1255,31 @@ name: Depot server
 Physical IT resource.
 
 ```yaml
-id: device
-type: Device
-group: technology
-name: Handheld scanner
+apiVersion: archyaml/v1
+kind: Device
+metadata:
+  name: device
+  title: Handheld scanner
+  description: Physical IT resource.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - technology
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: technology
+  owner: infrastructure
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    assetTag: SCN-102
+    connectivity: Wi-Fi
 ```
 
 ### [SystemSoftware](../templates/technology/SystemSoftware.yaml)
@@ -465,10 +1287,31 @@ name: Handheld scanner
 Software environment for execution or storage.
 
 ```yaml
-id: system-software
-type: SystemSoftware
-group: technology
-name: Linux
+apiVersion: archyaml/v1
+kind: SystemSoftware
+metadata:
+  name: system-software
+  title: Linux
+  description: Software environment for execution or storage.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - technology
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: technology
+  owner: infrastructure
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    distribution: Debian
+    updateChannel: stable
 ```
 
 ### [TechnologyCollaboration](../templates/technology/TechnologyCollaboration.yaml)
@@ -476,10 +1319,31 @@ name: Linux
 Cooperating technology structures.
 
 ```yaml
-id: technology-collaboration
-type: TechnologyCollaboration
-group: technology
-name: Storage cluster
+apiVersion: archyaml/v1
+kind: TechnologyCollaboration
+metadata:
+  name: technology-collaboration
+  title: Storage cluster
+  description: Cooperating technology structures.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - technology
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: technology
+  owner: infrastructure
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    replicas: 3
+    quorum: 2
 ```
 
 ### [TechnologyInterface](../templates/technology/TechnologyInterface.yaml)
@@ -487,10 +1351,31 @@ name: Storage cluster
 Access point for technology services.
 
 ```yaml
-id: technology-interface
-type: TechnologyInterface
-group: technology
-name: Storage endpoint
+apiVersion: archyaml/v1
+kind: TechnologyInterface
+metadata:
+  name: technology-interface
+  title: Storage endpoint
+  description: Access point for technology services.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - technology
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: technology
+  owner: infrastructure
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    protocol: HTTPS
+    port: 443
 ```
 
 ### [Path](../templates/technology/Path.yaml)
@@ -498,10 +1383,31 @@ name: Storage endpoint
 Link for exchanging data or material.
 
 ```yaml
-id: path
-type: Path
-group: technology
-name: Depot uplink
+apiVersion: archyaml/v1
+kind: Path
+metadata:
+  name: path
+  title: Depot uplink
+  description: Link for exchanging data or material.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - technology
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: technology
+  owner: infrastructure
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    bandwidthMbps: 1000
+    redundant: true
 ```
 
 ### [CommunicationNetwork](../templates/technology/CommunicationNetwork.yaml)
@@ -509,10 +1415,31 @@ name: Depot uplink
 Infrastructure for transmitting data.
 
 ```yaml
-id: communication-network
-type: CommunicationNetwork
-group: technology
-name: Depot LAN
+apiVersion: archyaml/v1
+kind: CommunicationNetwork
+metadata:
+  name: communication-network
+  title: Depot LAN
+  description: Infrastructure for transmitting data.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - technology
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: technology
+  owner: infrastructure
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    topology: star
+    medium: ethernet
 ```
 
 ### [TechnologyFunction](../templates/technology/TechnologyFunction.yaml)
@@ -520,10 +1447,31 @@ name: Depot LAN
 Grouped technology behavior.
 
 ```yaml
-id: technology-function
-type: TechnologyFunction
-group: technology
-name: Packet filtering
+apiVersion: archyaml/v1
+kind: TechnologyFunction
+metadata:
+  name: technology-function
+  title: Packet filtering
+  description: Grouped technology behavior.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - technology
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: technology
+  owner: infrastructure
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    policy: default-deny
+    logDrops: true
 ```
 
 ### [TechnologyProcess](../templates/technology/TechnologyProcess.yaml)
@@ -531,10 +1479,31 @@ name: Packet filtering
 Sequence of technology behaviors.
 
 ```yaml
-id: technology-process
-type: TechnologyProcess
-group: technology
-name: Restore backup
+apiVersion: archyaml/v1
+kind: TechnologyProcess
+metadata:
+  name: technology-process
+  title: Restore backup
+  description: Sequence of technology behaviors.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - technology
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: technology
+  owner: infrastructure
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    recoveryMinutes: 45
+    drillFrequency: quarterly
 ```
 
 ### [TechnologyInteraction](../templates/technology/TechnologyInteraction.yaml)
@@ -542,10 +1511,33 @@ name: Restore backup
 Collective technology behavior.
 
 ```yaml
-id: technology-interaction
-type: TechnologyInteraction
-group: technology
-name: Replicate blocks
+apiVersion: archyaml/v1
+kind: TechnologyInteraction
+metadata:
+  name: technology-interaction
+  title: Replicate blocks
+  description: Collective technology behavior.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - technology
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: technology
+  owner: infrastructure
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    replication: synchronous
+    participants:
+    - primary
+    - standby
 ```
 
 ### [TechnologyEvent](../templates/technology/TechnologyEvent.yaml)
@@ -553,10 +1545,31 @@ name: Replicate blocks
 Technology state change.
 
 ```yaml
-id: technology-event
-type: TechnologyEvent
-group: technology
-name: Disk full
+apiVersion: archyaml/v1
+kind: TechnologyEvent
+metadata:
+  name: technology-event
+  title: Disk full
+  description: Technology state change.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - technology
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: technology
+  owner: infrastructure
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    metric: disk-used-percent
+    threshold: 98
 ```
 
 ### [TechnologyService](../templates/technology/TechnologyService.yaml)
@@ -564,10 +1577,31 @@ name: Disk full
 Exposed technology behavior.
 
 ```yaml
-id: technology-service
-type: TechnologyService
-group: technology
-name: Object storage
+apiVersion: archyaml/v1
+kind: TechnologyService
+metadata:
+  name: technology-service
+  title: Object storage
+  description: Exposed technology behavior.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - technology
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: technology
+  owner: infrastructure
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    storageClass: standard
+    versioning: true
 ```
 
 ### [Artifact](../templates/technology/Artifact.yaml)
@@ -575,10 +1609,31 @@ name: Object storage
 Concrete piece of data used or produced by IT.
 
 ```yaml
-id: artifact
-type: Artifact
-group: technology
-name: Scanner firmware image
+apiVersion: archyaml/v1
+kind: Artifact
+metadata:
+  name: artifact
+  title: Scanner firmware image
+  description: Concrete piece of data used or produced by IT.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - technology
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: technology
+  owner: infrastructure
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    mediaType: application/octet-stream
+    release: 2.1.0
 ```
 
 ## physical in `elements`
@@ -588,10 +1643,31 @@ name: Scanner firmware image
 Machine for physical operations.
 
 ```yaml
-id: equipment
-type: Equipment
-group: physical
-name: Sorting belt
+apiVersion: archyaml/v1
+kind: Equipment
+metadata:
+  name: equipment
+  title: Sorting belt
+  description: Machine for physical operations.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - physical
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: physical
+  owner: depot-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    capacityPerHour: 1200
+    maintenanceDays: 30
 ```
 
 ### [Facility](../templates/physical/Facility.yaml)
@@ -599,10 +1675,31 @@ name: Sorting belt
 Physical environment for activities.
 
 ```yaml
-id: facility
-type: Facility
-group: physical
-name: Distribution center
+apiVersion: archyaml/v1
+kind: Facility
+metadata:
+  name: facility
+  title: Distribution center
+  description: Physical environment for activities.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - physical
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: physical
+  owner: depot-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    floorAreaM2: 8500
+    loadingBays: 12
 ```
 
 ### [DistributionNetwork](../templates/physical/DistributionNetwork.yaml)
@@ -610,10 +1707,33 @@ name: Distribution center
 Infrastructure transporting physical matter.
 
 ```yaml
-id: distribution-network
-type: DistributionNetwork
-group: physical
-name: Rail network
+apiVersion: archyaml/v1
+kind: DistributionNetwork
+metadata:
+  name: distribution-network
+  title: Rail network
+  description: Infrastructure transporting physical matter.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - physical
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: physical
+  owner: depot-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    mode: rail
+    terminals:
+    - Amsterdam
+    - Rotterdam
 ```
 
 ### [Material](../templates/physical/Material.yaml)
@@ -621,10 +1741,31 @@ name: Rail network
 Physical matter or energy.
 
 ```yaml
-id: material
-type: Material
-group: physical
-name: Packing paper
+apiVersion: archyaml/v1
+kind: Material
+metadata:
+  name: material
+  title: Packing paper
+  description: Physical matter or energy.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - physical
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: physical
+  owner: depot-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    unit: kg
+    recycledPercent: 80
 ```
 
 ## implementation_migration in `elements`
@@ -634,10 +1775,32 @@ name: Packing paper
 Bounded set of implementation tasks.
 
 ```yaml
-id: work-package
-type: WorkPackage
-group: implementation_migration
-name: Deploy tracking
+apiVersion: archyaml/v1
+kind: WorkPackage
+metadata:
+  name: work-package
+  title: Deploy tracking
+  description: Bounded set of implementation tasks.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - implementation-migration
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: implementation_migration
+  owner: delivery-program
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    start: '2026-03-01'
+    finish: '2026-05-31'
+    budgetEUR: 45000
 ```
 
 ### [Deliverable](../templates/implementation_migration/Deliverable.yaml)
@@ -645,10 +1808,31 @@ name: Deploy tracking
 Precisely defined work result.
 
 ```yaml
-id: deliverable
-type: Deliverable
-group: implementation_migration
-name: Release package
+apiVersion: archyaml/v1
+kind: Deliverable
+metadata:
+  name: deliverable
+  title: Release package
+  description: Precisely defined work result.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - implementation-migration
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: implementation_migration
+  owner: delivery-program
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    acceptance: Pilot sign-off
+    revision: '1.0'
 ```
 
 ### [ImplementationEvent](../templates/implementation_migration/ImplementationEvent.yaml)
@@ -656,10 +1840,31 @@ name: Release package
 State change during implementation.
 
 ```yaml
-id: implementation-event
-type: ImplementationEvent
-group: implementation_migration
-name: Pilot completed
+apiVersion: archyaml/v1
+kind: ImplementationEvent
+metadata:
+  name: implementation-event
+  title: Pilot completed
+  description: State change during implementation.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - implementation-migration
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: implementation_migration
+  owner: delivery-program
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    milestone: pilot-exit
+    plannedDate: '2026-05-31'
 ```
 
 ### [Plateau](../templates/implementation_migration/Plateau.yaml)
@@ -667,10 +1872,31 @@ name: Pilot completed
 Relatively stable architecture state.
 
 ```yaml
-id: plateau
-type: Plateau
-group: implementation_migration
-name: Automated dispatch baseline
+apiVersion: archyaml/v1
+kind: Plateau
+metadata:
+  name: plateau
+  title: Automated dispatch baseline
+  description: Relatively stable architecture state.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - implementation-migration
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: implementation_migration
+  owner: delivery-program
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    effectiveFrom: '2026-06-01'
+    scope: depot-operations
 ```
 
 ### [Gap](../templates/implementation_migration/Gap.yaml)
@@ -678,10 +1904,32 @@ name: Automated dispatch baseline
 Difference between plateaus.
 
 ```yaml
-id: gap
-type: Gap
-group: implementation_migration
-name: Missing tracking integration
+apiVersion: archyaml/v1
+kind: Gap
+metadata:
+  name: gap
+  title: Missing tracking integration
+  description: Difference between plateaus.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - implementation-migration
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: implementation_migration
+  owner: delivery-program
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    baseline: manual-dispatch
+    target: automated-dispatch
+    severity: high
 ```
 
 ## composite in `elements`
@@ -691,10 +1939,31 @@ name: Missing tracking integration
 Concepts collected by a shared characteristic.
 
 ```yaml
-id: grouping
-type: Grouping
-group: composite
-name: Dispatch domain
+apiVersion: archyaml/v1
+kind: Grouping
+metadata:
+  name: grouping
+  title: Dispatch domain
+  description: Concepts collected by a shared characteristic.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - composite
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: composite
+  owner: enterprise-architecture
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    criterion: shared-responsibility
+    scope: dispatch
 ```
 
 ### [Location](../templates/composite/Location.yaml)
@@ -702,10 +1971,31 @@ name: Dispatch domain
 Place or position.
 
 ```yaml
-id: location
-type: Location
-group: composite
-name: Amsterdam
+apiVersion: archyaml/v1
+kind: Location
+metadata:
+  name: location
+  title: Amsterdam
+  description: Place or position.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - composite
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: composite
+  owner: enterprise-architecture
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    country: NL
+    timezone: Europe/Amsterdam
 ```
 
 ## connector in `elements`
@@ -715,10 +2005,30 @@ name: Amsterdam
 Join or split involving all branches.
 
 ```yaml
-id: and-junction
-type: AndJunction
-group: connector
-name: Parallel checks
+apiVersion: archyaml/v1
+kind: AndJunction
+metadata:
+  name: and-junction
+  title: Parallel checks
+  description: Join or split involving all branches.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - connector
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: connector
+  owner: fulfillment-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    condition: Complete inventory and payment checks
 ```
 
 ### [OrJunction](../templates/connector/OrJunction.yaml)
@@ -726,10 +2036,30 @@ name: Parallel checks
 Join or split involving one or more branches.
 
 ```yaml
-id: or-junction
-type: OrJunction
-group: connector
-name: Eligible carriers
+apiVersion: archyaml/v1
+kind: OrJunction
+metadata:
+  name: or-junction
+  title: Eligible carriers
+  description: Join or split involving one or more branches.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - connector
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: connector
+  owner: fulfillment-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    condition: Select one or more eligible carriers
 ```
 
 ## structural in `relationships`
@@ -739,10 +2069,31 @@ name: Eligible carriers
 Whole owns part. Fulfill order → Pack order.
 
 ```yaml
-- id: composition
-  type: Composition
-  source: fulfill
-  target: pack
+- apiVersion: archyaml/v1
+  kind: Composition
+  metadata:
+    name: composition
+    title: Fulfill order → Pack order
+    description: Whole owns part.
+    labels:
+      domain: logistics
+      portfolio: delivery
+    annotations:
+      example.org/review-cycle: quarterly
+    tags:
+    - orders
+    - structural
+    links:
+    - title: Architecture handbook
+      url: https://example.org/docs/fulfillment
+  spec:
+    source: fulfill
+    target: pack
+    owner: enterprise-architecture
+    system: order-fulfillment
+    lifecycle: production
+    properties:
+      partResponsibility: Pack the confirmed order
 ```
 
 ### [Aggregation](../templates/structural/Aggregation.yaml)
@@ -750,10 +2101,31 @@ Whole owns part. Fulfill order → Pack order.
 Collection groups independent member. Regional operations → North depot.
 
 ```yaml
-- id: aggregation
-  type: Aggregation
-  source: team
-  target: depot
+- apiVersion: archyaml/v1
+  kind: Aggregation
+  metadata:
+    name: aggregation
+    title: Regional operations → North depot
+    description: Collection groups independent member.
+    labels:
+      domain: logistics
+      portfolio: delivery
+    annotations:
+      example.org/review-cycle: quarterly
+    tags:
+    - orders
+    - structural
+    links:
+    - title: Architecture handbook
+      url: https://example.org/docs/fulfillment
+  spec:
+    source: team
+    target: depot
+    owner: enterprise-architecture
+    system: order-fulfillment
+    lifecycle: production
+    properties:
+      membership: regional
 ```
 
 ### [Assignment](../templates/structural/Assignment.yaml)
@@ -761,10 +2133,31 @@ Collection groups independent member. Regional operations → North depot.
 Performer takes on responsibility. North depot → Dispatcher.
 
 ```yaml
-- id: assignment
-  type: Assignment
-  source: depot
-  target: dispatcher
+- apiVersion: archyaml/v1
+  kind: Assignment
+  metadata:
+    name: assignment
+    title: North depot → Dispatcher
+    description: Performer takes on responsibility.
+    labels:
+      domain: logistics
+      portfolio: delivery
+    annotations:
+      example.org/review-cycle: quarterly
+    tags:
+    - orders
+    - structural
+    links:
+    - title: Architecture handbook
+      url: https://example.org/docs/fulfillment
+  spec:
+    source: depot
+    target: dispatcher
+    owner: enterprise-architecture
+    system: order-fulfillment
+    lifecycle: production
+    properties:
+      coverage: weekday-shift
 ```
 
 ### [Realization](../templates/structural/Realization.yaml)
@@ -772,10 +2165,31 @@ Performer takes on responsibility. North depot → Dispatcher.
 Implementation makes abstraction possible. Compute arrival time → Order tracking.
 
 ```yaml
-- id: realization
-  type: Realization
-  source: compute
-  target: tracking
+- apiVersion: archyaml/v1
+  kind: Realization
+  metadata:
+    name: realization
+    title: Compute arrival time → Order tracking
+    description: Implementation makes abstraction possible.
+    labels:
+      domain: logistics
+      portfolio: delivery
+    annotations:
+      example.org/review-cycle: quarterly
+    tags:
+    - orders
+    - structural
+    links:
+    - title: Architecture handbook
+      url: https://example.org/docs/fulfillment
+  spec:
+    source: compute
+    target: tracking
+    owner: enterprise-architecture
+    system: order-fulfillment
+    lifecycle: production
+    properties:
+      evidence: arrival-estimate-acceptance-test
 ```
 
 ## dependency in `relationships`
@@ -785,10 +2199,32 @@ Implementation makes abstraction possible. Compute arrival time → Order tracki
 Provider supports consumer. Order tracking → Fulfill order.
 
 ```yaml
-- id: serving
-  type: Serving
-  source: tracking
-  target: fulfill
+- apiVersion: archyaml/v1
+  kind: Serving
+  metadata:
+    name: serving
+    title: Order tracking → Fulfill order
+    description: Provider supports consumer.
+    labels:
+      domain: logistics
+      portfolio: delivery
+    annotations:
+      example.org/review-cycle: quarterly
+    tags:
+    - orders
+    - dependency
+    links:
+    - title: Architecture handbook
+      url: https://example.org/docs/fulfillment
+  spec:
+    source: tracking
+    target: fulfill
+    owner: enterprise-architecture
+    system: order-fulfillment
+    lifecycle: production
+    properties:
+      criticality: high
+      fallback: manual-tracking
 ```
 
 ### [Access](../templates/dependency/Access.yaml)
@@ -796,11 +2232,32 @@ Provider supports consumer. Order tracking → Fulfill order.
 Accessor uses passive object. Fulfill order → Sales order. `accessMode` — How the source uses the target (`read`, `write`, `readWrite`, `unspecified`).
 
 ```yaml
-- id: access
-  type: Access
-  source: fulfill
-  target: order
-  accessMode: readWrite
+- apiVersion: archyaml/v1
+  kind: Access
+  metadata:
+    name: access
+    title: Fulfill order → Sales order
+    description: Accessor uses passive object.
+    labels:
+      domain: logistics
+      portfolio: delivery
+    annotations:
+      example.org/review-cycle: quarterly
+    tags:
+    - orders
+    - dependency
+    links:
+    - title: Architecture handbook
+      url: https://example.org/docs/fulfillment
+  spec:
+    source: fulfill
+    target: order
+    accessMode: readWrite
+    owner: enterprise-architecture
+    system: order-fulfillment
+    lifecycle: production
+    properties:
+      purpose: update-fulfillment-status
 ```
 
 ### [Influence](../templates/dependency/Influence.yaml)
@@ -808,11 +2265,32 @@ Accessor uses passive object. Fulfill order → Sales order. `accessMode` — Ho
 Factor affects achievement of motivation. Rising delivery costs → Faster delivery. `strength` — Qualitative effect on the target (`--`, `-`, `0`, `+`, `++`).
 
 ```yaml
-- id: influence
-  type: Influence
-  source: cost
-  target: speed
-  strength: +
+- apiVersion: archyaml/v1
+  kind: Influence
+  metadata:
+    name: influence
+    title: Rising delivery costs → Faster delivery
+    description: Factor affects achievement of motivation.
+    labels:
+      domain: logistics
+      portfolio: delivery
+    annotations:
+      example.org/review-cycle: quarterly
+    tags:
+    - orders
+    - dependency
+    links:
+    - title: Architecture handbook
+      url: https://example.org/docs/fulfillment
+  spec:
+    source: cost
+    target: speed
+    strength: +
+    owner: enterprise-architecture
+    system: order-fulfillment
+    lifecycle: production
+    properties:
+      rationale: Delays increase the cost of each delivery
 ```
 
 ### [Association](../templates/dependency/Association.yaml)
@@ -820,11 +2298,32 @@ Factor affects achievement of motivation. Rising delivery costs → Faster deliv
 Connect related concepts with optional source to target direction. Dispatcher → Sales order. `directed` — True for source to target direction (default undirected).
 
 ```yaml
-- id: association
-  type: Association
-  source: dispatcher
-  target: order
-  directed: true
+- apiVersion: archyaml/v1
+  kind: Association
+  metadata:
+    name: association
+    title: Dispatcher → Sales order
+    description: Connect related concepts with optional source to target direction.
+    labels:
+      domain: logistics
+      portfolio: delivery
+    annotations:
+      example.org/review-cycle: quarterly
+    tags:
+    - orders
+    - dependency
+    links:
+    - title: Architecture handbook
+      url: https://example.org/docs/fulfillment
+  spec:
+    source: dispatcher
+    target: order
+    directed: true
+    owner: enterprise-architecture
+    system: order-fulfillment
+    lifecycle: production
+    properties:
+      context: dispatch-queue
 ```
 
 ## dynamic in `relationships`
@@ -834,10 +2333,31 @@ Connect related concepts with optional source to target direction. Dispatcher �
 Predecessor initiates successor. Order received → Fulfill order.
 
 ```yaml
-- id: triggering
-  type: Triggering
-  source: received
-  target: fulfill
+- apiVersion: archyaml/v1
+  kind: Triggering
+  metadata:
+    name: triggering
+    title: Order received → Fulfill order
+    description: Predecessor initiates successor.
+    labels:
+      domain: logistics
+      portfolio: delivery
+    annotations:
+      example.org/review-cycle: quarterly
+    tags:
+    - orders
+    - dynamic
+    links:
+    - title: Architecture handbook
+      url: https://example.org/docs/fulfillment
+  spec:
+    source: received
+    target: fulfill
+    owner: fulfillment-operations
+    system: order-fulfillment
+    lifecycle: production
+    properties:
+      condition: Payment confirmed
 ```
 
 ### [Flow](../templates/dynamic/Flow.yaml)
@@ -845,11 +2365,33 @@ Predecessor initiates successor. Order received → Fulfill order.
 Sender transfers something to receiver. Pack order → Ship order. `label` — Item transferred along the flow.
 
 ```yaml
-- id: flow
-  type: Flow
-  source: pack
-  target: ship
-  label: Packed goods
+- apiVersion: archyaml/v1
+  kind: Flow
+  metadata:
+    name: flow
+    title: Pack order → Ship order
+    description: Sender transfers something to receiver.
+    labels:
+      domain: logistics
+      portfolio: delivery
+    annotations:
+      example.org/review-cycle: quarterly
+    tags:
+    - orders
+    - dynamic
+    links:
+    - title: Architecture handbook
+      url: https://example.org/docs/fulfillment
+  spec:
+    source: pack
+    target: ship
+    label: Packed goods
+    owner: fulfillment-operations
+    system: order-fulfillment
+    lifecycle: production
+    properties:
+      unit: parcel
+      frequency: per-order
 ```
 
 ## other in `relationships`
@@ -859,8 +2401,29 @@ Sender transfers something to receiver. Pack order → Ship order. `label` — I
 Specific kind points to general kind. Senior dispatcher → Dispatcher.
 
 ```yaml
-- id: specialization
-  type: Specialization
-  source: senior
-  target: dispatcher
+- apiVersion: archyaml/v1
+  kind: Specialization
+  metadata:
+    name: specialization
+    title: Senior dispatcher → Dispatcher
+    description: Specific kind points to general kind.
+    labels:
+      domain: logistics
+      portfolio: delivery
+    annotations:
+      example.org/review-cycle: quarterly
+    tags:
+    - orders
+    - other
+    links:
+    - title: Architecture handbook
+      url: https://example.org/docs/fulfillment
+  spec:
+    source: senior
+    target: dispatcher
+    owner: enterprise-architecture
+    system: order-fulfillment
+    lifecycle: production
+    properties:
+      additionalAuthority: approve-exceptions
 ```

@@ -1,4 +1,25 @@
-id: capability
-type: Capability
-group: strategy
-name: Order management
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: capability
+  title: Order management
+  description: Ability to perform.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - strategy
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: strategy
+  owner: strategy-team
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    currentMaturity: 2
+    targetMaturity: 4

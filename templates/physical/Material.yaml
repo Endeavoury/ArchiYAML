@@ -1,4 +1,25 @@
-id: material
-type: Material
-group: physical
-name: Packing paper
+apiVersion: archyaml/v1
+kind: Material
+metadata:
+  name: material
+  title: Packing paper
+  description: Physical matter or energy.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - physical
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: physical
+  owner: depot-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    unit: kg
+    recycledPercent: 80

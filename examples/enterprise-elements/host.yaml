@@ -1,4 +1,11 @@
-id: host
-group: technology
-type: Node
-name: Depot server
+apiVersion: archyaml/v1
+kind: Node
+metadata:
+  name: host
+  title: Depot server
+spec:
+  group: technology
+  owner: infrastructure
+  properties:
+    cpuCores: 8
+    memoryGiB: 32

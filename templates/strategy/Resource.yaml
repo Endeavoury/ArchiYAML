@@ -1,4 +1,25 @@
-id: resource
-type: Resource
-group: strategy
-name: Carrier fleet
+apiVersion: archyaml/v1
+kind: Resource
+metadata:
+  name: resource
+  title: Carrier fleet
+  description: Asset under organizational control.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - strategy
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: strategy
+  owner: strategy-team
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    vehicles: 24
+    availability: weekdays

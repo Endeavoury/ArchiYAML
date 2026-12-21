@@ -1,5 +1,26 @@
-- id: association
-  type: Association
-  source: dispatcher
-  target: order
-  directed: true
+- apiVersion: archyaml/v1
+  kind: Association
+  metadata:
+    name: association
+    title: Dispatcher → Sales order
+    description: Connect related concepts with optional source to target direction.
+    labels:
+      domain: logistics
+      portfolio: delivery
+    annotations:
+      example.org/review-cycle: quarterly
+    tags:
+    - orders
+    - dependency
+    links:
+    - title: Architecture handbook
+      url: https://example.org/docs/fulfillment
+  spec:
+    source: dispatcher
+    target: order
+    directed: true
+    owner: enterprise-architecture
+    system: order-fulfillment
+    lifecycle: production
+    properties:
+      context: dispatch-queue

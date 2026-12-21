@@ -1,5 +1,26 @@
-- id: influence
-  type: Influence
-  source: cost
-  target: speed
-  strength: +
+- apiVersion: archyaml/v1
+  kind: Influence
+  metadata:
+    name: influence
+    title: Rising delivery costs → Faster delivery
+    description: Factor affects achievement of motivation.
+    labels:
+      domain: logistics
+      portfolio: delivery
+    annotations:
+      example.org/review-cycle: quarterly
+    tags:
+    - orders
+    - dependency
+    links:
+    - title: Architecture handbook
+      url: https://example.org/docs/fulfillment
+  spec:
+    source: cost
+    target: speed
+    strength: +
+    owner: enterprise-architecture
+    system: order-fulfillment
+    lifecycle: production
+    properties:
+      rationale: Delays increase the cost of each delivery

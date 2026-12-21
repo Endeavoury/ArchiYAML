@@ -25,13 +25,14 @@ cp -n examples/orders.yaml first.yaml
 archyaml validate first.yaml --strict
 archyaml view first.yaml overview --json > first.json
 archyaml init my-model.yaml
-cp examples/orders-elements/*.yaml elements/
+archyaml template BusinessProcess --name fulfill --title "Fulfill order" --output elements/fulfill.yaml
+archyaml template ApplicationService --name tracking --title "Order tracking" --owner order-platform --lifecycle pilot --output elements/tracking.yaml
 archyaml types > types.json
 python - <<'PY'
 from pathlib import Path
 p = Path("my-model.yaml")
 snippet = Path("README.md").read_text().split("```yaml\n")[1].split("```")[0]
-p.write_text(p.read_text().split("elements:")[0] + snippet)
+p.write_text(snippet)
 PY
 archyaml validate my-model.yaml --strict
 archyaml export my-model.yaml --json > my-model.json

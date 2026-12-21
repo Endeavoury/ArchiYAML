@@ -1,4 +1,25 @@
-id: plateau
-type: Plateau
-group: implementation_migration
-name: Automated dispatch baseline
+apiVersion: archyaml/v1
+kind: Plateau
+metadata:
+  name: plateau
+  title: Automated dispatch baseline
+  description: Relatively stable architecture state.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - implementation-migration
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: implementation_migration
+  owner: delivery-program
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    effectiveFrom: '2026-06-01'
+    scope: depot-operations

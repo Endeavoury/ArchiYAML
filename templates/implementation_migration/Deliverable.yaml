@@ -1,4 +1,25 @@
-id: deliverable
-type: Deliverable
-group: implementation_migration
-name: Release package
+apiVersion: archyaml/v1
+kind: Deliverable
+metadata:
+  name: deliverable
+  title: Release package
+  description: Precisely defined work result.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - implementation-migration
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: implementation_migration
+  owner: delivery-program
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    acceptance: Pilot sign-off
+    revision: '1.0'

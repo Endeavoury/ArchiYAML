@@ -1,4 +1,25 @@
-- id: realization
-  type: Realization
-  source: compute
-  target: tracking
+- apiVersion: archyaml/v1
+  kind: Realization
+  metadata:
+    name: realization
+    title: Compute arrival time → Order tracking
+    description: Implementation makes abstraction possible.
+    labels:
+      domain: logistics
+      portfolio: delivery
+    annotations:
+      example.org/review-cycle: quarterly
+    tags:
+    - orders
+    - structural
+    links:
+    - title: Architecture handbook
+      url: https://example.org/docs/fulfillment
+  spec:
+    source: compute
+    target: tracking
+    owner: enterprise-architecture
+    system: order-fulfillment
+    lifecycle: production
+    properties:
+      evidence: arrival-estimate-acceptance-test

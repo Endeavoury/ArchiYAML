@@ -1,4 +1,26 @@
-- id: serving
-  type: Serving
-  source: tracking
-  target: fulfill
+- apiVersion: archyaml/v1
+  kind: Serving
+  metadata:
+    name: serving
+    title: Order tracking → Fulfill order
+    description: Provider supports consumer.
+    labels:
+      domain: logistics
+      portfolio: delivery
+    annotations:
+      example.org/review-cycle: quarterly
+    tags:
+    - orders
+    - dependency
+    links:
+    - title: Architecture handbook
+      url: https://example.org/docs/fulfillment
+  spec:
+    source: tracking
+    target: fulfill
+    owner: enterprise-architecture
+    system: order-fulfillment
+    lifecycle: production
+    properties:
+      criticality: high
+      fallback: manual-tracking

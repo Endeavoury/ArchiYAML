@@ -1,4 +1,25 @@
-id: value
-type: Value
-group: motivation
-name: Peace of mind
+apiVersion: archyaml/v1
+kind: Value
+metadata:
+  name: value
+  title: Peace of mind
+  description: Perceived benefit or worth.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - motivation
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: motivation
+  owner: portfolio-office
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    beneficiary: customer
+    indicator: satisfaction-score

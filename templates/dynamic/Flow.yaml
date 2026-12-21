@@ -1,5 +1,27 @@
-- id: flow
-  type: Flow
-  source: pack
-  target: ship
-  label: Packed goods
+- apiVersion: archyaml/v1
+  kind: Flow
+  metadata:
+    name: flow
+    title: Pack order → Ship order
+    description: Sender transfers something to receiver.
+    labels:
+      domain: logistics
+      portfolio: delivery
+    annotations:
+      example.org/review-cycle: quarterly
+    tags:
+    - orders
+    - dynamic
+    links:
+    - title: Architecture handbook
+      url: https://example.org/docs/fulfillment
+  spec:
+    source: pack
+    target: ship
+    label: Packed goods
+    owner: fulfillment-operations
+    system: order-fulfillment
+    lifecycle: production
+    properties:
+      unit: parcel
+      frequency: per-order

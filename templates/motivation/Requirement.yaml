@@ -1,4 +1,25 @@
-id: requirement
-type: Requirement
-group: motivation
-name: Send dispatch notifications
+apiVersion: archyaml/v1
+kind: Requirement
+metadata:
+  name: requirement
+  title: Send dispatch notifications
+  description: Specific need to satisfy.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - motivation
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: motivation
+  owner: portfolio-office
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    priority: must
+    acceptance: Notify the customer within five minutes

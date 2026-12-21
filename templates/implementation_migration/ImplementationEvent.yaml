@@ -1,4 +1,25 @@
-id: implementation-event
-type: ImplementationEvent
-group: implementation_migration
-name: Pilot completed
+apiVersion: archyaml/v1
+kind: ImplementationEvent
+metadata:
+  name: implementation-event
+  title: Pilot completed
+  description: State change during implementation.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - implementation-migration
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: implementation_migration
+  owner: delivery-program
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    milestone: pilot-exit
+    plannedDate: '2026-05-31'

@@ -1,4 +1,26 @@
-id: application-interface
-type: ApplicationInterface
-group: application
-name: Tracking API
+apiVersion: archyaml/v1
+kind: ApplicationInterface
+metadata:
+  name: application-interface
+  title: Tracking API
+  description: Access point for application services.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - application
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: application
+  owner: order-platform
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    protocol: HTTPS
+    specification: OpenAPI
+    path: /v1/shipments

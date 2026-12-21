@@ -1,4 +1,25 @@
-id: path
-type: Path
-group: technology
-name: Depot uplink
+apiVersion: archyaml/v1
+kind: Path
+metadata:
+  name: path
+  title: Depot uplink
+  description: Link for exchanging data or material.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - technology
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: technology
+  owner: infrastructure
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    bandwidthMbps: 1000
+    redundant: true

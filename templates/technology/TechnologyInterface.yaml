@@ -1,4 +1,25 @@
-id: technology-interface
-type: TechnologyInterface
-group: technology
-name: Storage endpoint
+apiVersion: archyaml/v1
+kind: TechnologyInterface
+metadata:
+  name: technology-interface
+  title: Storage endpoint
+  description: Access point for technology services.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - technology
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: technology
+  owner: infrastructure
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    protocol: HTTPS
+    port: 443

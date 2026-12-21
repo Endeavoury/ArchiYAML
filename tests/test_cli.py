@@ -98,3 +98,66 @@ def test_selective_loading(tmp_path):
     ]:
         result = cli(*args)
         assert result.returncode and "host.yaml" in result.stderr and not result.stdout
+
+
+def test_template_command(tmp_path):
+    import yaml
+
+    project = tmp_path / "model.yaml"
+    assert cli("init", project).returncode == 0
+    data = yaml.safe_load(project.read_text())
+    for name, kind in [
+        ("tracking", "ApplicationService"),
+        ("fulfill", "BusinessProcess"),
+    ]:
+        file = tmp_path / "elements" / f"{name}.yaml"
+        args = [
+            "template",
+            kind,
+            "--name",
+            name,
+            "--owner",
+            "shipping",
+            "--lifecycle",
+            "pilot",
+            "--output",
+            file,
+        ]
+        result = cli(*args)
+        assert not result.returncode and not result.stdout, result.stderr
+        original = file.read_text()
+        assert cli(*args).returncode != 0
+        assert file.read_text() == original
+    link = cli(
+        "template",
+        "Serving",
+        "--name",
+        "supports",
+        "--source",
+        "tracking",
+        "--target",
+        "fulfill",
+    )
+    assert link.returncode == 0, link.stderr
+    data["spec"]["relationships"] = json.loads(link.stdout)
+    data["spec"]["views"] = [
+        {
+            "apiVersion": "archyaml/v1",
+            "kind": "View",
+            "metadata": {"name": "support", "title": "Support"},
+            "spec": {
+                "nodes": ["fulfill.yaml", "tracking.yaml"],
+                "edges": [{"ref": "supports"}],
+            },
+        }
+    ]
+    project.write_text(yaml.safe_dump(data))
+    result = cli("view", project, "support", "--strict")
+    assert not result.returncode, result.stderr
+    assert json.loads(result.stdout)["elements"][0]["metadata"]["owner"] == "shipping"
+    assert cli("validate", project, "--strict").returncode == 0
+    assert cli("template", "Unknown").returncode != 0
+    assert cli("template", "Goal", "--source", "x").returncode != 0
+    wrong = tmp_path / "wrong.yaml"
+    assert cli("template", "Goal", "--output", wrong).returncode != 0
+    assert not wrong.exists()

@@ -1,4 +1,25 @@
-- id: triggering
-  type: Triggering
-  source: received
-  target: fulfill
+- apiVersion: archyaml/v1
+  kind: Triggering
+  metadata:
+    name: triggering
+    title: Order received → Fulfill order
+    description: Predecessor initiates successor.
+    labels:
+      domain: logistics
+      portfolio: delivery
+    annotations:
+      example.org/review-cycle: quarterly
+    tags:
+    - orders
+    - dynamic
+    links:
+    - title: Architecture handbook
+      url: https://example.org/docs/fulfillment
+  spec:
+    source: received
+    target: fulfill
+    owner: fulfillment-operations
+    system: order-fulfillment
+    lifecycle: production
+    properties:
+      condition: Payment confirmed

@@ -1,4 +1,28 @@
-id: value-stream
-type: ValueStream
-group: strategy
-name: Order to cash
+apiVersion: archyaml/v1
+kind: ValueStream
+metadata:
+  name: value-stream
+  title: Order to cash
+  description: Stages creating value.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - strategy
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: strategy
+  owner: strategy-team
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    stages:
+    - capture
+    - fulfill
+    - invoice
+    beneficiary: buyer

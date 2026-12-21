@@ -1,4 +1,25 @@
-id: technology-process
-type: TechnologyProcess
-group: technology
-name: Restore backup
+apiVersion: archyaml/v1
+kind: TechnologyProcess
+metadata:
+  name: technology-process
+  title: Restore backup
+  description: Sequence of technology behaviors.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - technology
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: technology
+  owner: infrastructure
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    recoveryMinutes: 45
+    drillFrequency: quarterly

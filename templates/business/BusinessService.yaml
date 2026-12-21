@@ -1,4 +1,26 @@
-id: business-service
-type: BusinessService
-group: business
-name: Home delivery
+apiVersion: archyaml/v1
+kind: BusinessService
+metadata:
+  name: business-service
+  title: Home delivery
+  description: Exposed business behavior.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - business
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: business
+  owner: fulfillment-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    customers:
+    - households
+    serviceWindow: weekdays

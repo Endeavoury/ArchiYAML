@@ -1,4 +1,24 @@
-id: or-junction
-type: OrJunction
-group: connector
-name: Eligible carriers
+apiVersion: archyaml/v1
+kind: OrJunction
+metadata:
+  name: or-junction
+  title: Eligible carriers
+  description: Join or split involving one or more branches.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - connector
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: connector
+  owner: fulfillment-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    condition: Select one or more eligible carriers

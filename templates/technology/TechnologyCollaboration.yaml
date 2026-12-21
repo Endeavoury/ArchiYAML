@@ -1,4 +1,25 @@
-id: technology-collaboration
-type: TechnologyCollaboration
-group: technology
-name: Storage cluster
+apiVersion: archyaml/v1
+kind: TechnologyCollaboration
+metadata:
+  name: technology-collaboration
+  title: Storage cluster
+  description: Cooperating technology structures.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - technology
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: technology
+  owner: infrastructure
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    replicas: 3
+    quorum: 2

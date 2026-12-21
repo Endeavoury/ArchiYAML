@@ -1,4 +1,26 @@
-id: gap
-type: Gap
-group: implementation_migration
-name: Missing tracking integration
+apiVersion: archyaml/v1
+kind: Gap
+metadata:
+  name: gap
+  title: Missing tracking integration
+  description: Difference between plateaus.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - implementation-migration
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: implementation_migration
+  owner: delivery-program
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    baseline: manual-dispatch
+    target: automated-dispatch
+    severity: high

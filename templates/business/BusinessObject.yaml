@@ -1,4 +1,25 @@
-id: business-object
-type: BusinessObject
-group: business
-name: Sales order
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: business-object
+  title: Sales order
+  description: Business domain concept.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - business
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: business
+  owner: fulfillment-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    identifier: orderNumber
+    classification: confidential

@@ -1,4 +1,25 @@
-id: grouping
-type: Grouping
-group: composite
-name: Dispatch domain
+apiVersion: archyaml/v1
+kind: Grouping
+metadata:
+  name: grouping
+  title: Dispatch domain
+  description: Concepts collected by a shared characteristic.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - composite
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: composite
+  owner: enterprise-architecture
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    criterion: shared-responsibility
+    scope: dispatch

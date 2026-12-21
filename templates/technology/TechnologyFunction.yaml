@@ -1,4 +1,25 @@
-id: technology-function
-type: TechnologyFunction
-group: technology
-name: Packet filtering
+apiVersion: archyaml/v1
+kind: TechnologyFunction
+metadata:
+  name: technology-function
+  title: Packet filtering
+  description: Grouped technology behavior.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - technology
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: technology
+  owner: infrastructure
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    policy: default-deny
+    logDrops: true

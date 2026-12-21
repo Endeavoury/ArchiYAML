@@ -1,15 +1,15 @@
 """Run from the checkout with PYTHONPATH=src."""
 
-import re
 from pathlib import Path
 
 import yaml
 from jsonschema import Draft202012Validator
-from schema import element, model, project, registry, resolved
+from schema import element, model, project, registry, relationship_snippet, resolved
 
 from archyaml import export_json, resolve_view
 from archyaml.io import load
 from archyaml.project import load as load_project
+from archyaml.resources import template
 
 
 def write(path, text):
@@ -27,6 +27,7 @@ def generate():
         ("project", project(c)),
         ("element", element(c)),
         ("resolved", resolved()),
+        ("relationship", relationship_snippet(c)),
     ):
         Draft202012Validator.check_schema(schema)
         write(f"{name}.schema.json", export_json(schema))
@@ -38,8 +39,8 @@ def generate():
     doc = [
         "# ArchiMate 3.2 type reference",
         "Generated from [catalog.yaml](../catalog.yaml). See [verification notes](sources.md).",
-        "Save each element or junction as its own file named `<id>.yaml` in the element directory. Copy relationship list items into `relationships`. Give each concept a unique stable `id`. Keep the listed `type` and organizational `group`. Set `name` to a display label (optional on links and junctions). Add optional `description` text and a `properties` object for custom data.",
-        "Relationships point from `source` to `target` by ID. Undirected Association has no semantic order. The examples share these endpoint elements.",
+        "Save each element or junction as its own file named `<id>.yaml` in the element directory. Copy relationship list items into `relationships`. Set `metadata.name` to a stable ID and edit `metadata.title` for display. See the [resource guide](resources.md) for field meanings and optional example data.",
+        "Relationships point from `spec.source` to `spec.target` by ID. Undirected Association has no semantic order. The examples share these endpoint elements.",
     ]
 
     def block(items):
@@ -50,7 +51,8 @@ def generate():
         for n in endpoints
     )
     fixture = load("base.yaml")
-    fixture["elements"] = "relationship-elements"
+    contents = fixture["spec"]
+    contents["elements"] = "relationship-elements"
     for n in endpoints:
         write(f"examples/relationship-elements/{n['id']}.yaml", block(n))
     for family in ("elements", "connectors", "relationships"):
@@ -58,23 +60,18 @@ def generate():
             section = "relationships" if family == "relationships" else "elements"
             doc.append(f"## {group} in `{section}`")
             for kind, (purpose, *example) in items.items():
-                ident = re.sub(r"(?<!^)([A-Z])", r"-\1", kind).lower()
-                item = {"id": ident, "type": kind}
+                item = template(c, kind)
                 if section == "relationships":
                     src, dst, *fields = example
-                    item.update(source=src, target=dst)
                     purpose += f". {c['endpoints'][src][1]} → {c['endpoints'][dst][1]}"
                     for field in fields:
                         spec = c["attributes"][field]
-                        item[field] = spec["example"]
                         purpose += f". `{field}` — {spec['description']}"
                         if "enum" in spec:
                             purpose += (
                                 " (" + ", ".join(f"`{v}`" for v in spec["enum"]) + ")"
                             )
-                    fixture[section].append(item)
-                else:
-                    item.update(group=group, name=example[0])
+                    contents[section].append(item)
                 snippet = block([item] if section == "relationships" else item)
                 path = f"templates/{group}/{kind}.yaml"
                 write(path, snippet)

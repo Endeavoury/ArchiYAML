@@ -1,4 +1,25 @@
-id: node
-type: Node
-group: technology
-name: Depot server
+apiVersion: archyaml/v1
+kind: Node
+metadata:
+  name: node
+  title: Depot server
+  description: Computational or physical host.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - technology
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: technology
+  owner: infrastructure
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    cpuCores: 8
+    memoryGiB: 32

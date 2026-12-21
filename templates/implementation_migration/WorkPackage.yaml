@@ -1,4 +1,26 @@
-id: work-package
-type: WorkPackage
-group: implementation_migration
-name: Deploy tracking
+apiVersion: archyaml/v1
+kind: WorkPackage
+metadata:
+  name: work-package
+  title: Deploy tracking
+  description: Bounded set of implementation tasks.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - implementation-migration
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: implementation_migration
+  owner: delivery-program
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    start: '2026-03-01'
+    finish: '2026-05-31'
+    budgetEUR: 45000

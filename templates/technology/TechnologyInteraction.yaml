@@ -1,4 +1,27 @@
-id: technology-interaction
-type: TechnologyInteraction
-group: technology
-name: Replicate blocks
+apiVersion: archyaml/v1
+kind: TechnologyInteraction
+metadata:
+  name: technology-interaction
+  title: Replicate blocks
+  description: Collective technology behavior.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - technology
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: technology
+  owner: infrastructure
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    replication: synchronous
+    participants:
+    - primary
+    - standby

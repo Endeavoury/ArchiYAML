@@ -1,4 +1,25 @@
-id: goal
-type: Goal
-group: motivation
-name: Faster delivery
+apiVersion: archyaml/v1
+kind: Goal
+metadata:
+  name: goal
+  title: Faster delivery
+  description: Desired future state.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - motivation
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: motivation
+  owner: portfolio-office
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    measure: delivery-hours
+    target: 48

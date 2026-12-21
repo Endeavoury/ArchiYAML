@@ -1,4 +1,10 @@
-id: release
-group: technology
-type: Artifact
-name: Tracking image
+apiVersion: archyaml/v1
+kind: Artifact
+metadata:
+  name: release
+  title: Tracking image
+spec:
+  group: technology
+  owner: infrastructure
+  properties:
+    image: registry.example.org/orders/tracking:2.1.0

@@ -2,8 +2,39 @@ import argparse
 import sys
 from pathlib import Path
 
+import yaml
+
 from . import export_json, list_types, load, resolve_view, validate
 from .io import DATA
+from .project import check_document
+from .resources import template
+
+
+def create_template(args):
+    record = template(list_types(), args.kind)
+    spec = record["spec"]
+    relationship = "source" in spec
+    for field in ("name", "title"):
+        if (value := getattr(args, field)) is not None:
+            record["metadata"][field] = value
+    for field in ("owner", "system", "lifecycle", "source", "target"):
+        if (value := getattr(args, field)) is not None:
+            spec[field] = value
+    if relationship and (args.source or args.target) and args.title is None:
+        record["metadata"].pop("title")
+    document = [record] if relationship else record
+    check_document(
+        "relationship" if relationship else "element",
+        args.output or args.kind,
+        document,
+    )
+    if args.output is None:
+        sys.stdout.write(export_json(document))
+        return
+    if not relationship and args.output.name != record["metadata"]["name"] + ".yaml":
+        raise ValueError("Use <name>.yaml as the element filename")
+    with args.output.open("x", encoding="utf-8") as stream:
+        yaml.safe_dump(document, stream, sort_keys=False, allow_unicode=True)
 
 
 def main():
@@ -11,6 +42,18 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("types")
     commands.add_parser("init").add_argument("file", type=Path)
+    scaffold = commands.add_parser(
+        "template",
+        help="Customize a catalog example. Use --output for YAML or omit for JSON.",
+    )
+    scaffold.add_argument("kind")
+    for field in ("name", "title", "owner", "system", "lifecycle", "source", "target"):
+        scaffold.add_argument("--" + field)
+    scaffold.add_argument(
+        "--output",
+        type=Path,
+        help="Create a new YAML file without overwriting existing files",
+    )
     for name in ("validate", "export", "view"):
         cmd = commands.add_parser(name)
         cmd.add_argument("file", type=Path)
@@ -21,6 +64,9 @@ def main():
             cmd.add_argument("--json", action="store_true", help="emit JSON (default)")
     args = parser.parse_args()
     try:
+        if args.command == "template":
+            create_template(args)
+            return 0
         if args.command == "init":
             content = (DATA / "base.yaml").read_bytes()
             directory = args.file.parent / "elements"

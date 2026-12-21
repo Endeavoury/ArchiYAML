@@ -1,4 +1,25 @@
-id: facility
-type: Facility
-group: physical
-name: Distribution center
+apiVersion: archyaml/v1
+kind: Facility
+metadata:
+  name: facility
+  title: Distribution center
+  description: Physical environment for activities.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - physical
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: physical
+  owner: depot-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    floorAreaM2: 8500
+    loadingBays: 12

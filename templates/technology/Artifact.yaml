@@ -1,4 +1,25 @@
-id: artifact
-type: Artifact
-group: technology
-name: Scanner firmware image
+apiVersion: archyaml/v1
+kind: Artifact
+metadata:
+  name: artifact
+  title: Scanner firmware image
+  description: Concrete piece of data used or produced by IT.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - technology
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: technology
+  owner: infrastructure
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    mediaType: application/octet-stream
+    release: 2.1.0

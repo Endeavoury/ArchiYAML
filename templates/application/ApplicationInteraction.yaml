@@ -1,4 +1,27 @@
-id: application-interaction
-type: ApplicationInteraction
-group: application
-name: Exchange manifests
+apiVersion: archyaml/v1
+kind: ApplicationInteraction
+metadata:
+  name: application-interaction
+  title: Exchange manifests
+  description: Collective application behavior.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - application
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: application
+  owner: order-platform
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    participants:
+    - depot
+    - carrier
+    transport: AMQP

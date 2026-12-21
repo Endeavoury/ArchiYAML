@@ -1,4 +1,26 @@
-id: application-service
-type: ApplicationService
-group: application
-name: Order tracking
+apiVersion: archyaml/v1
+kind: ApplicationService
+metadata:
+  name: application-service
+  title: Order tracking
+  description: Exposed application behavior.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - application
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: application
+  owner: order-platform
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    availabilityPercent: 99.9
+    latencyP95Ms: 250
+    supportWindow: 24x7

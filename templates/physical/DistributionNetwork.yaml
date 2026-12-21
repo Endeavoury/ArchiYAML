@@ -1,4 +1,27 @@
-id: distribution-network
-type: DistributionNetwork
-group: physical
-name: Rail network
+apiVersion: archyaml/v1
+kind: DistributionNetwork
+metadata:
+  name: distribution-network
+  title: Rail network
+  description: Infrastructure transporting physical matter.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - physical
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: physical
+  owner: depot-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    mode: rail
+    terminals:
+    - Amsterdam
+    - Rotterdam

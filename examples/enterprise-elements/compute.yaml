@@ -1,4 +1,13 @@
-id: compute
-group: application
-type: ApplicationFunction
-name: Compute arrival time
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: compute
+  title: Compute arrival time
+spec:
+  group: application
+  owner: order-platform
+  properties:
+    inputs:
+    - route
+    - last carrier scan
+    output: Estimated arrival

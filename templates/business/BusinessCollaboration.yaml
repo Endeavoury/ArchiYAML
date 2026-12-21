@@ -1,4 +1,27 @@
-id: business-collaboration
-type: BusinessCollaboration
-group: business
-name: Carrier alliance
+apiVersion: archyaml/v1
+kind: BusinessCollaboration
+metadata:
+  name: business-collaboration
+  title: Carrier alliance
+  description: Business participants working together.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - business
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: business
+  owner: fulfillment-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    participants:
+    - depot
+    - carrier
+    agreement: joint-dispatch

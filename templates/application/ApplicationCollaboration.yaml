@@ -1,4 +1,27 @@
-id: application-collaboration
-type: ApplicationCollaboration
-group: application
-name: Dispatch integration
+apiVersion: archyaml/v1
+kind: ApplicationCollaboration
+metadata:
+  name: application-collaboration
+  title: Dispatch integration
+  description: Cooperating application components.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - application
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: application
+  owner: order-platform
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    integrationStyle: asynchronous
+    participants:
+    - orders
+    - dispatch

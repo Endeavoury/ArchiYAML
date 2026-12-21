@@ -1,4 +1,25 @@
-id: contract
-type: Contract
-group: business
-name: Carrier agreement
+apiVersion: archyaml/v1
+kind: Contract
+metadata:
+  name: contract
+  title: Carrier agreement
+  description: Agreement specifying rights and obligations.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - business
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: business
+  owner: fulfillment-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    renewalMonths: 12
+    noticeDays: 30

@@ -1,4 +1,24 @@
-id: tracking
-group: application
-type: ApplicationService
-name: Order tracking
+apiVersion: archyaml/v1
+kind: ApplicationService
+metadata:
+  name: tracking
+  title: Order tracking
+  description: Give dispatchers the latest carrier scan and estimated arrival.
+  labels:
+    domain: logistics
+    criticality: high
+  annotations:
+    example.org/service-id: svc-042
+  tags: [orders, customer-facing]
+  links:
+    - title: Tracking runbook
+      url: https://example.org/runbooks/tracking
+spec:
+  group: application
+  owner: order-platform
+  system: order-fulfillment
+  lifecycle: pilot
+  properties:
+    availabilityPercent: 99.9
+    latencyP95Ms: 250
+    supportWindow: 24x7

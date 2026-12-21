@@ -117,3 +117,102 @@ endpoints:
   cost: [Driver, Rising delivery costs]
   speed: [Goal, Faster delivery]
   received: [BusinessEvent, Order received]
+# Example values for authoring templates. These are editable project data.
+templates:
+  metadata:
+    labels: {domain: logistics, portfolio: delivery}
+    annotations: {example.org/review-cycle: quarterly}
+    tags: [orders]
+    links:
+      - title: Architecture handbook
+        url: https://example.org/docs/fulfillment
+  system: order-fulfillment
+  lifecycle: production
+  owners:
+    motivation: portfolio-office
+    strategy: strategy-team
+    business: fulfillment-operations
+    application: order-platform
+    technology: infrastructure
+    physical: depot-operations
+    implementation_migration: delivery-program
+    composite: enterprise-architecture
+    connector: fulfillment-operations
+    structural: enterprise-architecture
+    dependency: enterprise-architecture
+    dynamic: fulfillment-operations
+    other: enterprise-architecture
+  properties:
+    Stakeholder: {concerns: [delivery time, unit cost], reviewCadence: monthly}
+    Driver: {metric: cost-per-shipment, annualIncreasePercent: 12}
+    Assessment: {evidence: dispatch-time-study, impact: high}
+    Goal: {measure: delivery-hours, target: 48}
+    Outcome: {observedPercent: 96, period: 2026-Q3}
+    Principle: {rationale: Reduce rekeying, exceptionAuthority: data-governance}
+    Requirement: {priority: must, acceptance: Notify the customer within five minutes}
+    Constraint: {scope: customer-records, permittedRegions: [EU]}
+    Meaning: {context: order-status, code: SHIPPED}
+    Value: {beneficiary: customer, indicator: satisfaction-score}
+    Resource: {vehicles: 24, availability: weekdays}
+    Capability: {currentMaturity: 2, targetMaturity: 4}
+    ValueStream: {stages: [capture, fulfill, invoice], beneficiary: buyer}
+    CourseOfAction: {horizonMonths: 6, expectedSavingsPercent: 8}
+    BusinessActor: {department: logistics, region: north}
+    BusinessRole: {responsibilities: [allocate carrier, confirm departure]}
+    BusinessCollaboration: {participants: [depot, carrier], agreement: joint-dispatch}
+    BusinessInterface: {channel: phone, languages: [en, nl]}
+    BusinessProcess: {trigger: Order received, completion: Parcel handed to carrier, targetHours: 8}
+    BusinessFunction: {scope: regional-dispatch, planningHorizonDays: 7}
+    BusinessInteraction: {participants: [customer, dispatcher], result: confirmed-slot}
+    BusinessEvent: {publisher: sales, eventCode: ORDER_RECEIVED}
+    BusinessService: {customers: [households], serviceWindow: weekdays}
+    BusinessObject: {identifier: orderNumber, classification: confidential}
+    Contract: {renewalMonths: 12, noticeDays: 30}
+    Representation: {mediaType: application/pdf, paperSize: A5}
+    Product: {market: retail, billingCycle: monthly}
+    ApplicationComponent: {runtime: python, repository: https://example.org/orders/backend}
+    ApplicationCollaboration: {integrationStyle: asynchronous, participants: [orders, dispatch]}
+    ApplicationInterface: {protocol: HTTPS, specification: OpenAPI, path: /v1/shipments}
+    ApplicationFunction: {inputs: [route, departure], output: estimated-arrival}
+    ApplicationProcess: {schedule: '*/15 * * * *', retryLimit: 3}
+    ApplicationInteraction: {participants: [depot, carrier], transport: AMQP}
+    ApplicationEvent: {topic: shipments.saved, schemaVersion: 1}
+    ApplicationService: {availabilityPercent: 99.9, latencyP95Ms: 250, supportWindow: 24x7}
+    DataObject: {format: JSON, retentionDays: 90, classification: internal}
+    Node: {cpuCores: 8, memoryGiB: 32}
+    Device: {assetTag: SCN-102, connectivity: Wi-Fi}
+    SystemSoftware: {distribution: Debian, updateChannel: stable}
+    TechnologyCollaboration: {replicas: 3, quorum: 2}
+    TechnologyInterface: {protocol: HTTPS, port: 443}
+    Path: {bandwidthMbps: 1000, redundant: true}
+    CommunicationNetwork: {topology: star, medium: ethernet}
+    TechnologyFunction: {policy: default-deny, logDrops: true}
+    TechnologyProcess: {recoveryMinutes: 45, drillFrequency: quarterly}
+    TechnologyInteraction: {replication: synchronous, participants: [primary, standby]}
+    TechnologyEvent: {metric: disk-used-percent, threshold: 98}
+    TechnologyService: {storageClass: standard, versioning: true}
+    Artifact: {mediaType: application/octet-stream, release: '2.1.0'}
+    Equipment: {capacityPerHour: 1200, maintenanceDays: 30}
+    Facility: {floorAreaM2: 8500, loadingBays: 12}
+    DistributionNetwork: {mode: rail, terminals: [Amsterdam, Rotterdam]}
+    Material: {unit: kg, recycledPercent: 80}
+    WorkPackage: {start: '2026-03-01', finish: '2026-05-31', budgetEUR: 45000}
+    Deliverable: {acceptance: Pilot sign-off, revision: '1.0'}
+    ImplementationEvent: {milestone: pilot-exit, plannedDate: '2026-05-31'}
+    Plateau: {effectiveFrom: '2026-06-01', scope: depot-operations}
+    Gap: {baseline: manual-dispatch, target: automated-dispatch, severity: high}
+    Grouping: {criterion: shared-responsibility, scope: dispatch}
+    Location: {country: NL, timezone: Europe/Amsterdam}
+    AndJunction: {condition: Complete inventory and payment checks}
+    OrJunction: {condition: Select one or more eligible carriers}
+    Composition: {partResponsibility: Pack the confirmed order}
+    Aggregation: {membership: regional}
+    Assignment: {coverage: weekday-shift}
+    Realization: {evidence: arrival-estimate-acceptance-test}
+    Serving: {criticality: high, fallback: manual-tracking}
+    Access: {purpose: update-fulfillment-status}
+    Influence: {rationale: Delays increase the cost of each delivery}
+    Association: {context: dispatch-queue}
+    Triggering: {condition: Payment confirmed}
+    Flow: {unit: parcel, frequency: per-order}
+    Specialization: {additionalAuthority: approve-exceptions}

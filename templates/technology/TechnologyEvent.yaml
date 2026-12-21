@@ -1,4 +1,25 @@
-id: technology-event
-type: TechnologyEvent
-group: technology
-name: Disk full
+apiVersion: archyaml/v1
+kind: TechnologyEvent
+metadata:
+  name: technology-event
+  title: Disk full
+  description: Technology state change.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - technology
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: technology
+  owner: infrastructure
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    metric: disk-used-percent
+    threshold: 98

@@ -1,56 +1,291 @@
-format: architecture/v2
-archimate: '3.2'
-model:
-  id: architecture
-  name: New architecture
-elements: relationship-elements
-relationships:
-- id: composition
-  type: Composition
-  source: fulfill
-  target: pack
-- id: aggregation
-  type: Aggregation
-  source: team
-  target: depot
-- id: assignment
-  type: Assignment
-  source: depot
-  target: dispatcher
-- id: realization
-  type: Realization
-  source: compute
-  target: tracking
-- id: serving
-  type: Serving
-  source: tracking
-  target: fulfill
-- id: access
-  type: Access
-  source: fulfill
-  target: order
-  accessMode: readWrite
-- id: influence
-  type: Influence
-  source: cost
-  target: speed
-  strength: +
-- id: association
-  type: Association
-  source: dispatcher
-  target: order
-  directed: true
-- id: triggering
-  type: Triggering
-  source: received
-  target: fulfill
-- id: flow
-  type: Flow
-  source: pack
-  target: ship
-  label: Packed goods
-- id: specialization
-  type: Specialization
-  source: senior
-  target: dispatcher
-views: []
+apiVersion: archyaml/v1
+kind: Architecture
+metadata:
+  name: architecture
+  title: New architecture
+spec:
+  archimate: '3.2'
+  elements: relationship-elements
+  relationships:
+  - apiVersion: archyaml/v1
+    kind: Composition
+    metadata:
+      name: composition
+      title: Fulfill order → Pack order
+      description: Whole owns part.
+      labels:
+        domain: logistics
+        portfolio: delivery
+      annotations:
+        example.org/review-cycle: quarterly
+      tags:
+      - orders
+      - structural
+      links:
+      - title: Architecture handbook
+        url: https://example.org/docs/fulfillment
+    spec:
+      source: fulfill
+      target: pack
+      owner: enterprise-architecture
+      system: order-fulfillment
+      lifecycle: production
+      properties:
+        partResponsibility: Pack the confirmed order
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: aggregation
+      title: Regional operations → North depot
+      description: Collection groups independent member.
+      labels:
+        domain: logistics
+        portfolio: delivery
+      annotations:
+        example.org/review-cycle: quarterly
+      tags:
+      - orders
+      - structural
+      links:
+      - title: Architecture handbook
+        url: https://example.org/docs/fulfillment
+    spec:
+      source: team
+      target: depot
+      owner: enterprise-architecture
+      system: order-fulfillment
+      lifecycle: production
+      properties:
+        membership: regional
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: assignment
+      title: North depot → Dispatcher
+      description: Performer takes on responsibility.
+      labels:
+        domain: logistics
+        portfolio: delivery
+      annotations:
+        example.org/review-cycle: quarterly
+      tags:
+      - orders
+      - structural
+      links:
+      - title: Architecture handbook
+        url: https://example.org/docs/fulfillment
+    spec:
+      source: depot
+      target: dispatcher
+      owner: enterprise-architecture
+      system: order-fulfillment
+      lifecycle: production
+      properties:
+        coverage: weekday-shift
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: realization
+      title: Compute arrival time → Order tracking
+      description: Implementation makes abstraction possible.
+      labels:
+        domain: logistics
+        portfolio: delivery
+      annotations:
+        example.org/review-cycle: quarterly
+      tags:
+      - orders
+      - structural
+      links:
+      - title: Architecture handbook
+        url: https://example.org/docs/fulfillment
+    spec:
+      source: compute
+      target: tracking
+      owner: enterprise-architecture
+      system: order-fulfillment
+      lifecycle: production
+      properties:
+        evidence: arrival-estimate-acceptance-test
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: serving
+      title: Order tracking → Fulfill order
+      description: Provider supports consumer.
+      labels:
+        domain: logistics
+        portfolio: delivery
+      annotations:
+        example.org/review-cycle: quarterly
+      tags:
+      - orders
+      - dependency
+      links:
+      - title: Architecture handbook
+        url: https://example.org/docs/fulfillment
+    spec:
+      source: tracking
+      target: fulfill
+      owner: enterprise-architecture
+      system: order-fulfillment
+      lifecycle: production
+      properties:
+        criticality: high
+        fallback: manual-tracking
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: access
+      title: Fulfill order → Sales order
+      description: Accessor uses passive object.
+      labels:
+        domain: logistics
+        portfolio: delivery
+      annotations:
+        example.org/review-cycle: quarterly
+      tags:
+      - orders
+      - dependency
+      links:
+      - title: Architecture handbook
+        url: https://example.org/docs/fulfillment
+    spec:
+      source: fulfill
+      target: order
+      accessMode: readWrite
+      owner: enterprise-architecture
+      system: order-fulfillment
+      lifecycle: production
+      properties:
+        purpose: update-fulfillment-status
+  - apiVersion: archyaml/v1
+    kind: Influence
+    metadata:
+      name: influence
+      title: Rising delivery costs → Faster delivery
+      description: Factor affects achievement of motivation.
+      labels:
+        domain: logistics
+        portfolio: delivery
+      annotations:
+        example.org/review-cycle: quarterly
+      tags:
+      - orders
+      - dependency
+      links:
+      - title: Architecture handbook
+        url: https://example.org/docs/fulfillment
+    spec:
+      source: cost
+      target: speed
+      strength: +
+      owner: enterprise-architecture
+      system: order-fulfillment
+      lifecycle: production
+      properties:
+        rationale: Delays increase the cost of each delivery
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: association
+      title: Dispatcher → Sales order
+      description: Connect related concepts with optional source to target direction.
+      labels:
+        domain: logistics
+        portfolio: delivery
+      annotations:
+        example.org/review-cycle: quarterly
+      tags:
+      - orders
+      - dependency
+      links:
+      - title: Architecture handbook
+        url: https://example.org/docs/fulfillment
+    spec:
+      source: dispatcher
+      target: order
+      directed: true
+      owner: enterprise-architecture
+      system: order-fulfillment
+      lifecycle: production
+      properties:
+        context: dispatch-queue
+  - apiVersion: archyaml/v1
+    kind: Triggering
+    metadata:
+      name: triggering
+      title: Order received → Fulfill order
+      description: Predecessor initiates successor.
+      labels:
+        domain: logistics
+        portfolio: delivery
+      annotations:
+        example.org/review-cycle: quarterly
+      tags:
+      - orders
+      - dynamic
+      links:
+      - title: Architecture handbook
+        url: https://example.org/docs/fulfillment
+    spec:
+      source: received
+      target: fulfill
+      owner: fulfillment-operations
+      system: order-fulfillment
+      lifecycle: production
+      properties:
+        condition: Payment confirmed
+  - apiVersion: archyaml/v1
+    kind: Flow
+    metadata:
+      name: flow
+      title: Pack order → Ship order
+      description: Sender transfers something to receiver.
+      labels:
+        domain: logistics
+        portfolio: delivery
+      annotations:
+        example.org/review-cycle: quarterly
+      tags:
+      - orders
+      - dynamic
+      links:
+      - title: Architecture handbook
+        url: https://example.org/docs/fulfillment
+    spec:
+      source: pack
+      target: ship
+      label: Packed goods
+      owner: fulfillment-operations
+      system: order-fulfillment
+      lifecycle: production
+      properties:
+        unit: parcel
+        frequency: per-order
+  - apiVersion: archyaml/v1
+    kind: Specialization
+    metadata:
+      name: specialization
+      title: Senior dispatcher → Dispatcher
+      description: Specific kind points to general kind.
+      labels:
+        domain: logistics
+        portfolio: delivery
+      annotations:
+        example.org/review-cycle: quarterly
+      tags:
+      - orders
+      - other
+      links:
+      - title: Architecture handbook
+        url: https://example.org/docs/fulfillment
+    spec:
+      source: senior
+      target: dispatcher
+      owner: enterprise-architecture
+      system: order-fulfillment
+      lifecycle: production
+      properties:
+        additionalAuthority: approve-exceptions
+  views: []

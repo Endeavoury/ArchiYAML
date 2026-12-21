@@ -1,4 +1,11 @@
-id: depot
-group: physical
-type: Facility
-name: North depot
+apiVersion: archyaml/v1
+kind: Facility
+metadata:
+  name: depot
+  title: North depot
+spec:
+  group: physical
+  owner: depot-operations
+  properties:
+    loadingBays: 12
+    region: north

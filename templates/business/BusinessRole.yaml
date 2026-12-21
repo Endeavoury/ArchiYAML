@@ -1,4 +1,26 @@
-id: business-role
-type: BusinessRole
-group: business
-name: Dispatcher
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: business-role
+  title: Dispatcher
+  description: Responsibility for business behavior.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - business
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: business
+  owner: fulfillment-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    responsibilities:
+    - allocate carrier
+    - confirm departure

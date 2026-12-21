@@ -1,4 +1,25 @@
-id: driver
-type: Driver
-group: motivation
-name: Rising delivery costs
+apiVersion: archyaml/v1
+kind: Driver
+metadata:
+  name: driver
+  title: Rising delivery costs
+  description: Condition that motivates change.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - motivation
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: motivation
+  owner: portfolio-office
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    metric: cost-per-shipment
+    annualIncreasePercent: 12

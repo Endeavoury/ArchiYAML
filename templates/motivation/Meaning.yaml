@@ -1,4 +1,25 @@
-id: meaning
-type: Meaning
-group: motivation
-name: Shipped means carrier accepted
+apiVersion: archyaml/v1
+kind: Meaning
+metadata:
+  name: meaning
+  title: Shipped means carrier accepted
+  description: Interpretation in context.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - motivation
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: motivation
+  owner: portfolio-office
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    context: order-status
+    code: SHIPPED

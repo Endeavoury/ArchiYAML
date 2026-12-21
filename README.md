@@ -12,7 +12,7 @@ source .venv/bin/activate
 python -m pip install .
 ```
 
-For a first diagram, copy [orders.yaml](examples/orders.yaml), change the display names and resolve the overview. The output contains everything a future renderer needs to select the concepts.
+For a first diagram, copy the compact [orders.yaml](examples/orders.yaml) example and its elements, change the display names and resolve the overview. The output contains everything a future renderer needs to select the concepts.
 
 ```sh
 cp -r examples/orders-elements .
@@ -23,31 +23,55 @@ archyaml view first.yaml overview --json > first.json
 
 ### Build from templates
 
+Run these commands in a new project directory. The CLI creates a project and two separate element files. The [resource guide](docs/resources.md) explains the structure and compares it with Kubernetes and Backstage.
+
 ```sh
 archyaml init my-model.yaml
-archyaml types
+archyaml template BusinessProcess --name fulfill --title "Fulfill order" --output elements/fulfill.yaml
+archyaml template ApplicationService --name tracking --title "Order tracking" --owner order-platform --lifecycle pilot --output elements/tracking.yaml
 ```
 
-`init` creates a [project file](base.yaml) and an adjacent `elements/` directory. It refuses to overwrite a project file. Use a separate project directory for each independent model. `types` prints the [catalog](catalog.yaml) as JSON.
+Open [the service example](examples/enterprise-elements/tracking.yaml) to see labels, annotations, tags, links and service objectives. Replace sample data with your own values. Keep `metadata.name` equal to the filename without `.yaml`. Change `metadata.title` to rename the element on a diagram.
 
-1. Copy [BusinessProcess.yaml](templates/business/BusinessProcess.yaml) to `elements/fulfill.yaml` and set `id: fulfill`.
-2. Copy [ApplicationService.yaml](templates/application/ApplicationService.yaml) to `elements/tracking.yaml` and set `id: tracking`. Each file contains a single mapping. See the [finished service](examples/orders-elements/tracking.yaml).
-3. Keep the two version fields and model header. Replace the rest of `my-model.yaml` with the following lines. The [Serving](templates/dependency/Serving.yaml) relationship uses IDs. Both views load the same service file.
+Use the following content for `my-model.yaml`. The two views share `tracking.yaml`. The Serving relationship references the stable IDs.
 
 ```yaml
-elements: elements
-relationships:
-  - {id: serving, type: Serving, source: tracking, target: fulfill}
-views:
-  - id: overview
-    name: Business support
-    direction: TB
-    nodes: [fulfill.yaml, tracking.yaml]
-    edges: [{ref: serving}]
-  - id: services
-    name: Service inventory
-    nodes: [tracking.yaml]
-    edges: []
+apiVersion: archyaml/v1
+kind: Architecture
+metadata:
+  name: orders
+  title: Order fulfillment
+  labels: {domain: logistics}
+spec:
+  archimate: '3.2'
+  owner: fulfillment-operations
+  elements: elements
+  relationships:
+    - apiVersion: archyaml/v1
+      kind: Serving
+      metadata:
+        name: supports
+      spec:
+        source: tracking
+        target: fulfill
+  views:
+    - apiVersion: archyaml/v1
+      kind: View
+      metadata:
+        name: overview
+        title: Business support
+      spec:
+        direction: TB
+        nodes: [fulfill.yaml, tracking.yaml]
+        edges: [{ref: supports}]
+    - apiVersion: archyaml/v1
+      kind: View
+      metadata:
+        name: services
+        title: Service inventory
+      spec:
+        nodes: [tracking.yaml]
+        edges: []
 ```
 
 ```sh
@@ -71,7 +95,7 @@ Compare [model JSON](examples/orders.json) with [resolved view JSON](examples/ov
 
 ## Element files and view loading
 
-The `elements` field names a directory beside the project file. Each element or junction lives directly inside it as `<id>.yaml`. For example, [orders.yaml](examples/orders.yaml) names `orders-elements` and loads [fulfill.yaml](examples/orders-elements/fulfill.yaml) and [tracking.yaml](examples/orders-elements/tracking.yaml). Use plain filenames, without paths or symlinks. Change the display name in one file to update every view.
+The `spec.elements` field (`elements` in compact files) names a directory beside the project file. Each element or junction lives directly inside it as `<id>.yaml`. For example, [orders.yaml](examples/orders.yaml) names `orders-elements` and loads [fulfill.yaml](examples/orders-elements/fulfill.yaml) and [tracking.yaml](examples/orders-elements/tracking.yaml). Use plain filenames, without paths or symlinks. Change the display name in one file to update every view.
 
 For custom presentation, replace a filename in `nodes` with a mapping such as `{file: tracking.yaml, style: {fill: '#bde'}}`. The [enterprise example](examples/enterprise.yaml) also sets bounds.
 
@@ -80,8 +104,8 @@ The `view` command checks the project structure, then reads only the element fil
 ## Contract and assumptions
 
 - Use UTF-8 YAML with unique string keys. Quote dates, numeric-looking strings and YAML booleans such as `'on'`. PyYAML resolves plain scalars before validation. Aliases, explicit tags, duplicate keys and non-JSON values are rejected.
-- Keep IDs unique across model, elements, junctions, relationships and views. Use `^[a-z][a-z0-9._-]*$`. Rename by editing `name`. Supply nonblank names except on relationships and junctions, where they are optional.
-- Model, elements, relationships and views accept optional `description` text and a `properties` object containing JSON values. Keep presentation in views. See the [type reference](docs/reference.md) for all 73 snippets, directions and relationship attributes.
+- Keep IDs unique across model, elements, junctions, relationships and views. Use `^[a-z][a-z0-9._-]*$`. Rename by editing `metadata.title` (`name` in compact files). Supply nonblank names except on relationships and junctions, where they are optional.
+- Model, elements, relationships and views accept optional `metadata.description` text and a `spec.properties` object containing JSON values. Keep presentation in views. See the [type reference](docs/reference.md) for all 73 snippets, directions and relationship attributes.
 - Each view requires `nodes` and `edges` arrays. Include each reference once per view. Show both endpoints for every displayed edge. Supply optional `viewpoint` text, `direction` (`TB`, `BT`, `LR`, `RL`) and JSON object `style` on views, with optional style overrides on nodes and edges.
 - Omit coordinates for automatic layout by a future renderer. Node `bounds` contain numeric `x`, `y`, positive `width` and `height`. Edge `bendpoints` are ordered `{x, y}` pairs. Coordinates use logical units with the origin at top left.
 - For editor completion, add `# yaml-language-server: $schema=./project.schema.json` atop a root project and `# yaml-language-server: $schema=../element.schema.json` atop an element file. Adjust the relative path for other directories. Reference checks and legality checks run in the CLI.
@@ -100,7 +124,7 @@ Errors return nonzero. JSON goes to stdout and diagnostics to stderr. Unknown tr
 
 ## Version migration
 
-New projects use `architecture/v2` and `archimate: '3.2'`. The CLI still reads self-contained v1 models and exports self-contained v1 JSON so consumers can work without the source directory.
+New projects use `apiVersion: archyaml/v1` with `kind: Architecture` and `spec.archimate: '3.2'`. Compact `architecture/v2` projects and self-contained `architecture/v1` models remain readable. JSON exports use the self-contained model format. See the [field mapping](docs/resources.md) to migrate one file at a time.
 
 To migrate v1, move each item in `elements` into `elements/<id>.yaml` as a single mapping without the list dash. Set `elements: elements` and `format: architecture/v2`. Replace node entries like `{ref: tracking}` with `tracking.yaml`. For styled nodes replace `ref: tracking` with `file: tracking.yaml` and keep other fields. Preserve relationship IDs, endpoints and edge references. Validate the migrated project and compare its resolved views with the originals.
 

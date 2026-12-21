@@ -1,4 +1,25 @@
-id: device
-type: Device
-group: technology
-name: Handheld scanner
+apiVersion: archyaml/v1
+kind: Device
+metadata:
+  name: device
+  title: Handheld scanner
+  description: Physical IT resource.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - technology
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: technology
+  owner: infrastructure
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    assetTag: SCN-102
+    connectivity: Wi-Fi

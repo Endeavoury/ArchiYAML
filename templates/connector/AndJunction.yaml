@@ -1,4 +1,24 @@
-id: and-junction
-type: AndJunction
-group: connector
-name: Parallel checks
+apiVersion: archyaml/v1
+kind: AndJunction
+metadata:
+  name: and-junction
+  title: Parallel checks
+  description: Join or split involving all branches.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - connector
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: connector
+  owner: fulfillment-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    condition: Complete inventory and payment checks

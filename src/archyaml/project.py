@@ -7,6 +7,7 @@ from jsonschema import Draft202012Validator
 
 from .io import DATA
 from .io import load as read_yaml
+from .resources import unpack
 
 
 @cache
@@ -14,7 +15,7 @@ def _schema(name):
     return Draft202012Validator(read_yaml(DATA / f"{name}.schema.json"))
 
 
-def _check(name, path, data):
+def check_document(name, path, data):
     error = next(_schema(name).iter_errors(data), None)
     if error:
         raise ValueError(
@@ -27,10 +28,12 @@ def _element(directory, filename):
     if path.is_symlink() or not path.is_file():
         raise ValueError(f"{path}: provide a regular element file without symlinks")
     item = read_yaml(path)
-    _check("element", path, item)
+    check_document("element", path, item)
+    field = "metadata.name" if "apiVersion" in item else "id"
+    item = unpack(item)
     if item["id"] != path.stem:
         raise ValueError(
-            f"{path}: $.id: {item['id']!r} must match filename stem {path.stem!r}"
+            f"{path}: $.{field}: {item['id']!r} must match filename stem {path.stem!r}"
         )
     return item
 
@@ -39,9 +42,25 @@ def load(path, *, view=None):
     """Load a full project, a selected view's dependencies, or legacy YAML."""
     path = Path(path)
     data = read_yaml(path)
-    if not isinstance(data, dict) or data.get("format") != "architecture/v2":
+    if (
+        isinstance(data, list)
+        and data
+        and isinstance(data[0], dict)
+        and "apiVersion" in data[0]
+    ):
+        check_document("relationship", path, data)
+        return [unpack(item) for item in data]
+    if not isinstance(data, dict) or (
+        "apiVersion" not in data and data.get("format") != "architecture/v2"
+    ):
         return data
-    _check("project", path, data)
+    if "apiVersion" in data and data.get("kind") != "Architecture":
+        check_document("element", path, data)
+        return unpack(data)
+    check_document("project", path, data)
+    data = unpack(data)
+    for section in ("relationships", "views"):
+        data[section] = [unpack(item) for item in data[section]]
     directory = path.parent / data["elements"]
     if directory.is_symlink() or (directory.exists() and not directory.is_dir()):
         raise ValueError(f"{directory}: use a local element directory without symlinks")

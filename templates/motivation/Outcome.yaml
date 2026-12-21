@@ -1,4 +1,25 @@
-id: outcome
-type: Outcome
-group: motivation
-name: Orders delivered within two days
+apiVersion: archyaml/v1
+kind: Outcome
+metadata:
+  name: outcome
+  title: Orders delivered within two days
+  description: Concrete result.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - motivation
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: motivation
+  owner: portfolio-office
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    observedPercent: 96
+    period: 2026-Q3

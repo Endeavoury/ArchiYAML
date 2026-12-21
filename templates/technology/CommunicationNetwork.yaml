@@ -1,4 +1,25 @@
-id: communication-network
-type: CommunicationNetwork
-group: technology
-name: Depot LAN
+apiVersion: archyaml/v1
+kind: CommunicationNetwork
+metadata:
+  name: communication-network
+  title: Depot LAN
+  description: Infrastructure for transmitting data.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - technology
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: technology
+  owner: infrastructure
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    topology: star
+    medium: ethernet

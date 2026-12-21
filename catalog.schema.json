@@ -123,6 +123,110 @@
       },
       "type": "object"
     },
+    "templates": {
+      "additionalProperties": false,
+      "properties": {
+        "lifecycle": {
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": false,
+          "properties": {
+            "annotations": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "propertyNames": {
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "labels": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "propertyNames": {
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "links": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "icon": {
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "title": {
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "url": {
+                    "pattern": "^https?://[^/\\s]+(?:/[^\\s]*)?$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "title",
+                  "url"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "tags": {
+              "items": {
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "tags"
+          ],
+          "type": "object"
+        },
+        "owners": {
+          "additionalProperties": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^[a-z_]+$"
+          },
+          "type": "object"
+        },
+        "properties": {
+          "additionalProperties": {
+            "type": "object"
+          },
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^[A-Z][A-Za-z]+$"
+          },
+          "type": "object"
+        },
+        "system": {
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "required": [
+        "owners",
+        "properties",
+        "metadata",
+        "system",
+        "lifecycle"
+      ],
+      "type": "object"
+    },
     "version": {
       "const": "3.2"
     }
@@ -133,7 +237,8 @@
     "connectors",
     "relationships",
     "attributes",
-    "endpoints"
+    "endpoints",
+    "templates"
   ],
   "type": "object"
 }

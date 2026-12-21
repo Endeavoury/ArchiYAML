@@ -1,4 +1,26 @@
-id: data-object
-type: DataObject
-group: application
-name: Tracking record
+apiVersion: archyaml/v1
+kind: DataObject
+metadata:
+  name: data-object
+  title: Tracking record
+  description: Data structured for automated processing.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - application
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: application
+  owner: order-platform
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    format: JSON
+    retentionDays: 90
+    classification: internal

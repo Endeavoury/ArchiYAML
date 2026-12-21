@@ -1,4 +1,25 @@
-- id: aggregation
-  type: Aggregation
-  source: team
-  target: depot
+- apiVersion: archyaml/v1
+  kind: Aggregation
+  metadata:
+    name: aggregation
+    title: Regional operations → North depot
+    description: Collection groups independent member.
+    labels:
+      domain: logistics
+      portfolio: delivery
+    annotations:
+      example.org/review-cycle: quarterly
+    tags:
+    - orders
+    - structural
+    links:
+    - title: Architecture handbook
+      url: https://example.org/docs/fulfillment
+  spec:
+    source: team
+    target: depot
+    owner: enterprise-architecture
+    system: order-fulfillment
+    lifecycle: production
+    properties:
+      membership: regional

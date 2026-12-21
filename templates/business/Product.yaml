@@ -1,4 +1,25 @@
-id: product
-type: Product
-group: business
-name: Express delivery subscription
+apiVersion: archyaml/v1
+kind: Product
+metadata:
+  name: product
+  title: Express delivery subscription
+  description: Coherent offering with an agreement.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - business
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: business
+  owner: fulfillment-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    market: retail
+    billingCycle: monthly

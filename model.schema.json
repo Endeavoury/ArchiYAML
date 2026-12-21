@@ -273,6 +273,78 @@
             "pattern": "^[a-z][a-z0-9._-]*$",
             "type": "string"
           },
+          "metadata": {
+            "additionalProperties": false,
+            "properties": {
+              "annotations": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "propertyNames": {
+                  "pattern": "\\S",
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              "labels": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "propertyNames": {
+                  "pattern": "\\S",
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              "lifecycle": {
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "links": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "pattern": "\\S",
+                      "type": "string"
+                    },
+                    "title": {
+                      "pattern": "\\S",
+                      "type": "string"
+                    },
+                    "url": {
+                      "pattern": "^https?://[^/\\s]+(?:/[^\\s]*)?$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "url"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "owner": {
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "system": {
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "tags": {
+                "items": {
+                  "pattern": "\\S",
+                  "type": "string"
+                },
+                "type": "array",
+                "uniqueItems": true
+              }
+            },
+            "required": [],
+            "type": "object"
+          },
           "name": {
             "pattern": "\\S",
             "type": "string"
@@ -371,6 +443,78 @@
           },
           "pattern": "^[a-z][a-z0-9._-]*$",
           "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": false,
+          "properties": {
+            "annotations": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "propertyNames": {
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "labels": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "propertyNames": {
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "lifecycle": {
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "links": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "icon": {
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "title": {
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "url": {
+                    "pattern": "^https?://[^/\\s]+(?:/[^\\s]*)?$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "title",
+                  "url"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "owner": {
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "system": {
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "tags": {
+              "items": {
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            }
+          },
+          "required": [],
+          "type": "object"
         },
         "name": {
           "pattern": "\\S",
@@ -487,6 +631,78 @@
             "description": "Item transferred along the flow",
             "pattern": "\\S",
             "type": "string"
+          },
+          "metadata": {
+            "additionalProperties": false,
+            "properties": {
+              "annotations": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "propertyNames": {
+                  "pattern": "\\S",
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              "labels": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "propertyNames": {
+                  "pattern": "\\S",
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              "lifecycle": {
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "links": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "pattern": "\\S",
+                      "type": "string"
+                    },
+                    "title": {
+                      "pattern": "\\S",
+                      "type": "string"
+                    },
+                    "url": {
+                      "pattern": "^https?://[^/\\s]+(?:/[^\\s]*)?$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "url"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "owner": {
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "system": {
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "tags": {
+                "items": {
+                  "pattern": "\\S",
+                  "type": "string"
+                },
+                "type": "array",
+                "uniqueItems": true
+              }
+            },
+            "required": [],
+            "type": "object"
           },
           "name": {
             "pattern": "\\S",
@@ -607,6 +823,78 @@
             },
             "pattern": "^[a-z][a-z0-9._-]*$",
             "type": "string"
+          },
+          "metadata": {
+            "additionalProperties": false,
+            "properties": {
+              "annotations": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "propertyNames": {
+                  "pattern": "\\S",
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              "labels": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "propertyNames": {
+                  "pattern": "\\S",
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              "lifecycle": {
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "links": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "pattern": "\\S",
+                      "type": "string"
+                    },
+                    "title": {
+                      "pattern": "\\S",
+                      "type": "string"
+                    },
+                    "url": {
+                      "pattern": "^https?://[^/\\s]+(?:/[^\\s]*)?$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "url"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "owner": {
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "system": {
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "tags": {
+                "items": {
+                  "pattern": "\\S",
+                  "type": "string"
+                },
+                "type": "array",
+                "uniqueItems": true
+              }
+            },
+            "required": [],
+            "type": "object"
           },
           "name": {
             "pattern": "\\S",

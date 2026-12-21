@@ -1,4 +1,25 @@
-id: business-function
-type: BusinessFunction
-group: business
-name: Logistics planning
+apiVersion: archyaml/v1
+kind: BusinessFunction
+metadata:
+  name: business-function
+  title: Logistics planning
+  description: Behavior grouped by business criteria.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+  tags:
+  - orders
+  - business
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: business
+  owner: fulfillment-operations
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    scope: regional-dispatch
+    planningHorizonDays: 7
