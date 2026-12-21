@@ -49,7 +49,7 @@ footer,
   align-items: center;
 }
 header {
-  height: var(--top);
+  flex: 0 0 var(--top);
   gap: 10px;
   padding-right: 24px;
   border-bottom: 1px solid var(--border);
@@ -172,7 +172,9 @@ h1,
 }
 #workspace {
   display: flex;
-  height: calc(100% - var(--top));
+  position: relative;
+  flex: 1;
+  min-height: 0;
 }
 #nav {
   flex: 0 0 var(--sidebar);
@@ -188,6 +190,44 @@ h1,
   flex: 1;
   padding: 20px 14px;
   scrollbar-width: thin;
+}
+.disclaimer {
+  padding: 8px 18px;
+  background: var(--lavender);
+  color: var(--ink);
+  text-align: center;
+  font-size: 13px;
+  max-height: 28dvh;
+  overflow: auto;
+}
+.disclaimer strong {
+  margin-right: 6px;
+}
+#content .source,
+#content .other-view,
+#content .connection {
+  display: block;
+  margin-bottom: 8px;
+}
+#content a,
+#content button:not(#shareItem) {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: inherit;
+  line-height: 1.5;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.connection small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
 }
 #searchBox {
   background: #f8f9fc;
@@ -535,7 +575,7 @@ dialog .bordered {
   #nav {
     display: none;
     position: absolute;
-    inset: var(--top) auto 0 0;
+    inset: 0 auto 0 0;
     width: var(--sidebar);
     box-shadow: 6px 0 20px #14233b14;
   }
@@ -628,14 +668,17 @@ header a.bordered {
   font-size: 12.5px;
   text-align: left;
 }
-#content button {
-  height: auto;
-  min-height: 36px;
-  padding-block: 6px;
-  text-align: left;
+#shareItem {
+  width: fit-content;
+  min-height: 26px;
+  margin-bottom: 8px;
+  padding: 3px 7px;
+  gap: 5px;
+  font-size: 12px;
 }
-#content button span {
-  white-space: normal;
+#shareItem svg {
+  width: 14px;
+  height: 14px;
 }
 #shareItem,
 #shareView {
@@ -662,7 +705,8 @@ header a.bordered {
   flex-shrink: 0;
 }
 archy-viewer {
-  display: block;
+  display: flex;
+  flex-direction: column;
   height: 100%;
 }
 i[icon] {

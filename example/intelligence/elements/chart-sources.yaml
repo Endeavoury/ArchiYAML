@@ -1,0 +1,16 @@
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: chart-sources
+  title: Chart report origins
+  description: Connect the bulletin to each article that quotes it so the data steward
+    can spot repeated claims.
+  links:
+  - title: Tool background for this fictional task · Army Military Intelligence Professional Bulletin, 2016
+    url: https://mipb.ikn.army.mil/media/0polxga1/mipb-2016-oct-dec.pdf#page=16
+  - title: i2 · Link analysis with Analyst’s Notebook
+    url: https://i2group.com/articles/what-is-link-analysis-and-link-visualization
+spec:
+  group: application
+  properties:
+    scope: Fictional Port Azure exercise

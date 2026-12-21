@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: TechnologyService
+metadata:
+  name: tech-media
+  title: Object retrieval
+  description: Retrieve event artwork for Event renderer.
+  links:
+  - title: Cloud Storage overview
+    url: https://cloud.google.com/storage/docs/introduction
+spec:
+  group: technology
+  properties:
+    scope: Fictional Lantern Books design
+    acceptance: Check the current poster version against the approved schedule.

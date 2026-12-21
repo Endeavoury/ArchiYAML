@@ -5,6 +5,11 @@ metadata:
   title: Normalize observations
   description: Convert local times to Coordinated Universal Time (UTC) and distinguish reopening of the channel from reopening of the
     berths.
+  links:
+  - title: Process background · How the IC works
+    url: https://www.intelligence.gov/how-the-ic-works
+  - title: Fictional exercise · original Port Azure model
+    url: https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/process.yaml
 spec:
   group: business
   properties:

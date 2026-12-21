@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: BusinessProcess
+metadata:
+  name: task-play
+  title: Review the reader app build
+  description: Keep the new reader build on a test track if it opens the obsolete venue.
+    The public web page remains available.
+  links:
+  - title: Google Play Console · product documentation
+    url: https://support.google.com/googleplay/android-developer/answer/9859348?hl=en
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    output: Release decision

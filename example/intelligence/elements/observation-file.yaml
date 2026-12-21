@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: Artifact
+metadata:
+  name: observation-file
+  title: Observation file
+  description: A JSON object holds the source family, duplicate group, observation time
+    and claim for each entry in a batch.
+  links:
+  - title: Ceph Object Gateway · object storage interfaces
+    url: https://docs.ceph.com/en/reef/radosgw/
+spec:
+  group: technology
+  properties:
+    scope: Fictional Port Azure deployment

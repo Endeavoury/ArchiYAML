@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: role-play
+  title: Release manager
+  description: Accountable for the release decision in the exercise.
+  links:
+  - title: Google Play Console · product documentation
+    url: https://support.google.com/googleplay/android-developer/answer/9859348?hl=en
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    responsibility: Review the reader app build

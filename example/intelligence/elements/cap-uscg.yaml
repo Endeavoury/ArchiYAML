@@ -4,6 +4,9 @@ metadata:
   name: cap-uscg
   title: Maritime risk assessment
   description: Evaluate maritime risks to support Coast Guard decisions.
+  links:
+  - title: ODNI member directory · basis for this interpretation
+    url: https://archive.dni.gov/index.php/what-we-do/members-of-the-ic
 spec:
   group: strategy
   properties:

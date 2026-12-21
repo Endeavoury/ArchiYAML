@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: fn-search
+  title: Match a query to indexed pages
+  description: Compare the result with the event page before travelling. An older snippet
+    may still mention Market Hall.
+  links:
+  - title: Google Search · product documentation
+    url: https://developers.google.com/search/docs/fundamentals/how-search-works
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design
+    application: Google Search

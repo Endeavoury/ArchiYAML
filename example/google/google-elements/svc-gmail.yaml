@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: ApplicationService
+metadata:
+  name: svc-gmail
+  title: Email dispatch
+  description: Submit a change notice for the guest liaison.
+  links:
+  - title: Gmail · product documentation
+    url: https://developers.google.com/gmail/api/guides
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design
+    result: Dispatch receipt

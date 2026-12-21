@@ -1,0 +1,17 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: rec-analytics
+  title: Interaction summary
+  description: The permitted sample contains 35 booking events for LB-17. It does not cover
+    every confirmed guest.
+  links:
+  - title: Google Analytics · product documentation
+    url: https://developers.google.com/analytics/devguides/collection/ga4/events
+  - title: Google tag platform · consent settings
+    url: https://developers.google.com/tag-platform/security/guides/consent
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    owner: Measurement analyst

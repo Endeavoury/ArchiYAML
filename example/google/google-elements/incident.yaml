@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: BusinessEvent
+metadata:
+  name: incident
+  title: Venue closure reported
+  description: The shop learns that Market Hall is unavailable and requests a replacement
+    venue.
+  links:
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design

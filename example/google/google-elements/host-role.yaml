@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: host-role
+  title: Venue coordinator
+  description: Checks the entrance and room capacity with the shop before publication.
+  links:
+  - title: Google Maps · product documentation
+    url: https://developers.google.com/maps/documentation/urls/get-started
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design

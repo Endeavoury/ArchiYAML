@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: role-bigquery
+  title: Reporting lead
+  description: Accountable for the reconciliation report in the exercise.
+  links:
+  - title: BigQuery · product documentation
+    url: https://cloud.google.com/bigquery/docs/introduction
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    responsibility: Reconcile the launch report

@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: compare-rates
+  title: Compare unloading scenarios
+  description: Plot completion times at full and half the assumed unloading rate against
+    the 72-hour deadline. Label both rates as estimates.
+  links:
+  - title: Tool background for this fictional task · NGA Tearline Yearbook, 2025
+    url: https://www.nga.mil/assets/files/2025_Tearline_Yearbook_web.pdf#page=63
+spec:
+  group: application
+  properties:
+    scope: Fictional Port Azure exercise

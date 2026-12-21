@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: ApplicationService
+metadata:
+  name: svc-sql
+  title: Booking lookup
+  description: Read committed booking rows for the booking clerk.
+  links:
+  - title: Cloud SQL for PostgreSQL · product documentation
+    url: https://cloud.google.com/sql/docs/postgres/introduction
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design
+    result: Booking ledger

@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: Facility
+metadata:
+  name: site
+  title: Training environment
+  description: Logical training site for this exercise. No Google facility or actual deployment
+    is identified.
+  links:
+  - title: Google products and services
+    url: https://about.google/products/
+spec:
+  group: physical
+  properties:
+    scope: Fictional Lantern Books design

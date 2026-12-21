@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: SystemSoftware
+metadata:
+  name: platform-queue
+  title: Pub/Sub delivery layer
+  description: Deliver change messages for the bookshop exercise.
+  links:
+  - title: Pub/Sub · product documentation
+    url: https://cloud.google.com/pubsub/docs/overview
+spec:
+  group: technology
+  properties:
+    scope: Fictional Lantern Books design
+    check: Replay a test message and verify the worker suppresses a second notice.

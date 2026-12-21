@@ -4,6 +4,9 @@ metadata:
   name: decision
   title: Decide before dispatch
   description: Provide a defensible assessment before the fictional booking deadline.
+  links:
+  - title: Fictional exercise · original Port Azure model
+    url: https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/decision.yaml
 spec:
   group: motivation
   properties:

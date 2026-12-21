@@ -1,0 +1,16 @@
+apiVersion: archyaml/v1
+kind: Assessment
+metadata:
+  name: stale
+  title: Discovery still stale
+  description: A result observed after publication still displays Market Hall. Verify the
+    last crawl before changing the page again.
+  links:
+  - title: Google Search · product documentation
+    url: https://developers.google.com/search/docs/fundamentals/how-search-works
+  - title: Google Search Console · product documentation
+    url: https://developers.google.com/search/docs/monitor-debug/search-console-start
+spec:
+  group: motivation
+  properties:
+    scope: Fictional Lantern Books design

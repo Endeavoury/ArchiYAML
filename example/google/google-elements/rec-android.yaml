@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: rec-android
+  title: Link test
+  description: The test build opens a cached Market Hall card. Browser fallback opens River
+    Room correctly.
+  links:
+  - title: Android App Links · product documentation
+    url: https://developer.android.com/training/app-links
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    owner: Mobile engineer

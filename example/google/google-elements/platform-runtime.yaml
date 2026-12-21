@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: SystemSoftware
+metadata:
+  name: platform-runtime
+  title: Cloud Run execution environment
+  description: Start a revision for the bookshop exercise.
+  links:
+  - title: Cloud Run · product documentation
+    url: https://cloud.google.com/run/docs/overview/what-is-cloud-run
+spec:
+  group: technology
+  properties:
+    scope: Fictional Lantern Books design
+    check: Roll back code separately from the approved venue data.

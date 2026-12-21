@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: BusinessProcess
+metadata:
+  name: task-bigquery
+  title: Reconcile the launch report
+  description: Show 48 confirmed bookings beside 35 permitted events. Investigate the difference
+    without inferring which guests opted out.
+  links:
+  - title: BigQuery · product documentation
+    url: https://cloud.google.com/bigquery/docs/introduction
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    output: Reconciliation report

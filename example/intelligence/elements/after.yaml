@@ -5,5 +5,8 @@ metadata:
   title: Traceable briefing
   description: Each published edition identifies its judgments, sources and recorded
     feedback.
+  links:
+  - title: Fictional exercise · original Port Azure model
+    url: https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/after.yaml
 spec:
   group: implementation_migration

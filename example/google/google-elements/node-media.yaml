@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: Node
+metadata:
+  name: node-media
+  title: Poster bucket
+  description: Check the current poster version against the approved schedule.
+  links:
+  - title: Cloud Storage overview
+    url: https://cloud.google.com/storage/docs/introduction
+spec:
+  group: technology
+  properties:
+    scope: Fictional Lantern Books design
+    consumer: Event renderer
+    environment: Lantern Books rehearsal

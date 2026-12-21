@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-android
+  title: Mobile navigation
+  description: Verify that the reader app and browser fallback open the same reading and
+    revision.
+  links:
+  - title: Android App Links · product documentation
+    url: https://developer.android.com/training/app-links
+spec:
+  group: strategy
+  properties:
+    scope: Fictional Lantern Books design
+    exercise: Test the event link

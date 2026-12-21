@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: rec-youtube
+  title: Trailer description
+  description: The trailer now links to the stable reading page. Its spoken introduction
+    still names Market Hall.
+  links:
+  - title: YouTube · product documentation
+    url: https://developers.google.com/youtube/v3/getting-started
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    owner: Video editor

@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: ApplicationComponent
+metadata:
+  name: android
+  title: Android App Links
+  description: App Links can route verified web addresses to matching Android app content.
+  links:
+  - title: Android App Links · product documentation
+    url: https://developer.android.com/training/app-links
+spec:
+  group: application
+  properties:
+    scope: Public product
+    exercise: Verify that the reader app and browser fallback open the same reading and
+      revision.

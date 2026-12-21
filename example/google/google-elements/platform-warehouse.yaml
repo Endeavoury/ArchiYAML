@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: SystemSoftware
+metadata:
+  name: platform-warehouse
+  title: BigQuery query engine
+  description: Compare daily aggregates for the bookshop exercise.
+  links:
+  - title: BigQuery · product documentation
+    url: https://cloud.google.com/bigquery/docs/introduction
+spec:
+  group: technology
+  properties:
+    scope: Fictional Lantern Books design
+    check: Group by event and day before comparing totals.

@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: Plateau
+metadata:
+  name: target
+  title: Revision-aware publishing
+  description: A single event revision is captured for each change, with replay checks and
+    separate delivery evidence.
+  links:
+  - title: Pub/Sub · product documentation
+    url: https://cloud.google.com/pubsub/docs/overview
+spec:
+  group: implementation_migration
+  properties:
+    scope: Fictional Lantern Books design

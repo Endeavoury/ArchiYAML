@@ -1,0 +1,16 @@
+apiVersion: archyaml/v1
+kind: ApplicationService
+metadata:
+  name: svc-pubsub
+  title: Change notification
+  description: Deliver a revision message for the integration operator.
+  links:
+  - title: Pub/Sub · product documentation
+    url: https://cloud.google.com/pubsub/docs/overview
+  - title: Google SRE Workbook · service level objectives
+    url: https://sre.google/workbook/implementing-slos/
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design
+    result: Venue change message

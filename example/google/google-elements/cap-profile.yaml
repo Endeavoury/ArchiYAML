@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-profile
+  title: Local presence
+  description: Keep the permanent shop address unchanged. The author reading moves for one
+    evening only.
+  links:
+  - title: Google Business Profile · product documentation
+    url: https://support.google.com/business/answer/3038177?hl=en
+spec:
+  group: strategy
+  properties:
+    scope: Fictional Lantern Books design
+    exercise: Check the shop listing

@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: Gap
+metadata:
+  name: gap
+  title: Untracked revisions
+  description: The coordinator cannot tell which channels still carry the previous venue.
+  links:
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: implementation_migration
+  properties:
+    scope: Fictional Lantern Books design

@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: render
+  title: Render venue details
+  description: Bind visible venue text and structured data to one schedule revision.
+  links:
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design

@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: Deliverable
+metadata:
+  name: bundle
+  title: Reviewed site release
+  description: A reviewed candidate image and its configuration are ready for a test revision.
+  links:
+  - title: Artifact Registry overview
+    url: https://cloud.google.com/artifact-registry/docs/overview
+spec:
+  group: implementation_migration
+  properties:
+    scope: Fictional Lantern Books design

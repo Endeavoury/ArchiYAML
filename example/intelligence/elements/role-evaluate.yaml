@@ -5,5 +5,10 @@ metadata:
   title: Evaluation lead
   description: Accountable in this exercise for the following check. Follow-up owner
     and review date agreed.
+  links:
+  - title: Process background · How the IC works
+    url: https://www.intelligence.gov/how-the-ic-works
+  - title: Fictional exercise · original Port Azure model
+    url: https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/role-evaluate.yaml
 spec:
   group: business

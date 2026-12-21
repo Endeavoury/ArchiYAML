@@ -1,0 +1,16 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: role-tags
+  title: Tag administrator
+  description: Accountable for the trigger checklist in the exercise.
+  links:
+  - title: Google Tag Manager · product documentation
+    url: https://developers.google.com/tag-platform/tag-manager
+  - title: Google tag platform · consent settings
+    url: https://developers.google.com/tag-platform/security/guides/consent
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    responsibility: Check measurement choices

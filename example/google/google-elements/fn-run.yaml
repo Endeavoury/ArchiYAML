@@ -1,0 +1,17 @@
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: fn-run
+  title: Serve the event revision
+  description: Publish the stable event URL with River Room in the page and structured event
+    data. Check both versions before announcing it.
+  links:
+  - title: Cloud Run · product documentation
+    url: https://cloud.google.com/run/docs/overview/what-is-cloud-run
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design
+    application: Cloud Run

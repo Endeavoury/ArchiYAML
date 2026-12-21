@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-chrome
+  title: Browser verification
+  description: Check the visible venue and booking button on a narrow screen after a cold
+    page load.
+  links:
+  - title: Chrome DevTools · product documentation
+    url: https://developer.chrome.com/docs/devtools/overview
+spec:
+  group: strategy
+  properties:
+    scope: Fictional Lantern Books design
+    exercise: Check the mobile page

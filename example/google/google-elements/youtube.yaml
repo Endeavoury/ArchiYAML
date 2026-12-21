@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: ApplicationComponent
+metadata:
+  name: youtube
+  title: YouTube
+  description: The YouTube Data API provides access to videos, playlists and channels.
+  links:
+  - title: YouTube · product documentation
+    url: https://developers.google.com/youtube/v3/getting-started
+spec:
+  group: application
+  properties:
+    scope: Public product
+    exercise: Replace the old venue line in the trailer description with a link to the current
+      event page.

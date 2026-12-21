@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: ApplicationComponent
+metadata:
+  name: notifier
+  title: Change worker
+  description: The exercise subscriber compares revisions before sending a guest notice.
+  links:
+  - title: Pub/Sub · product documentation
+    url: https://cloud.google.com/pubsub/docs/overview
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design

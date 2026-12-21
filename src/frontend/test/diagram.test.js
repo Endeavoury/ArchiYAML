@@ -224,7 +224,9 @@ test("published views navigate between architecture levels without an API", asyn
     new window.MouseEvent("click", { bubbles: true }),
   );
   await settle();
-  $("#content button:not(#shareItem)").click();
+  const otherView = $("#content a.other-view");
+  assert.equal(new URL(otherView.href).hash, "#element/tracking?view=domain");
+  otherView.click();
   await settle();
   assert.equal(window.location.hash, "#element/tracking?view=domain");
   const copied = [];
@@ -309,4 +311,75 @@ test("long element names wrap across lines without losing words", () => {
       .join(" "),
     title,
   );
+});
+
+test("viewer displays project disclaimers and clickable sources", async (t) => {
+  const data = structuredClone(orders);
+  data.model.properties = { disclaimer: "Fictional example." };
+  const link = { title: "Reference document", url: "https://example.org/doc" };
+  data.elements.find((e) => e.id === "tracking").metadata = { links: [link] };
+  const { window, $, settle } = await mount(t, data, false);
+  assert.match(
+    $("archy-viewer > .disclaimer:first-child").textContent,
+    /Fictional example/,
+  );
+  $('#map [data-id="tracking"]').dispatchEvent(
+    new window.MouseEvent("click", { bubbles: true }),
+  );
+  await settle();
+  assert.equal($("#details a.source").href, link.url);
+  assert.equal($("#details a.source").textContent.trim(), link.title);
+  assert.ok(!$("#details").textContent.includes(link.url));
+});
+
+test("connections open the neighbor in a view showing the relationship", async (t) => {
+  const data = structuredClone(orders);
+  data.views.unshift({
+    id: "single",
+    name: "One service",
+    nodes: [{ ref: "tracking" }],
+    edges: [],
+  });
+  const { window, $, settle } = await mount(t, data, false);
+  $('#map [data-id="tracking"]').dispatchEvent(
+    new window.MouseEvent("click", { bubbles: true }),
+  );
+  await settle();
+  assert.match($(".connection").textContent, /Serving/);
+  const link = $(".connection a");
+  assert.equal(new URL(link.href).hash, "#element/fulfill?view=overview");
+  link.click();
+  await settle();
+  assert.equal($("#title").textContent.trim(), "Business support");
+  assert.equal($("#content h3").textContent, "Fulfill order");
+  assert.match($(".connection").textContent, /Order tracking/);
+});
+
+test("a relationship links to both endpoints in its view", async (t) => {
+  const { window, document, $, settle } = await mount(
+    t,
+    structuredClone(orders),
+  );
+  $('#map [data-id="supports"]').dispatchEvent(
+    new window.MouseEvent("click", { bubbles: true }),
+  );
+  await settle();
+  const endpoints = document.querySelectorAll("#content .connection");
+  assert.equal(endpoints.length, 2);
+  assert.match(endpoints[0].textContent, /Order tracking.*Source/s);
+  assert.match(endpoints[1].textContent, /Fulfill order.*Target/s);
+  endpoints[1].querySelector("a").click();
+  await settle();
+  assert.equal($("#content h3").textContent, "Fulfill order");
+});
+
+test("search finds views by ArchiMate viewpoint", async (t) => {
+  const data = structuredClone(orders);
+  data.views[0].viewpoint = "Application Cooperation";
+  const { window, $, settle } = await mount(t, data);
+  $("#search").value = "application cooperation";
+  $("#search").dispatchEvent(new window.Event("input"));
+  await settle();
+  assert.equal($("#viewCount").textContent, "1");
+  assert.match($("#views .view-link").textContent, /Business support/);
 });

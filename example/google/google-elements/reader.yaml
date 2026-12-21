@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: Stakeholder
+metadata:
+  name: reader
+  title: Booked reader
+  description: Needs the right address in time to reach the reading without rebooking.
+  links:
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: motivation
+  properties:
+    scope: Fictional Lantern Books design

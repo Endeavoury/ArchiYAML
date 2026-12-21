@@ -1,0 +1,20 @@
+apiVersion: archyaml/v1
+kind: DataObject
+metadata:
+  name: data-analytics
+  title: Interaction summary data
+  description: Example fields used to represent the interaction summary in the exercise.
+  links:
+  - title: Google Analytics · product documentation
+    url: https://developers.google.com/analytics/devguides/collection/ga4/events
+  - title: Google tag platform · consent settings
+    url: https://developers.google.com/tag-platform/security/guides/consent
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design
+    fields:
+    - eventName
+    - day
+    - eventCount
+    source: Google Analytics

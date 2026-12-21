@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: Assessment
+metadata:
+  name: fresh
+  title: Page corrected
+  description: The live page and structured location both identify River Room on revision
+    3.
+  links:
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: motivation
+  properties:
+    scope: Fictional Lantern Books design

@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: Artifact
+metadata:
+  name: file-media
+  title: Approved poster file
+  description: Check the current poster version against the approved schedule.
+  links:
+  - title: Cloud Storage overview
+    url: https://cloud.google.com/storage/docs/introduction
+spec:
+  group: technology
+  properties:
+    scope: Fictional Lantern Books design

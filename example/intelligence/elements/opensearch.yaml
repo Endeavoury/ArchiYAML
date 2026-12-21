@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: SystemSoftware
+metadata:
+  name: opensearch
+  title: OpenSearch
+  description: Indexes published brief metadata for the briefing portal.
+  links:
+  - title: OpenSearch · documents and indexes
+    url: https://docs.opensearch.org/latest/getting-started/manage-data/
+spec:
+  group: technology
+  properties:
+    scope: Fictional Port Azure deployment

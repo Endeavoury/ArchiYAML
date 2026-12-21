@@ -4,6 +4,11 @@ metadata:
   name: cap-collect
   title: Evidence acquisition
   description: Ability to obtain relevant evidence across missions.
+  links:
+  - title: Process background · How the IC works
+    url: https://www.intelligence.gov/how-the-ic-works
+  - title: Fictional exercise · original Port Azure model
+    url: https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/cap-collect.yaml
 spec:
   group: strategy
   properties:

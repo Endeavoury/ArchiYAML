@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: BusinessProcess
+metadata:
+  name: task-chrome
+  title: Check the mobile page
+  description: Check the visible venue and booking button on a narrow screen after a cold
+    page load.
+  links:
+  - title: Chrome DevTools · product documentation
+    url: https://developer.chrome.com/docs/devtools/overview
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    output: Browser test

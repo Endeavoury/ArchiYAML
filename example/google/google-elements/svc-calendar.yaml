@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: ApplicationService
+metadata:
+  name: svc-calendar
+  title: Invitation update
+  description: Update an event location for the calendar owner.
+  links:
+  - title: Google Calendar · product documentation
+    url: https://developers.google.com/calendar/api/guides/overview
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design
+    result: Calendar entry

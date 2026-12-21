@@ -1,0 +1,16 @@
+apiVersion: archyaml/v1
+kind: ApplicationComponent
+metadata:
+  name: socet-gxp
+  title: SOCET GXP
+  description: The Army Reserve’s Military Intelligence Readiness Command describes
+    using SOCET GXP for imagery analysis.
+  links:
+  - title: Army Military Intelligence Professional Bulletin, 2021
+    url: https://mipb.ikn.army.mil/media/maaf330m/mipb-2021-01-03-full-issue.pdf#page=23
+  - title: BAE Systems · SOCET GXP imagery analysis
+    url: https://www.baesystems.com/en/product/geospatial-intelligence
+spec:
+  group: application
+  properties:
+    scope: Fictional Port Azure exercise

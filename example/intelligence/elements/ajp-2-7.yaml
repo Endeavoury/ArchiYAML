@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: ajp-2-7
+  title: AJP-2.7 · Joint intelligence, surveillance and reconnaissance
+  description: Check whether an existing observation covers the assigned berth after
+    the storm before requesting another report.
+  links:
+  - title: AJP-2.1, preface and references
+    url: https://coi.nato.int/EWCOI/C2%20of%20EW%20Library/CRB%20Development%20Working%20Folder/Doctrine%20Concepts%20%28DOC%29/AJP-2.1%20EDB%20V1%20E.pdf
+  - title: US Defense Logistics Agency · AJP-2.7
+    url: https://quicksearch.dla.mil/qsdocdetails.aspx?ident_number=278233
+spec:
+  group: business

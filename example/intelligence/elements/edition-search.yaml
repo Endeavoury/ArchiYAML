@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: TechnologyService
+metadata:
+  name: edition-search
+  title: Brief edition search
+  description: Let the portal find editions by audience and approval time during a review.
+  links:
+  - title: OpenSearch · documents and indexes
+    url: https://docs.opensearch.org/latest/getting-started/manage-data/
+spec:
+  group: technology
+  properties:
+    scope: Fictional Port Azure deployment

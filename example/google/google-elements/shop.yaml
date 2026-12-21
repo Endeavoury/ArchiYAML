@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: BusinessActor
+metadata:
+  name: shop
+  title: Lantern Books
+  description: A fictional independent bookshop organizing the reading.
+  links:
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design

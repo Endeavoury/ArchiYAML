@@ -4,6 +4,9 @@ metadata:
   name: cap-fbi
   title: Domestic threat assessment
   description: Assess threats to United States national security within the domestic mission.
+  links:
+  - title: ODNI member directory · basis for this interpretation
+    url: https://archive.dni.gov/index.php/what-we-do/members-of-the-ic
 spec:
   group: strategy
   properties:

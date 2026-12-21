@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: Node
+metadata:
+  name: edition-node
+  title: Brief search node
+  description: Hosts the training center’s search index for published editions.
+  links:
+  - title: OpenSearch · documents and indexes
+    url: https://docs.opensearch.org/latest/getting-started/manage-data/
+spec:
+  group: technology
+  properties:
+    scope: Fictional Port Azure deployment

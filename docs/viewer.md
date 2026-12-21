@@ -6,7 +6,7 @@ Run the following command at the repository root with Docker Compose installed.
 docker compose up --build -d --wait
 ```
 
-Open [http://127.0.0.1:8080](http://127.0.0.1:8080). The web service serves static files and forwards `/api` to the [standalone JSON API](api.md). The API mounts `models/` read-only by default. It starts empty. Use **Open YAML** or point `ARCHYAML_MODELS` at a directory containing your project manifests.
+Open [http://127.0.0.1:8080](http://127.0.0.1:8080). The web service serves static files and forwards `/api` to the [standalone JSON API](api.md). Compose mounts the [Google example](../example/google/README.md) read-only by default. To load your own projects, use **Open YAML** or set `ARCHYAML_MODELS=./models` before starting Compose. To switch between Google and US Intelligence, [start both examples](../README.md#explore-both-examples).
 
 ## Open your project
 
@@ -115,11 +115,11 @@ The development API serves REST and [MCP](mcp.md). Use Compose to run the websit
 
 Hosting the interactive viewer for third parties requires [prior written permission](../LICENSE). You may share your own exported diagrams and model data.
 
-With the CLI installed, build a standalone static viewer for any project. Pass the manifest as an absolute path because npm runs the script inside `src/frontend/`. Optionally append a public HTTPS URL to show a **View YAML** button.
+With the CLI installed, the static build opens Google by default. For a different project, append `-- "$PWD/example/intelligence/intelligence.yaml"` to the build command. Use an absolute path because npm runs the script inside `src/frontend/`. Optionally append a public HTTPS URL to show a **View YAML** button.
 
 ```sh
 npm ci --prefix src/frontend
-npm run pages --prefix src/frontend -- "$PWD/tests/fixtures/orders.yaml"
+npm run pages --prefix src/frontend
 python -m http.server 8081 --bind 127.0.0.1 --directory src/frontend/dist/pages
 ```
 

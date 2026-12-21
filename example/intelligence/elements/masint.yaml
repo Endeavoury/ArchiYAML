@@ -1,0 +1,12 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: masint
+  title: Measurement and signature intelligence (MASINT)
+  description: A vibration pattern measured during a crane test could indicate a mechanical
+    fault. A single test cannot establish sustained throughput.
+  links:
+  - title: ODNI collection disciplines · definition only
+    url: https://archive.dni.gov/index.php/what-we-do/what-is-intelligence
+spec:
+  group: strategy

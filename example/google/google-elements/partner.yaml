@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: BusinessActor
+metadata:
+  name: partner
+  title: River Room
+  description: The fictional host confirms the address and seating capacity.
+  links:
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design

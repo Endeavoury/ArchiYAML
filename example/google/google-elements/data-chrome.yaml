@@ -1,0 +1,18 @@
+apiVersion: archyaml/v1
+kind: DataObject
+metadata:
+  name: data-chrome
+  title: Browser test data
+  description: Example fields used to represent the browser test in the exercise.
+  links:
+  - title: Chrome DevTools · product documentation
+    url: https://developer.chrome.com/docs/devtools/overview
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design
+    fields:
+    - pageUrl
+    - viewport
+    - venueText
+    source: Chrome DevTools

@@ -1,0 +1,17 @@
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: fn-tags
+  title: Evaluate tag triggers
+  description: Test both permission choices. In this exercise the optional measurement tag
+    runs only after an affirmative choice.
+  links:
+  - title: Google Tag Manager · product documentation
+    url: https://developers.google.com/tag-platform/tag-manager
+  - title: Google tag platform · consent settings
+    url: https://developers.google.com/tag-platform/security/guides/consent
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design
+    application: Google Tag Manager

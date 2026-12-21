@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: Artifact
+metadata:
+  name: judgment-table
+  title: Judgment revision table
+  description: Each row records a claim, confidence, an alternative explanation and
+    evidence identifiers for one revision.
+  links:
+  - title: PostgreSQL · table basics
+    url: https://www.postgresql.org/docs/18/ddl-basics.html
+spec:
+  group: technology
+  properties:
+    scope: Fictional Port Azure deployment

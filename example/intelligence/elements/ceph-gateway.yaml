@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: SystemSoftware
+metadata:
+  name: ceph-gateway
+  title: Ceph Object Gateway
+  description: Provides an object storage interface for the evidence workspace.
+  links:
+  - title: Ceph Object Gateway · object storage interfaces
+    url: https://docs.ceph.com/en/reef/radosgw/
+spec:
+  group: technology
+  properties:
+    scope: Fictional Port Azure deployment

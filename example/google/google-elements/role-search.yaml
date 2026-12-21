@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: role-search
+  title: Reader
+  description: Accountable for the search observation in the exercise.
+  links:
+  - title: Google Search · product documentation
+    url: https://developers.google.com/search/docs/fundamentals/how-search-works
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    responsibility: Find the reading

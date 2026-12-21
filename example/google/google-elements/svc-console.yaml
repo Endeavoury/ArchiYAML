@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: ApplicationService
+metadata:
+  name: svc-console
+  title: URL inspection
+  description: Retrieve page indexing details for the site owner.
+  links:
+  - title: Google Search Console · product documentation
+    url: https://developers.google.com/search/docs/monitor-debug/search-console-start
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design
+    result: Inspection note

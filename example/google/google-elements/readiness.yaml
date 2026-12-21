@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: BusinessFunction
+metadata:
+  name: readiness
+  title: Publication readiness
+  description: Check the current page before reopening promotion.
+  links:
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design

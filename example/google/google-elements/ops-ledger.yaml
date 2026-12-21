@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: TechnologyFunction
+metadata:
+  name: ops-ledger
+  title: Commit booking changes
+  description: Count one confirmed seat per valid booking key.
+  links:
+  - title: Cloud SQL for PostgreSQL · product documentation
+    url: https://cloud.google.com/sql/docs/postgres/introduction
+spec:
+  group: technology
+  properties:
+    scope: Fictional Lantern Books design

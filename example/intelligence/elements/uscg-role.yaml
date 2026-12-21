@@ -4,6 +4,9 @@ metadata:
   name: uscg-role
   title: Maritime security
   description: Provides intelligence for Coast Guard missions and maritime security.
+  links:
+  - title: ODNI member directory · public mission
+    url: https://archive.dni.gov/index.php/what-we-do/members-of-the-ic
 spec:
   group: business
   properties:

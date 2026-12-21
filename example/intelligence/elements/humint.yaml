@@ -1,0 +1,12 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: humint
+  title: Human intelligence (HUMINT)
+  description: A firsthand account from a terminal supervisor could identify which
+    crane completed a load test. Ask whether the supervisor witnessed it.
+  links:
+  - title: ODNI collection disciplines · definition only
+    url: https://archive.dni.gov/index.php/what-we-do/what-is-intelligence
+spec:
+  group: strategy

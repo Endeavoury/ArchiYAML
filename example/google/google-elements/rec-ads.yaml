@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: rec-ads
+  title: Campaign brief
+  description: The campaign is paused. The draft uses River Room but its destination has
+    not yet passed the mobile check.
+  links:
+  - title: Google Ads · product documentation
+    url: https://developers.google.com/google-ads/api/docs/start
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    owner: Campaign lead

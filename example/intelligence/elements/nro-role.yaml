@@ -4,6 +4,9 @@ metadata:
   name: nro-role
   title: Space reconnaissance
   description: Develops and operates United States reconnaissance satellites.
+  links:
+  - title: ODNI member directory · public mission
+    url: https://archive.dni.gov/index.php/what-we-do/members-of-the-ic
 spec:
   group: business
   properties:

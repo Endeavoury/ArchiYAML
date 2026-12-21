@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: role-sql
+  title: Booking clerk
+  description: Accountable for the booking ledger in the exercise.
+  links:
+  - title: Cloud SQL for PostgreSQL · product documentation
+    url: https://cloud.google.com/sql/docs/postgres/introduction
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    responsibility: Reconcile seat reservations

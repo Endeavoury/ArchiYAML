@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: role-android
+  title: Mobile engineer
+  description: Accountable for the link test in the exercise.
+  links:
+  - title: Android App Links · product documentation
+    url: https://developer.android.com/training/app-links
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    responsibility: Test the event link

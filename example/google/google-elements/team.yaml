@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: BusinessActor
+metadata:
+  name: team
+  title: Digital team
+  description: A fictional group at Lantern Books runs the event site and reviews telemetry.
+  links:
+  - title: Cloud Run · product documentation
+    url: https://cloud.google.com/run/docs/overview/what-is-cloud-run
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design

@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: TechnologyService
+metadata:
+  name: tech-ledger
+  title: Transactional storage
+  description: Commit booking changes for Reservation handler.
+  links:
+  - title: Cloud SQL for PostgreSQL · product documentation
+    url: https://cloud.google.com/sql/docs/postgres/introduction
+spec:
+  group: technology
+  properties:
+    scope: Fictional Lantern Books design
+    acceptance: Count one confirmed seat per valid booking key.

@@ -1,0 +1,18 @@
+apiVersion: archyaml/v1
+kind: DataObject
+metadata:
+  name: data-bigquery
+  title: Reconciliation report data
+  description: Example fields used to represent the reconciliation report in the exercise.
+  links:
+  - title: BigQuery · product documentation
+    url: https://cloud.google.com/bigquery/docs/introduction
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design
+    fields:
+    - eventId
+    - bookings
+    - measuredEvents
+    source: BigQuery

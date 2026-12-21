@@ -1,0 +1,17 @@
+apiVersion: archyaml/v1
+kind: BusinessProcess
+metadata:
+  name: task-analytics
+  title: Review booking activity
+  description: Compare permitted booking events with the booking ledger. Exclude email addresses
+    and treat missing events as unknown.
+  links:
+  - title: Google Analytics · product documentation
+    url: https://developers.google.com/analytics/devguides/collection/ga4/events
+  - title: Google tag platform · consent settings
+    url: https://developers.google.com/tag-platform/security/guides/consent
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    output: Interaction summary

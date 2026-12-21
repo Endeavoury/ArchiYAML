@@ -5,6 +5,9 @@ metadata:
   title: Port bulletin
   description: The channel may reopen after inspection. The notice gives no berth
     capacity.
+  links:
+  - title: Fictional exercise · original Port Azure model
+    url: https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/bulletin.yaml
 spec:
   group: business
   properties:

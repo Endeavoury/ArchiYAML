@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: rec-console
+  title: Inspection note
+  description: The inspection note records a crawl at 12:10, before the move was approved.
+    This could explain the old snippet.
+  links:
+  - title: Google Search Console · product documentation
+    url: https://developers.google.com/search/docs/monitor-debug/search-console-start
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    owner: Site owner

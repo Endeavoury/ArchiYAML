@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: BusinessProcess
+metadata:
+  name: task-console
+  title: Inspect the event URL
+  description: Check the latest crawl after publication. An indexed page does not guarantee
+    a particular search result.
+  links:
+  - title: Google Search Console · product documentation
+    url: https://developers.google.com/search/docs/monitor-debug/search-console-start
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    output: Inspection note

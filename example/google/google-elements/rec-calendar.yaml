@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: rec-calendar
+  title: Calendar entry
+  description: The existing invitation retains its event ID and time. Only the location
+    and revision note change.
+  links:
+  - title: Google Calendar · product documentation
+    url: https://developers.google.com/calendar/api/guides/overview
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    owner: Calendar owner

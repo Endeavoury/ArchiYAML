@@ -1,0 +1,16 @@
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: annotate-berth
+  title: Annotate berth imagery
+  description: Mark visible debris on a dated image and retain its source identifier
+    so reviewers can trace derived maps.
+  links:
+  - title: Tool background for this fictional task · Army Military Intelligence Professional Bulletin, 2021
+    url: https://mipb.ikn.army.mil/media/maaf330m/mipb-2021-01-03-full-issue.pdf#page=23
+  - title: BAE Systems · SOCET GXP imagery analysis
+    url: https://www.baesystems.com/en/product/geospatial-intelligence
+spec:
+  group: application
+  properties:
+    scope: Fictional Port Azure exercise

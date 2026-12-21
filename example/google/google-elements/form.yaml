@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: ApplicationInterface
+metadata:
+  name: form
+  title: Reservation form
+  description: The reader requests a place and can decline optional analytics independently.
+  links:
+  - title: Google tag platform · consent settings
+    url: https://developers.google.com/tag-platform/security/guides/consent
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design

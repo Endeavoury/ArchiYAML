@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: SystemSoftware
+metadata:
+  name: platform-media
+  title: Cloud Storage object layer
+  description: Retrieve event artwork for the bookshop exercise.
+  links:
+  - title: Cloud Storage overview
+    url: https://cloud.google.com/storage/docs/introduction
+spec:
+  group: technology
+  properties:
+    scope: Fictional Lantern Books design
+    check: Check the current poster version against the approved schedule.

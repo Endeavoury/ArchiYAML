@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: DataObject
+metadata:
+  name: revision
+  title: Event revision
+  description: The approved event identifier, revision, venue and capacity are shared by
+    the renderer and booking handler.
+  links:
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design

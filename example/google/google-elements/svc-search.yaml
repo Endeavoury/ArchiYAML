@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: ApplicationService
+metadata:
+  name: svc-search
+  title: Web results
+  description: Match a query to indexed pages for the reader.
+  links:
+  - title: Google Search · product documentation
+    url: https://developers.google.com/search/docs/fundamentals/how-search-works
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design
+    result: Search observation

@@ -1,0 +1,17 @@
+apiVersion: archyaml/v1
+kind: ApplicationComponent
+metadata:
+  name: tags
+  title: Google Tag Manager
+  description: Tag Manager configures website tags and the triggers that run them.
+  links:
+  - title: Google Tag Manager · product documentation
+    url: https://developers.google.com/tag-platform/tag-manager
+  - title: Google tag platform · consent settings
+    url: https://developers.google.com/tag-platform/security/guides/consent
+spec:
+  group: application
+  properties:
+    scope: Public product
+    exercise: Test both permission choices. In this exercise the optional measurement tag
+      runs only after an affirmative choice.

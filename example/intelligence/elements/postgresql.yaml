@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: SystemSoftware
+metadata:
+  name: postgresql
+  title: PostgreSQL
+  description: Stores the analyst’s judgments in a relational table.
+  links:
+  - title: PostgreSQL · table basics
+    url: https://www.postgresql.org/docs/18/ddl-basics.html
+spec:
+  group: technology
+  properties:
+    scope: Fictional Port Azure deployment

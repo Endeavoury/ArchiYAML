@@ -1,0 +1,17 @@
+apiVersion: archyaml/v1
+kind: BusinessProcess
+metadata:
+  name: task-maps
+  title: Plan the journey
+  description: Open the River Room link on a phone. Check the destination rather than trusting
+    a familiar venue name.
+  links:
+  - title: Google Maps · product documentation
+    url: https://developers.google.com/maps/documentation/urls/get-started
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    output: Destination check

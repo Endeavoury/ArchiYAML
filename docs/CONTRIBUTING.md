@@ -11,8 +11,9 @@ Use [GitHub issues](https://github.com/Endeavoury/ArchiYAML/issues) to report bu
 | [src/contract](../src/contract) | Shared type catalog, validation rules, schemas and YAML templates |
 | [src/skill](../src/skill) | Authoring and context skills linked from `.agents/skills` and `.claude/skills` |
 | [example/intelligence](../example/intelligence) | Standalone Intelligence Cycle model, diagrams, exports and example tests |
+| [example/google](../example/google) | Google product portfolio, Lantern Books exercise, exports and tests |
 
-Run commands from the repository root. Shared tests, generation tools and Helm charts live in [tests](../tests), [tools](../tools) and [charts](../charts). Keep local models in `models/` or mount a different directory with `ARCHYAML_MODELS`.
+Run commands from the repository root. Shared tests, generation tools and Helm charts live in [tests](../tests), [tools](../tools) and [charts](../charts). Compose defaults to the Google example. Set `ARCHYAML_MODELS=./models` to serve local models or point the variable at another project directory.
 
 ## Development setup
 
@@ -33,7 +34,7 @@ ruff format --check src tools tests
 | --- | --- |
 | Python library, REST or MCP | Add a regression test in `tests/test_*.py`. Run `python -m pytest -q`. |
 | Viewer | Run `npm ci --prefix src/frontend`, then `npm test --prefix src/frontend`. Check the [Docker viewer](viewer.md) and include a screenshot for visible changes. |
-| Example | Follow the [example checks](../example/intelligence/README.md#edit-and-verify) to validate all views and refresh exports. |
+| Example | Follow the [Intelligence Cycle checks](../example/intelligence/README.md#edit-and-verify) or [Google checks](../example/google/README.md#edit-and-verify) to validate all views and refresh exports. |
 | Distribution | Run the [release checks](verification.md). Install Helm to exercise chart tests locally. |
 
 ## Update the YAML contract

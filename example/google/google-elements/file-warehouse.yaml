@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: Artifact
+metadata:
+  name: file-warehouse
+  title: Reconciliation view
+  description: Group by event and day before comparing totals.
+  links:
+  - title: BigQuery · product documentation
+    url: https://cloud.google.com/bigquery/docs/introduction
+spec:
+  group: technology
+  properties:
+    scope: Fictional Lantern Books design

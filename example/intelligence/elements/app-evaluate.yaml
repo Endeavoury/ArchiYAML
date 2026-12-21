@@ -6,6 +6,11 @@ metadata:
   description: Illustrative application for the evaluation lead. Ask whether the brief
     resolved the choice. Feed the unanswered berth capacity question back into planning.
     Assess quality throughout the cycle.
+  links:
+  - title: Process background · How the IC works
+    url: https://www.intelligence.gov/how-the-ic-works
+  - title: Fictional exercise · original Port Azure model
+    url: https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/app-evaluate.yaml
 spec:
   group: application
   properties:

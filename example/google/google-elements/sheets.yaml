@@ -1,0 +1,17 @@
+apiVersion: archyaml/v1
+kind: ApplicationComponent
+metadata:
+  name: sheets
+  title: Google Sheets
+  description: The Sheets API reads and updates spreadsheet cells and ranges.
+  links:
+  - title: Google Sheets · product documentation
+    url: https://developers.google.com/workspace/sheets/api/guides/concepts
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: application
+  properties:
+    scope: Public product
+    exercise: Approve revision 3 for River Room. Keep the date, event identifier and 60-seat
+      limit from revision 2.

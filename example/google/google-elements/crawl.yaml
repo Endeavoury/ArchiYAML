@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: crawl
+  title: Crawl accessible pages
+  description: Googlebot may retrieve a discoverable page. A changed page is not necessarily
+    recrawled immediately.
+  links:
+  - title: Google Search · product documentation
+    url: https://developers.google.com/search/docs/fundamentals/how-search-works
+spec:
+  group: application
+  properties:
+    scope: Public Search lifecycle

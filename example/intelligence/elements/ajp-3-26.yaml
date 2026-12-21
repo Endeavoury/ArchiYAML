@@ -1,0 +1,12 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: ajp-3-26
+  title: AJP-3.26 · Military contribution to humanitarian assistance
+  description: Explain how a delay would affect delivery of relief supplies and when
+    the coordinator would need the fallback route.
+  links:
+  - title: AJP-3.26
+    url: https://www.gov.uk/government/publications/allied-joint-doctrine-for-the-military-contribution-to-humanitarian-assistance-ajp-326
+spec:
+  group: business

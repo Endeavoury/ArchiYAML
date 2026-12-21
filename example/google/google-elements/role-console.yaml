@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: role-console
+  title: Site owner
+  description: Accountable for the inspection note in the exercise.
+  links:
+  - title: Google Search Console · product documentation
+    url: https://developers.google.com/search/docs/monitor-debug/search-console-start
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    responsibility: Inspect the event URL

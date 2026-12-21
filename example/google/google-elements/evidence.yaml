@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: Deliverable
+metadata:
+  name: evidence
+  title: Rehearsal results
+  description: The exercise report captures duplicate notices, booking totals and evidence
+    for the venue check.
+  links:
+  - title: Google SRE Workbook · canary releases
+    url: https://sre.google/workbook/canarying-releases/
+spec:
+  group: implementation_migration
+  properties:
+    scope: Fictional Lantern Books design

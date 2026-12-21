@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: rec-play
+  title: Release decision
+  description: Build 42 stays on the test track pending a fix for the cached event card.
+  links:
+  - title: Google Play Console · product documentation
+    url: https://support.google.com/googleplay/android-developer/answer/9859348?hl=en
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    owner: Release manager

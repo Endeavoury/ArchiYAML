@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: SystemSoftware
+metadata:
+  name: platform-telemetry
+  title: Cloud Monitoring
+  description: Evaluate request metrics for the bookshop exercise.
+  links:
+  - title: Cloud Monitoring overview
+    url: https://cloud.google.com/monitoring/docs/monitoring-overview
+spec:
+  group: technology
+  properties:
+    scope: Fictional Lantern Books design
+    check: Pause the rollout if successful bookings fall below the rehearsal target.

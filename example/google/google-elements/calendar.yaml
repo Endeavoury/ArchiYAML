@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: ApplicationComponent
+metadata:
+  name: calendar
+  title: Google Calendar
+  description: The Calendar API supports operations on calendars and their events.
+  links:
+  - title: Google Calendar · product documentation
+    url: https://developers.google.com/calendar/api/guides/overview
+spec:
+  group: application
+  properties:
+    scope: Public product
+    exercise: Change the existing invitation to River Room without creating a second reading
+      on the same evening.

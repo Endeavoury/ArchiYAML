@@ -5,6 +5,11 @@ metadata:
   title: Briefing portal
   description: Illustrative application for the briefing officer. Communicate the
     assessment, limits and update triggers to the intended audience before route selection.
+  links:
+  - title: Process background · How the IC works
+    url: https://www.intelligence.gov/how-the-ic-works
+  - title: Fictional exercise · original Port Azure model
+    url: https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/app-disseminate.yaml
 spec:
   group: application
   properties:

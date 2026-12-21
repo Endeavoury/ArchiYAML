@@ -1,0 +1,18 @@
+apiVersion: archyaml/v1
+kind: DataObject
+metadata:
+  name: data-play
+  title: Release decision data
+  description: Example fields used to represent the release decision in the exercise.
+  links:
+  - title: Google Play Console · product documentation
+    url: https://support.google.com/googleplay/android-developer/answer/9859348?hl=en
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design
+    fields:
+    - build
+    - track
+    - decision
+    source: Google Play Console

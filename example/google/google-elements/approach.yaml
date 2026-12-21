@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: CourseOfAction
+metadata:
+  name: approach
+  title: Verify before amplifying
+  description: Publish to a small test audience and check the venue before resuming the
+    campaign.
+  links:
+  - title: Google SRE Workbook · canary releases
+    url: https://sre.google/workbook/canarying-releases/
+spec:
+  group: strategy
+  properties:
+    scope: Fictional Lantern Books design

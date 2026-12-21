@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: ApplicationComponent
+metadata:
+  name: tableau
+  title: Tableau
+  description: An analysis published in NGA’s Tearline yearbook used Tableau to compare
+    charts and create maps.
+  links:
+  - title: NGA Tearline Yearbook, 2025
+    url: https://www.nga.mil/assets/files/2025_Tearline_Yearbook_web.pdf#page=63
+spec:
+  group: application
+  properties:
+    scope: Fictional Port Azure exercise

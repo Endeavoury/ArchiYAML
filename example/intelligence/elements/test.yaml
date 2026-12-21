@@ -5,5 +5,8 @@ metadata:
   title: Evaluate the pilot
   description: Check edition history and collect feedback from the exercise decision
     desk.
+  links:
+  - title: Fictional exercise · original Port Azure model
+    url: https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/test.yaml
 spec:
   group: implementation_migration

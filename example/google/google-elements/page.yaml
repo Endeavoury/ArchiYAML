@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: ApplicationComponent
+metadata:
+  name: page
+  title: Event renderer
+  description: Produces page content and event markup from the same approved location.
+  links:
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design

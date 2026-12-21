@@ -1,0 +1,16 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: role-sheets
+  title: Event coordinator
+  description: Accountable for the approved schedule in the exercise.
+  links:
+  - title: Google Sheets · product documentation
+    url: https://developers.google.com/workspace/sheets/api/guides/concepts
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    responsibility: Approve the venue change

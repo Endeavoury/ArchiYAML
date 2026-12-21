@@ -1,0 +1,17 @@
+apiVersion: archyaml/v1
+kind: BusinessProcess
+metadata:
+  name: task-run
+  title: Publish the event page
+  description: Publish the stable event URL with River Room in the page and structured event
+    data. Check both versions before announcing it.
+  links:
+  - title: Cloud Run · product documentation
+    url: https://cloud.google.com/run/docs/overview/what-is-cloud-run
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    output: Publication proof

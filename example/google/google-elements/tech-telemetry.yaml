@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: TechnologyService
+metadata:
+  name: tech-telemetry
+  title: Service monitoring
+  description: Evaluate request metrics for Lantern event site.
+  links:
+  - title: Cloud Monitoring overview
+    url: https://cloud.google.com/monitoring/docs/monitoring-overview
+spec:
+  group: technology
+  properties:
+    scope: Fictional Lantern Books design
+    acceptance: Pause the rollout if successful bookings fall below the rehearsal target.

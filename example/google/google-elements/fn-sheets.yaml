@@ -1,0 +1,17 @@
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: fn-sheets
+  title: Read the approved row
+  description: Approve revision 3 for River Room. Keep the date, event identifier and 60-seat
+    limit from revision 2.
+  links:
+  - title: Google Sheets · product documentation
+    url: https://developers.google.com/workspace/sheets/api/guides/concepts
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design
+    application: Google Sheets

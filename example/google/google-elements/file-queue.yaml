@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: Artifact
+metadata:
+  name: file-queue
+  title: Subscription configuration
+  description: Replay a test message and verify the worker suppresses a second notice.
+  links:
+  - title: Pub/Sub · product documentation
+    url: https://cloud.google.com/pubsub/docs/overview
+spec:
+  group: technology
+  properties:
+    scope: Fictional Lantern Books design

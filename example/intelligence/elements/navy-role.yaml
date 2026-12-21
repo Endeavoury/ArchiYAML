@@ -4,6 +4,9 @@ metadata:
   name: navy-role
   title: Naval intelligence
   description: Informs Navy decisions about foreign maritime developments.
+  links:
+  - title: ODNI member directory · public mission
+    url: https://archive.dni.gov/index.php/what-we-do/members-of-the-ic
 spec:
   group: business
   properties:

@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: Node
+metadata:
+  name: node-warehouse
+  title: Reporting project
+  description: Group by event and day before comparing totals.
+  links:
+  - title: BigQuery · product documentation
+    url: https://cloud.google.com/bigquery/docs/introduction
+spec:
+  group: technology
+  properties:
+    scope: Fictional Lantern Books design
+    consumer: BigQuery
+    environment: Lantern Books rehearsal

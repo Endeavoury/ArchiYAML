@@ -4,5 +4,8 @@ metadata:
   name: hosting
   title: Application hosting
   description: Run the exercise applications for the duration of a workshop.
+  links:
+  - title: Fictional exercise · original Port Azure model
+    url: https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/hosting.yaml
 spec:
   group: technology

@@ -1,0 +1,16 @@
+apiVersion: archyaml/v1
+kind: ValueStream
+metadata:
+  name: mission
+  title: Find and attend a reading
+  description: Make a changed event discoverable, preserve the booking and help the reader
+    arrive.
+  links:
+  - title: About Google
+    url: https://about.google/company-info/
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: strategy
+  properties:
+    scope: Fictional Lantern Books design

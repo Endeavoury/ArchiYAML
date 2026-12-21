@@ -1,0 +1,8 @@
+# Use with compose.yaml to serve both standalone projects from one read-only workspace.
+services:
+  api:
+    volumes: !override
+      - ./example/intelligence/intelligence.yaml:/models/intelligence.yaml:ro
+      - ./example/intelligence/elements:/models/elements:ro
+      - ./example/google/google.yaml:/models/google.yaml:ro
+      - ./example/google/google-elements:/models/google-elements:ro

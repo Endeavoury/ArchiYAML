@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: WorkPackage
+metadata:
+  name: build
+  title: Prepare the revision workflow
+  description: Add venue validation, a versioned event record and a comparison check to
+    the test environment.
+  links:
+  - title: Cloud Run · product documentation
+    url: https://cloud.google.com/run/docs/overview/what-is-cloud-run
+spec:
+  group: implementation_migration
+  properties:
+    scope: Fictional Lantern Books design

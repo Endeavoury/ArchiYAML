@@ -1,0 +1,18 @@
+apiVersion: archyaml/v1
+kind: DataObject
+metadata:
+  name: data-profile
+  title: Store facts data
+  description: Example fields used to represent the store facts in the exercise.
+  links:
+  - title: Google Business Profile · product documentation
+    url: https://support.google.com/business/answer/3038177?hl=en
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design
+    fields:
+    - storeId
+    - address
+    - openingHours
+    source: Google Business Profile

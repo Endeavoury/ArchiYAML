@@ -1,0 +1,16 @@
+apiVersion: archyaml/v1
+kind: Requirement
+metadata:
+  name: dedup
+  title: One notice per revision
+  description: A replay of the same event revision must not create another notice for a
+    booking.
+  links:
+  - title: Pub/Sub · product documentation
+    url: https://cloud.google.com/pubsub/docs/overview
+  - title: Gmail · product documentation
+    url: https://developers.google.com/gmail/api/guides
+spec:
+  group: motivation
+  properties:
+    scope: Fictional Lantern Books design

@@ -1,3 +1,6 @@
+@if (disclaimer(); as notice) {
+  <p class="disclaimer"><strong>Disclaimer</strong> {{ notice }}</p>
+}
 <header>
   <div class="brand">
     <img src="brand.svg" alt="" width="32" height="32" />ArchiYAML
@@ -386,6 +389,64 @@
           @if (item.description) {
             <p>{{ item.description }}</p>
           }
+          @if (info.links.length) {
+            <h2>Sources</h2>
+            @for (link of info.links; track $index) {
+              <a
+                class="source"
+                [href]="link.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                >{{ link.title }}</a
+              >
+            }
+          }
+          @if (info.related.length || !info.visible) {
+            <h2>Other views</h2>
+            @if (!info.related.length) {
+              <p>No named views</p>
+            }
+            @for (v of info.related; track v.id) {
+              @let label = (level(v) ? level(v) + " · " : "") + v.name;
+              @if (uploaded()) {
+                <button class="other-view" (click)="query.set(''); choose(v, item)">
+                  {{ label }}
+                </button>
+              } @else {
+                <a
+                  class="other-view"
+                  [href]="shareUrl(item, v)"
+                  (click)="navigate($event, v, item)"
+                  >{{ label }}</a
+                >
+              }
+            }
+          }
+          @if (info.connections.length) {
+            <h2>Connections</h2>
+            @for (connection of info.connections; track $index) {
+              @let neighbor = connection.neighbor;
+              @let view = connection.view;
+              <div class="connection">
+                @if (uploaded()) {
+                  <button (click)="query.set(''); choose(view, neighbor)">
+                    {{ displayName(neighbor) }}
+                  </button>
+                } @else {
+                  <a
+                    [href]="shareUrl(neighbor, view)"
+                    (click)="navigate($event, view, neighbor)"
+                    >{{ displayName(neighbor) }}</a
+                  >
+                }
+                <small>
+                  {{ connection.direction }}
+                  {{ connection.edge === item ? "" : connection.edge.type }}
+                  · {{ view.name }}
+                </small>
+              </div>
+            }
+          }
           <h2>{{ info.kind?.label }}</h2>
           <p>{{ info.kind?.definition }}</p>
           @for (section of info.fields; track section.name) {
@@ -397,22 +458,6 @@
                   <dd>{{ field.value }}</dd>
                 }
               </dl>
-            }
-          }
-          @if (info.related.length || !info.visible) {
-            <h2>Other views</h2>
-            @if (!info.related.length) {
-              <p>No named views</p>
-            }
-            @for (v of info.related; track v.id) {
-              <button
-                brnButton
-                class="bordered"
-                (click)="query.set(''); choose(v, item)"
-              >
-                <i icon="ArrowRight"></i
-                ><span>{{ level(v) ? level(v) + " · " : "" }}{{ v.name }}</span>
-              </button>
             }
           }
         }

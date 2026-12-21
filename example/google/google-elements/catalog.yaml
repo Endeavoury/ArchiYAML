@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: Resource
+metadata:
+  name: catalog
+  title: Approved venue directory
+  description: The store maintains place identifiers, addresses and accessible entrance
+    notes for each venue.
+  links:
+  - title: Google Maps · product documentation
+    url: https://developers.google.com/maps/documentation/urls/get-started
+spec:
+  group: strategy
+  properties:
+    scope: Fictional Lantern Books design

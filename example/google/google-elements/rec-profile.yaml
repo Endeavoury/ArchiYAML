@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: rec-profile
+  title: Store facts
+  description: The shop continues to trade at 8 Paper Lane. The temporary event venue is
+    a different location.
+  links:
+  - title: Google Business Profile · product documentation
+    url: https://support.google.com/business/answer/3038177?hl=en
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    owner: Store manager

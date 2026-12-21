@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: ApplicationComponent
+metadata:
+  name: search
+  title: Google Search
+  description: Search discovers pages, evaluates them for indexing and serves relevant results.
+  links:
+  - title: Google Search · product documentation
+    url: https://developers.google.com/search/docs/fundamentals/how-search-works
+spec:
+  group: application
+  properties:
+    scope: Public product
+    exercise: Compare the result with the event page before travelling. An older snippet
+      may still mention Market Hall.

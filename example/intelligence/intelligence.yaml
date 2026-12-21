@@ -6,7 +6,9 @@ metadata:
   - title: How the Intelligence Community works
     url: https://www.intelligence.gov/how-the-ic-works
   - title: Intelligence Community members
-    url: https://www.dni.gov/index.php/what-we-do/members-of-the-ic
+    url: https://archive.dni.gov/index.php/what-we-do/members-of-the-ic
+  - title: Intelligence collection disciplines (ODNI)
+    url: https://archive.dni.gov/index.php/what-we-do/what-is-intelligence
   title: United States intelligence cycle
   description: Port Azure • A fictional relief-routing decision illustrates how intelligence
     informs policy. Public agency profiles are contextual. All operational details
@@ -16,6 +18,7 @@ spec:
     question: Can Port Azure receive and unload a relief ship within 72 hours?
     scenario: Port Azure
     scope: Public education
+    disclaimer: This example is based on publicly available, open-source information. Port Azure, its reports and system configurations are fictional. No agency or NATO endorsement is implied.
     deadline: 16:00 Coordinated Universal Time (UTC)
   archimate: '3.2'
   elements: elements
@@ -1495,6 +1498,1018 @@ spec:
       source: link-claims
       target: data-process
       accessMode: read
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: humint-serving-cap-collect
+    spec:
+      source: humint
+      target: cap-collect
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: osint-serving-cap-collect
+    spec:
+      source: osint
+      target: cap-collect
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: imint-serving-cap-collect
+    spec:
+      source: imint
+      target: cap-collect
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: geoint-serving-cap-collect
+    spec:
+      source: geoint
+      target: cap-collect
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: masint-serving-cap-collect
+    spec:
+      source: masint
+      target: cap-collect
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: sigint-serving-cap-collect
+    spec:
+      source: sigint
+      target: cap-collect
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: ajp-2-association-record-analyze
+    spec:
+      source: ajp-2
+      target: record-analyze
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: ajp-2-1-association-record-plan
+    spec:
+      source: ajp-2-1
+      target: record-plan
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: ajp-2-7-association-record-collect
+    spec:
+      source: ajp-2-7
+      target: record-collect
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: ajp-3-26-association-record-disseminate
+    spec:
+      source: ajp-3-26
+      target: record-disseminate
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: analysts-notebook-assignment-chart-sources
+    spec:
+      source: analysts-notebook
+      target: chart-sources
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: chart-sources-serving-evidence-quality
+    spec:
+      source: chart-sources
+      target: evidence-quality
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: socet-gxp-assignment-annotate-berth
+    spec:
+      source: socet-gxp
+      target: annotate-berth
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: annotate-berth-serving-evidence-quality
+    spec:
+      source: annotate-berth
+      target: evidence-quality
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: arcgis-assignment-map-berth
+    spec:
+      source: arcgis
+      target: map-berth
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: map-berth-serving-assessment-management
+    spec:
+      source: map-berth
+      target: assessment-management
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: tableau-assignment-compare-rates
+    spec:
+      source: tableau
+      target: compare-rates
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: compare-rates-serving-assessment-management
+    spec:
+      source: compare-rates
+      target: assessment-management
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: intellipedia-assignment-record-dissent
+    spec:
+      source: intellipedia
+      target: record-dissent
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: record-dissent-serving-independent-review
+    spec:
+      source: record-dissent
+      target: independent-review
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: community-aggregation-odni
+      description: Membership in the US Intelligence Community.
+    spec:
+      source: community
+      target: odni
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: community-aggregation-cia
+      description: Membership in the US Intelligence Community.
+    spec:
+      source: community
+      target: cia
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: community-aggregation-nsa
+      description: Membership in the US Intelligence Community.
+    spec:
+      source: community
+      target: nsa
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: community-aggregation-nga
+      description: Membership in the US Intelligence Community.
+    spec:
+      source: community
+      target: nga
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: community-aggregation-nro
+      description: Membership in the US Intelligence Community.
+    spec:
+      source: community
+      target: nro
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: community-aggregation-dhs
+      description: Membership in the US Intelligence Community.
+    spec:
+      source: community
+      target: dhs
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: community-aggregation-uscg
+      description: Membership in the US Intelligence Community.
+    spec:
+      source: community
+      target: uscg
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: community-aggregation-fbi
+      description: Membership in the US Intelligence Community.
+    spec:
+      source: community
+      target: fbi
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: community-aggregation-dea
+      description: Membership in the US Intelligence Community.
+    spec:
+      source: community
+      target: dea
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: community-aggregation-dia
+      description: Membership in the US Intelligence Community.
+    spec:
+      source: community
+      target: dia
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: community-aggregation-army
+      description: Membership in the US Intelligence Community.
+    spec:
+      source: community
+      target: army
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: community-aggregation-navy
+      description: Membership in the US Intelligence Community.
+    spec:
+      source: community
+      target: navy
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: community-aggregation-marines
+      description: Membership in the US Intelligence Community.
+    spec:
+      source: community
+      target: marines
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: community-aggregation-air-force
+      description: Membership in the US Intelligence Community.
+    spec:
+      source: community
+      target: air-force
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: community-aggregation-space-force
+      description: Membership in the US Intelligence Community.
+    spec:
+      source: community
+      target: space-force
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: community-aggregation-inr
+      description: Membership in the US Intelligence Community.
+    spec:
+      source: community
+      target: inr
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: community-aggregation-doe
+      description: Membership in the US Intelligence Community.
+    spec:
+      source: community
+      target: doe
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: community-aggregation-treasury
+      description: Membership in the US Intelligence Community.
+    spec:
+      source: community
+      target: treasury
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: role-collect-association-odni-context
+      description: The coordinator considers this subject only when relevant and authorized.
+    spec:
+      source: role-collect
+      target: odni-context
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: role-collect-association-cia-context
+      description: The coordinator considers this subject only when relevant and authorized.
+    spec:
+      source: role-collect
+      target: cia-context
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: role-collect-association-nsa-context
+      description: The coordinator considers this subject only when relevant and authorized.
+    spec:
+      source: role-collect
+      target: nsa-context
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: role-collect-association-nga-context
+      description: The coordinator considers this subject only when relevant and authorized.
+    spec:
+      source: role-collect
+      target: nga-context
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: role-collect-association-nro-context
+      description: The coordinator considers this subject only when relevant and authorized.
+    spec:
+      source: role-collect
+      target: nro-context
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: role-collect-association-dia-context
+      description: The coordinator considers this subject only when relevant and authorized.
+    spec:
+      source: role-collect
+      target: dia-context
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: role-collect-association-army-context
+      description: The coordinator considers this subject only when relevant and authorized.
+    spec:
+      source: role-collect
+      target: army-context
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: role-collect-association-navy-context
+      description: The coordinator considers this subject only when relevant and authorized.
+    spec:
+      source: role-collect
+      target: navy-context
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: role-collect-association-marines-context
+      description: The coordinator considers this subject only when relevant and authorized.
+    spec:
+      source: role-collect
+      target: marines-context
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: role-collect-association-air-force-context
+      description: The coordinator considers this subject only when relevant and authorized.
+    spec:
+      source: role-collect
+      target: air-force-context
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: role-collect-association-space-force-context
+      description: The coordinator considers this subject only when relevant and authorized.
+    spec:
+      source: role-collect
+      target: space-force-context
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: role-collect-association-dhs-context
+      description: The coordinator considers this subject only when relevant and authorized.
+    spec:
+      source: role-collect
+      target: dhs-context
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: role-collect-association-uscg-context
+      description: The coordinator considers this subject only when relevant and authorized.
+    spec:
+      source: role-collect
+      target: uscg-context
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: role-collect-association-fbi-context
+      description: The coordinator considers this subject only when relevant and authorized.
+    spec:
+      source: role-collect
+      target: fbi-context
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: role-collect-association-dea-context
+      description: The coordinator considers this subject only when relevant and authorized.
+    spec:
+      source: role-collect
+      target: dea-context
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: role-collect-association-inr-context
+      description: The coordinator considers this subject only when relevant and authorized.
+    spec:
+      source: role-collect
+      target: inr-context
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: role-collect-association-doe-context
+      description: The coordinator considers this subject only when relevant and authorized.
+    spec:
+      source: role-collect
+      target: doe-context
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: role-collect-association-treasury-context
+      description: The coordinator considers this subject only when relevant and authorized.
+    spec:
+      source: role-collect
+      target: treasury-context
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: chart-sources-access-data-process
+      description: Use source families to identify repeated reports.
+    spec:
+      source: chart-sources
+      target: data-process
+      accessMode: read
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: map-berth-access-data-process
+      description: Read observations describing the location of debris.
+    spec:
+      source: map-berth
+      target: data-process
+      accessMode: read
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: compare-rates-access-data-analyze
+      description: Compare the unloading assumptions behind the judgments.
+    spec:
+      source: compare-rates
+      target: data-analyze
+      accessMode: read
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: record-dissent-access-data-analyze
+      description: Read the alternative judgment before sharing a review note.
+    spec:
+      source: record-dissent
+      target: data-analyze
+      accessMode: read
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: site-aggregation-evidence-node
+    spec:
+      source: site
+      target: evidence-node
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: evidence-node-aggregation-ceph-gateway
+    spec:
+      source: evidence-node
+      target: ceph-gateway
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: ceph-gateway-assignment-store-observations
+    spec:
+      source: ceph-gateway
+      target: store-observations
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: store-observations-realization-observation-storage
+    spec:
+      source: store-observations
+      target: observation-storage
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: observation-storage-serving-app-process
+    spec:
+      source: observation-storage
+      target: app-process
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: evidence-node-assignment-observation-file
+    spec:
+      source: evidence-node
+      target: observation-file
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: observation-file-realization-data-process
+    spec:
+      source: observation-file
+      target: data-process
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: site-aggregation-assessment-node
+    spec:
+      source: site
+      target: assessment-node
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: assessment-node-aggregation-postgresql
+    spec:
+      source: assessment-node
+      target: postgresql
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: postgresql-assignment-persist-judgments
+    spec:
+      source: postgresql
+      target: persist-judgments
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: persist-judgments-realization-judgment-storage
+    spec:
+      source: persist-judgments
+      target: judgment-storage
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: judgment-storage-serving-app-analyze
+    spec:
+      source: judgment-storage
+      target: app-analyze
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: assessment-node-assignment-judgment-table
+    spec:
+      source: assessment-node
+      target: judgment-table
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: judgment-table-realization-data-analyze
+    spec:
+      source: judgment-table
+      target: data-analyze
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: site-aggregation-edition-node
+    spec:
+      source: site
+      target: edition-node
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: edition-node-aggregation-opensearch
+    spec:
+      source: edition-node
+      target: opensearch
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: opensearch-assignment-index-editions
+    spec:
+      source: opensearch
+      target: index-editions
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: index-editions-realization-edition-search
+    spec:
+      source: index-editions
+      target: edition-search
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: edition-search-serving-app-disseminate
+    spec:
+      source: edition-search
+      target: app-disseminate
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: edition-node-assignment-edition-index
+    spec:
+      source: edition-node
+      target: edition-index
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: edition-index-realization-data-disseminate
+    spec:
+      source: edition-index
+      target: data-disseminate
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: cap-odni-serving-cap-plan
+      description: Coordination helps the exercise team identify unanswered requirements.
+    spec:
+      source: cap-odni
+      target: cap-plan
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: role-collect-assignment-relevance
+      description: The report coordinator screens potential contributions before including
+        them in the exercise.
+    spec:
+      source: role-collect
+      target: relevance
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: osint-serving-cap-analyze
+      description: The analyst can consider this discipline when relevant evidence is
+        available and permitted.
+    spec:
+      source: osint
+      target: cap-analyze
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: humint-serving-cap-analyze
+      description: The analyst can consider this discipline when relevant evidence is
+        available and permitted.
+    spec:
+      source: humint
+      target: cap-analyze
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: imint-serving-cap-analyze
+      description: The analyst can consider this discipline when relevant evidence is
+        available and permitted.
+    spec:
+      source: imint
+      target: cap-analyze
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: geoint-serving-cap-analyze
+      description: The analyst can consider this discipline when relevant evidence is
+        available and permitted.
+    spec:
+      source: geoint
+      target: cap-analyze
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: masint-serving-cap-analyze
+      description: The analyst can consider this discipline when relevant evidence is
+        available and permitted.
+    spec:
+      source: masint
+      target: cap-analyze
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: sigint-serving-cap-analyze
+      description: The analyst can consider this discipline when relevant evidence is
+        available and permitted.
+    spec:
+      source: sigint
+      target: cap-analyze
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: geoint-serving-cap-nga
+      description: Spatial interpretation supports the illustrative geographic assessment.
+    spec:
+      source: geoint
+      target: cap-nga
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: sigint-serving-cap-nsa
+      description: The signals discipline supports analysis of authorized signals reporting.
+    spec:
+      source: sigint
+      target: cap-nsa
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: partial-association-bulletin
+      description: The bulletin makes channel access plausible after inspection.
+    spec:
+      source: partial
+      target: bulletin
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: partial-association-terminal
+      description: The missing load test limits confidence in unloading.
+    spec:
+      source: partial
+      target: terminal
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: delay-association-forecast
+      description: High winds could postpone repairs.
+    spec:
+      source: delay
+      target: forecast
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: delay-association-terminal
+      description: An outstanding berth test leaves open the possibility of delay.
+    spec:
+      source: delay
+      target: terminal
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: after-aggregation-app-evaluate
+      description: The revised process includes the review register so a reviewer can
+        recover open questions.
+    spec:
+      source: after
+      target: app-evaluate
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: annotate-berth-access-data-process
+      description: Use the observation identifier and timestamp to label a training image.
+    spec:
+      source: annotate-berth
+      target: data-process
+      accessMode: read
+  - apiVersion: archyaml/v1
+    kind: Flow
+    metadata:
+      name: app-plan-flow-app-collect
+      description: The exercise passes the scoped request to the next application.
+    spec:
+      source: app-plan
+      target: app-collect
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: cap-plan-serving-cap-collect
+      description: The next capability depends on the scoped request.
+    spec:
+      source: cap-plan
+      target: cap-collect
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: record-plan-association-record-collect
+      description: The next record references the scoped request.
+    spec:
+      source: record-plan
+      target: record-collect
+  - apiVersion: archyaml/v1
+    kind: Flow
+    metadata:
+      name: app-collect-flow-app-process
+      description: The exercise passes the source register to the next application.
+    spec:
+      source: app-collect
+      target: app-process
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: cap-collect-serving-cap-process
+      description: The next capability depends on the source register.
+    spec:
+      source: cap-collect
+      target: cap-process
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: record-collect-association-record-process
+      description: The next record references the source register.
+    spec:
+      source: record-collect
+      target: record-process
+  - apiVersion: archyaml/v1
+    kind: Flow
+    metadata:
+      name: app-process-flow-app-analyze
+      description: The exercise passes the evidence timeline to the next application.
+    spec:
+      source: app-process
+      target: app-analyze
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: cap-process-serving-cap-analyze
+      description: The next capability depends on the evidence timeline.
+    spec:
+      source: cap-process
+      target: cap-analyze
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: record-process-association-record-analyze
+      description: The next record references the evidence timeline.
+    spec:
+      source: record-process
+      target: record-analyze
+  - apiVersion: archyaml/v1
+    kind: Flow
+    metadata:
+      name: app-analyze-flow-app-disseminate
+      description: The exercise passes the reviewed assessment to the next application.
+    spec:
+      source: app-analyze
+      target: app-disseminate
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: cap-analyze-serving-cap-disseminate
+      description: The next capability depends on the reviewed assessment.
+    spec:
+      source: cap-analyze
+      target: cap-disseminate
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: record-analyze-association-record-disseminate
+      description: The next record references the reviewed assessment.
+    spec:
+      source: record-analyze
+      target: record-disseminate
+  - apiVersion: archyaml/v1
+    kind: Flow
+    metadata:
+      name: app-disseminate-flow-app-evaluate
+      description: The exercise passes the published brief to the next application.
+    spec:
+      source: app-disseminate
+      target: app-evaluate
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: cap-disseminate-serving-cap-evaluate
+      description: The next capability depends on the published brief.
+    spec:
+      source: cap-disseminate
+      target: cap-evaluate
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: record-disseminate-association-record-evaluate
+      description: The next record references the published brief.
+    spec:
+      source: record-disseminate
+      target: record-evaluate
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: cap-evaluate-serving-cap-plan
+      description: Unanswered questions guide the next request.
+    spec:
+      source: cap-evaluate
+      target: cap-plan
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: record-evaluate-association-record-plan
+      description: The next request references the outstanding question.
+    spec:
+      source: record-evaluate
+      target: record-plan
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: data-process-association-data-analyze
+      description: Judgments cite the observations that support them.
+    spec:
+      source: data-process
+      target: data-analyze
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: data-analyze-association-data-disseminate
+      description: An edition identifies the judgments approved for its audience.
+    spec:
+      source: data-analyze
+      target: data-disseminate
+  - apiVersion: archyaml/v1
+    kind: Composition
+    metadata:
+      name: app-process-composition-timeline-api
+      description: The application owns this exercise interface.
+    spec:
+      source: app-process
+      target: timeline-api
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: timeline-api-assignment-timeline-service
+      description: Provides timestamped observations to the analysis workbench.
+    spec:
+      source: timeline-api
+      target: timeline-service
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: timeline-service-serving-app-analyze
+      description: Provides timestamped observations to the analysis workbench.
+    spec:
+      source: timeline-service
+      target: app-analyze
+  - apiVersion: archyaml/v1
+    kind: Composition
+    metadata:
+      name: app-analyze-composition-assessment-api
+      description: The application owns this exercise interface.
+    spec:
+      source: app-analyze
+      target: assessment-api
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: assessment-api-assignment-analysis-service
+      description: Makes the reviewed assessment available to the briefing portal.
+    spec:
+      source: assessment-api
+      target: analysis-service
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: analysis-service-serving-app-disseminate
+      description: Makes the reviewed assessment available to the briefing portal.
+    spec:
+      source: analysis-service
+      target: app-disseminate
+  - apiVersion: archyaml/v1
+    kind: Composition
+    metadata:
+      name: app-disseminate-composition-edition-api
+      description: The application owns this exercise interface.
+    spec:
+      source: app-disseminate
+      target: edition-api
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: edition-api-assignment-briefing-service
+      description: Provides approved edition details to the review register.
+    spec:
+      source: edition-api
+      target: briefing-service
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: briefing-service-serving-app-evaluate
+      description: Provides approved edition details to the review register.
+    spec:
+      source: briefing-service
+      target: app-evaluate
+  - apiVersion: archyaml/v1
+    kind: Composition
+    metadata:
+      name: app-disseminate-composition-edition-publisher
+      description: The component is part of the exercise briefing portal.
+    spec:
+      source: app-disseminate
+      target: edition-publisher
+  - apiVersion: archyaml/v1
+    kind: Composition
+    metadata:
+      name: app-disseminate-composition-brief-reader
+      description: The component is part of the exercise briefing portal.
+    spec:
+      source: app-disseminate
+      target: brief-reader
+  - apiVersion: archyaml/v1
+    kind: Flow
+    metadata:
+      name: edition-publisher-flow-brief-reader
+      description: The publisher passes an approved edition to the reader.
+    spec:
+      source: edition-publisher
+      target: brief-reader
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: edition-publisher-assignment-function-disseminate
+      description: The publishing component performs the portal’s publication function.
+    spec:
+      source: edition-publisher
+      target: function-disseminate
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: edition-search-serving-brief-reader
+      description: The reader locates an approved edition by audience and approval time.
+    spec:
+      source: edition-search
+      target: brief-reader
   views:
   - apiVersion: archyaml/v1
     kind: View
@@ -1516,6 +2531,9 @@ spec:
       - trust.yaml
       - cap-analyze.yaml
       - standard.yaml
+      - privacy.yaml
+      - pool.yaml
+      - approach.yaml
       edges:
       - ref: desk-association-uncertainty
       - ref: uncertainty-influence-decision
@@ -1524,7 +2542,302 @@ spec:
       - ref: mission-association-trust
       - ref: cap-analyze-realization-decision
       - ref: standard-influence-decision
+      - ref: privacy-realization-decision
+      - ref: pool-assignment-cap-analyze
+      - ref: approach-serving-cap-analyze
       viewpoint: Enterprise architecture
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: business-strategy
+      title: Business strategy
+      description: How can regional expertise and early challenge help the desk decide before
+        dispatch?
+      labels:
+        architecture: enterprise
+    spec:
+      viewpoint: Strategy
+      direction: LR
+      nodes:
+      - pool.yaml
+      - cap-analyze.yaml
+      - approach.yaml
+      - decision.yaml
+      - stage-analyze.yaml
+      - option.yaml
+      - mission.yaml
+      - trust.yaml
+      edges:
+      - ref: pool-assignment-cap-analyze
+      - ref: approach-serving-cap-analyze
+      - ref: cap-analyze-realization-decision
+      - ref: cap-analyze-serving-stage-analyze
+      - ref: stage-analyze-realization-option
+      - ref: option-realization-decision
+      - ref: mission-realization-option
+      - ref: mission-association-trust
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: business-capability-map
+      title: Business capability map
+      description: Follow the dependencies between the six capabilities. Coordination helps
+        set requirements and evaluation informs the next request.
+      labels:
+        architecture: enterprise
+    spec:
+      viewpoint: Capability Map
+      direction: LR
+      nodes:
+      - file: cap-odni.yaml
+        bounds:
+          x: 0
+          y: 0
+          width: 220
+          height: 88
+      - file: cap-plan.yaml
+        bounds:
+          x: 0
+          y: 168
+          width: 220
+          height: 88
+      - file: cap-collect.yaml
+        bounds:
+          x: 375
+          y: 168
+          width: 220
+          height: 88
+      - file: cap-process.yaml
+        bounds:
+          x: 750
+          y: 168
+          width: 220
+          height: 88
+      - file: cap-evaluate.yaml
+        bounds:
+          x: 0
+          y: 336
+          width: 220
+          height: 88
+      - file: cap-disseminate.yaml
+        bounds:
+          x: 375
+          y: 336
+          width: 220
+          height: 88
+      - file: cap-analyze.yaml
+        bounds:
+          x: 750
+          y: 336
+          width: 220
+          height: 88
+      - file: decision.yaml
+        bounds:
+          x: 750
+          y: 504
+          width: 220
+          height: 88
+      edges:
+      - ref: cap-plan-serving-cap-collect
+      - ref: cap-collect-serving-cap-process
+      - ref: cap-process-serving-cap-analyze
+      - ref: cap-analyze-serving-cap-disseminate
+      - ref: cap-disseminate-serving-cap-evaluate
+      - ref: cap-evaluate-serving-cap-plan
+      - ref: cap-odni-serving-cap-plan
+      - ref: cap-analyze-realization-decision
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: enterprise-value-streams
+      title: Enterprise value streams
+      description: Read the six stages of the relief decision together with the outcome and
+        the value to the desk.
+      labels:
+        architecture: enterprise
+    spec:
+      viewpoint: Value Stream
+      direction: TB
+      nodes:
+      - mission.yaml
+      - stage-plan.yaml
+      - stage-collect.yaml
+      - stage-process.yaml
+      - stage-analyze.yaml
+      - stage-disseminate.yaml
+      - stage-evaluate.yaml
+      - option.yaml
+      - trust.yaml
+      edges:
+      - ref: mission-composition-stage-plan
+      - ref: mission-composition-stage-collect
+      - ref: mission-composition-stage-process
+      - ref: mission-composition-stage-analyze
+      - ref: mission-composition-stage-disseminate
+      - ref: mission-composition-stage-evaluate
+      - ref: mission-realization-option
+      - ref: mission-association-trust
+      - ref: stage-analyze-realization-option
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: strategic-objectives
+      title: Strategic objectives
+      description: Which outcome, safeguards and analytic capability support the dispatch
+        decision?
+      labels:
+        architecture: enterprise
+    spec:
+      viewpoint: Goal Realization
+      direction: LR
+      nodes:
+      - option.yaml
+      - decision.yaml
+      - cap-analyze.yaml
+      - trace.yaml
+      - privacy.yaml
+      - standard.yaml
+      - uncertainty.yaml
+      - challenge.yaml
+      - analyze.yaml
+      edges:
+      - ref: option-realization-decision
+      - ref: cap-analyze-realization-decision
+      - ref: trace-realization-decision
+      - ref: privacy-realization-decision
+      - ref: standard-influence-decision
+      - ref: uncertainty-influence-decision
+      - ref: challenge-realization-trace
+      - ref: analyze-realization-trace
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: enterprise-landscape
+      title: Enterprise landscape
+      description: Trace the decision from the training environment through the assessment
+        service to the business capability and goal.
+      labels:
+        architecture: enterprise
+    spec:
+      viewpoint: Layered
+      direction: BT
+      nodes:
+      - file: decision.yaml
+        bounds:
+          x: 0
+          y: 0
+          width: 220
+          height: 88
+      - file: cap-analyze.yaml
+        bounds:
+          x: 375
+          y: 0
+          width: 220
+          height: 88
+      - file: analyze.yaml
+        bounds:
+          x: 750
+          y: 0
+          width: 220
+          height: 88
+      - file: role-analyze.yaml
+        bounds:
+          x: 1125
+          y: 0
+          width: 220
+          height: 88
+      - file: app-analyze.yaml
+        bounds:
+          x: 0
+          y: 168
+          width: 220
+          height: 88
+      - file: function-analyze.yaml
+        bounds:
+          x: 375
+          y: 168
+          width: 220
+          height: 88
+      - file: analysis-service.yaml
+        bounds:
+          x: 750
+          y: 168
+          width: 220
+          height: 88
+      - file: judgment-storage.yaml
+        bounds:
+          x: 0
+          y: 336
+          width: 220
+          height: 88
+      - file: persist-judgments.yaml
+        bounds:
+          x: 375
+          y: 336
+          width: 220
+          height: 88
+      - file: postgresql.yaml
+        bounds:
+          x: 750
+          y: 336
+          width: 220
+          height: 88
+      - file: site.yaml
+        bounds:
+          x: 375
+          y: 504
+          width: 220
+          height: 88
+      - file: assessment-node.yaml
+        bounds:
+          x: 750
+          y: 504
+          width: 220
+          height: 88
+      edges:
+      - ref: site-aggregation-assessment-node
+      - ref: assessment-node-aggregation-postgresql
+      - ref: postgresql-assignment-persist-judgments
+      - ref: persist-judgments-realization-judgment-storage
+      - ref: judgment-storage-serving-app-analyze
+      - ref: app-analyze-assignment-function-analyze
+      - ref: function-analyze-realization-analysis-service
+      - ref: analysis-service-serving-analyze
+      - ref: analyze-realization-cap-analyze
+      - ref: cap-analyze-realization-decision
+      - ref: role-analyze-assignment-analyze
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: transformation-roadmap
+      title: Transformation roadmap
+      description: Follow the change from manual copies through the pilot and evaluation to
+        a traceable portal and review register.
+      labels:
+        architecture: enterprise
+    spec:
+      viewpoint: Implementation and Migration
+      direction: LR
+      nodes:
+      - before.yaml
+      - pilot.yaml
+      - test.yaml
+      - release.yaml
+      - report.yaml
+      - after.yaml
+      - app-disseminate.yaml
+      - app-evaluate.yaml
+      - gap.yaml
+      edges:
+      - ref: before-triggering-pilot
+      - ref: pilot-triggering-test
+      - ref: pilot-realization-release
+      - ref: test-realization-report
+      - ref: test-realization-after
+      - ref: after-aggregation-app-disseminate
+      - ref: after-aggregation-app-evaluate
+      - ref: before-association-gap
+      - ref: gap-association-after
   - apiVersion: archyaml/v1
     kind: View
     metadata:
@@ -1676,9 +2989,8 @@ spec:
     metadata:
       name: agencies
       title: Community members
-      description: Columns from left to right cover national intelligence, defense
-        and services, homeland and justice, then policy and science. Select an entry
-        to explore its domain view.
+      description: Membership links show the 18 agencies and offices in the community.
+        Select an entry to explore its domain view. No command authority is implied.
       labels:
         architecture: enterprise
     spec:
@@ -1725,7 +3037,7 @@ spec:
           fill: '#ffe69f'
       - file: dia.yaml
         bounds:
-          x: 268
+          x: 960
           y: 0
           width: 240
           height: 88
@@ -1733,7 +3045,7 @@ spec:
           fill: '#ffefc3'
       - file: army.yaml
         bounds:
-          x: 268
+          x: 960
           y: 112
           width: 240
           height: 88
@@ -1741,7 +3053,7 @@ spec:
           fill: '#ffefc3'
       - file: navy.yaml
         bounds:
-          x: 268
+          x: 960
           y: 224
           width: 240
           height: 88
@@ -1749,7 +3061,7 @@ spec:
           fill: '#ffefc3'
       - file: marines.yaml
         bounds:
-          x: 268
+          x: 960
           y: 336
           width: 240
           height: 88
@@ -1757,7 +3069,7 @@ spec:
           fill: '#ffefc3'
       - file: air-force.yaml
         bounds:
-          x: 268
+          x: 960
           y: 448
           width: 240
           height: 88
@@ -1765,7 +3077,7 @@ spec:
           fill: '#ffefc3'
       - file: space-force.yaml
         bounds:
-          x: 268
+          x: 960
           y: 560
           width: 240
           height: 88
@@ -1773,78 +3085,155 @@ spec:
           fill: '#ffefc3'
       - file: dhs.yaml
         bounds:
-          x: 536
-          y: 0
+          x: 0
+          y: 560
           width: 240
           height: 88
         style:
           fill: '#fff4d4'
       - file: uscg.yaml
         bounds:
-          x: 536
-          y: 112
+          x: 0
+          y: 672
           width: 240
           height: 88
         style:
           fill: '#fff4d4'
       - file: fbi.yaml
         bounds:
-          x: 536
-          y: 224
+          x: 0
+          y: 784
           width: 240
           height: 88
         style:
           fill: '#fff4d4'
       - file: dea.yaml
         bounds:
-          x: 536
-          y: 336
+          x: 0
+          y: 896
           width: 240
           height: 88
         style:
           fill: '#fff4d4'
       - file: inr.yaml
         bounds:
-          x: 804
-          y: 0
+          x: 960
+          y: 672
           width: 240
           height: 88
         style:
           fill: '#ffdd95'
       - file: doe.yaml
         bounds:
-          x: 804
-          y: 112
+          x: 960
+          y: 784
           width: 240
           height: 88
         style:
           fill: '#ffdd95'
       - file: treasury.yaml
         bounds:
-          x: 804
-          y: 224
+          x: 960
+          y: 896
           width: 240
           height: 88
         style:
           fill: '#ffdd95'
-      edges: []
+      - file: community.yaml
+        bounds:
+          x: 480
+          y: 448
+          width: 240
+          height: 88
+      edges:
+      - ref: community-aggregation-odni
+        bendpoints:
+        - x: 300
+          y: 44
+      - ref: community-aggregation-cia
+        bendpoints:
+        - x: 300
+          y: 156
+      - ref: community-aggregation-nsa
+        bendpoints:
+        - x: 300
+          y: 268
+      - ref: community-aggregation-nga
+        bendpoints:
+        - x: 300
+          y: 380
+      - ref: community-aggregation-nro
+        bendpoints:
+        - x: 300
+          y: 492
+      - ref: community-aggregation-dhs
+        bendpoints:
+        - x: 300
+          y: 604
+      - ref: community-aggregation-uscg
+        bendpoints:
+        - x: 300
+          y: 716
+      - ref: community-aggregation-fbi
+        bendpoints:
+        - x: 300
+          y: 828
+      - ref: community-aggregation-dea
+        bendpoints:
+        - x: 300
+          y: 940
+      - ref: community-aggregation-dia
+        bendpoints:
+        - x: 900
+          y: 44
+      - ref: community-aggregation-army
+        bendpoints:
+        - x: 900
+          y: 156
+      - ref: community-aggregation-navy
+        bendpoints:
+        - x: 900
+          y: 268
+      - ref: community-aggregation-marines
+        bendpoints:
+        - x: 900
+          y: 380
+      - ref: community-aggregation-air-force
+        bendpoints:
+        - x: 900
+          y: 492
+      - ref: community-aggregation-space-force
+        bendpoints:
+        - x: 900
+          y: 604
+      - ref: community-aggregation-inr
+        bendpoints:
+        - x: 900
+          y: 716
+      - ref: community-aggregation-doe
+        bendpoints:
+        - x: 900
+          y: 828
+      - ref: community-aggregation-treasury
+        bendpoints:
+        - x: 900
+          y: 940
       viewpoint: Enterprise architecture
   - apiVersion: archyaml/v1
     kind: View
     metadata:
       name: agency-capabilities
       title: Agency capabilities
-      description: Columns from left to right cover national intelligence, defense
-        and services, homeland and justice, then policy and science. Select an entry
-        to explore its domain view.
+      description: Community coordination supports each illustrative mission capability.
+        Select an entry to explore its domain view. No command authority is implied.
       labels:
         architecture: enterprise
     spec:
       nodes:
       - file: cap-odni.yaml
         bounds:
-          x: 0
-          y: 0
+          x: 480
+          y: 448
           width: 240
           height: 88
         style:
@@ -1852,7 +3241,7 @@ spec:
       - file: cap-cia.yaml
         bounds:
           x: 0
-          y: 112
+          y: 56
           width: 240
           height: 88
         style:
@@ -1860,7 +3249,7 @@ spec:
       - file: cap-nsa.yaml
         bounds:
           x: 0
-          y: 224
+          y: 168
           width: 240
           height: 88
         style:
@@ -1868,7 +3257,7 @@ spec:
       - file: cap-nga.yaml
         bounds:
           x: 0
-          y: 336
+          y: 280
           width: 240
           height: 88
         style:
@@ -1876,14 +3265,14 @@ spec:
       - file: cap-nro.yaml
         bounds:
           x: 0
-          y: 448
+          y: 392
           width: 240
           height: 88
         style:
           fill: '#ffcc91'
       - file: cap-dia.yaml
         bounds:
-          x: 268
+          x: 960
           y: 0
           width: 240
           height: 88
@@ -1891,7 +3280,7 @@ spec:
           fill: '#ffe1bc'
       - file: cap-army.yaml
         bounds:
-          x: 268
+          x: 960
           y: 112
           width: 240
           height: 88
@@ -1899,7 +3288,7 @@ spec:
           fill: '#ffe1bc'
       - file: cap-navy.yaml
         bounds:
-          x: 268
+          x: 960
           y: 224
           width: 240
           height: 88
@@ -1907,7 +3296,7 @@ spec:
           fill: '#ffe1bc'
       - file: cap-marines.yaml
         bounds:
-          x: 268
+          x: 960
           y: 336
           width: 240
           height: 88
@@ -1915,7 +3304,7 @@ spec:
           fill: '#ffe1bc'
       - file: cap-air-force.yaml
         bounds:
-          x: 268
+          x: 960
           y: 448
           width: 240
           height: 88
@@ -1923,7 +3312,7 @@ spec:
           fill: '#ffe1bc'
       - file: cap-space-force.yaml
         bounds:
-          x: 268
+          x: 960
           y: 560
           width: 240
           height: 88
@@ -1931,69 +3320,137 @@ spec:
           fill: '#ffe1bc'
       - file: cap-dhs.yaml
         bounds:
-          x: 536
-          y: 0
+          x: 0
+          y: 504
           width: 240
           height: 88
         style:
           fill: '#ffefd2'
       - file: cap-uscg.yaml
         bounds:
-          x: 536
-          y: 112
+          x: 0
+          y: 616
           width: 240
           height: 88
         style:
           fill: '#ffefd2'
       - file: cap-fbi.yaml
         bounds:
-          x: 536
-          y: 224
+          x: 0
+          y: 728
           width: 240
           height: 88
         style:
           fill: '#ffefd2'
       - file: cap-dea.yaml
         bounds:
-          x: 536
-          y: 336
+          x: 0
+          y: 840
           width: 240
           height: 88
         style:
           fill: '#ffefd2'
       - file: cap-inr.yaml
         bounds:
-          x: 804
-          y: 0
+          x: 960
+          y: 672
           width: 240
           height: 88
         style:
           fill: '#ffd9ad'
       - file: cap-doe.yaml
         bounds:
-          x: 804
-          y: 112
+          x: 960
+          y: 784
           width: 240
           height: 88
         style:
           fill: '#ffd9ad'
       - file: cap-treasury.yaml
         bounds:
-          x: 804
-          y: 224
+          x: 960
+          y: 896
           width: 240
           height: 88
         style:
           fill: '#ffd9ad'
-      edges: []
+      edges:
+      - ref: cap-odni-serving-cap-cia
+        bendpoints:
+        - x: 300
+          y: 100
+      - ref: cap-odni-serving-cap-nsa
+        bendpoints:
+        - x: 300
+          y: 212
+      - ref: cap-odni-serving-cap-nga
+        bendpoints:
+        - x: 300
+          y: 324
+      - ref: cap-odni-serving-cap-nro
+        bendpoints:
+        - x: 300
+          y: 436
+      - ref: cap-odni-serving-cap-dhs
+        bendpoints:
+        - x: 300
+          y: 548
+      - ref: cap-odni-serving-cap-uscg
+        bendpoints:
+        - x: 300
+          y: 660
+      - ref: cap-odni-serving-cap-fbi
+        bendpoints:
+        - x: 300
+          y: 772
+      - ref: cap-odni-serving-cap-dea
+        bendpoints:
+        - x: 300
+          y: 884
+      - ref: cap-odni-serving-cap-dia
+        bendpoints:
+        - x: 900
+          y: 44
+      - ref: cap-odni-serving-cap-army
+        bendpoints:
+        - x: 900
+          y: 156
+      - ref: cap-odni-serving-cap-navy
+        bendpoints:
+        - x: 900
+          y: 268
+      - ref: cap-odni-serving-cap-marines
+        bendpoints:
+        - x: 900
+          y: 380
+      - ref: cap-odni-serving-cap-air-force
+        bendpoints:
+        - x: 900
+          y: 492
+      - ref: cap-odni-serving-cap-space-force
+        bendpoints:
+        - x: 900
+          y: 604
+      - ref: cap-odni-serving-cap-inr
+        bendpoints:
+        - x: 900
+          y: 716
+      - ref: cap-odni-serving-cap-doe
+        bendpoints:
+        - x: 900
+          y: 828
+      - ref: cap-odni-serving-cap-treasury
+        bendpoints:
+        - x: 900
+          y: 940
       viewpoint: Enterprise architecture
   - apiVersion: archyaml/v1
     kind: View
     metadata:
       name: coordination
       title: Community coordination
-      description: The Office of the Director of National Intelligence (ODNI) supports the four illustrative portfolios. Each
-        domain view provides additional detail.
+      description: The Office of the Director of National Intelligence (ODNI) supports
+        the four illustrative portfolios. Each domain view provides additional detail.
       labels:
         architecture: enterprise
     spec:
@@ -2004,11 +3461,19 @@ spec:
       - cap-dia.yaml
       - cap-dhs.yaml
       - cap-inr.yaml
+      - community.yaml
+      - odni.yaml
+      - odni-role.yaml
+      - cap-plan.yaml
       edges:
       - ref: cap-odni-serving-cap-cia
       - ref: cap-odni-serving-cap-dia
       - ref: cap-odni-serving-cap-dhs
       - ref: cap-odni-serving-cap-inr
+      - ref: community-aggregation-odni
+      - ref: odni-assignment-odni-role
+      - ref: odni-role-realization-cap-odni
+      - ref: cap-odni-serving-cap-plan
       viewpoint: Enterprise architecture
   - apiVersion: archyaml/v1
     kind: View
@@ -2118,6 +3583,7 @@ spec:
       - disseminate.yaml
       - role-disseminate.yaml
       - cap-disseminate.yaml
+      - analyst.yaml
       edges:
       - ref: role-analyze-assignment-analyze
       - ref: analyze-realization-cap-analyze
@@ -2127,14 +3593,334 @@ spec:
       - ref: challenge-triggering-disseminate
       - ref: role-disseminate-assignment-disseminate
       - ref: disseminate-realization-cap-disseminate
+      - ref: role-analyze-specialization-analyst
+      - ref: reviewer-specialization-analyst
       viewpoint: Domain architecture
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: domain-capability-map
+      title: Domain capability map
+      description: Which disciplines can support evidence acquisition and assessment, and
+        how do those capabilities depend on information preparation?
+      labels:
+        architecture: domain
+    spec:
+      viewpoint: Capability Map
+      direction: TB
+      nodes:
+      - humint.yaml
+      - cap-collect.yaml
+      - osint.yaml
+      - sigint.yaml
+      - imint.yaml
+      - geoint.yaml
+      - masint.yaml
+      - cap-process.yaml
+      - cap-analyze.yaml
+      - cap-disseminate.yaml
+      - cap-nga.yaml
+      - cap-nsa.yaml
+      edges:
+      - ref: humint-serving-cap-collect
+      - ref: osint-serving-cap-collect
+      - ref: sigint-serving-cap-collect
+      - ref: imint-serving-cap-collect
+      - ref: geoint-serving-cap-collect
+      - ref: masint-serving-cap-collect
+      - ref: cap-collect-serving-cap-process
+      - ref: cap-process-serving-cap-analyze
+      - ref: cap-analyze-serving-cap-disseminate
+      - ref: geoint-serving-cap-nga
+      - ref: sigint-serving-cap-nsa
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: domain-business-processes
+      title: Domain business processes
+      description: Follow the handoffs from planning through evaluation. The coordinator screens
+        relevance and the reviewer challenges the assessment before delivery.
+      labels:
+        architecture: domain
+    spec:
+      viewpoint: Business Process Cooperation
+      direction: LR
+      nodes:
+      - plan.yaml
+      - collect.yaml
+      - process.yaml
+      - analyze.yaml
+      - disseminate.yaml
+      - evaluate.yaml
+      - relevance.yaml
+      - challenge.yaml
+      - record-analyze.yaml
+      - reviewer.yaml
+      edges:
+      - ref: plan-flow-collect
+      - ref: collect-flow-process
+      - ref: process-flow-analyze
+      - ref: analyze-flow-disseminate
+      - ref: disseminate-flow-evaluate
+      - ref: relevance-triggering-collect
+      - ref: challenge-triggering-disseminate
+      - ref: analyze-access-record-analyze
+      - ref: challenge-access-record-analyze
+      - ref: reviewer-assignment-challenge
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: domain-application-landscape
+      title: Domain application landscape
+      description: Follow the transfer of the request, reports, observations, judgments and
+        brief between the six exercise applications.
+      labels:
+        architecture: domain
+    spec:
+      viewpoint: Application Cooperation
+      direction: LR
+      nodes:
+      - file: function-collect.yaml
+        bounds:
+          x: 375
+          y: 0
+          width: 220
+          height: 88
+      - file: app-plan.yaml
+        bounds:
+          x: 0
+          y: 168
+          width: 220
+          height: 88
+      - file: app-collect.yaml
+        bounds:
+          x: 375
+          y: 168
+          width: 220
+          height: 88
+      - file: app-process.yaml
+        bounds:
+          x: 750
+          y: 168
+          width: 220
+          height: 88
+      - file: app-evaluate.yaml
+        bounds:
+          x: 0
+          y: 336
+          width: 220
+          height: 88
+      - file: app-disseminate.yaml
+        bounds:
+          x: 375
+          y: 336
+          width: 220
+          height: 88
+      - file: app-analyze.yaml
+        bounds:
+          x: 750
+          y: 336
+          width: 220
+          height: 88
+      - file: function-evaluate.yaml
+        bounds:
+          x: 0
+          y: 504
+          width: 220
+          height: 88
+      - file: function-analyze.yaml
+        bounds:
+          x: 750
+          y: 504
+          width: 220
+          height: 88
+      edges:
+      - ref: app-plan-flow-app-collect
+      - ref: app-collect-flow-app-process
+      - ref: app-process-flow-app-analyze
+      - ref: app-analyze-flow-app-disseminate
+      - ref: app-disseminate-flow-app-evaluate
+      - ref: app-collect-assignment-function-collect
+      - ref: app-analyze-assignment-function-analyze
+      - ref: app-evaluate-assignment-function-evaluate
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: domain-information-model
+      title: Domain information model
+      description: Follow the reference chain from request to feedback. Compare the source
+        register entries and identify the reprinted bulletin.
+      labels:
+        architecture: domain
+    spec:
+      viewpoint: Information Structure
+      direction: LR
+      nodes:
+      - record-plan.yaml
+      - record-collect.yaml
+      - record-process.yaml
+      - record-analyze.yaml
+      - record-disseminate.yaml
+      - record-evaluate.yaml
+      - bulletin.yaml
+      - mirror.yaml
+      - terminal.yaml
+      - forecast.yaml
+      edges:
+      - ref: record-plan-association-record-collect
+      - ref: record-collect-association-record-process
+      - ref: record-process-association-record-analyze
+      - ref: record-analyze-association-record-disseminate
+      - ref: record-disseminate-association-record-evaluate
+      - ref: record-evaluate-association-record-plan
+      - ref: record-collect-aggregation-bulletin
+      - ref: record-collect-aggregation-mirror
+      - ref: record-collect-aggregation-terminal
+      - ref: record-collect-aggregation-forecast
+      - ref: mirror-association-bulletin
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: domain-services
+      title: Domain services
+      description: Which functions provide the evidence, assessment and briefing services
+        used by the teams?
+      labels:
+        architecture: domain
+    spec:
+      viewpoint: Service Realization
+      direction: TB
+      nodes:
+      - function-process.yaml
+      - timeline-service.yaml
+      - process.yaml
+      - function-analyze.yaml
+      - analysis-service.yaml
+      - analyze.yaml
+      - function-disseminate.yaml
+      - briefing-service.yaml
+      - disseminate.yaml
+      edges:
+      - ref: function-process-realization-timeline-service
+      - ref: timeline-service-serving-process
+      - ref: function-analyze-realization-analysis-service
+      - ref: analysis-service-serving-analyze
+      - ref: function-disseminate-realization-briefing-service
+      - ref: briefing-service-serving-disseminate
+      - ref: process-flow-analyze
+      - ref: analyze-flow-disseminate
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: domain-target-architecture
+      title: Domain target architecture
+      description: See how the target portal and review register support publication and feedback
+        after the pilot.
+      labels:
+        architecture: domain
+    spec:
+      viewpoint: Layered
+      direction: BT
+      nodes:
+      - after.yaml
+      - app-disseminate.yaml
+      - app-evaluate.yaml
+      - function-disseminate.yaml
+      - briefing-service.yaml
+      - disseminate.yaml
+      - function-evaluate.yaml
+      - feedback-service.yaml
+      - evaluate.yaml
+      - hosting.yaml
+      - edition-search.yaml
+      edges:
+      - ref: after-aggregation-app-disseminate
+      - ref: after-aggregation-app-evaluate
+      - ref: app-disseminate-assignment-function-disseminate
+      - ref: function-disseminate-realization-briefing-service
+      - ref: briefing-service-serving-disseminate
+      - ref: app-evaluate-assignment-function-evaluate
+      - ref: function-evaluate-realization-feedback-service
+      - ref: feedback-service-serving-evaluate
+      - ref: disseminate-flow-evaluate
+      - ref: hosting-serving-app-disseminate
+      - ref: edition-search-serving-app-disseminate
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: disciplines
+      title: Intelligence disciplines
+      description: Which sources could help distinguish channel access from unloading
+        readiness? These examples illustrate possible evidence, not additional reports
+        in the case.
+      labels:
+        architecture: domain
+    spec:
+      direction: LR
+      nodes:
+      - cap-collect.yaml
+      - humint.yaml
+      - osint.yaml
+      - imint.yaml
+      - geoint.yaml
+      - masint.yaml
+      - sigint.yaml
+      - stage-collect.yaml
+      edges:
+      - ref: humint-serving-cap-collect
+      - ref: osint-serving-cap-collect
+      - ref: imint-serving-cap-collect
+      - ref: geoint-serving-cap-collect
+      - ref: masint-serving-cap-collect
+      - ref: sigint-serving-cap-collect
+      - ref: cap-collect-serving-stage-collect
+      viewpoint: Intelligence disciplines
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: nato-doctrine
+      title: NATO doctrine
+      description: Follow the exercise records from the request through the evidence timeline
+        to the brief. Each publication is suggested reading for the associated record.
+      labels:
+        architecture: domain
+    spec:
+      direction: LR
+      nodes:
+      - ajp-2.yaml
+      - record-analyze.yaml
+      - ajp-2-1.yaml
+      - record-plan.yaml
+      - ajp-2-7.yaml
+      - record-collect.yaml
+      - ajp-3-26.yaml
+      - record-disseminate.yaml
+      - collect.yaml
+      - process.yaml
+      - record-process.yaml
+      - analyze.yaml
+      - disseminate.yaml
+      edges:
+      - ref: ajp-2-association-record-analyze
+      - ref: ajp-2-1-association-record-plan
+      - ref: ajp-2-7-association-record-collect
+      - ref: ajp-3-26-association-record-disseminate
+      - ref: collect-access-record-plan
+      - ref: collect-access-record-collect
+      - ref: process-access-record-collect
+      - ref: process-access-record-process
+      - ref: analyze-access-record-process
+      - ref: analyze-access-record-analyze
+      - ref: disseminate-access-record-analyze
+      - ref: disseminate-access-record-disseminate
+      viewpoint: NATO doctrine
   - apiVersion: archyaml/v1
     kind: View
     metadata:
       name: national
       title: National intelligence
-      description: Read each row from a public organization through its role to an
-        illustrative capability. Coordination links show support without implying
+      description: Follow an organization to its role, the capability it provides and
+        a possible reporting subject. Coordination indicates support without implying
         command authority.
       labels:
         architecture: domain
@@ -2156,6 +3942,11 @@ spec:
       - nro.yaml
       - nro-role.yaml
       - cap-nro.yaml
+      - odni-context.yaml
+      - cia-context.yaml
+      - nsa-context.yaml
+      - nga-context.yaml
+      - nro-context.yaml
       edges:
       - ref: odni-assignment-odni-role
       - ref: odni-role-realization-cap-odni
@@ -2171,14 +3962,19 @@ spec:
       - ref: cap-odni-serving-cap-nga
       - ref: cap-odni-serving-cap-nro
       - ref: cap-odni-serving-cap-cia
+      - ref: odni-role-association-odni-context
+      - ref: cia-role-association-cia-context
+      - ref: nsa-role-association-nsa-context
+      - ref: nga-role-association-nga-context
+      - ref: nro-role-association-nro-context
       viewpoint: Domain architecture
   - apiVersion: archyaml/v1
     kind: View
     metadata:
       name: military
       title: Defense and services
-      description: Read each row from a public organization through its role to an
-        illustrative capability. Coordination links show support without implying
+      description: Follow an organization to its role, the capability it provides and
+        a possible reporting subject. Coordination indicates support without implying
         command authority.
       labels:
         architecture: domain
@@ -2194,109 +3990,145 @@ spec:
       - file: dia-role.yaml
         bounds:
           x: 370
-          y: 0
+          y: 54
           width: 218
           height: 88
       - file: army.yaml
         bounds:
           x: 0
-          y: 150
+          y: 240
           width: 218
           height: 88
       - file: army-role.yaml
         bounds:
           x: 370
-          y: 150
+          y: 294
           width: 218
           height: 88
       - file: navy.yaml
         bounds:
           x: 0
-          y: 300
+          y: 480
           width: 218
           height: 88
       - file: navy-role.yaml
         bounds:
           x: 370
-          y: 300
+          y: 534
           width: 218
           height: 88
       - file: marines.yaml
         bounds:
           x: 0
-          y: 450
+          y: 720
           width: 218
           height: 88
       - file: marines-role.yaml
         bounds:
           x: 370
-          y: 450
+          y: 774
           width: 218
           height: 88
       - file: air-force.yaml
         bounds:
           x: 0
-          y: 600
+          y: 960
           width: 218
           height: 88
       - file: air-force-role.yaml
         bounds:
           x: 370
-          y: 600
+          y: 1014
           width: 218
           height: 88
       - file: space-force.yaml
         bounds:
           x: 0
-          y: 750
+          y: 1200
           width: 218
           height: 88
       - file: space-force-role.yaml
         bounds:
           x: 370
-          y: 750
+          y: 1254
           width: 218
           height: 88
       - file: cap-dia.yaml
         bounds:
           x: 740
-          y: 0
+          y: 54
           width: 218
           height: 88
       - file: cap-army.yaml
         bounds:
           x: 740
-          y: 150
+          y: 294
           width: 218
           height: 88
       - file: cap-navy.yaml
         bounds:
           x: 740
-          y: 300
+          y: 534
           width: 218
           height: 88
       - file: cap-marines.yaml
         bounds:
           x: 740
-          y: 450
+          y: 774
           width: 218
           height: 88
       - file: cap-air-force.yaml
         bounds:
           x: 740
-          y: 600
+          y: 1014
           width: 218
           height: 88
       - file: cap-space-force.yaml
         bounds:
           x: 740
-          y: 750
+          y: 1254
           width: 218
           height: 88
       - file: cap-odni.yaml
         bounds:
           x: 1190
-          y: 375
+          y: 654
+          width: 218
+          height: 88
+      - file: dia-context.yaml
+        bounds:
+          x: 0
+          y: 108
+          width: 218
+          height: 88
+      - file: army-context.yaml
+        bounds:
+          x: 0
+          y: 348
+          width: 218
+          height: 88
+      - file: navy-context.yaml
+        bounds:
+          x: 0
+          y: 588
+          width: 218
+          height: 88
+      - file: marines-context.yaml
+        bounds:
+          x: 0
+          y: 828
+          width: 218
+          height: 88
+      - file: air-force-context.yaml
+        bounds:
+          x: 0
+          y: 1068
+          width: 218
+          height: 88
+      - file: space-force-context.yaml
+        bounds:
+          x: 0
+          y: 1308
           width: 218
           height: 88
       edges:
@@ -2318,14 +4150,20 @@ spec:
       - ref: cap-odni-serving-cap-air-force
       - ref: cap-odni-serving-cap-space-force
       - ref: cap-odni-serving-cap-dia
+      - ref: dia-role-association-dia-context
+      - ref: army-role-association-army-context
+      - ref: navy-role-association-navy-context
+      - ref: marines-role-association-marines-context
+      - ref: air-force-role-association-air-force-context
+      - ref: space-force-role-association-space-force-context
       viewpoint: Domain architecture
   - apiVersion: archyaml/v1
     kind: View
     metadata:
       name: security
       title: Homeland and justice
-      description: Read each row from a public organization through its role to an
-        illustrative capability. Coordination links show support without implying
+      description: Follow an organization to its role, the capability it provides and
+        a possible reporting subject. Coordination indicates support without implying
         command authority.
       labels:
         architecture: domain
@@ -2341,73 +4179,97 @@ spec:
       - file: dhs-role.yaml
         bounds:
           x: 370
-          y: 0
+          y: 54
           width: 218
           height: 88
       - file: uscg.yaml
         bounds:
           x: 0
-          y: 150
+          y: 240
           width: 218
           height: 88
       - file: uscg-role.yaml
         bounds:
           x: 370
-          y: 150
+          y: 294
           width: 218
           height: 88
       - file: fbi.yaml
         bounds:
           x: 0
-          y: 300
+          y: 480
           width: 218
           height: 88
       - file: fbi-role.yaml
         bounds:
           x: 370
-          y: 300
+          y: 534
           width: 218
           height: 88
       - file: dea.yaml
         bounds:
           x: 0
-          y: 450
+          y: 720
           width: 218
           height: 88
       - file: dea-role.yaml
         bounds:
           x: 370
-          y: 450
+          y: 774
           width: 218
           height: 88
       - file: cap-dhs.yaml
         bounds:
           x: 740
-          y: 0
+          y: 54
           width: 218
           height: 88
       - file: cap-uscg.yaml
         bounds:
           x: 740
-          y: 150
+          y: 294
           width: 218
           height: 88
       - file: cap-fbi.yaml
         bounds:
           x: 740
-          y: 300
+          y: 534
           width: 218
           height: 88
       - file: cap-dea.yaml
         bounds:
           x: 740
-          y: 450
+          y: 774
           width: 218
           height: 88
       - file: cap-odni.yaml
         bounds:
           x: 1190
-          y: 225
+          y: 414
+          width: 218
+          height: 88
+      - file: dhs-context.yaml
+        bounds:
+          x: 0
+          y: 108
+          width: 218
+          height: 88
+      - file: uscg-context.yaml
+        bounds:
+          x: 0
+          y: 348
+          width: 218
+          height: 88
+      - file: fbi-context.yaml
+        bounds:
+          x: 0
+          y: 588
+          width: 218
+          height: 88
+      - file: dea-context.yaml
+        bounds:
+          x: 0
+          y: 828
           width: 218
           height: 88
       edges:
@@ -2423,14 +4285,18 @@ spec:
       - ref: cap-odni-serving-cap-fbi
       - ref: cap-odni-serving-cap-dea
       - ref: cap-odni-serving-cap-dhs
+      - ref: dhs-role-association-dhs-context
+      - ref: uscg-role-association-uscg-context
+      - ref: fbi-role-association-fbi-context
+      - ref: dea-role-association-dea-context
       viewpoint: Domain architecture
   - apiVersion: archyaml/v1
     kind: View
     metadata:
       name: policy
       title: Policy and science
-      description: Read each row from a public organization through its role to an
-        illustrative capability. Coordination links show support without implying
+      description: Follow an organization to its role, the capability it provides and
+        a possible reporting subject. Coordination indicates support without implying
         command authority.
       labels:
         architecture: domain
@@ -2446,55 +4312,73 @@ spec:
       - file: inr-role.yaml
         bounds:
           x: 370
-          y: 0
+          y: 54
           width: 218
           height: 88
       - file: doe.yaml
         bounds:
           x: 0
-          y: 150
+          y: 240
           width: 218
           height: 88
       - file: doe-role.yaml
         bounds:
           x: 370
-          y: 150
+          y: 294
           width: 218
           height: 88
       - file: treasury.yaml
         bounds:
           x: 0
-          y: 300
+          y: 480
           width: 218
           height: 88
       - file: treasury-role.yaml
         bounds:
           x: 370
-          y: 300
+          y: 534
           width: 218
           height: 88
       - file: cap-inr.yaml
         bounds:
           x: 740
-          y: 0
+          y: 54
           width: 218
           height: 88
       - file: cap-doe.yaml
         bounds:
           x: 740
-          y: 150
+          y: 294
           width: 218
           height: 88
       - file: cap-treasury.yaml
         bounds:
           x: 740
-          y: 300
+          y: 534
           width: 218
           height: 88
       - file: cap-odni.yaml
         bounds:
           x: 1190
-          y: 150
+          y: 294
+          width: 218
+          height: 88
+      - file: inr-context.yaml
+        bounds:
+          x: 0
+          y: 108
+          width: 218
+          height: 88
+      - file: doe-context.yaml
+        bounds:
+          x: 0
+          y: 348
+          width: 218
+          height: 88
+      - file: treasury-context.yaml
+        bounds:
+          x: 0
+          y: 588
           width: 218
           height: 88
       edges:
@@ -2507,14 +4391,17 @@ spec:
       - ref: cap-odni-serving-cap-doe
       - ref: cap-odni-serving-cap-treasury
       - ref: cap-odni-serving-cap-inr
+      - ref: inr-role-association-inr-context
+      - ref: doe-role-association-doe-context
+      - ref: treasury-role-association-treasury-context
       viewpoint: Domain architecture
   - apiVersion: archyaml/v1
     kind: View
     metadata:
       name: national-reports
       title: National reporting
-      description: Examples of subject areas for each mission. Relevance and authority
-        determine whether any information could contribute to a question.
+      description: Follow each mission to a possible subject for the report coordinator.
+        Relevance and authority determine which reports enter the exercise.
       labels:
         architecture: domain
     spec:
@@ -2536,6 +4423,7 @@ spec:
       - nro.yaml
       - nro-role.yaml
       - nro-context.yaml
+      - role-collect.yaml
       edges:
       - ref: odni-assignment-odni-role
       - ref: odni-role-association-odni-context
@@ -2547,13 +4435,18 @@ spec:
       - ref: nga-role-association-nga-context
       - ref: nro-assignment-nro-role
       - ref: nro-role-association-nro-context
+      - ref: role-collect-association-odni-context
+      - ref: role-collect-association-cia-context
+      - ref: role-collect-association-nsa-context
+      - ref: role-collect-association-nga-context
+      - ref: role-collect-association-nro-context
   - apiVersion: archyaml/v1
     kind: View
     metadata:
       name: military-reports
       title: Service perspectives
-      description: Examples of subject areas for each mission. Relevance and authority
-        determine whether any information could contribute to a question.
+      description: Follow each mission to a possible subject for the report coordinator.
+        Relevance and authority determine which reports enter the exercise.
       labels:
         architecture: domain
     spec:
@@ -2578,6 +4471,7 @@ spec:
       - space-force.yaml
       - space-force-role.yaml
       - space-force-context.yaml
+      - role-collect.yaml
       edges:
       - ref: dia-assignment-dia-role
       - ref: dia-role-association-dia-context
@@ -2591,13 +4485,19 @@ spec:
       - ref: air-force-role-association-air-force-context
       - ref: space-force-assignment-space-force-role
       - ref: space-force-role-association-space-force-context
+      - ref: role-collect-association-dia-context
+      - ref: role-collect-association-army-context
+      - ref: role-collect-association-navy-context
+      - ref: role-collect-association-marines-context
+      - ref: role-collect-association-air-force-context
+      - ref: role-collect-association-space-force-context
   - apiVersion: archyaml/v1
     kind: View
     metadata:
       name: security-reports
       title: Security reporting
-      description: Examples of subject areas for each mission. Relevance and authority
-        determine whether any information could contribute to a question.
+      description: Follow each mission to a possible subject for the report coordinator.
+        Relevance and authority determine which reports enter the exercise.
       labels:
         architecture: domain
     spec:
@@ -2616,6 +4516,7 @@ spec:
       - dea.yaml
       - dea-role.yaml
       - dea-context.yaml
+      - role-collect.yaml
       edges:
       - ref: dhs-assignment-dhs-role
       - ref: dhs-role-association-dhs-context
@@ -2625,13 +4526,17 @@ spec:
       - ref: fbi-role-association-fbi-context
       - ref: dea-assignment-dea-role
       - ref: dea-role-association-dea-context
+      - ref: role-collect-association-dhs-context
+      - ref: role-collect-association-uscg-context
+      - ref: role-collect-association-fbi-context
+      - ref: role-collect-association-dea-context
   - apiVersion: archyaml/v1
     kind: View
     metadata:
       name: policy-reports
       title: Policy perspectives
-      description: Examples of subject areas for each mission. Relevance and authority
-        determine whether any information could contribute to a question.
+      description: Follow each mission to a possible subject for the report coordinator.
+        Relevance and authority determine which reports enter the exercise.
       labels:
         architecture: domain
     spec:
@@ -2647,6 +4552,7 @@ spec:
       - treasury.yaml
       - treasury-role.yaml
       - treasury-context.yaml
+      - role-collect.yaml
       edges:
       - ref: inr-assignment-inr-role
       - ref: inr-role-association-inr-context
@@ -2654,6 +4560,9 @@ spec:
       - ref: doe-role-association-doe-context
       - ref: treasury-assignment-treasury-role
       - ref: treasury-role-association-treasury-context
+      - ref: role-collect-association-inr-context
+      - ref: role-collect-association-doe-context
+      - ref: role-collect-association-treasury-context
   - apiVersion: archyaml/v1
     kind: View
     metadata:
@@ -2684,31 +4593,162 @@ spec:
       - ref: cap-analyze-serving-stage-analyze
       - ref: cap-disseminate-serving-stage-disseminate
       - ref: cap-evaluate-serving-stage-evaluate
+      - ref: stage-plan-triggering-stage-collect
+      - ref: stage-collect-triggering-stage-process
+      - ref: stage-process-triggering-stage-analyze
+      - ref: stage-analyze-triggering-stage-disseminate
+      - ref: stage-disseminate-triggering-stage-evaluate
+      - ref: stage-evaluate-triggering-stage-plan
+        bendpoints:
+        - x: 1470
+          y: 894
+        - x: 1470
+          y: 44
       nodes:
-      - role-plan.yaml
-      - plan.yaml
-      - role-collect.yaml
-      - collect.yaml
-      - role-process.yaml
-      - process.yaml
-      - role-analyze.yaml
-      - analyze.yaml
-      - role-disseminate.yaml
-      - disseminate.yaml
-      - role-evaluate.yaml
-      - evaluate.yaml
-      - cap-plan.yaml
-      - cap-collect.yaml
-      - cap-process.yaml
-      - cap-analyze.yaml
-      - cap-disseminate.yaml
-      - cap-evaluate.yaml
-      - stage-plan.yaml
-      - stage-collect.yaml
-      - stage-process.yaml
-      - stage-analyze.yaml
-      - stage-disseminate.yaml
-      - stage-evaluate.yaml
+      - file: role-plan.yaml
+        bounds:
+          x: 0
+          y: 0
+          width: 240
+          height: 88
+      - file: plan.yaml
+        bounds:
+          x: 360
+          y: 0
+          width: 240
+          height: 88
+      - file: role-collect.yaml
+        bounds:
+          x: 0
+          y: 170
+          width: 240
+          height: 88
+      - file: collect.yaml
+        bounds:
+          x: 360
+          y: 170
+          width: 240
+          height: 88
+      - file: role-process.yaml
+        bounds:
+          x: 0
+          y: 340
+          width: 240
+          height: 88
+      - file: process.yaml
+        bounds:
+          x: 360
+          y: 340
+          width: 240
+          height: 88
+      - file: role-analyze.yaml
+        bounds:
+          x: 0
+          y: 510
+          width: 240
+          height: 88
+      - file: analyze.yaml
+        bounds:
+          x: 360
+          y: 510
+          width: 240
+          height: 88
+      - file: role-disseminate.yaml
+        bounds:
+          x: 0
+          y: 680
+          width: 240
+          height: 88
+      - file: disseminate.yaml
+        bounds:
+          x: 360
+          y: 680
+          width: 240
+          height: 88
+      - file: role-evaluate.yaml
+        bounds:
+          x: 0
+          y: 850
+          width: 240
+          height: 88
+      - file: evaluate.yaml
+        bounds:
+          x: 360
+          y: 850
+          width: 240
+          height: 88
+      - file: cap-plan.yaml
+        bounds:
+          x: 720
+          y: 0
+          width: 240
+          height: 88
+      - file: cap-collect.yaml
+        bounds:
+          x: 720
+          y: 170
+          width: 240
+          height: 88
+      - file: cap-process.yaml
+        bounds:
+          x: 720
+          y: 340
+          width: 240
+          height: 88
+      - file: cap-analyze.yaml
+        bounds:
+          x: 720
+          y: 510
+          width: 240
+          height: 88
+      - file: cap-disseminate.yaml
+        bounds:
+          x: 720
+          y: 680
+          width: 240
+          height: 88
+      - file: cap-evaluate.yaml
+        bounds:
+          x: 720
+          y: 850
+          width: 240
+          height: 88
+      - file: stage-plan.yaml
+        bounds:
+          x: 1080
+          y: 0
+          width: 240
+          height: 88
+      - file: stage-collect.yaml
+        bounds:
+          x: 1080
+          y: 170
+          width: 240
+          height: 88
+      - file: stage-process.yaml
+        bounds:
+          x: 1080
+          y: 340
+          width: 240
+          height: 88
+      - file: stage-analyze.yaml
+        bounds:
+          x: 1080
+          y: 510
+          width: 240
+          height: 88
+      - file: stage-disseminate.yaml
+        bounds:
+          x: 1080
+          y: 680
+          width: 240
+          height: 88
+      - file: stage-evaluate.yaml
+        bounds:
+          x: 1080
+          y: 850
+          width: 240
+          height: 88
       viewpoint: Domain architecture
   - apiVersion: archyaml/v1
     kind: View
@@ -2805,6 +4845,44 @@ spec:
   - apiVersion: archyaml/v1
     kind: View
     metadata:
+      name: all-source
+      title: Disciplines and assessment
+      description: Which disciplines could inform the assessment? Follow the geographic
+        and signals capabilities to their agency profiles. The exercise assumes no agency
+        participation.
+      labels:
+        architecture: domain
+    spec:
+      viewpoint: Domain architecture
+      direction: LR
+      nodes:
+      - osint.yaml
+      - cap-analyze.yaml
+      - humint.yaml
+      - imint.yaml
+      - geoint.yaml
+      - masint.yaml
+      - sigint.yaml
+      - cap-nga.yaml
+      - cap-nsa.yaml
+      - analyze.yaml
+      - stage-analyze.yaml
+      - record-analyze.yaml
+      edges:
+      - ref: osint-serving-cap-analyze
+      - ref: humint-serving-cap-analyze
+      - ref: imint-serving-cap-analyze
+      - ref: geoint-serving-cap-analyze
+      - ref: masint-serving-cap-analyze
+      - ref: sigint-serving-cap-analyze
+      - ref: geoint-serving-cap-nga
+      - ref: sigint-serving-cap-nsa
+      - ref: analyze-realization-cap-analyze
+      - ref: cap-analyze-serving-stage-analyze
+      - ref: analyze-access-record-analyze
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
       name: solution
       title: Solution architecture
       description: How does a reviewed assessment become a versioned decision brief?
@@ -2834,10 +4912,450 @@ spec:
   - apiVersion: archyaml/v1
     kind: View
     metadata:
+      name: solution-context
+      title: Solution context
+      description: Who prepares the assessment, who receives it for publication and which
+        applications support those roles?
+      labels:
+        architecture: solution
+    spec:
+      viewpoint: Layered
+      direction: BT
+      nodes:
+      - role-analyze.yaml
+      - analyze.yaml
+      - disseminate.yaml
+      - role-disseminate.yaml
+      - analysis-service.yaml
+      - briefing-service.yaml
+      - function-analyze.yaml
+      - function-disseminate.yaml
+      - app-analyze.yaml
+      - app-disseminate.yaml
+      edges:
+      - ref: role-analyze-assignment-analyze
+      - ref: analyze-flow-disseminate
+      - ref: role-disseminate-assignment-disseminate
+      - ref: analysis-service-serving-analyze
+      - ref: briefing-service-serving-disseminate
+      - ref: function-analyze-realization-analysis-service
+      - ref: function-disseminate-realization-briefing-service
+      - ref: app-analyze-assignment-function-analyze
+      - ref: app-disseminate-assignment-function-disseminate
+      - ref: app-analyze-flow-app-disseminate
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: requirements-traceability
+      title: Requirements traceability
+      description: Trace the decision goal to the evidence requirement, the processes that
+        meet it and the records that reviewers inspect.
+      labels:
+        architecture: solution
+    spec:
+      viewpoint: Requirement Realization
+      direction: BT
+      nodes:
+      - trace.yaml
+      - decision.yaml
+      - analyze.yaml
+      - challenge.yaml
+      - record-process.yaml
+      - record-analyze.yaml
+      - reviewer.yaml
+      - data-analyze.yaml
+      - data-process.yaml
+      edges:
+      - ref: trace-realization-decision
+      - ref: analyze-realization-trace
+      - ref: challenge-realization-trace
+      - ref: analyze-access-record-process
+      - ref: analyze-access-record-analyze
+      - ref: challenge-access-record-analyze
+      - ref: reviewer-assignment-challenge
+      - ref: data-analyze-realization-record-analyze
+      - ref: data-process-realization-record-process
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: business-to-application-mapping
+      title: Business-to-application mapping
+      description: Follow each application service to the business process it supports and
+        the role accountable for that process.
+      labels:
+        architecture: solution
+    spec:
+      viewpoint: Application Usage
+      direction: TB
+      nodes:
+      - file: role-plan.yaml
+        bounds:
+          x: 0
+          y: 0
+          width: 220
+          height: 88
+      - file: plan.yaml
+        bounds:
+          x: 375
+          y: 0
+          width: 220
+          height: 88
+      - file: request-service.yaml
+        bounds:
+          x: 750
+          y: 0
+          width: 220
+          height: 88
+      - file: role-collect.yaml
+        bounds:
+          x: 0
+          y: 145
+          width: 220
+          height: 88
+      - file: collect.yaml
+        bounds:
+          x: 375
+          y: 145
+          width: 220
+          height: 88
+      - file: catalog-service.yaml
+        bounds:
+          x: 750
+          y: 145
+          width: 220
+          height: 88
+      - file: role-process.yaml
+        bounds:
+          x: 0
+          y: 290
+          width: 220
+          height: 88
+      - file: process.yaml
+        bounds:
+          x: 375
+          y: 290
+          width: 220
+          height: 88
+      - file: timeline-service.yaml
+        bounds:
+          x: 750
+          y: 290
+          width: 220
+          height: 88
+      - file: role-analyze.yaml
+        bounds:
+          x: 0
+          y: 435
+          width: 220
+          height: 88
+      - file: analyze.yaml
+        bounds:
+          x: 375
+          y: 435
+          width: 220
+          height: 88
+      - file: analysis-service.yaml
+        bounds:
+          x: 750
+          y: 435
+          width: 220
+          height: 88
+      - file: role-disseminate.yaml
+        bounds:
+          x: 0
+          y: 580
+          width: 220
+          height: 88
+      - file: disseminate.yaml
+        bounds:
+          x: 375
+          y: 580
+          width: 220
+          height: 88
+      - file: briefing-service.yaml
+        bounds:
+          x: 750
+          y: 580
+          width: 220
+          height: 88
+      - file: role-evaluate.yaml
+        bounds:
+          x: 0
+          y: 725
+          width: 220
+          height: 88
+      - file: evaluate.yaml
+        bounds:
+          x: 375
+          y: 725
+          width: 220
+          height: 88
+      - file: feedback-service.yaml
+        bounds:
+          x: 750
+          y: 725
+          width: 220
+          height: 88
+      edges:
+      - ref: request-service-serving-plan
+      - ref: catalog-service-serving-collect
+      - ref: timeline-service-serving-process
+      - ref: analysis-service-serving-analyze
+      - ref: briefing-service-serving-disseminate
+      - ref: feedback-service-serving-evaluate
+      - ref: role-plan-assignment-plan
+      - ref: role-collect-assignment-collect
+      - ref: role-process-assignment-process
+      - ref: role-analyze-assignment-analyze
+      - ref: role-disseminate-assignment-disseminate
+      - ref: role-evaluate-assignment-evaluate
+      - ref: plan-flow-collect
+      - ref: collect-flow-process
+      - ref: process-flow-analyze
+      - ref: analyze-flow-disseminate
+      - ref: disseminate-flow-evaluate
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: application-integration
+      title: Application integration
+      description: Follow the interfaces that supply the timeline, assessment and approved
+        edition to the next application.
+      labels:
+        architecture: solution
+    spec:
+      viewpoint: Application Cooperation
+      direction: LR
+      nodes:
+      - file: app-process.yaml
+        bounds:
+          x: 0
+          y: 0
+          width: 220
+          height: 88
+      - file: timeline-api.yaml
+        bounds:
+          x: 375
+          y: 0
+          width: 220
+          height: 88
+      - file: timeline-service.yaml
+        bounds:
+          x: 750
+          y: 0
+          width: 220
+          height: 88
+      - file: analysis-service.yaml
+        bounds:
+          x: 0
+          y: 168
+          width: 220
+          height: 88
+      - file: assessment-api.yaml
+        bounds:
+          x: 375
+          y: 168
+          width: 220
+          height: 88
+      - file: app-analyze.yaml
+        bounds:
+          x: 750
+          y: 168
+          width: 220
+          height: 88
+      - file: app-disseminate.yaml
+        bounds:
+          x: 0
+          y: 336
+          width: 220
+          height: 88
+      - file: edition-api.yaml
+        bounds:
+          x: 375
+          y: 336
+          width: 220
+          height: 88
+      - file: briefing-service.yaml
+        bounds:
+          x: 750
+          y: 336
+          width: 220
+          height: 88
+      - file: app-evaluate.yaml
+        bounds:
+          x: 750
+          y: 504
+          width: 220
+          height: 88
+      edges:
+      - ref: app-process-composition-timeline-api
+      - ref: timeline-api-assignment-timeline-service
+      - ref: timeline-service-serving-app-analyze
+      - ref: app-analyze-composition-assessment-api
+      - ref: assessment-api-assignment-analysis-service
+      - ref: analysis-service-serving-app-disseminate
+      - ref: app-disseminate-composition-edition-api
+      - ref: edition-api-assignment-briefing-service
+      - ref: briefing-service-serving-app-evaluate
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: solution-data-model
+      title: Solution data model
+      description: Compare the business records with their structured representations. Evidence
+        identifiers link judgments to observations and editions to judgments.
+      labels:
+        architecture: solution
+    spec:
+      viewpoint: Information Structure
+      direction: TB
+      nodes:
+      - data-process.yaml
+      - data-analyze.yaml
+      - data-disseminate.yaml
+      - record-process.yaml
+      - record-analyze.yaml
+      - record-disseminate.yaml
+      edges:
+      - ref: data-process-association-data-analyze
+      - ref: data-analyze-association-data-disseminate
+      - ref: data-process-realization-record-process
+      - ref: data-analyze-realization-record-analyze
+      - ref: data-disseminate-realization-record-disseminate
+      - ref: record-process-association-record-analyze
+      - ref: record-analyze-association-record-disseminate
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: infrastructure-dependencies
+      title: Infrastructure dependencies
+      description: Which storage, history, search and hosting services must be available as
+        the evidence workspace hands off to the workbench and portal?
+      labels:
+        architecture: solution
+    spec:
+      viewpoint: Technology Usage
+      direction: BT
+      nodes:
+      - observation-storage.yaml
+      - app-process.yaml
+      - judgment-storage.yaml
+      - app-analyze.yaml
+      - edition-search.yaml
+      - app-disseminate.yaml
+      - hosting.yaml
+      - store-observations.yaml
+      - persist-judgments.yaml
+      - index-editions.yaml
+      - runtime.yaml
+      edges:
+      - ref: observation-storage-serving-app-process
+      - ref: judgment-storage-serving-app-analyze
+      - ref: edition-search-serving-app-disseminate
+      - ref: hosting-serving-app-disseminate
+      - ref: app-process-flow-app-analyze
+      - ref: app-analyze-flow-app-disseminate
+      - ref: store-observations-realization-observation-storage
+      - ref: persist-judgments-realization-judgment-storage
+      - ref: index-editions-realization-edition-search
+      - ref: runtime-realization-hosting
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: solution-migration
+      title: Solution migration
+      description: Compare the missing revision history in the baseline with the application
+        changes and records in the target state.
+      labels:
+        architecture: solution
+    spec:
+      viewpoint: Migration
+      direction: LR
+      nodes:
+      - file: before.yaml
+        bounds:
+          x: 0
+          y: 0
+          width: 220
+          height: 88
+      - file: gap.yaml
+        bounds:
+          x: 375
+          y: 0
+          width: 220
+          height: 88
+      - file: after.yaml
+        bounds:
+          x: 750
+          y: 0
+          width: 220
+          height: 88
+      - file: function-disseminate.yaml
+        bounds:
+          x: 0
+          y: 168
+          width: 220
+          height: 88
+      - file: app-disseminate.yaml
+        bounds:
+          x: 375
+          y: 168
+          width: 220
+          height: 88
+      - file: app-evaluate.yaml
+        bounds:
+          x: 750
+          y: 168
+          width: 220
+          height: 88
+      - file: data-disseminate.yaml
+        bounds:
+          x: 0
+          y: 336
+          width: 220
+          height: 88
+      - file: function-evaluate.yaml
+        bounds:
+          x: 750
+          y: 336
+          width: 220
+          height: 88
+      - file: record-evaluate.yaml
+        bounds:
+          x: 0
+          y: 504
+          width: 220
+          height: 88
+      - file: evaluate.yaml
+        bounds:
+          x: 375
+          y: 504
+          width: 220
+          height: 88
+      - file: feedback-service.yaml
+        bounds:
+          x: 750
+          y: 504
+          width: 220
+          height: 88
+      edges:
+      - ref: before-association-gap
+      - ref: gap-association-after
+      - ref: after-aggregation-app-disseminate
+      - ref: after-aggregation-app-evaluate
+      - ref: app-disseminate-assignment-function-disseminate
+      - ref: function-disseminate-access-data-disseminate
+      - ref: app-evaluate-assignment-function-evaluate
+      - ref: function-evaluate-realization-feedback-service
+      - ref: feedback-service-serving-evaluate
+      - ref: evaluate-access-record-evaluate
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
       name: sources
       title: Request to evidence
-      description: Follow the products from writer to reader. A read arrow points
-        from the record to the consuming process.
+      description: Follow the products from writer to reader. A read arrow points from
+        the record to the consuming process.
       labels:
         architecture: solution
     spec:
@@ -2852,6 +5370,11 @@ spec:
       - ref: role-plan-assignment-plan
       - ref: role-collect-assignment-collect
       - ref: role-process-assignment-process
+      - ref: role-collect-assignment-relevance
+      - ref: relevance-triggering-collect
+      - ref: timeline-service-serving-process
+      - ref: ajp-2-1-association-record-plan
+      - ref: ajp-2-7-association-record-collect
       nodes:
       - plan.yaml
       - record-plan.yaml
@@ -2863,14 +5386,18 @@ spec:
       - role-plan.yaml
       - role-collect.yaml
       - role-process.yaml
+      - relevance.yaml
+      - timeline-service.yaml
+      - ajp-2-1.yaml
+      - ajp-2-7.yaml
       viewpoint: Solution architecture
   - apiVersion: archyaml/v1
     kind: View
     metadata:
       name: products
       title: Assessment to feedback
-      description: Follow the products from writer to reader. A read arrow points
-        from the record to the consuming process.
+      description: Follow the products from writer to reader. A read arrow points from
+        the record to the consuming process.
       labels:
         architecture: solution
     spec:
@@ -2885,6 +5412,8 @@ spec:
       - ref: role-analyze-assignment-analyze
       - ref: role-disseminate-assignment-disseminate
       - ref: role-evaluate-assignment-evaluate
+      - ref: ajp-2-association-record-analyze
+      - ref: ajp-3-26-association-record-disseminate
       nodes:
       - analyze.yaml
       - record-analyze.yaml
@@ -2896,6 +5425,8 @@ spec:
       - role-analyze.yaml
       - role-disseminate.yaml
       - role-evaluate.yaml
+      - ajp-2.yaml
+      - ajp-3-26.yaml
       viewpoint: Solution architecture
   - apiVersion: archyaml/v1
     kind: View
@@ -2968,8 +5499,8 @@ spec:
     metadata:
       name: services
       title: Application support
-      description: Each row traces the component through its function and exposed
-        service to the business process.
+      description: Each row traces the component through its function and exposed service
+        to the business process.
       labels:
         architecture: solution
     spec:
@@ -2993,31 +5524,162 @@ spec:
       - ref: analysis-service-serving-analyze
       - ref: briefing-service-serving-disseminate
       - ref: feedback-service-serving-evaluate
+      - ref: plan-flow-collect
+      - ref: collect-flow-process
+      - ref: process-flow-analyze
+      - ref: analyze-flow-disseminate
+      - ref: disseminate-flow-evaluate
+      - ref: evaluate-flow-plan
+        bendpoints:
+        - x: 1470
+          y: 894
+        - x: 1470
+          y: 44
       nodes:
-      - app-plan.yaml
-      - function-plan.yaml
-      - app-collect.yaml
-      - function-collect.yaml
-      - app-process.yaml
-      - function-process.yaml
-      - app-analyze.yaml
-      - function-analyze.yaml
-      - app-disseminate.yaml
-      - function-disseminate.yaml
-      - app-evaluate.yaml
-      - function-evaluate.yaml
-      - request-service.yaml
-      - catalog-service.yaml
-      - timeline-service.yaml
-      - analysis-service.yaml
-      - briefing-service.yaml
-      - feedback-service.yaml
-      - plan.yaml
-      - collect.yaml
-      - process.yaml
-      - analyze.yaml
-      - disseminate.yaml
-      - evaluate.yaml
+      - file: app-plan.yaml
+        bounds:
+          x: 0
+          y: 0
+          width: 240
+          height: 88
+      - file: function-plan.yaml
+        bounds:
+          x: 360
+          y: 0
+          width: 240
+          height: 88
+      - file: app-collect.yaml
+        bounds:
+          x: 0
+          y: 170
+          width: 240
+          height: 88
+      - file: function-collect.yaml
+        bounds:
+          x: 360
+          y: 170
+          width: 240
+          height: 88
+      - file: app-process.yaml
+        bounds:
+          x: 0
+          y: 340
+          width: 240
+          height: 88
+      - file: function-process.yaml
+        bounds:
+          x: 360
+          y: 340
+          width: 240
+          height: 88
+      - file: app-analyze.yaml
+        bounds:
+          x: 0
+          y: 510
+          width: 240
+          height: 88
+      - file: function-analyze.yaml
+        bounds:
+          x: 360
+          y: 510
+          width: 240
+          height: 88
+      - file: app-disseminate.yaml
+        bounds:
+          x: 0
+          y: 680
+          width: 240
+          height: 88
+      - file: function-disseminate.yaml
+        bounds:
+          x: 360
+          y: 680
+          width: 240
+          height: 88
+      - file: app-evaluate.yaml
+        bounds:
+          x: 0
+          y: 850
+          width: 240
+          height: 88
+      - file: function-evaluate.yaml
+        bounds:
+          x: 360
+          y: 850
+          width: 240
+          height: 88
+      - file: request-service.yaml
+        bounds:
+          x: 720
+          y: 0
+          width: 240
+          height: 88
+      - file: catalog-service.yaml
+        bounds:
+          x: 720
+          y: 170
+          width: 240
+          height: 88
+      - file: timeline-service.yaml
+        bounds:
+          x: 720
+          y: 340
+          width: 240
+          height: 88
+      - file: analysis-service.yaml
+        bounds:
+          x: 720
+          y: 510
+          width: 240
+          height: 88
+      - file: briefing-service.yaml
+        bounds:
+          x: 720
+          y: 680
+          width: 240
+          height: 88
+      - file: feedback-service.yaml
+        bounds:
+          x: 720
+          y: 850
+          width: 240
+          height: 88
+      - file: plan.yaml
+        bounds:
+          x: 1080
+          y: 0
+          width: 240
+          height: 88
+      - file: collect.yaml
+        bounds:
+          x: 1080
+          y: 170
+          width: 240
+          height: 88
+      - file: process.yaml
+        bounds:
+          x: 1080
+          y: 340
+          width: 240
+          height: 88
+      - file: analyze.yaml
+        bounds:
+          x: 1080
+          y: 510
+          width: 240
+          height: 88
+      - file: disseminate.yaml
+        bounds:
+          x: 1080
+          y: 680
+          width: 240
+          height: 88
+      - file: evaluate.yaml
+        bounds:
+          x: 1080
+          y: 850
+          width: 240
+          height: 88
       viewpoint: Solution architecture
   - apiVersion: archyaml/v1
     kind: View
@@ -3054,10 +5716,127 @@ spec:
   - apiVersion: archyaml/v1
     kind: View
     metadata:
+      name: evidence-check
+      title: Evidence behind the judgments
+      description: Compare the two readings of the terminal update. The syndicated report
+        repeats the bulletin and adds no independent support.
+      labels:
+        architecture: solution
+    spec:
+      viewpoint: Solution architecture
+      direction: LR
+      nodes:
+      - challenge.yaml
+      - record-analyze.yaml
+      - reviewer.yaml
+      - partial.yaml
+      - delay.yaml
+      - bulletin.yaml
+      - terminal.yaml
+      - forecast.yaml
+      - mirror.yaml
+      edges:
+      - ref: challenge-access-record-analyze
+      - ref: reviewer-assignment-challenge
+      - ref: partial-association-record-analyze
+      - ref: delay-association-record-analyze
+      - ref: partial-association-bulletin
+      - ref: partial-association-terminal
+      - ref: delay-association-forecast
+      - ref: delay-association-terminal
+      - ref: mirror-association-bulletin
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: follow-up
+      title: From feedback to collection
+      description: Track the unanswered unloading question from the review register into
+        a new request and the source catalog.
+      labels:
+        architecture: solution
+    spec:
+      viewpoint: Solution architecture
+      direction: TB
+      nodes:
+      - app-evaluate.yaml
+      - function-evaluate.yaml
+      - feedback-service.yaml
+      - evaluate.yaml
+      - record-evaluate.yaml
+      - plan.yaml
+      - app-plan.yaml
+      - function-plan.yaml
+      - request-service.yaml
+      - record-plan.yaml
+      - collect.yaml
+      - app-collect.yaml
+      - function-collect.yaml
+      - catalog-service.yaml
+      - record-collect.yaml
+      edges:
+      - ref: app-evaluate-assignment-function-evaluate
+      - ref: function-evaluate-realization-feedback-service
+      - ref: feedback-service-serving-evaluate
+      - ref: evaluate-access-record-evaluate
+      - ref: plan-access-record-evaluate
+      - ref: app-plan-assignment-function-plan
+      - ref: function-plan-realization-request-service
+      - ref: request-service-serving-plan
+      - ref: plan-access-record-plan
+      - ref: collect-access-record-plan
+      - ref: app-collect-assignment-function-collect
+      - ref: function-collect-realization-catalog-service
+      - ref: catalog-service-serving-collect
+      - ref: collect-access-record-collect
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: pilot-review
+      title: Portal pilot and feedback
+      description: Follow the pilot release to its deployed package and the review register
+        used to track unresolved questions.
+      labels:
+        architecture: solution
+    spec:
+      viewpoint: Solution architecture
+      direction: LR
+      nodes:
+      - before.yaml
+      - gap.yaml
+      - after.yaml
+      - pilot.yaml
+      - release.yaml
+      - package.yaml
+      - host.yaml
+      - test.yaml
+      - report.yaml
+      - app-evaluate.yaml
+      - function-evaluate.yaml
+      - feedback-service.yaml
+      - evaluate.yaml
+      - record-evaluate.yaml
+      edges:
+      - ref: before-association-gap
+      - ref: gap-association-after
+      - ref: before-triggering-pilot
+      - ref: pilot-realization-release
+      - ref: release-realization-package
+      - ref: host-assignment-package
+      - ref: pilot-triggering-test
+      - ref: test-realization-report
+      - ref: test-realization-after
+      - ref: after-aggregation-app-evaluate
+      - ref: app-evaluate-assignment-function-evaluate
+      - ref: function-evaluate-realization-feedback-service
+      - ref: feedback-service-serving-evaluate
+      - ref: evaluate-access-record-evaluate
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
       name: system
       title: System architecture
-      description: Which runtime and deployed component publish the brief? Follow
-        the package to the function that writes the digital edition.
+      description: Which runtime and deployed component publish the brief? Follow the
+        package to the function that writes the digital edition.
       labels:
         architecture: system
     spec:
@@ -3070,6 +5849,7 @@ spec:
       - function-disseminate.yaml
       - data-disseminate.yaml
       - briefing-service.yaml
+      - runtime.yaml
       edges:
       - ref: host-assignment-package
       - ref: package-realization-app-disseminate
@@ -3077,7 +5857,311 @@ spec:
       - ref: app-disseminate-assignment-function-disseminate
       - ref: function-disseminate-access-data-disseminate
       - ref: function-disseminate-realization-briefing-service
+      - ref: host-assignment-runtime
+      - ref: runtime-realization-hosting
       viewpoint: System architecture
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: internal-component-architecture
+      title: Internal component architecture
+      description: Inside the briefing portal, the publisher prepares an edition, the reader
+        displays it and the edition API exposes delivery.
+      labels:
+        architecture: system
+    spec:
+      viewpoint: Application Structure
+      direction: TB
+      nodes:
+      - app-disseminate.yaml
+      - edition-publisher.yaml
+      - brief-reader.yaml
+      - function-disseminate.yaml
+      - briefing-service.yaml
+      - edition-api.yaml
+      edges:
+      - ref: app-disseminate-composition-edition-publisher
+      - ref: app-disseminate-composition-brief-reader
+      - ref: edition-publisher-flow-brief-reader
+      - ref: edition-publisher-assignment-function-disseminate
+      - ref: function-disseminate-realization-briefing-service
+      - ref: app-disseminate-composition-edition-api
+      - ref: edition-api-assignment-briefing-service
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: system-interfaces
+      title: System interfaces
+      description: Inspect the three application access points and the functions behind their
+        services. Select a service to find its consumers.
+      labels:
+        architecture: system
+    spec:
+      viewpoint: Application Cooperation
+      direction: TB
+      nodes:
+      - file: app-process.yaml
+        bounds:
+          x: 0
+          y: 0
+          width: 220
+          height: 88
+      - file: timeline-api.yaml
+        bounds:
+          x: 375
+          y: 0
+          width: 220
+          height: 88
+      - file: timeline-service.yaml
+        bounds:
+          x: 750
+          y: 0
+          width: 220
+          height: 88
+      - file: function-process.yaml
+        bounds:
+          x: 1125
+          y: 0
+          width: 220
+          height: 88
+      - file: function-analyze.yaml
+        bounds:
+          x: 0
+          y: 168
+          width: 220
+          height: 88
+      - file: analysis-service.yaml
+        bounds:
+          x: 375
+          y: 168
+          width: 220
+          height: 88
+      - file: assessment-api.yaml
+        bounds:
+          x: 750
+          y: 168
+          width: 220
+          height: 88
+      - file: app-analyze.yaml
+        bounds:
+          x: 1125
+          y: 168
+          width: 220
+          height: 88
+      - file: app-disseminate.yaml
+        bounds:
+          x: 0
+          y: 336
+          width: 220
+          height: 88
+      - file: edition-api.yaml
+        bounds:
+          x: 375
+          y: 336
+          width: 220
+          height: 88
+      - file: briefing-service.yaml
+        bounds:
+          x: 750
+          y: 336
+          width: 220
+          height: 88
+      - file: function-disseminate.yaml
+        bounds:
+          x: 1125
+          y: 336
+          width: 220
+          height: 88
+      - file: app-evaluate.yaml
+        bounds:
+          x: 750
+          y: 504
+          width: 220
+          height: 88
+      edges:
+      - ref: app-process-composition-timeline-api
+      - ref: timeline-api-assignment-timeline-service
+      - ref: timeline-service-serving-app-analyze
+      - ref: app-analyze-composition-assessment-api
+      - ref: assessment-api-assignment-analysis-service
+      - ref: analysis-service-serving-app-disseminate
+      - ref: app-disseminate-composition-edition-api
+      - ref: edition-api-assignment-briefing-service
+      - ref: briefing-service-serving-app-evaluate
+      - ref: function-process-realization-timeline-service
+      - ref: function-analyze-realization-analysis-service
+      - ref: function-disseminate-realization-briefing-service
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: system-data-structure
+      title: System data structure
+      description: Match the stored observation file, judgment rows and edition index to their
+        logical data objects. Inspect the fields on each object.
+      labels:
+        architecture: system
+    spec:
+      viewpoint: Information Structure
+      direction: TB
+      nodes:
+      - observation-file.yaml
+      - data-process.yaml
+      - judgment-table.yaml
+      - data-analyze.yaml
+      - edition-index.yaml
+      - data-disseminate.yaml
+      edges:
+      - ref: observation-file-realization-data-process
+      - ref: judgment-table-realization-data-analyze
+      - ref: edition-index-realization-data-disseminate
+      - ref: data-process-association-data-analyze
+      - ref: data-analyze-association-data-disseminate
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: infrastructure-architecture
+      title: Infrastructure architecture
+      description: Which nodes host the runtime, object gateway, database and search engine
+        at the fictional training center?
+      labels:
+        architecture: system
+    spec:
+      viewpoint: Technology
+      direction: TB
+      nodes:
+      - site.yaml
+      - host.yaml
+      - evidence-node.yaml
+      - assessment-node.yaml
+      - edition-node.yaml
+      - runtime.yaml
+      - ceph-gateway.yaml
+      - postgresql.yaml
+      - opensearch.yaml
+      edges:
+      - ref: site-aggregation-host
+      - ref: site-aggregation-evidence-node
+      - ref: site-aggregation-assessment-node
+      - ref: site-aggregation-edition-node
+      - ref: host-assignment-runtime
+      - ref: evidence-node-aggregation-ceph-gateway
+      - ref: assessment-node-aggregation-postgresql
+      - ref: edition-node-aggregation-opensearch
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: deployment-architecture
+      title: Deployment architecture
+      description: Follow the portal package to its components and compare the placement of
+        its data artifacts across the training center.
+      labels:
+        architecture: system
+    spec:
+      viewpoint: Implementation and Deployment
+      direction: TB
+      nodes:
+      - site.yaml
+      - host.yaml
+      - evidence-node.yaml
+      - assessment-node.yaml
+      - edition-node.yaml
+      - package.yaml
+      - app-disseminate.yaml
+      - edition-publisher.yaml
+      - brief-reader.yaml
+      - observation-file.yaml
+      - judgment-table.yaml
+      - edition-index.yaml
+      edges:
+      - ref: site-aggregation-host
+      - ref: site-aggregation-evidence-node
+      - ref: site-aggregation-assessment-node
+      - ref: site-aggregation-edition-node
+      - ref: host-assignment-package
+      - ref: package-realization-app-disseminate
+      - ref: app-disseminate-composition-edition-publisher
+      - ref: app-disseminate-composition-brief-reader
+      - ref: edition-publisher-flow-brief-reader
+      - ref: evidence-node-assignment-observation-file
+      - ref: assessment-node-assignment-judgment-table
+      - ref: edition-node-assignment-edition-index
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: technical-service-dependencies
+      title: Technical service dependencies
+      description: Which platform functions supply the services used by the portal reader
+        and its publisher?
+      labels:
+        architecture: system
+    spec:
+      viewpoint: Technology Usage
+      direction: BT
+      nodes:
+      - host.yaml
+      - runtime.yaml
+      - hosting.yaml
+      - app-disseminate.yaml
+      - brief-reader.yaml
+      - edition-publisher.yaml
+      - edition-search.yaml
+      - index-editions.yaml
+      - opensearch.yaml
+      - edition-node.yaml
+      edges:
+      - ref: host-assignment-runtime
+      - ref: runtime-realization-hosting
+      - ref: hosting-serving-app-disseminate
+      - ref: app-disseminate-composition-brief-reader
+      - ref: app-disseminate-composition-edition-publisher
+      - ref: edition-search-serving-brief-reader
+      - ref: index-editions-realization-edition-search
+      - ref: opensearch-assignment-index-editions
+      - ref: edition-node-aggregation-opensearch
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: intelligence-tools
+      title: Intelligence software
+      description: Follow the tools to their fictional tasks. The observation dataset
+        and judgment register connect these tasks to digital records. Read access illustrates
+        information needs without implying a deployed integration.
+      labels:
+        architecture: system
+    spec:
+      viewpoint: System architecture
+      direction: LR
+      nodes:
+      - analysts-notebook.yaml
+      - chart-sources.yaml
+      - evidence-quality.yaml
+      - socet-gxp.yaml
+      - annotate-berth.yaml
+      - arcgis.yaml
+      - map-berth.yaml
+      - assessment-management.yaml
+      - tableau.yaml
+      - compare-rates.yaml
+      - intellipedia.yaml
+      - record-dissent.yaml
+      - independent-review.yaml
+      - data-process.yaml
+      - data-analyze.yaml
+      edges:
+      - ref: analysts-notebook-assignment-chart-sources
+      - ref: chart-sources-serving-evidence-quality
+      - ref: socet-gxp-assignment-annotate-berth
+      - ref: annotate-berth-serving-evidence-quality
+      - ref: arcgis-assignment-map-berth
+      - ref: map-berth-serving-assessment-management
+      - ref: tableau-assignment-compare-rates
+      - ref: compare-rates-serving-assessment-management
+      - ref: intellipedia-assignment-record-dissent
+      - ref: record-dissent-serving-independent-review
+      - ref: chart-sources-access-data-process
+      - ref: map-berth-access-data-process
+      - ref: compare-rates-access-data-analyze
+      - ref: record-dissent-access-data-analyze
   - apiVersion: archyaml/v1
     kind: View
     metadata:
@@ -3158,8 +6242,8 @@ spec:
     metadata:
       name: information
       title: Digital records
-      description: Map structured data to its business meaning. Inspect the fields
-        used to preserve provenance.
+      description: Trace how the analysis reads observations and the briefing function
+        reads judgments. Each dataset represents an exercise record.
       labels:
         architecture: system
     spec:
@@ -3177,6 +6261,8 @@ spec:
       - ref: function-disseminate-access-data-disseminate
       - ref: data-disseminate-realization-record-disseminate
       - ref: disseminate-access-record-disseminate
+      - ref: function-analyze-access-data-process
+      - ref: function-disseminate-access-data-analyze
       nodes:
       - app-process.yaml
       - function-process.yaml
@@ -3253,3 +6339,222 @@ spec:
       - disseminate.yaml
       - record-disseminate.yaml
       viewpoint: System architecture
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: infrastructure
+      title: Data infrastructure
+      description: Follow each training center node through its software, function and
+        service to the application it supports. These deployment choices are fictional.
+      labels:
+        architecture: system
+    spec:
+      viewpoint: System architecture
+      direction: LR
+      nodes:
+      - site.yaml
+      - evidence-node.yaml
+      - ceph-gateway.yaml
+      - store-observations.yaml
+      - observation-storage.yaml
+      - app-process.yaml
+      - assessment-node.yaml
+      - postgresql.yaml
+      - persist-judgments.yaml
+      - judgment-storage.yaml
+      - app-analyze.yaml
+      - edition-node.yaml
+      - opensearch.yaml
+      - index-editions.yaml
+      - edition-search.yaml
+      - app-disseminate.yaml
+      edges:
+      - ref: site-aggregation-evidence-node
+      - ref: evidence-node-aggregation-ceph-gateway
+      - ref: ceph-gateway-assignment-store-observations
+      - ref: store-observations-realization-observation-storage
+      - ref: observation-storage-serving-app-process
+      - ref: site-aggregation-assessment-node
+      - ref: assessment-node-aggregation-postgresql
+      - ref: postgresql-assignment-persist-judgments
+      - ref: persist-judgments-realization-judgment-storage
+      - ref: judgment-storage-serving-app-analyze
+      - ref: site-aggregation-edition-node
+      - ref: edition-node-aggregation-opensearch
+      - ref: opensearch-assignment-index-editions
+      - ref: index-editions-realization-edition-search
+      - ref: edition-search-serving-app-disseminate
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: storage
+      title: Stored evidence and brief editions
+      description: Trace the files, table and index to their logical records. Follow the
+        read links to see how the analyst and publisher use earlier records.
+      labels:
+        architecture: system
+    spec:
+      viewpoint: System architecture
+      direction: LR
+      nodes:
+      - site.yaml
+      - evidence-node.yaml
+      - observation-file.yaml
+      - data-process.yaml
+      - function-process.yaml
+      - assessment-node.yaml
+      - judgment-table.yaml
+      - data-analyze.yaml
+      - function-analyze.yaml
+      - edition-node.yaml
+      - edition-index.yaml
+      - data-disseminate.yaml
+      - function-disseminate.yaml
+      edges:
+      - ref: site-aggregation-evidence-node
+      - ref: evidence-node-assignment-observation-file
+      - ref: observation-file-realization-data-process
+      - ref: function-process-access-data-process
+      - ref: site-aggregation-assessment-node
+      - ref: assessment-node-assignment-judgment-table
+      - ref: judgment-table-realization-data-analyze
+      - ref: function-analyze-access-data-analyze
+      - ref: site-aggregation-edition-node
+      - ref: edition-node-assignment-edition-index
+      - ref: edition-index-realization-data-disseminate
+      - ref: function-disseminate-access-data-disseminate
+      - ref: function-analyze-access-data-process
+      - ref: function-disseminate-access-data-analyze
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: observation-review
+      title: Review observation sources
+      description: Trace a mapped observation to its file. Compare the source chart with
+        the duplicate groups before counting reports.
+      labels:
+        architecture: system
+    spec:
+      viewpoint: System architecture
+      direction: TB
+      nodes:
+      - evidence-node.yaml
+      - ceph-gateway.yaml
+      - store-observations.yaml
+      - observation-storage.yaml
+      - app-process.yaml
+      - function-process.yaml
+      - data-process.yaml
+      - observation-file.yaml
+      - analysts-notebook.yaml
+      - chart-sources.yaml
+      - socet-gxp.yaml
+      - annotate-berth.yaml
+      - arcgis.yaml
+      - map-berth.yaml
+      - foundry.yaml
+      - group-reports.yaml
+      edges:
+      - ref: evidence-node-aggregation-ceph-gateway
+      - ref: ceph-gateway-assignment-store-observations
+      - ref: store-observations-realization-observation-storage
+      - ref: observation-storage-serving-app-process
+      - ref: app-process-assignment-function-process
+      - ref: function-process-access-data-process
+      - ref: evidence-node-assignment-observation-file
+      - ref: observation-file-realization-data-process
+      - ref: analysts-notebook-assignment-chart-sources
+      - ref: chart-sources-access-data-process
+      - ref: socet-gxp-assignment-annotate-berth
+      - ref: annotate-berth-access-data-process
+      - ref: arcgis-assignment-map-berth
+      - ref: map-berth-access-data-process
+      - ref: foundry-assignment-group-reports
+      - ref: group-reports-access-data-process
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: judgment-review
+      title: Review judgment revisions
+      description: Compare scenarios and review dissent against the same judgment register.
+        Follow a revision to the database table that preserves it.
+      labels:
+        architecture: system
+    spec:
+      viewpoint: System architecture
+      direction: TB
+      nodes:
+      - assessment-node.yaml
+      - postgresql.yaml
+      - persist-judgments.yaml
+      - judgment-storage.yaml
+      - app-analyze.yaml
+      - function-analyze.yaml
+      - data-analyze.yaml
+      - judgment-table.yaml
+      - tableau.yaml
+      - compare-rates.yaml
+      - intellipedia.yaml
+      - record-dissent.yaml
+      - foundry.yaml
+      - link-claims.yaml
+      - flag-gaps.yaml
+      edges:
+      - ref: assessment-node-aggregation-postgresql
+      - ref: postgresql-assignment-persist-judgments
+      - ref: persist-judgments-realization-judgment-storage
+      - ref: judgment-storage-serving-app-analyze
+      - ref: app-analyze-assignment-function-analyze
+      - ref: function-analyze-access-data-analyze
+      - ref: assessment-node-assignment-judgment-table
+      - ref: judgment-table-realization-data-analyze
+      - ref: tableau-assignment-compare-rates
+      - ref: compare-rates-access-data-analyze
+      - ref: intellipedia-assignment-record-dissent
+      - ref: record-dissent-access-data-analyze
+      - ref: foundry-assignment-link-claims
+      - ref: link-claims-access-data-analyze
+      - ref: foundry-assignment-flag-gaps
+      - ref: flag-gaps-access-data-analyze
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: edition-lookup
+      title: Locate a published edition
+      description: Follow the portal to the search service and index. Check which judgments
+        the publisher used for the selected edition.
+      labels:
+        architecture: system
+    spec:
+      viewpoint: System architecture
+      direction: TB
+      nodes:
+      - edition-node.yaml
+      - opensearch.yaml
+      - index-editions.yaml
+      - edition-search.yaml
+      - app-disseminate.yaml
+      - function-disseminate.yaml
+      - data-disseminate.yaml
+      - edition-index.yaml
+      - data-analyze.yaml
+      - record-analyze.yaml
+      - record-disseminate.yaml
+      - hosting.yaml
+      - runtime.yaml
+      - host.yaml
+      edges:
+      - ref: edition-node-aggregation-opensearch
+      - ref: opensearch-assignment-index-editions
+      - ref: index-editions-realization-edition-search
+      - ref: edition-search-serving-app-disseminate
+      - ref: app-disseminate-assignment-function-disseminate
+      - ref: function-disseminate-access-data-disseminate
+      - ref: edition-node-assignment-edition-index
+      - ref: edition-index-realization-data-disseminate
+      - ref: function-disseminate-access-data-analyze
+      - ref: data-analyze-realization-record-analyze
+      - ref: data-disseminate-realization-record-disseminate
+      - ref: hosting-serving-app-disseminate
+      - ref: runtime-realization-hosting
+      - ref: host-assignment-runtime

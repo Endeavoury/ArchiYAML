@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: rec-search
+  title: Search observation
+  description: At 14:10 a reader still sees Market Hall in the result for LB-17. The linked
+    page shows River Room.
+  links:
+  - title: Google Search · product documentation
+    url: https://developers.google.com/search/docs/fundamentals/how-search-works
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    owner: Reader

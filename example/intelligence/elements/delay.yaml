@@ -5,6 +5,11 @@ metadata:
   title: Extended closure possible
   description: Lower confidence. High winds could delay inspection. No independent
     damage survey is available.
+  links:
+  - title: Analytic method · ODNI Directive 203, pp. 3–4
+    url: https://archive.dni.gov/files/documents/ICD/ICD-203.pdf#page=5
+  - title: Fictional exercise · original Port Azure model
+    url: https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/delay.yaml
 spec:
   group: motivation
   properties:

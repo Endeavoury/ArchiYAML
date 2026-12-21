@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: rec-gmail
+  title: Dispatch receipt
+  description: 47 submissions succeeded on the first attempt. One booking needs follow-up.
+    Delivery has not been verified.
+  links:
+  - title: Gmail · product documentation
+    url: https://developers.google.com/gmail/api/guides
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    owner: Guest liaison

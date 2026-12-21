@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: editor
+  title: Publication reviewer
+  description: Checks evidence before a changed announcement goes live.
+  links:
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design

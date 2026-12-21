@@ -1,0 +1,16 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: role-analytics
+  title: Measurement analyst
+  description: Accountable for the interaction summary in the exercise.
+  links:
+  - title: Google Analytics · product documentation
+    url: https://developers.google.com/analytics/devguides/collection/ga4/events
+  - title: Google tag platform · consent settings
+    url: https://developers.google.com/tag-platform/security/guides/consent
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    responsibility: Review booking activity

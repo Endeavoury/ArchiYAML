@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: fn-calendar
+  title: Update an event location
+  description: Change the existing invitation to River Room without creating a second reading
+    on the same evening.
+  links:
+  - title: Google Calendar · product documentation
+    url: https://developers.google.com/calendar/api/guides/overview
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design
+    application: Google Calendar

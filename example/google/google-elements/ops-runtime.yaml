@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: TechnologyFunction
+metadata:
+  name: ops-runtime
+  title: Start a revision
+  description: Roll back code separately from the approved venue data.
+  links:
+  - title: Cloud Run · product documentation
+    url: https://cloud.google.com/run/docs/overview/what-is-cloud-run
+spec:
+  group: technology
+  properties:
+    scope: Fictional Lantern Books design

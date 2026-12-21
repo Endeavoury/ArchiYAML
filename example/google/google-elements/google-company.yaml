@@ -1,0 +1,16 @@
+apiVersion: archyaml/v1
+kind: BusinessActor
+metadata:
+  name: google-company
+  title: Google
+  description: Google provides consumer products and business services. The five teaching
+    portfolios are an interpretation of its public offerings.
+  links:
+  - title: Alphabet 2025 Form 10-K · segment information
+    url: https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm
+  - title: Google products and services
+    url: https://about.google/products/
+spec:
+  group: business
+  properties:
+    scope: Public reporting context · FY2025

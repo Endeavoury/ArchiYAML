@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: role-profile
+  title: Store manager
+  description: Accountable for the store facts in the exercise.
+  links:
+  - title: Google Business Profile · product documentation
+    url: https://support.google.com/business/answer/3038177?hl=en
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    responsibility: Check the shop listing

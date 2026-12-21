@@ -1,0 +1,16 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: role-maps
+  title: Visitor
+  description: Accountable for the destination check in the exercise.
+  links:
+  - title: Google Maps · product documentation
+    url: https://developers.google.com/maps/documentation/urls/get-started
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    responsibility: Plan the journey

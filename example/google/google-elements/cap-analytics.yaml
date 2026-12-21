@@ -1,0 +1,17 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-analytics
+  title: Interaction measurement
+  description: Compare permitted booking events with the booking ledger. Exclude email addresses
+    and treat missing events as unknown.
+  links:
+  - title: Google Analytics · product documentation
+    url: https://developers.google.com/analytics/devguides/collection/ga4/events
+  - title: Google tag platform · consent settings
+    url: https://developers.google.com/tag-platform/security/guides/consent
+spec:
+  group: strategy
+  properties:
+    scope: Fictional Lantern Books design
+    exercise: Review booking activity

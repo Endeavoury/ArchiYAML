@@ -6,6 +6,11 @@ metadata:
   description: Illustrative application for the lead analyst. Compare repair delays
     with partial reopening. Record assumptions, alternatives, gaps and confidence
     separately.
+  links:
+  - title: Process background · How the IC works
+    url: https://www.intelligence.gov/how-the-ic-works
+  - title: Fictional exercise · original Port Azure model
+    url: https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/app-analyze.yaml
 spec:
   group: application
   properties:

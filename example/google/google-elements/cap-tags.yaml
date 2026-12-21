@@ -1,0 +1,17 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-tags
+  title: Tag governance
+  description: Test both permission choices. In this exercise the optional measurement tag
+    runs only after an affirmative choice.
+  links:
+  - title: Google Tag Manager · product documentation
+    url: https://developers.google.com/tag-platform/tag-manager
+  - title: Google tag platform · consent settings
+    url: https://developers.google.com/tag-platform/security/guides/consent
+spec:
+  group: strategy
+  properties:
+    scope: Fictional Lantern Books design
+    exercise: Check measurement choices

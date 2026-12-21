@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: ValueStream
+metadata:
+  name: stage-sql
+  title: 5 · Reserve
+  description: Existing seat commitments are preserved.
+  links:
+  - title: Cloud SQL for PostgreSQL · product documentation
+    url: https://cloud.google.com/sql/docs/postgres/introduction
+spec:
+  group: strategy
+  properties:
+    scope: Fictional Lantern Books design
+    sequence: 5
+    checkpoint: Booking ledger

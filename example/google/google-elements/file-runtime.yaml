@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: Artifact
+metadata:
+  name: file-runtime
+  title: Site container image
+  description: Roll back code separately from the approved venue data.
+  links:
+  - title: Artifact Registry overview
+    url: https://cloud.google.com/artifact-registry/docs/overview
+  - title: Cloud Run · product documentation
+    url: https://cloud.google.com/run/docs/overview/what-is-cloud-run
+spec:
+  group: technology
+  properties:
+    scope: Fictional Lantern Books design

@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: Artifact
+metadata:
+  name: edition-index
+  title: Brief edition index
+  description: Each indexed document contains the edition, audience, approval time and
+    judgment identifiers. The index helps reviewers locate the published brief.
+  links:
+  - title: OpenSearch · documents and indexes
+    url: https://docs.opensearch.org/latest/getting-started/manage-data/
+spec:
+  group: technology
+  properties:
+    scope: Fictional Port Azure deployment

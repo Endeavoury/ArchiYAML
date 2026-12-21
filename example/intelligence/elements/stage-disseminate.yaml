@@ -5,6 +5,9 @@ metadata:
   title: 5 · Dissemination
   description: Deliver usable advice. Communicate the assessment, limits and update
     triggers to the intended audience before route selection.
+  links:
+  - title: Process background · How the IC works
+    url: https://www.intelligence.gov/how-the-ic-works
 spec:
   group: strategy
   properties:

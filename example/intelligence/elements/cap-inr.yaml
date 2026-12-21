@@ -4,6 +4,9 @@ metadata:
   name: cap-inr
   title: Foreign policy assessment
   description: Explain the implications of international developments for diplomacy.
+  links:
+  - title: ODNI member directory · basis for this interpretation
+    url: https://archive.dni.gov/index.php/what-we-do/members-of-the-ic
 spec:
   group: strategy
   properties:

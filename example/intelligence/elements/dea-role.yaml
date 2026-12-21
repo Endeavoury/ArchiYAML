@@ -4,6 +4,9 @@ metadata:
   name: dea-role
   title: Drug intelligence
   description: Provides national security intelligence about illicit drug trafficking.
+  links:
+  - title: ODNI member directory · public mission
+    url: https://archive.dni.gov/index.php/what-we-do/members-of-the-ic
 spec:
   group: business
   properties:

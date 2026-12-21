@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: rec-chrome
+  title: Browser test
+  description: At a width of 360 pixels the current destination and reservation button remain
+    visible.
+  links:
+  - title: Chrome DevTools · product documentation
+    url: https://developer.chrome.com/docs/devtools/overview
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    owner: Web tester

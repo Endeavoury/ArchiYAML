@@ -6,8 +6,16 @@ metadata:
   description: Illustrative configuration for Port Azure. The team uses a pipeline to
     group reports, links claims to observations and prepares a review queue. People
     decide whether the evidence is sufficient.
+  links:
+  - title: Palantir · Pipeline Builder outputs
+    url: https://www.palantir.com/docs/foundry/pipeline-builder/outputs-overview
+  - title: Palantir · Ontology link types
+    url: https://www.palantir.com/docs/foundry/object-link-types/link-types-overview
+  - title: Palantir · Workshop applications
+    url: https://www.palantir.com/docs/foundry/app-building/overview
+  - title: Fictional exercise · original Port Azure model
+    url: https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/foundry.yaml
 spec:
   group: application
   properties:
     scope: Fictional training configuration
-    reference: https://www.palantir.com/docs/foundry/pipeline-builder/outputs-overview

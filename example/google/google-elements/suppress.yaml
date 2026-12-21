@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: suppress
+  title: Check notice history
+  description: Compare the event, revision and booking identifier before sending a notice.
+  links:
+  - title: Pub/Sub · product documentation
+    url: https://cloud.google.com/pubsub/docs/overview
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design

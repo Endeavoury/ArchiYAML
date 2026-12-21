@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: area-discovery
+  title: Discovery and local presence
+  description: Help readers find the right event and distinguish the temporary venue from
+    the shop.
+  links:
+  - title: Google products and services
+    url: https://about.google/products/
+spec:
+  group: strategy
+  properties:
+    scope: Illustrative grouping of public products

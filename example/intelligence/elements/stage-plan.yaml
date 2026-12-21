@@ -5,6 +5,9 @@ metadata:
   title: 1 · Planning
   description: Define the decision. Will Port Azure accept a relief ship within 72
     hours? Separate permission to enter from capacity to unload.
+  links:
+  - title: Process background · How the IC works
+    url: https://www.intelligence.gov/how-the-ic-works
 spec:
   group: strategy
   properties:

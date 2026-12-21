@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: role-calendar
+  title: Calendar owner
+  description: Accountable for the calendar entry in the exercise.
+  links:
+  - title: Google Calendar · product documentation
+    url: https://developers.google.com/calendar/api/guides/overview
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    responsibility: Revise the invitation

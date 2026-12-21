@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-bigquery
+  title: Outcome analysis
+  description: Show 48 confirmed bookings beside 35 permitted events. Investigate the difference
+    without inferring which guests opted out.
+  links:
+  - title: BigQuery · product documentation
+    url: https://cloud.google.com/bigquery/docs/introduction
+spec:
+  group: strategy
+  properties:
+    scope: Fictional Lantern Books design
+    exercise: Reconcile the launch report

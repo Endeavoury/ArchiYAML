@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: TechnologyFunction
+metadata:
+  name: ops-telemetry
+  title: Evaluate request metrics
+  description: Pause the rollout if successful bookings fall below the rehearsal target.
+  links:
+  - title: Cloud Monitoring overview
+    url: https://cloud.google.com/monitoring/docs/monitoring-overview
+spec:
+  group: technology
+  properties:
+    scope: Fictional Lantern Books design

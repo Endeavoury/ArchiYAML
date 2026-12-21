@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: TechnologyFunction
+metadata:
+  name: index-editions
+  title: Index published editions
+  description: Create a searchable document for each approved edition, retaining the
+    edition identifier when the next brief is issued.
+  links:
+  - title: OpenSearch · documents and indexes
+    url: https://docs.opensearch.org/latest/getting-started/manage-data/
+spec:
+  group: technology
+  properties:
+    scope: Fictional Port Azure deployment

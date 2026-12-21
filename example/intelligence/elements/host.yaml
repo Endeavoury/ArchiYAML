@@ -4,5 +4,8 @@ metadata:
   name: host
   title: Exercise runtime
   description: Isolated training environment with synthetic information only.
+  links:
+  - title: Fictional exercise · original Port Azure model
+    url: https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/host.yaml
 spec:
   group: technology

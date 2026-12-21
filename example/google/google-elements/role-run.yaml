@@ -1,0 +1,16 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: role-run
+  title: Web publisher
+  description: Accountable for the publication proof in the exercise.
+  links:
+  - title: Cloud Run · product documentation
+    url: https://cloud.google.com/run/docs/overview/what-is-cloud-run
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    responsibility: Publish the event page

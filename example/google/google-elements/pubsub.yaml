@@ -1,0 +1,18 @@
+apiVersion: archyaml/v1
+kind: ApplicationComponent
+metadata:
+  name: pubsub
+  title: Pub/Sub
+  description: Pub/Sub distributes messages from publishers to subscribers through topics
+    and subscriptions.
+  links:
+  - title: Pub/Sub · product documentation
+    url: https://cloud.google.com/pubsub/docs/overview
+  - title: Google SRE Workbook · service level objectives
+    url: https://sre.google/workbook/implementing-slos/
+spec:
+  group: application
+  properties:
+    scope: Public product
+    exercise: Use the event and revision together to recognize a replay. A second delivery
+      must not cause another guest notice.

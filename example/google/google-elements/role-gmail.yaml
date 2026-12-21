@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: role-gmail
+  title: Guest liaison
+  description: Accountable for the dispatch receipt in the exercise.
+  links:
+  - title: Gmail · product documentation
+    url: https://developers.google.com/gmail/api/guides
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    responsibility: Notify booked readers

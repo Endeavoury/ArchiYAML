@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: BusinessActor
+metadata:
+  name: community
+  title: US Intelligence Community
+  description: The community brings together 18 members. Membership alone does not establish operational command.
+  links:
+  - title: ODNI · Intelligence Community members
+    url: https://archive.dni.gov/index.php/what-we-do/members-of-the-ic
+spec:
+  group: business

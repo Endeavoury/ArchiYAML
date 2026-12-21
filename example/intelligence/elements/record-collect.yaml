@@ -4,6 +4,11 @@ metadata:
   name: record-collect
   title: Source register
   description: Bulletin A and two reports repeating A count as one source family.
+  links:
+  - title: Process background · How the IC works
+    url: https://www.intelligence.gov/how-the-ic-works
+  - title: Fictional exercise · original Port Azure model
+    url: https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/record-collect.yaml
 spec:
   group: business
   properties:

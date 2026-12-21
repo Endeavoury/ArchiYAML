@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: Value
+metadata:
+  name: trust
+  title: Confidence to travel
+  description: The reader can check the place and time without calling the shop.
+  links:
+  - title: Google Maps · product documentation
+    url: https://developers.google.com/maps/documentation/urls/get-started
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: motivation
+  properties:
+    scope: Fictional Lantern Books design

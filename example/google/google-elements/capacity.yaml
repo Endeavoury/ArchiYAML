@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: Requirement
+metadata:
+  name: capacity
+  title: Preserve bookings
+  description: The move retains all 48 confirmed seats and the 60-seat limit.
+  links:
+  - title: Cloud SQL for PostgreSQL · product documentation
+    url: https://cloud.google.com/sql/docs/postgres/introduction
+spec:
+  group: motivation
+  properties:
+    scope: Fictional Lantern Books design

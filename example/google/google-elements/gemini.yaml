@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: ApplicationComponent
+metadata:
+  name: gemini
+  title: Gemini API
+  description: Gemini models can generate text from a prompt and supplied context.
+  links:
+  - title: Gemini API · product documentation
+    url: https://ai.google.dev/gemini-api/docs/text-generation
+spec:
+  group: application
+  properties:
+    scope: Public product
+    exercise: Compare the proposed wording with the signed schedule. Reject invented access
+      details and let an editor approve the final message.

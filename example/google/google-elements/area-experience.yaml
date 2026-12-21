@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: area-experience
+  title: Client experience and AI
+  description: Review generated copy and test how readers open the event on mobile devices.
+  links:
+  - title: Google products and services
+    url: https://about.google/products/
+spec:
+  group: strategy
+  properties:
+    scope: Illustrative grouping of public products

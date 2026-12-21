@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: Node
+metadata:
+  name: assessment-node
+  title: Assessment database node
+  description: Runs the database for the analysis workbench at the training center.
+  links:
+  - title: PostgreSQL · table basics
+    url: https://www.postgresql.org/docs/18/ddl-basics.html
+spec:
+  group: technology
+  properties:
+    scope: Fictional Port Azure deployment

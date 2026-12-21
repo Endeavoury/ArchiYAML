@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: WorkPackage
+metadata:
+  name: rollout
+  title: Shift traffic in stages
+  description: Compare a candidate revision with the last known good site before increasing
+    traffic.
+  links:
+  - title: Cloud Run · revisions and rollback
+    url: https://cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration
+spec:
+  group: implementation_migration
+  properties:
+    scope: Fictional Lantern Books design

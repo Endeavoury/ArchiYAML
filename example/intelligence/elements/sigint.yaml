@@ -1,0 +1,12 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: sigint
+  title: Signals intelligence (SIGINT)
+  description: An authorized signals assessment could indicate that a harbor beacon
+    resumed transmitting. The signal alone cannot establish channel safety.
+  links:
+  - title: ODNI collection disciplines · definition only
+    url: https://archive.dni.gov/index.php/what-we-do/what-is-intelligence
+spec:
+  group: strategy

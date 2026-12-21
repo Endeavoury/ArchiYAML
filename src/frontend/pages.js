@@ -5,9 +5,7 @@ import { cpSync, rmSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, resolve } from "node:path";
 import { JSDOM } from "jsdom";
 
-const [, , input, source] = process.argv;
-if (!input)
-  throw Error("Supply a project YAML path and optionally an HTTPS source URL.");
+const [, , input = "../../example/google/google.yaml", source] = process.argv;
 const project = resolve(input);
 const model = execFileSync(
   "archyaml",

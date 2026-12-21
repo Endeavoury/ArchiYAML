@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: BusinessFunction
+metadata:
+  name: outreach
+  title: Guest follow-up
+  description: Identify submissions that need another attempt or a manual follow-up.
+  links:
+  - title: Gmail · product documentation
+    url: https://developers.google.com/gmail/api/guides
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design

@@ -4,5 +4,8 @@ metadata:
   name: desk
   title: Relief policy desk
   description: Needs a timely assessment before reserving cargo capacity.
+  links:
+  - title: Fictional exercise · original Port Azure model
+    url: https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/desk.yaml
 spec:
   group: motivation

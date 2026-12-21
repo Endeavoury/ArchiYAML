@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: SystemSoftware
+metadata:
+  name: platform-ledger
+  title: PostgreSQL
+  description: Commit booking changes for the bookshop exercise.
+  links:
+  - title: Cloud SQL for PostgreSQL · product documentation
+    url: https://cloud.google.com/sql/docs/postgres/introduction
+spec:
+  group: technology
+  properties:
+    scope: Fictional Lantern Books design
+    check: Count one confirmed seat per valid booking key.

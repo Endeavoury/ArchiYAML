@@ -5,6 +5,13 @@ metadata:
   title: Flag unsupported judgments
   description: Display judgments with missing evidence links or no recorded alternative.
     Show the reviewer which claims need a second look.
+  links:
+  - title: Palantir · Workshop applications
+    url: https://www.palantir.com/docs/foundry/app-building/overview
+  - title: Analytic method · ODNI Directive 203, pp. 3–4
+    url: https://archive.dni.gov/files/documents/ICD/ICD-203.pdf#page=5
+  - title: Fictional exercise · original Port Azure model
+    url: https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/flag-gaps.yaml
 spec:
   group: application
   properties:

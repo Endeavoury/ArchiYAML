@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: commit
+  title: Confirm available seat
+  description: Record a successful reservation only when the ledger has space.
+  links:
+  - title: Cloud SQL for PostgreSQL · product documentation
+    url: https://cloud.google.com/sql/docs/postgres/introduction
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design

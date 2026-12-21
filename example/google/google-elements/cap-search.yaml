@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-search
+  title: Web discovery
+  description: Compare the result with the event page before travelling. An older snippet
+    may still mention Market Hall.
+  links:
+  - title: Google Search · product documentation
+    url: https://developers.google.com/search/docs/fundamentals/how-search-works
+spec:
+  group: strategy
+  properties:
+    scope: Fictional Lantern Books design
+    exercise: Find the reading

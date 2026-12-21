@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: Constraint
+metadata:
+  name: privacy
+  title: Optional measurement only
+  description: A reader can reserve a seat without allowing optional measurement. This is
+    a scenario choice.
+  links:
+  - title: Google tag platform · consent settings
+    url: https://developers.google.com/tag-platform/security/guides/consent
+spec:
+  group: motivation
+  properties:
+    scope: Fictional Lantern Books design

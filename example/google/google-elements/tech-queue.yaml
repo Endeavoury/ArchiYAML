@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: TechnologyService
+metadata:
+  name: tech-queue
+  title: Revision messaging
+  description: Deliver change messages for Change worker.
+  links:
+  - title: Pub/Sub · product documentation
+    url: https://cloud.google.com/pubsub/docs/overview
+spec:
+  group: technology
+  properties:
+    scope: Fictional Lantern Books design
+    acceptance: Replay a test message and verify the worker suppresses a second notice.

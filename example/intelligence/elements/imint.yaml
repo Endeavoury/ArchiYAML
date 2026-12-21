@@ -1,0 +1,12 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: imint
+  title: Imagery intelligence (IMINT)
+  description: A dated overhead image could show debris alongside the berth. An unobstructed
+    crane may still lack power.
+  links:
+  - title: ODNI collection disciplines · definition only
+    url: https://archive.dni.gov/index.php/what-we-do/what-is-intelligence
+spec:
+  group: strategy

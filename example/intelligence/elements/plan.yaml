@@ -5,6 +5,11 @@ metadata:
   title: Scope the question
   description: Will Port Azure accept a relief ship within 72 hours? Separate permission
     to enter from capacity to unload.
+  links:
+  - title: Process background · How the IC works
+    url: https://www.intelligence.gov/how-the-ic-works
+  - title: Fictional exercise · original Port Azure model
+    url: https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/plan.yaml
 spec:
   group: business
   properties:

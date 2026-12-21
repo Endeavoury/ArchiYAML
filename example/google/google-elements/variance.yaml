@@ -1,0 +1,16 @@
+apiVersion: archyaml/v1
+kind: Assessment
+metadata:
+  name: variance
+  title: Counts cover different populations
+  description: A difference between confirmed bookings and measured actions cannot identify
+    missing reservations.
+  links:
+  - title: Google Analytics · product documentation
+    url: https://developers.google.com/analytics/devguides/collection/ga4/events
+  - title: Cloud SQL for PostgreSQL · product documentation
+    url: https://cloud.google.com/sql/docs/postgres/introduction
+spec:
+  group: motivation
+  properties:
+    scope: Fictional Lantern Books design

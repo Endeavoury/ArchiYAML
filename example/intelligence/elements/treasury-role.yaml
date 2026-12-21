@@ -4,6 +4,9 @@ metadata:
   name: treasury-role
   title: Financial intelligence
   description: Informs Treasury policy with financial and economic intelligence.
+  links:
+  - title: ODNI member directory · public mission
+    url: https://archive.dni.gov/index.php/what-we-do/members-of-the-ic
 spec:
   group: business
   properties:

@@ -1,0 +1,723 @@
+{
+  "archimate": "3.2",
+  "elements": [
+    {
+      "description": "Approve revision 3 for River Room. Keep the date, event identifier and 60-seat limit from revision 2.",
+      "group": "strategy",
+      "id": "cap-sheets",
+      "metadata": {
+        "links": [
+          {
+            "title": "Google Sheets \u00b7 product documentation",
+            "url": "https://developers.google.com/workspace/sheets/api/guides/concepts"
+          },
+          {
+            "title": "Search Central \u00b7 event structured data",
+            "url": "https://developers.google.com/search/docs/appearance/structured-data/event"
+          }
+        ]
+      },
+      "name": "Schedule planning",
+      "properties": {
+        "exercise": "Approve the venue change",
+        "scope": "Fictional Lantern Books design"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Publish the stable event URL with River Room in the page and structured event data. Check both versions before announcing it.",
+      "group": "strategy",
+      "id": "cap-run",
+      "metadata": {
+        "links": [
+          {
+            "title": "Cloud Run \u00b7 product documentation",
+            "url": "https://cloud.google.com/run/docs/overview/what-is-cloud-run"
+          },
+          {
+            "title": "Search Central \u00b7 event structured data",
+            "url": "https://developers.google.com/search/docs/appearance/structured-data/event"
+          }
+        ]
+      },
+      "name": "Web delivery",
+      "properties": {
+        "exercise": "Publish the event page",
+        "scope": "Fictional Lantern Books design"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Compare the result with the event page before travelling. An older snippet may still mention Market Hall.",
+      "group": "strategy",
+      "id": "cap-search",
+      "metadata": {
+        "links": [
+          {
+            "title": "Google Search \u00b7 product documentation",
+            "url": "https://developers.google.com/search/docs/fundamentals/how-search-works"
+          }
+        ]
+      },
+      "name": "Web discovery",
+      "properties": {
+        "exercise": "Find the reading",
+        "scope": "Fictional Lantern Books design"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Open the River Room link on a phone. Check the destination rather than trusting a familiar venue name.",
+      "group": "strategy",
+      "id": "cap-maps",
+      "metadata": {
+        "links": [
+          {
+            "title": "Google Maps \u00b7 product documentation",
+            "url": "https://developers.google.com/maps/documentation/urls/get-started"
+          },
+          {
+            "title": "Search Central \u00b7 event structured data",
+            "url": "https://developers.google.com/search/docs/appearance/structured-data/event"
+          }
+        ]
+      },
+      "name": "Route planning",
+      "properties": {
+        "exercise": "Plan the journey",
+        "scope": "Fictional Lantern Books design"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "The organizer has an approved replacement venue.",
+      "group": "strategy",
+      "id": "stage-sheets",
+      "metadata": {
+        "links": [
+          {
+            "title": "Google Sheets \u00b7 product documentation",
+            "url": "https://developers.google.com/workspace/sheets/api/guides/concepts"
+          }
+        ]
+      },
+      "name": "1 \u00b7 Approve",
+      "properties": {
+        "checkpoint": "Approved schedule",
+        "scope": "Fictional Lantern Books design",
+        "sequence": 1
+      },
+      "type": "ValueStream"
+    },
+    {
+      "description": "One canonical page reflects the revision.",
+      "group": "strategy",
+      "id": "stage-run",
+      "metadata": {
+        "links": [
+          {
+            "title": "Cloud Run \u00b7 product documentation",
+            "url": "https://cloud.google.com/run/docs/overview/what-is-cloud-run"
+          }
+        ]
+      },
+      "name": "2 \u00b7 Publish",
+      "properties": {
+        "checkpoint": "Publication proof",
+        "scope": "Fictional Lantern Books design",
+        "sequence": 2
+      },
+      "type": "ValueStream"
+    },
+    {
+      "description": "Readers can find the event and check the source.",
+      "group": "strategy",
+      "id": "stage-search",
+      "metadata": {
+        "links": [
+          {
+            "title": "Google Search \u00b7 product documentation",
+            "url": "https://developers.google.com/search/docs/fundamentals/how-search-works"
+          }
+        ]
+      },
+      "name": "3 \u00b7 Discover",
+      "properties": {
+        "checkpoint": "Search observation",
+        "scope": "Fictional Lantern Books design",
+        "sequence": 3
+      },
+      "type": "ValueStream"
+    },
+    {
+      "description": "Readers have a verified destination.",
+      "group": "strategy",
+      "id": "stage-maps",
+      "metadata": {
+        "links": [
+          {
+            "title": "Google Maps \u00b7 product documentation",
+            "url": "https://developers.google.com/maps/documentation/urls/get-started"
+          }
+        ]
+      },
+      "name": "4 \u00b7 Locate",
+      "properties": {
+        "checkpoint": "Destination check",
+        "scope": "Fictional Lantern Books design",
+        "sequence": 4
+      },
+      "type": "ValueStream"
+    },
+    {
+      "description": "The coordinator can explain differences and plan the next change.",
+      "group": "strategy",
+      "id": "stage-bigquery",
+      "metadata": {
+        "links": [
+          {
+            "title": "BigQuery \u00b7 product documentation",
+            "url": "https://cloud.google.com/bigquery/docs/introduction"
+          }
+        ]
+      },
+      "name": "8 \u00b7 Review",
+      "properties": {
+        "checkpoint": "Reconciliation report",
+        "scope": "Fictional Lantern Books design",
+        "sequence": 8
+      },
+      "type": "ValueStream"
+    },
+    {
+      "description": "Optional interactions are counted separately.",
+      "group": "strategy",
+      "id": "stage-analytics",
+      "metadata": {
+        "links": [
+          {
+            "title": "Google Analytics \u00b7 product documentation",
+            "url": "https://developers.google.com/analytics/devguides/collection/ga4/events"
+          }
+        ]
+      },
+      "name": "7 \u00b7 Measure",
+      "properties": {
+        "checkpoint": "Interaction summary",
+        "scope": "Fictional Lantern Books design",
+        "sequence": 7
+      },
+      "type": "ValueStream"
+    },
+    {
+      "description": "Booked readers receive a change notice.",
+      "group": "strategy",
+      "id": "stage-gmail",
+      "metadata": {
+        "links": [
+          {
+            "title": "Gmail \u00b7 product documentation",
+            "url": "https://developers.google.com/gmail/api/guides"
+          }
+        ]
+      },
+      "name": "6 \u00b7 Notify",
+      "properties": {
+        "checkpoint": "Dispatch receipt",
+        "scope": "Fictional Lantern Books design",
+        "sequence": 6
+      },
+      "type": "ValueStream"
+    },
+    {
+      "description": "Existing seat commitments are preserved.",
+      "group": "strategy",
+      "id": "stage-sql",
+      "metadata": {
+        "links": [
+          {
+            "title": "Cloud SQL for PostgreSQL \u00b7 product documentation",
+            "url": "https://cloud.google.com/sql/docs/postgres/introduction"
+          }
+        ]
+      },
+      "name": "5 \u00b7 Reserve",
+      "properties": {
+        "checkpoint": "Booking ledger",
+        "scope": "Fictional Lantern Books design",
+        "sequence": 5
+      },
+      "type": "ValueStream"
+    },
+    {
+      "description": "Show 48 confirmed bookings beside 35 permitted events. Investigate the difference without inferring which guests opted out.",
+      "group": "strategy",
+      "id": "cap-bigquery",
+      "metadata": {
+        "links": [
+          {
+            "title": "BigQuery \u00b7 product documentation",
+            "url": "https://cloud.google.com/bigquery/docs/introduction"
+          }
+        ]
+      },
+      "name": "Outcome analysis",
+      "properties": {
+        "exercise": "Reconcile the launch report",
+        "scope": "Fictional Lantern Books design"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Compare permitted booking events with the booking ledger. Exclude email addresses and treat missing events as unknown.",
+      "group": "strategy",
+      "id": "cap-analytics",
+      "metadata": {
+        "links": [
+          {
+            "title": "Google Analytics \u00b7 product documentation",
+            "url": "https://developers.google.com/analytics/devguides/collection/ga4/events"
+          },
+          {
+            "title": "Google tag platform \u00b7 consent settings",
+            "url": "https://developers.google.com/tag-platform/security/guides/consent"
+          }
+        ]
+      },
+      "name": "Interaction measurement",
+      "properties": {
+        "exercise": "Review booking activity",
+        "scope": "Fictional Lantern Books design"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Notify the 48 existing bookings. Record submission separately from delivery and follow up on failures.",
+      "group": "strategy",
+      "id": "cap-gmail",
+      "metadata": {
+        "links": [
+          {
+            "title": "Gmail \u00b7 product documentation",
+            "url": "https://developers.google.com/gmail/api/guides"
+          }
+        ]
+      },
+      "name": "Guest communication",
+      "properties": {
+        "exercise": "Notify booked readers",
+        "scope": "Fictional Lantern Books design"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Preserve the 48 bookings against 60 seats. A venue update must leave 12 places available.",
+      "group": "strategy",
+      "id": "cap-sql",
+      "metadata": {
+        "links": [
+          {
+            "title": "Cloud SQL for PostgreSQL \u00b7 product documentation",
+            "url": "https://cloud.google.com/sql/docs/postgres/introduction"
+          }
+        ]
+      },
+      "name": "Reservation control",
+      "properties": {
+        "exercise": "Reconcile seat reservations",
+        "scope": "Fictional Lantern Books design"
+      },
+      "type": "Capability"
+    }
+  ],
+  "format": "architecture/v1",
+  "model": {
+    "description": "A venue change at Lantern Books connects public Google product capabilities to a fictional event journey.",
+    "id": "google",
+    "metadata": {
+      "links": [
+        {
+          "title": "About Google",
+          "url": "https://about.google/company-info/"
+        },
+        {
+          "title": "Google products and services",
+          "url": "https://about.google/products/"
+        },
+        {
+          "title": "Alphabet 2025 Form 10-K \u00b7 segment information",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
+        },
+        {
+          "title": "Search Central \u00b7 event structured data",
+          "url": "https://developers.google.com/search/docs/appearance/structured-data/event"
+        },
+        {
+          "title": "Google SRE Workbook \u00b7 service level objectives",
+          "url": "https://sre.google/workbook/implementing-slos/"
+        }
+      ]
+    },
+    "name": "Google \u00b7 Products and services",
+    "properties": {
+      "deadline": "16:00 local time",
+      "disclaimer": "This independent educational example uses publicly available Google documentation. Lantern Books, its data, workflows, integrations and deployment are fictional. The model does not describe Google\u2019s internal architecture or imply endorsement.",
+      "question": "Can the team move a reading to River Room without losing a booking or notifying anyone twice?",
+      "scenario": "Lantern Books"
+    }
+  },
+  "relationships": [
+    {
+      "id": "stage-sheets-triggering-stage-run",
+      "source": "stage-sheets",
+      "target": "stage-run",
+      "type": "Triggering"
+    },
+    {
+      "id": "stage-run-triggering-stage-search",
+      "source": "stage-run",
+      "target": "stage-search",
+      "type": "Triggering"
+    },
+    {
+      "id": "stage-search-triggering-stage-maps",
+      "source": "stage-search",
+      "target": "stage-maps",
+      "type": "Triggering"
+    },
+    {
+      "id": "stage-maps-triggering-stage-sql",
+      "source": "stage-maps",
+      "target": "stage-sql",
+      "type": "Triggering"
+    },
+    {
+      "id": "stage-sql-triggering-stage-gmail",
+      "source": "stage-sql",
+      "target": "stage-gmail",
+      "type": "Triggering"
+    },
+    {
+      "id": "stage-gmail-triggering-stage-analytics",
+      "source": "stage-gmail",
+      "target": "stage-analytics",
+      "type": "Triggering"
+    },
+    {
+      "id": "stage-analytics-triggering-stage-bigquery",
+      "source": "stage-analytics",
+      "target": "stage-bigquery",
+      "type": "Triggering"
+    },
+    {
+      "id": "stage-bigquery-triggering-stage-sheets",
+      "source": "stage-bigquery",
+      "target": "stage-sheets",
+      "type": "Triggering"
+    },
+    {
+      "id": "cap-sheets-serving-stage-sheets",
+      "source": "cap-sheets",
+      "target": "stage-sheets",
+      "type": "Serving"
+    },
+    {
+      "id": "cap-run-serving-stage-run",
+      "source": "cap-run",
+      "target": "stage-run",
+      "type": "Serving"
+    },
+    {
+      "id": "cap-search-serving-stage-search",
+      "source": "cap-search",
+      "target": "stage-search",
+      "type": "Serving"
+    },
+    {
+      "id": "cap-maps-serving-stage-maps",
+      "source": "cap-maps",
+      "target": "stage-maps",
+      "type": "Serving"
+    },
+    {
+      "id": "cap-sql-serving-stage-sql",
+      "source": "cap-sql",
+      "target": "stage-sql",
+      "type": "Serving"
+    },
+    {
+      "id": "cap-gmail-serving-stage-gmail",
+      "source": "cap-gmail",
+      "target": "stage-gmail",
+      "type": "Serving"
+    },
+    {
+      "id": "cap-analytics-serving-stage-analytics",
+      "source": "cap-analytics",
+      "target": "stage-analytics",
+      "type": "Serving"
+    },
+    {
+      "id": "cap-bigquery-serving-stage-bigquery",
+      "source": "cap-bigquery",
+      "target": "stage-bigquery",
+      "type": "Serving"
+    }
+  ],
+  "view": {
+    "description": "Lantern Books changes venue two days before a reading. Follow the numbered stages clockwise. Gold capabilities support the blue stages.",
+    "direction": "LR",
+    "edges": [
+      {
+        "ref": "stage-sheets-triggering-stage-run"
+      },
+      {
+        "ref": "stage-run-triggering-stage-search"
+      },
+      {
+        "ref": "stage-search-triggering-stage-maps"
+      },
+      {
+        "ref": "stage-maps-triggering-stage-sql"
+      },
+      {
+        "ref": "stage-sql-triggering-stage-gmail"
+      },
+      {
+        "ref": "stage-gmail-triggering-stage-analytics"
+      },
+      {
+        "ref": "stage-analytics-triggering-stage-bigquery"
+      },
+      {
+        "ref": "stage-bigquery-triggering-stage-sheets"
+      },
+      {
+        "ref": "cap-sheets-serving-stage-sheets"
+      },
+      {
+        "ref": "cap-run-serving-stage-run"
+      },
+      {
+        "ref": "cap-search-serving-stage-search"
+      },
+      {
+        "ref": "cap-maps-serving-stage-maps"
+      },
+      {
+        "ref": "cap-sql-serving-stage-sql"
+      },
+      {
+        "ref": "cap-gmail-serving-stage-gmail"
+      },
+      {
+        "ref": "cap-analytics-serving-stage-analytics"
+      },
+      {
+        "ref": "cap-bigquery-serving-stage-bigquery"
+      }
+    ],
+    "id": "overview",
+    "metadata": {
+      "labels": {
+        "architecture": "enterprise"
+      }
+    },
+    "name": "Google and the reader journey",
+    "nodes": [
+      {
+        "bounds": {
+          "height": 92,
+          "width": 230,
+          "x": 0,
+          "y": 0
+        },
+        "ref": "cap-sheets",
+        "style": {
+          "fill": "#ffedbb"
+        }
+      },
+      {
+        "bounds": {
+          "height": 92,
+          "width": 230,
+          "x": 380,
+          "y": 0
+        },
+        "ref": "cap-run",
+        "style": {
+          "fill": "#ffedbb"
+        }
+      },
+      {
+        "bounds": {
+          "height": 92,
+          "width": 230,
+          "x": 760,
+          "y": 0
+        },
+        "ref": "cap-search",
+        "style": {
+          "fill": "#ffedbb"
+        }
+      },
+      {
+        "bounds": {
+          "height": 92,
+          "width": 230,
+          "x": 1140,
+          "y": 0
+        },
+        "ref": "cap-maps",
+        "style": {
+          "fill": "#ffedbb"
+        }
+      },
+      {
+        "bounds": {
+          "height": 92,
+          "width": 230,
+          "x": 0,
+          "y": 180
+        },
+        "ref": "stage-sheets",
+        "style": {
+          "fill": "#cde9ff"
+        }
+      },
+      {
+        "bounds": {
+          "height": 92,
+          "width": 230,
+          "x": 380,
+          "y": 180
+        },
+        "ref": "stage-run",
+        "style": {
+          "fill": "#cde9ff"
+        }
+      },
+      {
+        "bounds": {
+          "height": 92,
+          "width": 230,
+          "x": 760,
+          "y": 180
+        },
+        "ref": "stage-search",
+        "style": {
+          "fill": "#cde9ff"
+        }
+      },
+      {
+        "bounds": {
+          "height": 92,
+          "width": 230,
+          "x": 1140,
+          "y": 180
+        },
+        "ref": "stage-maps",
+        "style": {
+          "fill": "#cde9ff"
+        }
+      },
+      {
+        "bounds": {
+          "height": 92,
+          "width": 230,
+          "x": 0,
+          "y": 360
+        },
+        "ref": "stage-bigquery",
+        "style": {
+          "fill": "#cde9ff"
+        }
+      },
+      {
+        "bounds": {
+          "height": 92,
+          "width": 230,
+          "x": 380,
+          "y": 360
+        },
+        "ref": "stage-analytics",
+        "style": {
+          "fill": "#cde9ff"
+        }
+      },
+      {
+        "bounds": {
+          "height": 92,
+          "width": 230,
+          "x": 760,
+          "y": 360
+        },
+        "ref": "stage-gmail",
+        "style": {
+          "fill": "#cde9ff"
+        }
+      },
+      {
+        "bounds": {
+          "height": 92,
+          "width": 230,
+          "x": 1140,
+          "y": 360
+        },
+        "ref": "stage-sql",
+        "style": {
+          "fill": "#cde9ff"
+        }
+      },
+      {
+        "bounds": {
+          "height": 92,
+          "width": 230,
+          "x": 0,
+          "y": 540
+        },
+        "ref": "cap-bigquery",
+        "style": {
+          "fill": "#ffedbb"
+        }
+      },
+      {
+        "bounds": {
+          "height": 92,
+          "width": 230,
+          "x": 380,
+          "y": 540
+        },
+        "ref": "cap-analytics",
+        "style": {
+          "fill": "#ffedbb"
+        }
+      },
+      {
+        "bounds": {
+          "height": 92,
+          "width": 230,
+          "x": 760,
+          "y": 540
+        },
+        "ref": "cap-gmail",
+        "style": {
+          "fill": "#ffedbb"
+        }
+      },
+      {
+        "bounds": {
+          "height": 92,
+          "width": 230,
+          "x": 1140,
+          "y": 540
+        },
+        "ref": "cap-sql",
+        "style": {
+          "fill": "#ffedbb"
+        }
+      }
+    ],
+    "viewpoint": "Value Stream"
+  }
+}

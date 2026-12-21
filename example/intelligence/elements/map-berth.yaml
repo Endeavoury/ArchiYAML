@@ -1,0 +1,16 @@
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: map-berth
+  title: Map berth access
+  description: Overlay reported debris locations on the berth plan to distinguish
+    an open channel from a usable unloading area.
+  links:
+  - title: Tool background for this fictional task · NGA IC GIS Portal fact sheet
+    url: https://www.nga.mil/assets/files/2024_IC_GIS_Portal_Fact_Sheet.pdf
+  - title: NGA Tearline Yearbook · ArcGIS mapping example
+    url: https://www.nga.mil/assets/files/2025_Tearline_Yearbook_web.pdf#page=63
+spec:
+  group: application
+  properties:
+    scope: Fictional Port Azure exercise

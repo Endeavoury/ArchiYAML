@@ -1,0 +1,16 @@
+apiVersion: archyaml/v1
+kind: BusinessActor
+metadata:
+  name: alphabet
+  title: Alphabet Inc.
+  description: Alphabet reports Google Services, Google Cloud and Other Bets. This example
+    follows the Google businesses.
+  links:
+  - title: Alphabet 2025 Form 10-K · segment information
+    url: https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm
+  - title: Google products and services
+    url: https://about.google/products/
+spec:
+  group: business
+  properties:
+    scope: Public reporting context · FY2025

@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: ApplicationService
+metadata:
+  name: svc-play
+  title: Test distribution
+  description: Select a testing track for the release manager.
+  links:
+  - title: Google Play Console · product documentation
+    url: https://support.google.com/googleplay/android-developer/answer/9859348?hl=en
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design
+    result: Release decision

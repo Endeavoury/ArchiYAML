@@ -1,0 +1,16 @@
+apiVersion: archyaml/v1
+kind: ApplicationService
+metadata:
+  name: svc-sheets
+  title: Schedule lookup
+  description: Read the approved row for the event coordinator.
+  links:
+  - title: Google Sheets · product documentation
+    url: https://developers.google.com/workspace/sheets/api/guides/concepts
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design
+    result: Approved schedule

@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: Node
+metadata:
+  name: node-ledger
+  title: Reservation database
+  description: Count one confirmed seat per valid booking key.
+  links:
+  - title: Cloud SQL for PostgreSQL · product documentation
+    url: https://cloud.google.com/sql/docs/postgres/introduction
+spec:
+  group: technology
+  properties:
+    scope: Fictional Lantern Books design
+    consumer: Reservation handler
+    environment: Lantern Books rehearsal

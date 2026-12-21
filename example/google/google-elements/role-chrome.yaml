@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: role-chrome
+  title: Web tester
+  description: Accountable for the browser test in the exercise.
+  links:
+  - title: Chrome DevTools · product documentation
+    url: https://developer.chrome.com/docs/devtools/overview
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    responsibility: Check the mobile page

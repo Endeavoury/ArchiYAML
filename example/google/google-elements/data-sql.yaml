@@ -1,0 +1,18 @@
+apiVersion: archyaml/v1
+kind: DataObject
+metadata:
+  name: data-sql
+  title: Booking ledger data
+  description: Example fields used to represent the booking ledger in the exercise.
+  links:
+  - title: Cloud SQL for PostgreSQL · product documentation
+    url: https://cloud.google.com/sql/docs/postgres/introduction
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design
+    fields:
+    - eventId
+    - confirmed
+    - capacity
+    source: Cloud SQL for PostgreSQL

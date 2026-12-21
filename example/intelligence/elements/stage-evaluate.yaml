@@ -6,6 +6,9 @@ metadata:
   description: Improve the next answer. Ask whether the brief resolved the choice.
     Feed the unanswered berth capacity question back into planning. Assess quality
     throughout the cycle.
+  links:
+  - title: Process background · How the IC works
+    url: https://www.intelligence.gov/how-the-ic-works
 spec:
   group: strategy
   properties:

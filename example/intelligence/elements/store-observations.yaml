@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: TechnologyFunction
+metadata:
+  name: store-observations
+  title: Store observation files
+  description: Save each batch of observations under a distinct object key so analysts
+    can retrieve the batch used in a review.
+  links:
+  - title: Ceph Object Gateway · object storage interfaces
+    url: https://docs.ceph.com/en/reef/radosgw/
+spec:
+  group: technology
+  properties:
+    scope: Fictional Port Azure deployment

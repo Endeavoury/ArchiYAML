@@ -1,0 +1,12 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: osint
+  title: Open-source intelligence (OSINT)
+  description: A public port bulletin could confirm the channel reopening time. Two
+    news sites quoting it still provide only one source.
+  links:
+  - title: ODNI collection disciplines · definition only
+    url: https://archive.dni.gov/index.php/what-we-do/what-is-intelligence
+spec:
+  group: strategy

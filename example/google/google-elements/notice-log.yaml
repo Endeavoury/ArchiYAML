@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: DataObject
+metadata:
+  name: notice-log
+  title: Notice history
+  description: A synthetic record of the booking key, revision and last submission outcome
+    lets the worker detect replays.
+  links:
+  - title: Pub/Sub · product documentation
+    url: https://cloud.google.com/pubsub/docs/overview
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design

@@ -1,0 +1,17 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-maps
+  title: Route planning
+  description: Open the River Room link on a phone. Check the destination rather than trusting
+    a familiar venue name.
+  links:
+  - title: Google Maps · product documentation
+    url: https://developers.google.com/maps/documentation/urls/get-started
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: strategy
+  properties:
+    scope: Fictional Lantern Books design
+    exercise: Plan the journey

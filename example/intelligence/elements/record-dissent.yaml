@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: record-dissent
+  title: Share review notes
+  description: Keep the reviewer’s objection and the missing load test visible alongside
+    the draft judgment for other analysts.
+  links:
+  - title: Tool background for this fictional task · ODNI fact sheet, 2011
+    url: https://archive.dni.gov/files/documents/ODNI%20Fact%20Sheet_2011.pdf#page=3
+spec:
+  group: application
+  properties:
+    scope: Fictional Port Azure exercise

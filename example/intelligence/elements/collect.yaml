@@ -5,6 +5,11 @@ metadata:
   title: Gather approved reports
   description: Gather the fictional port bulletin, storm forecast and terminal status
     report. Record which reports quote the same bulletin.
+  links:
+  - title: Process background · How the IC works
+    url: https://www.intelligence.gov/how-the-ic-works
+  - title: Fictional exercise · original Port Azure model
+    url: https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/collect.yaml
 spec:
   group: business
   properties:

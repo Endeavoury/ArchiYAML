@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: serve
+  title: Serve relevant results
+  description: A query may surface an indexed page. Eligibility alone does not ensure display.
+  links:
+  - title: Google Search · product documentation
+    url: https://developers.google.com/search/docs/fundamentals/how-search-works
+spec:
+  group: application
+  properties:
+    scope: Public Search lifecycle

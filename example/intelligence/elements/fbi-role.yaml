@@ -5,6 +5,9 @@ metadata:
   title: Domestic security
   description: Combines intelligence and law enforcement responsibilities in the United
     States.
+  links:
+  - title: ODNI member directory · public mission
+    url: https://archive.dni.gov/index.php/what-we-do/members-of-the-ic
 spec:
   group: business
   properties:

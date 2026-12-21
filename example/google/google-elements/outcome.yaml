@@ -1,0 +1,16 @@
+apiVersion: archyaml/v1
+kind: Outcome
+metadata:
+  name: outcome
+  title: One venue, 48 bookings
+  description: A reader can verify River Room on the canonical page and keep an existing
+    booking.
+  links:
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+  - title: Cloud SQL for PostgreSQL · product documentation
+    url: https://cloud.google.com/sql/docs/postgres/introduction
+spec:
+  group: motivation
+  properties:
+    scope: Fictional Lantern Books design

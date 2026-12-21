@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: area-growth
+  title: Promotion and measurement
+  description: Compare paid traffic, organic visibility and consented events without treating
+    any as a seat count.
+  links:
+  - title: Google products and services
+    url: https://about.google/products/
+spec:
+  group: strategy
+  properties:
+    scope: Illustrative grouping of public products

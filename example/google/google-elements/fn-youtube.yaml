@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: fn-youtube
+  title: Update video metadata
+  description: Replace the old venue line in the trailer description with a link to the
+    current event page.
+  links:
+  - title: YouTube · product documentation
+    url: https://developers.google.com/youtube/v3/getting-started
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design
+    application: YouTube

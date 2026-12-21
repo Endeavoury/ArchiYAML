@@ -3,7 +3,10 @@ export interface RecordInfo {
   id: string;
   name?: string;
   description?: string;
-  metadata?: Fields & { labels?: Record<string, string> };
+  metadata?: Fields & {
+    labels?: Record<string, string>;
+    links?: { title: string; url: string }[];
+  };
   properties?: Fields;
 }
 export interface Concept extends RecordInfo {

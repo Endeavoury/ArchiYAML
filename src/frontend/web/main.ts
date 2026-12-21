@@ -164,17 +164,24 @@ class Viewer {
   readonly groups = Object.keys(palette);
   readonly relationshipTypes = relationshipTypes;
   readonly data = computed(() => this.snapshot()?.data);
+  readonly disclaimer = computed(() => {
+    const value = this.data()?.model.properties?.["disclaimer"];
+    return typeof value === "string" ? value : "";
+  });
   readonly warnings = computed(() => this.snapshot()?.warnings ?? []);
   readonly selectedInfo = computed(() => {
     const item = this.selected();
     if (!item) return null;
     const { metadata, properties, description, name, ...details } = item;
+    const { links = [], ...attributes } = metadata ?? {};
     return {
       item,
+      links,
+      connections: this.connections(item),
       kind: this.snapshot()?.kinds[item.type],
       fields: [
         { name: "Identity", values: fields(details) },
-        { name: "Metadata", values: fields(metadata) },
+        { name: "Metadata", values: fields(attributes) },
         { name: "Properties", values: fields(properties) },
       ],
       visible: [...this.current()!.nodes, ...this.current()!.edges].some(
@@ -204,7 +211,9 @@ class Viewer {
         item.name,
         item.id,
         item.properties?.["parentOrganization"],
-        ...("nodes" in item ? [level(item)] : [item.type, item.group]),
+        ...("nodes" in item
+          ? [level(item), item.viewpoint]
+          : [item.type, item.group]),
       ].some(
         (text) =>
           typeof text === "string" && text.toLowerCase().includes(search),
@@ -335,6 +344,44 @@ class Viewer {
       this.fail(error);
     }
   }
+  private connections(item: Concept) {
+    const data = this.data()!;
+    const current = this.current()!;
+    const concepts = new Map(
+      [...data.elements, ...data.relationships].map((c) => [c.id, c]),
+    );
+    const viewFor = (edge: Concept) => {
+      const shows = (v: View) => v.edges.some((r) => r.ref === edge.id);
+      return shows(current) ? current : this.views().find(shows);
+    };
+    const endpoints = (["source", "target"] as const).flatMap((side) => {
+      const id = item[side];
+      if (!id) return [];
+      const neighbor = concepts.get(id);
+      const view = viewFor(item);
+      if (!neighbor || !view) return [];
+      const direction =
+        item.type === "Association" && !item.directed
+          ? "Endpoint"
+          : titleCase(side);
+      return [{ edge: item, neighbor, view, direction }];
+    });
+    const adjacent = data.relationships.flatMap((edge) => {
+      const outgoing = edge.source === item.id;
+      if (!outgoing && edge.target !== item.id) return [];
+      const neighbor = concepts.get((outgoing ? edge.target : edge.source)!);
+      const view = viewFor(edge);
+      if (!neighbor || !view) return [];
+      const direction =
+        edge.type === "Association" && !edge.directed
+          ? "—"
+          : outgoing
+            ? "→"
+            : "←";
+      return [{ edge, neighbor, view, direction }];
+    });
+    return [...endpoints, ...adjacent];
+  }
   displayName(item: Concept) {
     if (item.name || !item.source) return item.name || item.id;
     const endpoint = (id: string) =>
@@ -357,11 +404,24 @@ class Viewer {
         this.uploaded() ? location.pathname : this.shareUrl(item),
       );
   }
-  shareUrl(item: Concept | null) {
+  navigate(event: MouseEvent, view: View, item: Concept) {
+    if (
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey ||
+      event.button !== 0
+    )
+      return;
+    event.preventDefault();
+    this.query.set("");
+    this.choose(view, item);
+  }
+  shareUrl(item: Concept | null, view = this.current()) {
     return linkFor(
       location,
       this.staticProject ? null : this.project(),
-      this.current(),
+      view,
       item,
     );
   }

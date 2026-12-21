@@ -5,6 +5,13 @@ metadata:
   title: Group related reports
   description: Group observations by source family and time. Flag a newspaper story
     that repeats the port bulletin while retaining both records.
+  links:
+  - title: Palantir · Pipeline Builder outputs
+    url: https://www.palantir.com/docs/foundry/pipeline-builder/outputs-overview
+  - title: Analytic method · ODNI Directive 203, pp. 3–4
+    url: https://archive.dni.gov/files/documents/ICD/ICD-203.pdf#page=5
+  - title: Fictional exercise · original Port Azure model
+    url: https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/group-reports.yaml
 spec:
   group: application
   properties:

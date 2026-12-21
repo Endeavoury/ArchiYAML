@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: Driver
+metadata:
+  name: move
+  title: Venue change
+  description: A leak closes Market Hall two days before the reading. River Room has the
+    same capacity.
+  links:
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: motivation
+  properties:
+    scope: Fictional Lantern Books design

@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: index
+  title: Evaluate for indexing
+  description: Search processes page content and determines whether to include it in the
+    index.
+  links:
+  - title: Google Search · product documentation
+    url: https://developers.google.com/search/docs/fundamentals/how-search-works
+spec:
+  group: application
+  properties:
+    scope: Public Search lifecycle

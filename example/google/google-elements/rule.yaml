@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: Principle
+metadata:
+  name: rule
+  title: One approved revision
+  description: Every channel refers to the same event identifier and approved schedule revision.
+  links:
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+  - title: Google Sheets · product documentation
+    url: https://developers.google.com/workspace/sheets/api/guides/concepts
+spec:
+  group: motivation
+  properties:
+    scope: Fictional Lantern Books design

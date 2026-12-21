@@ -4,6 +4,9 @@ metadata:
   name: cap-army
   title: Land assessment
   description: Assess terrain and developments affecting land forces.
+  links:
+  - title: ODNI member directory · basis for this interpretation
+    url: https://archive.dni.gov/index.php/what-we-do/members-of-the-ic
 spec:
   group: strategy
   properties:

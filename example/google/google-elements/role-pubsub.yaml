@@ -1,0 +1,16 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: role-pubsub
+  title: Integration operator
+  description: Accountable for the venue change message in the exercise.
+  links:
+  - title: Pub/Sub · product documentation
+    url: https://cloud.google.com/pubsub/docs/overview
+  - title: Google SRE Workbook · service level objectives
+    url: https://sre.google/workbook/implementing-slos/
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    responsibility: Route the change event

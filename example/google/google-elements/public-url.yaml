@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: ApplicationInterface
+metadata:
+  name: public-url
+  title: Event URL
+  description: Stable, public page for one reading, including its current location and start
+    time.
+  links:
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design

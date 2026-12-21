@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: ApplicationService
+metadata:
+  name: svc-drive
+  title: Poster retrieval
+  description: Retrieve a file revision for the content editor.
+  links:
+  - title: Google Drive · product documentation
+    url: https://developers.google.com/workspace/drive/api/guides/about-sdk
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design
+    result: Poster proof

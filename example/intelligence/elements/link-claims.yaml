@@ -5,6 +5,13 @@ metadata:
   title: Link claims to observations
   description: Connect each judgment to its supporting observations through evidence
     identifiers. Keep channel access separate from berth capacity.
+  links:
+  - title: Palantir · Ontology link types
+    url: https://www.palantir.com/docs/foundry/object-link-types/link-types-overview
+  - title: Analytic method · ODNI Directive 203, pp. 3–4
+    url: https://archive.dni.gov/files/documents/ICD/ICD-203.pdf#page=5
+  - title: Fictional exercise · original Port Azure model
+    url: https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/link-claims.yaml
 spec:
   group: application
   properties:

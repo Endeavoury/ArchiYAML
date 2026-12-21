@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: TechnologyService
+metadata:
+  name: observation-storage
+  title: Observation storage
+  description: Let the workspace save and retrieve observation batches by identifier.
+  links:
+  - title: Ceph Object Gateway · object storage interfaces
+    url: https://docs.ceph.com/en/reef/radosgw/
+spec:
+  group: technology
+  properties:
+    scope: Fictional Port Azure deployment

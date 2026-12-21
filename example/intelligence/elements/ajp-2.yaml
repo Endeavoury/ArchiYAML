@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: ajp-2
+  title: AJP-2 · Intelligence, counter-intelligence and security
+  description: Compare the confidence in channel access with the confidence in unloading
+    capacity. Check which evidence can be shared with the relief desk.
+  links:
+  - title: AJP-2.1, preface and references
+    url: https://coi.nato.int/EWCOI/C2%20of%20EW%20Library/CRB%20Development%20Working%20Folder/Doctrine%20Concepts%20%28DOC%29/AJP-2.1%20EDB%20V1%20E.pdf
+  - title: US Defense Logistics Agency · AJP-2
+    url: https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=214076
+spec:
+  group: business

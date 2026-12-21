@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: fn-sql
+  title: Read committed booking rows
+  description: Preserve the 48 bookings against 60 seats. A venue update must leave 12 places
+    available.
+  links:
+  - title: Cloud SQL for PostgreSQL · product documentation
+    url: https://cloud.google.com/sql/docs/postgres/introduction
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design
+    application: Cloud SQL for PostgreSQL

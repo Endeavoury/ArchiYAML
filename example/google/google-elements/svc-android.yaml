@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: ApplicationService
+metadata:
+  name: svc-android
+  title: App link routing
+  description: Resolve a verified link for the mobile engineer.
+  links:
+  - title: Android App Links · product documentation
+    url: https://developer.android.com/training/app-links
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design
+    result: Link test

@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: ApplicationService
+metadata:
+  name: svc-bigquery
+  title: Launch reporting
+  description: Compare aggregate counts for the reporting lead.
+  links:
+  - title: BigQuery · product documentation
+    url: https://cloud.google.com/bigquery/docs/introduction
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design
+    result: Reconciliation report

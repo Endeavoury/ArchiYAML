@@ -1,0 +1,18 @@
+apiVersion: archyaml/v1
+kind: DataObject
+metadata:
+  name: data-gemini
+  title: Reviewed announcement data
+  description: Example fields used to represent the reviewed announcement in the exercise.
+  links:
+  - title: Gemini API · product documentation
+    url: https://ai.google.dev/gemini-api/docs/text-generation
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design
+    fields:
+    - draftId
+    - scheduleRevision
+    - approval
+    source: Gemini API

@@ -5,6 +5,9 @@ metadata:
   title: Pilot the briefing portal
   description: Run one tabletop exercise and replay it after changing the berth inspection
     result.
+  links:
+  - title: Fictional exercise · original Port Azure model
+    url: https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/pilot.yaml
 spec:
   group: implementation_migration
   properties:

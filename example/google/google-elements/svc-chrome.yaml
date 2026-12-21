@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: ApplicationService
+metadata:
+  name: svc-chrome
+  title: Page inspection
+  description: Inspect rendered content for the web tester.
+  links:
+  - title: Chrome DevTools · product documentation
+    url: https://developer.chrome.com/docs/devtools/overview
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design
+    result: Browser test

@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: role-youtube
+  title: Video editor
+  description: Accountable for the trailer description in the exercise.
+  links:
+  - title: YouTube · product documentation
+    url: https://developers.google.com/youtube/v3/getting-started
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    responsibility: Correct the trailer notes

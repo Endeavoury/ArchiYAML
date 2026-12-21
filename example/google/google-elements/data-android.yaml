@@ -1,0 +1,18 @@
+apiVersion: archyaml/v1
+kind: DataObject
+metadata:
+  name: data-android
+  title: Link test data
+  description: Example fields used to represent the link test in the exercise.
+  links:
+  - title: Android App Links · product documentation
+    url: https://developer.android.com/training/app-links
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design
+    fields:
+    - url
+    - handler
+    - destination
+    source: Android App Links

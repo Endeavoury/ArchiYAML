@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-gmail
+  title: Guest communication
+  description: Notify the 48 existing bookings. Record submission separately from delivery
+    and follow up on failures.
+  links:
+  - title: Gmail · product documentation
+    url: https://developers.google.com/gmail/api/guides
+spec:
+  group: strategy
+  properties:
+    scope: Fictional Lantern Books design
+    exercise: Notify booked readers

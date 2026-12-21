@@ -4,5 +4,8 @@ metadata:
   name: uncertainty
   title: Storm disruption
   description: Reports disagree about what reopening means for relief cargo.
+  links:
+  - title: Fictional exercise · original Port Azure model
+    url: https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/uncertainty.yaml
 spec:
   group: motivation

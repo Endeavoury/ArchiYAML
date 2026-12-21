@@ -1,0 +1,17 @@
+apiVersion: archyaml/v1
+kind: ApplicationComponent
+metadata:
+  name: maps
+  title: Google Maps
+  description: Maps URLs can open a place, search or directions across platforms.
+  links:
+  - title: Google Maps · product documentation
+    url: https://developers.google.com/maps/documentation/urls/get-started
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: application
+  properties:
+    scope: Public product
+    exercise: Open the River Room link on a phone. Check the destination rather than trusting
+      a familiar venue name.

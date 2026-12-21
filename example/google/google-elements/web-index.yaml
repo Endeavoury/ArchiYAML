@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: BusinessProcess
+metadata:
+  name: web-index
+  title: Indexing
+  description: Evaluate and organize page content.
+  links:
+  - title: Google Search · product documentation
+    url: https://developers.google.com/search/docs/fundamentals/how-search-works
+spec:
+  group: business
+  properties:
+    scope: Conceptual Search stages

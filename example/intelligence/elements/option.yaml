@@ -4,6 +4,9 @@ metadata:
   name: option
   title: Fallback capacity reserved
   description: The desk keeps a diversion option open while waiting for berth confirmation.
+  links:
+  - title: Fictional exercise · original Port Azure model
+    url: https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/option.yaml
 spec:
   group: motivation
   properties:

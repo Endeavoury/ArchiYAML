@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: geoint
+  title: Geospatial intelligence (GEOINT)
+  description: Overlay the debris locations on a berth map to see whether they affect
+    the assigned unloading area. Check whether the image also underlies the imagery
+    report.
+  links:
+  - title: ODNI collection disciplines · definition only
+    url: https://archive.dni.gov/index.php/what-we-do/what-is-intelligence
+spec:
+  group: strategy

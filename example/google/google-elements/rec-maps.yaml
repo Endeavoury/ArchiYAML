@@ -1,0 +1,17 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: rec-maps
+  title: Destination check
+  description: At 13:40 the revised directions link opens River Room. The old link still
+    opens Market Hall.
+  links:
+  - title: Google Maps · product documentation
+    url: https://developers.google.com/maps/documentation/urls/get-started
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    owner: Visitor

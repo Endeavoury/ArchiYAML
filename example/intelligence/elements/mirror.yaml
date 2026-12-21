@@ -4,6 +4,9 @@ metadata:
   name: mirror
   title: Syndicated report
   description: Reprints the port bulletin without independent confirmation.
+  links:
+  - title: Fictional exercise · original Port Azure model
+    url: https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/mirror.yaml
 spec:
   group: business
   properties:

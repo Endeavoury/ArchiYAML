@@ -4,6 +4,9 @@ metadata:
   name: cap-navy
   title: Naval assessment
   description: Interpret developments at sea for naval decision makers.
+  links:
+  - title: ODNI member directory · basis for this interpretation
+    url: https://archive.dni.gov/index.php/what-we-do/members-of-the-ic
 spec:
   group: strategy
   properties:

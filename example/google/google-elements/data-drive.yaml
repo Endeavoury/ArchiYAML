@@ -1,0 +1,18 @@
+apiVersion: archyaml/v1
+kind: DataObject
+metadata:
+  name: data-drive
+  title: Poster proof data
+  description: Example fields used to represent the poster proof in the exercise.
+  links:
+  - title: Google Drive · product documentation
+    url: https://developers.google.com/workspace/drive/api/guides/about-sdk
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design
+    fields:
+    - fileId
+    - revision
+    - reviewer
+    source: Google Drive

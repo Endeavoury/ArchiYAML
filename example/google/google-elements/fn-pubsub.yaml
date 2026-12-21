@@ -1,0 +1,17 @@
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: fn-pubsub
+  title: Deliver a revision message
+  description: Use the event and revision together to recognize a replay. A second delivery
+    must not cause another guest notice.
+  links:
+  - title: Pub/Sub · product documentation
+    url: https://cloud.google.com/pubsub/docs/overview
+  - title: Google SRE Workbook · service level objectives
+    url: https://sre.google/workbook/implementing-slos/
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design
+    application: Pub/Sub

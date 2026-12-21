@@ -5,6 +5,14 @@
       "description": "Define the decision. Will Port Azure accept a relief ship within 72 hours? Separate permission to enter from capacity to unload.",
       "group": "strategy",
       "id": "stage-plan",
+      "metadata": {
+        "links": [
+          {
+            "title": "Process background \u00b7 How the IC works",
+            "url": "https://www.intelligence.gov/how-the-ic-works"
+          }
+        ]
+      },
       "name": "1 \u00b7 Planning",
       "properties": {
         "addedValue": "Define the decision",
@@ -17,6 +25,14 @@
       "description": "Obtain relevant evidence. Gather the fictional port bulletin, storm forecast and terminal status report. Record which reports quote the same bulletin.",
       "group": "strategy",
       "id": "stage-collect",
+      "metadata": {
+        "links": [
+          {
+            "title": "Process background \u00b7 How the IC works",
+            "url": "https://www.intelligence.gov/how-the-ic-works"
+          }
+        ]
+      },
       "name": "2 \u00b7 Collection",
       "properties": {
         "addedValue": "Obtain relevant evidence",
@@ -29,6 +45,14 @@
       "description": "Make evidence comparable. Convert local times to Coordinated Universal Time (UTC) and distinguish reopening of the channel from reopening of the berths.",
       "group": "strategy",
       "id": "stage-process",
+      "metadata": {
+        "links": [
+          {
+            "title": "Process background \u00b7 How the IC works",
+            "url": "https://www.intelligence.gov/how-the-ic-works"
+          }
+        ]
+      },
       "name": "3 \u00b7 Processing",
       "properties": {
         "addedValue": "Make evidence comparable",
@@ -41,6 +65,14 @@
       "description": "Explain likely outcomes. Compare repair delays with partial reopening. Record assumptions, alternatives, gaps and confidence separately.",
       "group": "strategy",
       "id": "stage-analyze",
+      "metadata": {
+        "links": [
+          {
+            "title": "Process background \u00b7 How the IC works",
+            "url": "https://www.intelligence.gov/how-the-ic-works"
+          }
+        ]
+      },
       "name": "4 \u00b7 Analysis",
       "properties": {
         "addedValue": "Explain likely outcomes",
@@ -53,6 +85,14 @@
       "description": "Deliver usable advice. Communicate the assessment, limits and update triggers to the intended audience before route selection.",
       "group": "strategy",
       "id": "stage-disseminate",
+      "metadata": {
+        "links": [
+          {
+            "title": "Process background \u00b7 How the IC works",
+            "url": "https://www.intelligence.gov/how-the-ic-works"
+          }
+        ]
+      },
       "name": "5 \u00b7 Dissemination",
       "properties": {
         "addedValue": "Deliver usable advice",
@@ -65,6 +105,14 @@
       "description": "Improve the next answer. Ask whether the brief resolved the choice. Feed the unanswered berth capacity question back into planning. Assess quality throughout the cycle.",
       "group": "strategy",
       "id": "stage-evaluate",
+      "metadata": {
+        "links": [
+          {
+            "title": "Process background \u00b7 How the IC works",
+            "url": "https://www.intelligence.gov/how-the-ic-works"
+          }
+        ]
+      },
       "name": "6 \u00b7 Evaluation",
       "properties": {
         "addedValue": "Improve the next answer",
@@ -77,6 +125,18 @@
       "description": "Ability to define the decision across missions.",
       "group": "strategy",
       "id": "cap-plan",
+      "metadata": {
+        "links": [
+          {
+            "title": "Process background \u00b7 How the IC works",
+            "url": "https://www.intelligence.gov/how-the-ic-works"
+          },
+          {
+            "title": "Fictional exercise \u00b7 original Port Azure model",
+            "url": "https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/cap-plan.yaml"
+          }
+        ]
+      },
       "name": "Requirements management",
       "properties": {
         "measure": "Questions with a named decision owner",
@@ -88,6 +148,18 @@
       "description": "Ability to obtain relevant evidence across missions.",
       "group": "strategy",
       "id": "cap-collect",
+      "metadata": {
+        "links": [
+          {
+            "title": "Process background \u00b7 How the IC works",
+            "url": "https://www.intelligence.gov/how-the-ic-works"
+          },
+          {
+            "title": "Fictional exercise \u00b7 original Port Azure model",
+            "url": "https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/cap-collect.yaml"
+          }
+        ]
+      },
       "name": "Evidence acquisition",
       "properties": {
         "measure": "Share of reports with known origin",
@@ -99,6 +171,18 @@
       "description": "Ability to make evidence comparable across missions.",
       "group": "strategy",
       "id": "cap-process",
+      "metadata": {
+        "links": [
+          {
+            "title": "Process background \u00b7 How the IC works",
+            "url": "https://www.intelligence.gov/how-the-ic-works"
+          },
+          {
+            "title": "Fictional exercise \u00b7 original Port Azure model",
+            "url": "https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/cap-process.yaml"
+          }
+        ]
+      },
       "name": "Information preparation",
       "properties": {
         "measure": "Unresolved timestamp conflicts",
@@ -110,6 +194,18 @@
       "description": "Ability to explain likely outcomes across missions.",
       "group": "strategy",
       "id": "cap-analyze",
+      "metadata": {
+        "links": [
+          {
+            "title": "Process background \u00b7 How the IC works",
+            "url": "https://www.intelligence.gov/how-the-ic-works"
+          },
+          {
+            "title": "Fictional exercise \u00b7 original Port Azure model",
+            "url": "https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/cap-analyze.yaml"
+          }
+        ]
+      },
       "name": "All-source assessment",
       "properties": {
         "measure": "Judgments with explicit confidence rationale",
@@ -121,6 +217,18 @@
       "description": "Ability to deliver usable advice across missions.",
       "group": "strategy",
       "id": "cap-disseminate",
+      "metadata": {
+        "links": [
+          {
+            "title": "Process background \u00b7 How the IC works",
+            "url": "https://www.intelligence.gov/how-the-ic-works"
+          },
+          {
+            "title": "Fictional exercise \u00b7 original Port Azure model",
+            "url": "https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/cap-disseminate.yaml"
+          }
+        ]
+      },
       "name": "Product dissemination",
       "properties": {
         "measure": "Minutes between approval and receipt",
@@ -132,6 +240,18 @@
       "description": "Ability to improve the next answer across missions.",
       "group": "strategy",
       "id": "cap-evaluate",
+      "metadata": {
+        "links": [
+          {
+            "title": "Process background \u00b7 How the IC works",
+            "url": "https://www.intelligence.gov/how-the-ic-works"
+          },
+          {
+            "title": "Fictional exercise \u00b7 original Port Azure model",
+            "url": "https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/cap-evaluate.yaml"
+          }
+        ]
+      },
       "name": "Learning and evaluation",
       "properties": {
         "measure": "Open questions returned to planning",
@@ -152,13 +272,18 @@
         },
         {
           "title": "Intelligence Community members",
-          "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
+          "url": "https://archive.dni.gov/index.php/what-we-do/members-of-the-ic"
+        },
+        {
+          "title": "Intelligence collection disciplines (ODNI)",
+          "url": "https://archive.dni.gov/index.php/what-we-do/what-is-intelligence"
         }
       ]
     },
     "name": "United States intelligence cycle",
     "properties": {
       "deadline": "16:00 Coordinated Universal Time (UTC)",
+      "disclaimer": "This example is based on publicly available, open-source information. Port Azure, its reports and system configurations are fictional. No agency or NATO endorsement is implied.",
       "question": "Can Port Azure receive and unload a relief ship within 72 hours?",
       "scenario": "Port Azure",
       "scope": "Public education"

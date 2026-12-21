@@ -15,21 +15,33 @@ The Python library and CLI validate models and export JSON. The web viewer rende
 
 ## Quick start
 
-From the repository root, run the [Intelligence Cycle example](example/intelligence/README.md) with Docker Compose.
+Docker Compose opens the [Google example](example/google/README.md) by default. From the repository root, start the viewer.
 
 ```sh
-ARCHYAML_MODELS=./example/intelligence docker compose up --build -d --wait
+docker compose up --build -d --wait
 ```
 
-Open [the local viewer](http://127.0.0.1:8080/#view/foundry-functions). Select **Link claims to observations** and follow **Other views** to see which records it reads. Stop the services with `docker compose down`.
+Open [the local viewer](http://127.0.0.1:8080/) to see Google businesses, then follow the [reader journey](http://127.0.0.1:8080/?project=google.yaml#view/overview). In [Duplicate change rehearsal](http://127.0.0.1:8080/?project=google.yaml#view/retry), select **Check notice history** and use **Connections** to see how the bookshop avoids sending a second notice. Stop the services with `docker compose down`.
 
 To work from the command line, use Python 3.11+ in a virtual environment.
 
 ```sh
 python -m pip install .
-archyaml validate tests/fixtures/orders.yaml --strict
-archyaml view tests/fixtures/orders.yaml overview --json
+archyaml validate example/google/google.yaml --strict
+archyaml view example/google/google.yaml overview --json
 ```
+
+## Explore both examples
+
+The [Google example](example/google/README.md) follows a bookstore event across Google products and a fictional booking application. The [Intelligence Cycle](example/intelligence/README.md) follows an assessment of a storm-damaged port. Both use the same four architecture levels and 25 recommended viewpoints.
+
+Use the examples override with a recent Docker Compose installation to load both projects in the same viewer.
+
+```sh
+docker compose -f compose.yaml -f compose.examples.yaml up --build -d --wait
+```
+
+Open [Google](http://127.0.0.1:8080/?project=google.yaml#view/overview) or [US Intelligence](http://127.0.0.1:8080/?project=intelligence.yaml#view/overview). Use the project picker to switch between them.
 
 ## Documentation
 
@@ -37,7 +49,7 @@ archyaml view tests/fixtures/orders.yaml overview --json
 | --- | --- |
 | Create a model | [First diagram](docs/getting-started.md) · [YAML resources](docs/resources.md) · [73 templates](docs/reference.md) |
 | Check a model | [Validation coverage](docs/sources.md) · [Troubleshooting](docs/getting-started.md#troubleshooting) |
-| Explore diagrams | [Viewer and SVG export](docs/viewer.md) · [Intelligence Cycle walkthrough](example/intelligence/README.md) |
+| Explore diagrams | [Viewer and SVG export](docs/viewer.md) · [Google walkthrough](example/google/README.md) · [Intelligence Cycle walkthrough](example/intelligence/README.md) |
 | Build integrations | [Python library](docs/interfaces.md) · [REST API](docs/api.md) · [MCP](docs/mcp.md) |
 | Work with agents | [Codex and Claude Code skills](docs/getting-started.md#create-diagrams-from-a-prompt) |
 | Deploy | [Docker, Helm and release packages](docs/releases.md) · [GitHub Pages](docs/viewer.md#github-pages) |

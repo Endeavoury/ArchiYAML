@@ -1,0 +1,16 @@
+apiVersion: archyaml/v1
+kind: Requirement
+metadata:
+  name: accuracy
+  title: Consistent destination
+  description: Revision 3 names River Room on the page, in structured data and in the calendar
+    invitation.
+  links:
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+  - title: Google Calendar · product documentation
+    url: https://developers.google.com/calendar/api/guides/overview
+spec:
+  group: motivation
+  properties:
+    scope: Fictional Lantern Books design

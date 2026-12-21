@@ -5,6 +5,9 @@ metadata:
   title: 2 · Collection
   description: Obtain relevant evidence. Gather the fictional port bulletin, storm
     forecast and terminal status report. Record which reports quote the same bulletin.
+  links:
+  - title: Process background · How the IC works
+    url: https://www.intelligence.gov/how-the-ic-works
 spec:
   group: strategy
   properties:

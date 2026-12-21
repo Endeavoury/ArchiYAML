@@ -1,0 +1,17 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: rec-tags
+  title: Trigger checklist
+  description: The optional interaction tag stayed off in the refusal test and ran once
+    in the permission test.
+  links:
+  - title: Google Tag Manager · product documentation
+    url: https://developers.google.com/tag-platform/tag-manager
+  - title: Google tag platform · consent settings
+    url: https://developers.google.com/tag-platform/security/guides/consent
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    owner: Tag administrator

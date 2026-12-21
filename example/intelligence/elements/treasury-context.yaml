@@ -5,6 +5,9 @@ metadata:
   title: Financial implications
   description: Illustrative subject area for financial intelligence. Inclusion depends
     on relevance and authority.
+  links:
+  - title: ODNI member directory · basis for this interpretation
+    url: https://archive.dni.gov/index.php/what-we-do/members-of-the-ic
 spec:
   group: business
   properties:

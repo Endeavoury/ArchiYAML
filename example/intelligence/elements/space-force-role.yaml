@@ -4,6 +4,9 @@ metadata:
   name: space-force-role
   title: Space intelligence
   description: Supports Space Force decisions with analysis of the space environment.
+  links:
+  - title: ODNI member directory · public mission
+    url: https://archive.dni.gov/index.php/what-we-do/members-of-the-ic
 spec:
   group: business
   properties:

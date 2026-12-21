@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: BusinessProcess
+metadata:
+  name: task-ads
+  title: Review the promotion
+  description: Pause the old promotion until the destination and venue wording agree. A
+    paid click is not a reservation.
+  links:
+  - title: Google Ads · product documentation
+    url: https://developers.google.com/google-ads/api/docs/start
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    output: Campaign brief

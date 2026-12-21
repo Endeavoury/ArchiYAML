@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: TechnologyFunction
+metadata:
+  name: persist-judgments
+  title: Record judgment revisions
+  description: Insert one row per revision so a later assessment can be compared with
+    the judgment used in the original brief.
+  links:
+  - title: PostgreSQL · table basics
+    url: https://www.postgresql.org/docs/18/ddl-basics.html
+spec:
+  group: technology
+  properties:
+    scope: Fictional Port Azure deployment

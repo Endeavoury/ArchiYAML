@@ -1,0 +1,17 @@
+apiVersion: archyaml/v1
+kind: BusinessProcess
+metadata:
+  name: task-sheets
+  title: Approve the venue change
+  description: Approve revision 3 for River Room. Keep the date, event identifier and 60-seat
+    limit from revision 2.
+  links:
+  - title: Google Sheets · product documentation
+    url: https://developers.google.com/workspace/sheets/api/guides/concepts
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    output: Approved schedule

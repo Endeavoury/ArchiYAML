@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: Plateau
+metadata:
+  name: old
+  title: Manual corrections
+  description: The store previously edited the poster, invitation and public page independently.
+  links:
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: implementation_migration
+  properties:
+    scope: Fictional Lantern Books design

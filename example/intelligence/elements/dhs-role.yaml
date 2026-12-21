@@ -4,6 +4,9 @@ metadata:
   name: dhs-role
   title: Homeland intelligence
   description: Shares homeland security intelligence with government and other partners.
+  links:
+  - title: ODNI member directory · public mission
+    url: https://archive.dni.gov/index.php/what-we-do/members-of-the-ic
 spec:
   group: business
   properties:

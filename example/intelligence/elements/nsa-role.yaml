@@ -4,6 +4,9 @@ metadata:
   name: nsa-role
   title: Signals intelligence
   description: Provides foreign signals intelligence and cybersecurity expertise.
+  links:
+  - title: ODNI member directory · public mission
+    url: https://archive.dni.gov/index.php/what-we-do/members-of-the-ic
 spec:
   group: business
   properties:

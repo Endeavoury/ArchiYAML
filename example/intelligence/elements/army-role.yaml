@@ -4,6 +4,9 @@ metadata:
   name: army-role
   title: Land intelligence
   description: Supports Army commanders with intelligence about land operations.
+  links:
+  - title: ODNI member directory · public mission
+    url: https://archive.dni.gov/index.php/what-we-do/members-of-the-ic
 spec:
   group: business
   properties:

@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: fn-profile
+  title: Display business details
+  description: Keep the permanent shop address unchanged. The author reading moves for one
+    evening only.
+  links:
+  - title: Google Business Profile · product documentation
+    url: https://support.google.com/business/answer/3038177?hl=en
+spec:
+  group: application
+  properties:
+    scope: Fictional Lantern Books design
+    application: Google Business Profile

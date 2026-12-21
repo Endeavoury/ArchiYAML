@@ -1,0 +1,16 @@
+apiVersion: archyaml/v1
+kind: BusinessProcess
+metadata:
+  name: check
+  title: Check public consistency
+  description: Compare the page, search observation and invitation. Escalate outdated channels
+    without reversing a correct page.
+  links:
+  - title: Google Search · product documentation
+    url: https://developers.google.com/search/docs/fundamentals/how-search-works
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design

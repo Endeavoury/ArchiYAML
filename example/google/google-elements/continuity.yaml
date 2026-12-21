@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: BusinessFunction
+metadata:
+  name: continuity
+  title: Reservation continuity
+  description: Compare confirmed places with the available capacity.
+  links:
+  - title: Cloud SQL for PostgreSQL · product documentation
+    url: https://cloud.google.com/sql/docs/postgres/introduction
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design

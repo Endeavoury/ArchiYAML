@@ -1,0 +1,16 @@
+apiVersion: archyaml/v1
+kind: Goal
+metadata:
+  name: goal
+  title: Keep the reading accessible
+  description: By 16:00 the public page and invitations must agree, the original bookings
+    must survive and exceptions must have an owner.
+  links:
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+  - title: Google SRE Workbook · service level objectives
+    url: https://sre.google/workbook/implementing-slos/
+spec:
+  group: motivation
+  properties:
+    scope: Fictional Lantern Books design

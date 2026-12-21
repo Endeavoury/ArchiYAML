@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: rec-sql
+  title: Booking ledger
+  description: The 48 reservations survive the move. Twelve seats remain available.
+  links:
+  - title: Cloud SQL for PostgreSQL · product documentation
+    url: https://cloud.google.com/sql/docs/postgres/introduction
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    owner: Booking clerk

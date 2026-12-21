@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: role-drive
+  title: Content editor
+  description: Accountable for the poster proof in the exercise.
+  links:
+  - title: Google Drive · product documentation
+    url: https://developers.google.com/workspace/drive/api/guides/about-sdk
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    responsibility: Replace the event poster

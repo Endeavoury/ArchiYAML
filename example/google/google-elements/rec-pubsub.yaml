@@ -1,0 +1,17 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: rec-pubsub
+  title: Venue change message
+  description: The test subscriber receives revision 3 twice. The second delivery must reuse
+    the first revision key.
+  links:
+  - title: Pub/Sub · product documentation
+    url: https://cloud.google.com/pubsub/docs/overview
+  - title: Google SRE Workbook · service level objectives
+    url: https://sre.google/workbook/implementing-slos/
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    owner: Integration operator

@@ -1,0 +1,17 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: rec-run
+  title: Publication proof
+  description: At 13:30 both the page text and event markup name River Room. The public
+    URL is unchanged.
+  links:
+  - title: Cloud Run · product documentation
+    url: https://cloud.google.com/run/docs/overview/what-is-cloud-run
+  - title: Search Central · event structured data
+    url: https://developers.google.com/search/docs/appearance/structured-data/event
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    owner: Web publisher

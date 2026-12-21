@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-drive
+  title: Asset management
+  description: Retire the Market Hall poster and check that the replacement carries the
+    same date as the schedule.
+  links:
+  - title: Google Drive · product documentation
+    url: https://developers.google.com/workspace/drive/api/guides/about-sdk
+spec:
+  group: strategy
+  properties:
+    scope: Fictional Lantern Books design
+    exercise: Replace the event poster

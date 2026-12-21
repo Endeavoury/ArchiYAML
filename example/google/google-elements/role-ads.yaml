@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: role-ads
+  title: Campaign lead
+  description: Accountable for the campaign brief in the exercise.
+  links:
+  - title: Google Ads · product documentation
+    url: https://developers.google.com/google-ads/api/docs/start
+spec:
+  group: business
+  properties:
+    scope: Fictional Lantern Books design
+    responsibility: Review the promotion

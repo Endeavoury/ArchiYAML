@@ -4,6 +4,9 @@ metadata:
   name: dia-role
   title: Defense intelligence
   description: Produces military intelligence for defense decision makers.
+  links:
+  - title: ODNI member directory · public mission
+    url: https://archive.dni.gov/index.php/what-we-do/members-of-the-ic
 spec:
   group: business
   properties:

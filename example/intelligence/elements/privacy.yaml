@@ -4,5 +4,8 @@ metadata:
   name: privacy
   title: Use exercise data only
   description: Exclude real personal information and operational reporting.
+  links:
+  - title: Fictional exercise · original Port Azure model
+    url: https://github.com/Endeavoury/ArchiYAML/blob/36547221096cfe091077a73a83264aece3a9d1c1/example/intelligence/elements/privacy.yaml
 spec:
   group: motivation

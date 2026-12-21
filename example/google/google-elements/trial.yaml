@@ -1,0 +1,16 @@
+apiVersion: archyaml/v1
+kind: WorkPackage
+metadata:
+  name: trial
+  title: Rehearse the venue move
+  description: Send revision 3 twice in a test subscription and verify the booking ledger
+    and notice count.
+  links:
+  - title: Google SRE Workbook · canary releases
+    url: https://sre.google/workbook/canarying-releases/
+  - title: Pub/Sub · product documentation
+    url: https://cloud.google.com/pubsub/docs/overview
+spec:
+  group: implementation_migration
+  properties:
+    scope: Fictional Lantern Books design

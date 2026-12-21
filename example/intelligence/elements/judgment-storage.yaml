@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: TechnologyService
+metadata:
+  name: judgment-storage
+  title: Judgment history
+  description: Let the analysis workbench retrieve a judgment by identifier and revision.
+  links:
+  - title: PostgreSQL · table basics
+    url: https://www.postgresql.org/docs/18/ddl-basics.html
+spec:
+  group: technology
+  properties:
+    scope: Fictional Port Azure deployment

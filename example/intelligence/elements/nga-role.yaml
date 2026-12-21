@@ -4,6 +4,9 @@ metadata:
   name: nga-role
   title: Geospatial intelligence
   description: Provides analysis of imagery and geographic information.
+  links:
+  - title: ODNI member directory · public mission
+    url: https://archive.dni.gov/index.php/what-we-do/members-of-the-ic
 spec:
   group: business
   properties:
