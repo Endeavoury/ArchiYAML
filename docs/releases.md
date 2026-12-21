@@ -4,10 +4,10 @@ The [CI and release workflow](../.github/workflows/test.yml) publishes stable ve
 
 ## Download a version
 
-Choose a tag from [GitHub Releases](https://github.com/Endeavoury/ArchiYAML/releases). For example, after version 0.1.0 is published, download all assets into an empty directory with the GitHub CLI.
+Choose a tag from [GitHub Releases](https://github.com/Endeavoury/ArchiYAML/releases). For version 0.2.0, download all assets into an empty directory with the GitHub CLI.
 
 ```sh
-version=0.1.0
+version=0.2.0
 gh release download "v$version" --repo Endeavoury/ArchiYAML
 sha256sum -c SHA256SUMS
 ```
