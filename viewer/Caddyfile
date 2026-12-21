@@ -14,15 +14,8 @@
 	handle @api {
 		reverse_proxy {$API_UPSTREAM:api:8000}
 	}
-	handle /assets/* {
+	handle {
 		root * /srv
 		file_server
-	}
-	handle / {
-		root * /srv/assets
-		file_server
-	}
-	handle {
-		respond 404
 	}
 }

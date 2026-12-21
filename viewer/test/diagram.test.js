@@ -88,7 +88,57 @@ test("bounds, bends, styles, safe text and associations to relationships", () =>
   );
 });
 
-test("viewer loads, searches, inspects, switches views and toggles labels", async () => {
+async function mount(t, data, published = false) {
+  const { window } = new JSDOM(
+    readFileSync("dist/build/browser/index.html", "utf8"),
+    {
+      url: published
+        ? "https://example.org/ArchiYAML/#enterprise"
+        : "http://localhost/",
+      pretendToBeVisual: true,
+      runScripts: "outside-only",
+    },
+  );
+  t.after(() => window.close());
+  const { document } = window;
+  if (published) document.body.dataset.project = "orders.yaml";
+  window.HTMLDialogElement.prototype.showModal = function () {
+    this.open = true;
+  };
+  window.structuredClone = structuredClone;
+  window.ResizeObserver = class {
+    observe() {}
+    disconnect() {}
+  };
+  window.fetch = async (path) => {
+    if (published) assert.equal(path, "./model.json");
+    return {
+      ok: true,
+      json: async () =>
+        path === "/api/projects"
+          ? ["orders.yaml"]
+          : { data, kinds, warnings: [] },
+    };
+  };
+  Object.defineProperties(window.SVGElement.prototype, {
+    clientWidth: { value: 1024 },
+    clientHeight: { value: 600 },
+  });
+  const settle = () =>
+    new Promise((resolve) =>
+      window.requestAnimationFrame(() => window.requestAnimationFrame(resolve)),
+    );
+  window.eval(readFileSync("dist/build/browser/main.js", "utf8"));
+  await settle();
+  assert.equal(
+    document.querySelector("dialog").open,
+    false,
+    document.querySelector("dialog").textContent,
+  );
+  return { window, document, $: (s) => document.querySelector(s), settle };
+}
+
+test("viewer loads, searches, inspects, switches views and toggles labels", async (t) => {
   const data = structuredClone(orders);
   data.views.push({
     id: "single",
@@ -96,41 +146,26 @@ test("viewer loads, searches, inspects, switches views and toggles labels", asyn
     nodes: [{ ref: "tracking" }],
     edges: [],
   });
-  const { window } = new JSDOM(readFileSync("web/index.html", "utf8"));
-  const { document } = window;
-  Object.assign(globalThis, {
-    document,
-    window,
-    Option: window.Option,
-    SVGElement: window.SVGElement,
-    ResizeObserver: class {
-      observe() {}
-    },
-    fetch: async (path) => ({
-      ok: true,
-      json: async () =>
-        path === "/api/projects"
-          ? ["orders.yaml"]
-          : { data, kinds, warnings: [] },
-    }),
-  });
-  const $ = (s) => document.querySelector(s);
-  Object.defineProperties($("#map"), {
-    clientWidth: { value: 1024 },
-    clientHeight: { value: 600 },
-  });
-  await import("../web/main.js");
-  await new Promise((resolve) => setImmediate(resolve));
-  assert.equal($("#title").textContent, "Business support");
+  const { window, document, $, settle } = await mount(t, data, false);
+  assert.equal($("#title").textContent.trim(), "Business support");
   assert.equal(document.querySelectorAll(".shape").length, 2);
   $(".item").dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
+  await settle();
   assert.equal($("#details").hidden, false);
   $("#labels").click();
+  await settle();
+  assert.equal($("#labels").getAttribute("aria-pressed"), "false");
   assert.equal($("#map rect"), null);
-  $("#views button:last-child").click();
+  $("#legend").click();
+  await settle();
+  assert.equal(document.querySelectorAll("dialog .legendRow svg").length, 11);
+  $("dialog").open = false;
+  document.querySelectorAll("#views .view-link")[1].click();
+  await settle();
   assert.equal(document.querySelectorAll(".shape").length, 1);
   $("#search").value = "tracking";
   $("#search").dispatchEvent(new window.Event("input"));
+  await settle();
   assert.equal($("#elementCount").textContent, "1");
 });
 
@@ -175,35 +210,11 @@ test("every supplied view renders its selected nodes and links", () => {
   }
 });
 
-test("published views navigate between architecture levels without an API", async () => {
+test("published views navigate between architecture levels without an API", async (t) => {
   const data = layeredModel();
-  const { window } = new JSDOM(readFileSync("web/index.html", "utf8"), {
-    url: "https://example.org/ArchiYAML/#enterprise",
-  });
-  const { document } = window;
-  document.body.dataset.project = "orders.yaml";
-  Object.assign(globalThis, {
-    document,
-    window,
-    Option: window.Option,
-    SVGElement: window.SVGElement,
-    ResizeObserver: class {
-      observe() {}
-    },
-    fetch: async (path) => {
-      assert.equal(path, "./model.json");
-      return { ok: true, json: async () => ({ data, kinds }) };
-    },
-  });
-  const $ = (s) => document.querySelector(s);
-  Object.defineProperties($("#map"), {
-    clientWidth: { value: 1024 },
-    clientHeight: { value: 600 },
-  });
-  await import("../web/main.js?published");
-  await new Promise((resolve) => setImmediate(resolve));
+  const { window, document, $, settle } = await mount(t, data, true);
   assert.deepEqual(
-    [...document.querySelectorAll("#views summary span")].map(
+    [...document.querySelectorAll("#views .summary span")].map(
       (e) => e.textContent,
     ),
     ["Enterprise", "Domain", "Solution", "System"],
@@ -212,7 +223,9 @@ test("published views navigate between architecture levels without an API", asyn
   $('#map [data-id="tracking"]').dispatchEvent(
     new window.MouseEvent("click", { bubbles: true }),
   );
+  await settle();
   $("#content button:not(#shareItem)").click();
+  await settle();
   assert.equal(window.location.hash, "#element/tracking?view=domain");
   const copied = [];
   Object.defineProperty(window.navigator, "clipboard", {
@@ -224,6 +237,7 @@ test("published views navigate between architecture levels without an API", asyn
   await new Promise((resolve) =>
     window.addEventListener("hashchange", resolve, { once: true }),
   );
+  await settle();
   assert.equal($("#content h3").textContent, "Order tracking → Fulfill order");
   $("#shareItem").click();
   assert.deepEqual(copied, [
@@ -231,10 +245,14 @@ test("published views navigate between architecture levels without an API", asyn
     "https://example.org/ArchiYAML/#element/tracking?view=domain",
     "https://example.org/ArchiYAML/#relationship/supports?view=domain",
   ]);
-  assert.equal($("#views details[open] summary span").textContent, "Domain");
+  assert.equal(
+    $("#views .summary[aria-expanded=true] span").textContent,
+    "Domain",
+  );
   $("#search").value = "system";
   $("#search").dispatchEvent(new window.Event("input"));
-  assert.equal($("#views summary span").textContent, "System");
+  await settle();
+  assert.equal($("#views .summary span").textContent, "System");
 });
 
 test("links round-trip views, elements and relationships by stable ID", async () => {

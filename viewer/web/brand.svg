@@ -1,0 +1,21 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 32 32"
+  width="32"
+  height="32"
+  aria-hidden="true"
+>
+  <path fill="#4338ca" d="M1 22l15-8 15 8-15 8z" />
+  <path
+    fill="#8478ff"
+    stroke="white"
+    stroke-width="1.5"
+    d="M1 16l15-8 15 8-15 8z"
+  />
+  <path
+    fill="#5545e8"
+    stroke="white"
+    stroke-width="1.5"
+    d="M1 10l15-8 15 8-15 8z"
+  />
+</svg>

@@ -1,6 +1,7 @@
 @font-face {
   font-family: Inter;
-  src: url(inter-latin-wght-normal.woff2) format("woff2");
+  src: url("../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2")
+    format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
@@ -142,7 +143,7 @@ button svg,
 button > span,
 .heading,
 h1,
-summary span {
+.summary span {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -245,7 +246,7 @@ h2 span {
   font-size: 11px;
 }
 nav button,
-summary,
+.summary,
 .entry {
   width: 100%;
   justify-content: start;
@@ -264,7 +265,7 @@ nav button.active,
   background: var(--lavender);
   font-weight: 610;
 }
-summary {
+.summary {
   display: flex;
   align-items: center;
   font-weight: 520;
@@ -272,21 +273,21 @@ summary {
   list-style: none;
   border-radius: 6px;
 }
-summary:hover {
+.summary:hover {
   background: #f4f6fb;
 }
-summary::-webkit-details-marker {
+.summary::-webkit-details-marker {
   display: none;
 }
-summary svg {
+.summary svg {
   width: 14px;
   height: 14px;
   color: #78859a;
 }
-details[open] summary svg {
+[brnCollapsible][data-state="open"] .summary svg {
   transform: rotate(90deg);
 }
-summary small {
+.summary small {
   margin-left: auto;
   color: var(--muted);
   font-size: 12px;
@@ -331,6 +332,7 @@ main {
   flex: 1;
   min-width: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr;
   position: relative;
 }
@@ -345,6 +347,8 @@ h1 {
   letter-spacing: -0.7px;
 }
 #counts {
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--muted);
   font-size: 12px;
   margin-top: 5px;
@@ -544,7 +548,7 @@ dialog .bordered {
     font-size: 16px;
     gap: 5px;
   }
-  .brand svg {
+  .brand img {
     width: 25px;
   }
   header {
@@ -570,7 +574,7 @@ dialog .bordered {
     font-size: 0;
     padding: 0 4px 0 11px;
   }
-  .brand svg {
+  .brand img {
     width: 27px;
   }
   .picker {
@@ -587,6 +591,20 @@ dialog .bordered {
   header button.bordered {
     padding: 0 9px;
   }
+  .bar {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-block: 9px;
+  }
+  .heading {
+    width: 100%;
+  }
+  .bar .spacer {
+    display: none;
+  }
+  .bar button {
+    flex: 1;
+  }
   h1 {
     font-size: 17px;
   }
@@ -602,10 +620,10 @@ header a.bordered {
   white-space: nowrap;
 }
 
-#views summary {
+#views .summary {
   font-weight: 650;
 }
-#views details button {
+#views .view-link {
   padding-left: 26px;
   font-size: 12.5px;
   text-align: left;
@@ -642,4 +660,42 @@ header a.bordered {
 .entry .dot,
 .entry svg {
   flex-shrink: 0;
+}
+archy-viewer {
+  display: block;
+  height: 100%;
+}
+i[icon] {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+[brnCollapsibleContent][data-state="closed"] {
+  display: none;
+}
+[brnCollapsibleTrigger] {
+  display: flex;
+  justify-content: flex-start;
+}
+[brnCollapsibleTrigger] i svg {
+  width: 15px;
+  height: 15px;
+}
+[brnCollapsibleTrigger][aria-expanded="true"] i svg {
+  transform: rotate(90deg);
+}
+#nav .summary small {
+  font-variant-numeric: tabular-nums;
+}
+#details {
+  z-index: 2;
+}
+@media (min-width: 1200px) {
+  main:has(#details:not([hidden])) #canvas {
+    margin-right: 350px;
+  }
+}
+header a.bordered {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
 }

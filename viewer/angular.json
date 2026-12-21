@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "cli": { "analytics": false, "cache": { "enabled": false } },
+  "projects": {
+    "viewer": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "web",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/build",
+            "index": "web/index.html",
+            "browser": "web/main.ts",
+            "tsConfig": "tsconfig.json",
+            "styles": ["web/app.css"],
+            "assets": [
+              { "glob": "brand.svg", "input": "web", "output": "/" },
+              {
+                "glob": "LICENSE",
+                "input": "node_modules/@fontsource-variable/inter",
+                "output": "fonts"
+              }
+            ],
+            "optimization": {
+              "styles": { "inlineCritical": false },
+              "scripts": true,
+              "fonts": false
+            },
+            "outputHashing": "none"
+          }
+        }
+      }
+    }
+  }
+}

@@ -14,6 +14,8 @@ The [release guide](docs/releases.md) covers versioned Docker images, Kubernetes
 docker compose up --build -d
 ```
 
+The Angular frontend uses spartan-ng controls around the D3 and Dagre diagram. [Frontend development](docs/viewer.md) covers local builds and tests.
+
 Open [the viewer](http://127.0.0.1:8080) and select **Open YAML** to load a project folder. Select a view in the sidebar. Select an element or a relationship to inspect it. [Viewer instructions](docs/viewer.md) cover read-only mounts, colors, layout and SVG export.
 
 Docker starts with an empty `models/` directory. Mount any project with `ARCHYAML_MODELS=/absolute/path/to/models docker compose up -d --wait`. To run the bundled example, set `ARCHYAML_MODELS=./examples/intelligence-cycle` before the Compose command. The library, Docker images and default test suite work independently of the example.

@@ -2,3 +2,6 @@
 !web/**
 !package*.json
 !Caddyfile
+
+!angular.json
+!tsconfig.json

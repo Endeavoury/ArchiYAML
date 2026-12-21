@@ -1,0 +1,430 @@
+import {
+  Component,
+  Directive,
+  ElementRef,
+  HostListener,
+  computed,
+  effect,
+  inject,
+  input,
+  signal,
+  viewChild,
+} from "@angular/core";
+import { bootstrapApplication } from "@angular/platform-browser";
+import { BrnButton } from "@spartan-ng/brain/button";
+import { BrnCollapsibleImports } from "@spartan-ng/brain/collapsible";
+import { BrnInput } from "@spartan-ng/brain/input";
+import { BrnToggle } from "@spartan-ng/brain/toggle";
+import { select } from "d3-selection";
+import {
+  createElement,
+  FolderOpen,
+  Link2,
+  PanelLeft,
+  ChevronDown,
+  ChevronRight,
+  Download,
+  Search,
+  RefreshCw,
+  Network,
+  Tags,
+  BookOpen,
+  Plus,
+  Minus,
+  Maximize,
+  X,
+  CircleCheck,
+  TriangleAlert,
+  Workflow,
+  FileCode,
+  Folder,
+  Box,
+  ArrowRight,
+  FileUp,
+} from "lucide";
+import { linkFor, resolveLink } from "./links.js";
+import { line, ink } from "./diagram.js";
+import { palette, relationshipTypes } from "./notation.js";
+import { canvas } from "./canvas";
+import {
+  groupBy,
+  request,
+  readFiles,
+  type View,
+  type Concept,
+  type Snapshot,
+  type Fields,
+} from "./model";
+
+const icons = {
+  FolderOpen,
+  Link2,
+  PanelLeft,
+  ChevronDown,
+  ChevronRight,
+  Download,
+  Search,
+  RefreshCw,
+  Network,
+  Tags,
+  BookOpen,
+  Plus,
+  Minus,
+  Maximize,
+  X,
+  CircleCheck,
+  TriangleAlert,
+  Workflow,
+  FileCode,
+  Folder,
+  Box,
+  ArrowRight,
+  FileUp,
+};
+@Directive({ selector: "i[icon]", host: { "aria-hidden": "true" } })
+class Icon {
+  readonly icon = input.required<keyof typeof icons>();
+  private host = inject(ElementRef<HTMLElement>);
+  constructor() {
+    effect(() =>
+      this.host.nativeElement.replaceChildren(
+        createElement(icons[this.icon()]),
+      ),
+    );
+  }
+}
+@Directive({ selector: "svg[arrow]" })
+class Arrow {
+  readonly arrow = input.required<string>();
+  private host = inject(ElementRef<SVGSVGElement>);
+  ngOnInit() {
+    const svg = select(this.host.nativeElement);
+    line(
+      svg,
+      svg.append("defs"),
+      { type: this.arrow(), accessMode: "readWrite" },
+      "M4 12H84",
+      ink,
+      "legend" + this.arrow(),
+    );
+  }
+}
+
+const titleCase = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : "");
+const level = (v: View) => titleCase(v.metadata?.labels?.architecture ?? "");
+const groupName = (s: string) =>
+  s === "implementation_migration"
+    ? "Implementation & migration"
+    : titleCase(s);
+const fields = (values?: Fields) =>
+  Object.entries(values ?? {}).map(([key, v]) => ({
+    key,
+    value: typeof v === "string" ? v : JSON.stringify(v, null, 2),
+  }));
+type Modal = {
+  title: string;
+  message?: string;
+  kind?: "legend" | "upload";
+  url?: string;
+  picker?: Awaited<ReturnType<typeof readFiles>>;
+};
+
+@Component({
+  selector: "archy-viewer",
+  imports: [
+    BrnButton,
+    BrnInput,
+    BrnToggle,
+    ...BrnCollapsibleImports,
+    Icon,
+    Arrow,
+  ],
+  templateUrl: "./viewer.html",
+})
+class Viewer {
+  readonly staticProject = document.body.dataset.project;
+  readonly source = document.body.dataset.source;
+  readonly projects = signal<string[]>([]);
+  readonly project = signal("");
+  readonly uploaded = signal(false);
+  readonly snapshot = signal<Snapshot | null>(null);
+  readonly views = signal<View[]>([]);
+  readonly current = signal<View | null>(null);
+  readonly selected = signal<Concept | null>(null);
+  readonly query = signal("");
+  readonly automatic = signal(false);
+  readonly labels = signal(true);
+  readonly percent = signal(100);
+  readonly copied = signal("");
+  readonly error = signal(false);
+  readonly modal = signal<Modal>({ title: "" });
+  readonly groupName = groupName;
+  readonly level = level;
+  readonly colors: Record<string, string[]> = palette;
+  readonly groups = Object.keys(palette);
+  readonly relationshipTypes = relationshipTypes;
+  readonly data = computed(() => this.snapshot()?.data);
+  readonly warnings = computed(() => this.snapshot()?.warnings ?? []);
+  readonly selectedInfo = computed(() => {
+    const item = this.selected();
+    if (!item) return null;
+    const { metadata, properties, description, name, ...details } = item;
+    return {
+      item,
+      kind: this.snapshot()?.kinds[item.type],
+      fields: [
+        { name: "Identity", values: fields(details) },
+        { name: "Metadata", values: fields(metadata) },
+        { name: "Properties", values: fields(properties) },
+      ],
+      visible: [...this.current()!.nodes, ...this.current()!.edges].some(
+        (r) => r.ref === item.id,
+      ),
+      related: this.views().filter(
+        (v) =>
+          v !== this.current() &&
+          [...v.nodes, ...v.edges].some((r) => r.ref === item.id),
+      ),
+    };
+  });
+  readonly layers = computed(() => {
+    const ids = new Set(this.current()?.nodes.map((n) => n.ref));
+    return [
+      ...new Set(
+        this.data()
+          ?.elements.filter((n) => ids.has(n.id))
+          .map((n) => n.group!),
+      ),
+    ];
+  });
+  readonly panel = computed(() => {
+    const search = this.query().trim().toLowerCase();
+    const matches = (item: Concept | View) =>
+      [
+        item.name,
+        item.id,
+        item.properties?.["parentOrganization"],
+        ...("nodes" in item ? [level(item)] : [item.type, item.group]),
+      ].some(
+        (text) =>
+          typeof text === "string" && text.toLowerCase().includes(search),
+      );
+    const views = this.views().filter(matches);
+    const sections = [
+      {
+        name: "Elements",
+        id: "tree",
+        count: "elementCount",
+        rows: this.data()?.elements ?? [],
+      },
+      {
+        name: "Relationships",
+        id: "relations",
+        count: "relCount",
+        rows: this.data()?.relationships ?? [],
+      },
+    ].map((section) => {
+      const items = section.rows.filter(matches);
+      return {
+        ...section,
+        total: items.length,
+        groups: groupBy(items, (item) => item.group || item.type),
+      };
+    });
+    return { views: groupBy(views, level), total: views.length, sections };
+  });
+  private map = viewChild.required<ElementRef<SVGSVGElement>>("map");
+  private dialog = viewChild.required<ElementRef<HTMLDialogElement>>("dialog");
+  private search = viewChild.required<ElementRef<HTMLInputElement>>("search");
+  private inspector = viewChild.required<ElementRef<HTMLElement>>("inspector");
+  private requestId = 0;
+  graph!: ReturnType<typeof canvas>;
+
+  async ngAfterViewInit() {
+    this.graph = canvas(
+      this.map().nativeElement,
+      (item) => this.inspect(item),
+      (k) => this.percent.set(k),
+    );
+    try {
+      const names = this.staticProject
+        ? [this.staticProject]
+        : await request<string[]>("/api/projects");
+      this.projects.set(names);
+      const requested =
+        !this.staticProject &&
+        new URL(location.href).searchParams.get("project");
+      if (requested && !names.includes(requested))
+        throw Error("This project is no longer available.");
+      if (names.length) await this.open(requested || names[0]);
+    } catch (error) {
+      this.fail(error);
+    }
+  }
+  ngOnDestroy() {
+    this.graph?.destroy();
+  }
+  async open(name: string, files?: Record<string, string>) {
+    const sequence = ++this.requestId;
+    try {
+      const result = this.staticProject
+        ? await request<Snapshot>("./model.json")
+        : files
+          ? await request<Snapshot>("/api/open", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ name, files }),
+            })
+          : await request<Snapshot>(
+              "/api/projects/" + encodeURIComponent(name),
+            );
+      if (sequence !== this.requestId) return;
+      const restore = !files && (!this.project() || name === this.project());
+      this.snapshot.set(result);
+      this.project.set(name);
+      this.uploaded.set(!!files);
+      const { views, elements, relationships } = result.data;
+      this.views.set(
+        views.length
+          ? views
+          : [
+              {
+                id: "all",
+                name: "All elements",
+                nodes: elements.map((n) => ({ ref: n.id })),
+                edges: relationships.map((r) => ({ ref: r.id })),
+              },
+            ],
+      );
+      this.query.set("");
+      if (restore) this.followLink();
+      else this.choose(this.views()[0]);
+    } catch (error) {
+      if (sequence === this.requestId) this.fail(error);
+    }
+  }
+  @HostListener("window:hashchange")
+  followLink() {
+    if (!this.data() || this.uploaded()) return;
+    try {
+      const target = resolveLink(location.hash, this.data(), this.views());
+      this.query.set("");
+      this.choose(target.view, target.item);
+    } catch (error) {
+      this.choose(this.views()[0]);
+      this.fail(error);
+    }
+  }
+  choose(v: View, item?: Concept) {
+    this.current.set(v);
+    this.automatic.set(false);
+    document.title = v.name + " · ArchiYAML";
+    document.body.classList.remove("expanded");
+    this.draw();
+    if (item) this.inspect(item);
+  }
+  draw() {
+    const view = this.current();
+    if (!view) return;
+    try {
+      this.error.set(false);
+      this.inspect(null);
+      this.graph.draw(this.data()!, view, this.automatic(), this.labels());
+    } catch (error) {
+      this.error.set(true);
+      this.fail(error);
+    }
+  }
+  displayName(item: Concept) {
+    if (item.name || !item.source) return item.name || item.id;
+    const endpoint = (id: string) =>
+      this.data()?.elements.find((e) => e.id === id)?.name || id;
+    return (
+      endpoint(item.source) +
+      (item.type === "Association" && !item.directed ? " — " : " → ") +
+      endpoint(item.target!)
+    );
+  }
+  inspect(item: Concept | null) {
+    this.selected.set(item);
+    this.graph.highlight(item);
+    this.inspector().nativeElement.scrollTop = 0;
+    document.body.classList.remove("expanded");
+    if (this.current())
+      history.replaceState(
+        null,
+        "",
+        this.uploaded() ? location.pathname : this.shareUrl(item),
+      );
+  }
+  shareUrl(item: Concept | null) {
+    return linkFor(
+      location,
+      this.staticProject ? null : this.project(),
+      this.current(),
+      item,
+    );
+  }
+  async copy(item: Concept | null) {
+    const url = this.shareUrl(item);
+    try {
+      await navigator.clipboard.writeText(url);
+      const id = item?.id || "view";
+      this.copied.set(id);
+      setTimeout(() => {
+        if (this.copied() === id) this.copied.set("");
+      }, 1800);
+    } catch {
+      this.show({
+        title: "Copy link",
+        message: "Select and copy the address below.",
+        url,
+      });
+    }
+  }
+  show(modal: Modal) {
+    this.modal.set(modal);
+    this.dialog().nativeElement.showModal();
+  }
+  fail(error: unknown) {
+    this.show({
+      title: "Could not open diagram",
+      message: error instanceof Error ? error.message : String(error),
+    });
+  }
+  async upload(input: HTMLInputElement) {
+    if (!input.files?.length) return;
+    try {
+      const picker = await readFiles(input.files);
+      if (picker.projects.length === 1)
+        this.start(picker.projects[0], picker.files);
+      else this.show({ title: "Select a project file", picker });
+    } catch (error) {
+      this.fail(error);
+    } finally {
+      input.value = "";
+    }
+  }
+  start(name: string, files: Record<string, string>) {
+    this.dialog().nativeElement.close();
+    this.open(name, files);
+  }
+  toggleNav() {
+    document.body.classList.toggle(
+      matchMedia("(max-width:860px)").matches ? "expanded" : "closed",
+    );
+  }
+  @HostListener("document:keydown", ["$event"])
+  key(event: KeyboardEvent) {
+    if (this.dialog().nativeElement.open) return;
+    if (event.key === "Escape") this.inspect(null);
+    const input = this.search().nativeElement;
+    if (event.key === "/" && document.activeElement !== input) {
+      event.preventDefault();
+      document.body.classList.remove("closed");
+      document.body.classList.add("expanded");
+      input.focus();
+    }
+  }
+}
+bootstrapApplication(Viewer).catch(console.error);

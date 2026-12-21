@@ -1,0 +1,505 @@
+<header>
+  <div class="brand">
+    <img src="brand.svg" alt="" width="32" height="32" />ArchiYAML
+  </div>
+  <button
+    brnButton
+    id="toggle"
+    aria-label="Toggle sidebar"
+    title="Toggle sidebar"
+    (click)="toggleNav()"
+  >
+    <i icon="PanelLeft"></i>
+  </button>
+  <label class="picker">
+    <i icon="FileCode"></i
+    ><span id="projectName">{{
+      data()?.model?.name || "Select a project"
+    }}</span>
+    @if (!staticProject) {
+      <i icon="ChevronDown"></i>
+      <select
+        #picker
+        id="projects"
+        aria-label="Project file"
+        (change)="
+          open(picker.value); picker.value = uploaded() ? '' : project()
+        "
+      >
+        @if (uploaded()) {
+          <option disabled selected value="">{{ project() }} (local)</option>
+        }
+        @for (name of projects(); track name) {
+          <option [value]="name" [selected]="!uploaded() && name === project()">
+            {{ name }}
+          </option>
+        }
+      </select>
+    }
+  </label>
+  @if (!staticProject) {
+    <button
+      brnButton
+      id="reload"
+      title="Reload project"
+      aria-label="Reload project"
+      [disabled]="!project() || uploaded()"
+      (click)="open(project())"
+    >
+      <i icon="RefreshCw"></i>
+    </button>
+  }
+  <div class="spacer"></div>
+  @if (staticProject) {
+    @if (source) {
+      <a brnButton class="bordered" [href]="source">View YAML</a>
+    }
+  } @else {
+    <button
+      brnButton
+      class="bordered"
+      id="open"
+      title="Open YAML"
+      aria-label="Open YAML"
+      (click)="
+        show({
+          title: 'Open YAML',
+          kind: 'upload',
+          message:
+            'Choose a project folder with its element files or a single self-contained model. The viewer sends YAML to the server for validation and removes it after loading.',
+        })
+      "
+    >
+      <i icon="FolderOpen"></i><span>Open YAML</span>
+    </button>
+  }
+  <button
+    brnButton
+    class="primary"
+    id="export"
+    title="Export diagram as SVG"
+    aria-label="Export SVG"
+    [disabled]="!current()?.nodes?.length || error()"
+    (click)="graph.download(data()!.model.id + '-' + current()!.id + '.svg')"
+  >
+    <i icon="Download"></i><span>Export SVG</span>
+  </button>
+</header>
+<div id="workspace">
+  <aside id="nav">
+    <div class="scroll">
+      <label id="searchBox"
+        ><i icon="Search"></i
+        ><input
+          brnInput
+          #search
+          id="search"
+          type="search"
+          placeholder="Search model…"
+          aria-label="Search model"
+          [value]="query()"
+          (input)="query.set(search.value)"
+        /><kbd>/</kbd></label
+      >
+      <section>
+        <h2>
+          Views <span id="viewCount">{{ panel().total }}</span>
+        </h2>
+        <nav id="views">
+          @for (group of panel().views; track group.name) {
+            <div
+              brnCollapsible
+              [expanded]="
+                !group.name || !!query() || group.rows.includes(current()!)
+              "
+            >
+              @if (group.name) {
+                <button brnCollapsibleTrigger class="summary">
+                  <i icon="ChevronRight"></i><span>{{ group.name }}</span
+                  ><small>{{ group.rows.length }}</small>
+                </button>
+              }
+              <div brnCollapsibleContent>
+                @for (v of group.rows; track v.id) {
+                  <button
+                    brnButton
+                    class="view-link"
+                    [class.active]="v === current()"
+                    [attr.aria-current]="v === current() ? 'page' : null"
+                    [title]="v.description || v.name"
+                    (click)="choose(v)"
+                  >
+                    <i icon="Workflow"></i><span>{{ v.name }}</span>
+                  </button>
+                }
+              </div>
+            </div>
+          }
+        </nav>
+      </section>
+      @for (section of panel().sections; track section.id) {
+        <section>
+          <h2>
+            {{ section.name }}
+            <span [id]="section.count">{{ section.total }}</span>
+          </h2>
+          <div [id]="section.id">
+            @for (group of section.groups; track group.name) {
+              <div brnCollapsible [expanded]="!!query()">
+                <button brnCollapsibleTrigger class="summary">
+                  <i icon="ChevronRight"></i>
+                  @if (section.id === "tree") {
+                    <i
+                      class="dot"
+                      [style.background-color]="colors[group.name][0]"
+                      [style.border-color]="colors[group.name][1]"
+                    ></i>
+                  }
+                  <span>{{ groupName(group.name) }}</span><small>{{
+                    group.rows.length
+                  }}</small>
+                </button>
+                <div brnCollapsibleContent>
+                  @for (item of group.rows; track item.id) {
+                    <button
+                      brnButton
+                      class="entry"
+                      [attr.data-id]="item.id"
+                      [class.active]="selected() === item"
+                      (click)="inspect(item)"
+                    >
+                      <i [icon]="item.source ? 'ArrowRight' : 'Box'"></i
+                      ><span>{{ displayName(item) }}</span>
+                    </button>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </section>
+      }
+    </div>
+    <footer>
+      <button
+        brnButton
+        id="status"
+        [disabled]="!data()"
+        [class.warn]="warnings().length"
+        (click)="
+          show({
+            title: 'Model validation',
+            message:
+              warnings().join('\n\n') ||
+              'All structural checks passed. Every relationship in this model has an allow rule in the local ArchiMate 3.2 table.',
+          })
+        "
+      >
+        <i [icon]="warnings().length ? 'TriangleAlert' : 'CircleCheck'"></i
+        >{{
+          !data()
+            ? "No model"
+            : warnings().length
+              ? warnings().length + " unchecked"
+              : "Validated"
+        }}
+      </button>
+      <small>ArchiMate 3.2</small>
+    </footer>
+  </aside>
+  <main>
+    <div class="bar">
+      <div class="heading">
+        <h1 id="title" [title]="current()?.description || ''">
+          {{ current()?.name || "Architecture viewer" }}
+        </h1>
+        @if (current(); as v) {
+          <div id="counts">
+            {{ v.nodes.length }} elements · {{ v.edges.length }} relationships
+            @if (v.viewpoint && !v.name.includes(v.viewpoint)) {
+              · {{ v.viewpoint }}
+            }
+          </div>
+        }
+      </div>
+      <div class="spacer"></div>
+      @if (current() && !uploaded()) {
+        <button
+          brnButton
+          id="shareView"
+          title="Copy view link"
+          aria-label="Copy view link"
+          [class.copied]="copied() === 'view'"
+          (click)="copy(null)"
+        >
+          <i icon="Link2"></i
+          ><span>{{ copied() === "view" ? "Copied!" : "Copy view link" }}</span>
+        </button>
+      }
+      <button
+        brnToggle
+        id="layout"
+        title="Toggle automatic layout"
+        aria-label="Auto layout"
+        [disabled]="!current()"
+        [state]="automatic() ? 'on' : 'off'"
+        (stateChange)="automatic.set($event === 'on'); draw()"
+      >
+        <i icon="Network"></i><span>Auto layout</span>
+      </button>
+      <button
+        brnToggle
+        id="labels"
+        title="Toggle relationship types"
+        aria-label="Labels"
+        [disabled]="!current()"
+        [state]="labels() ? 'on' : 'off'"
+        (stateChange)="labels.set($event === 'on'); draw()"
+      >
+        <i icon="Tags"></i><span>Labels</span>
+      </button>
+      <button
+        brnButton
+        id="legend"
+        title="Diagram legend"
+        aria-label="Diagram legend"
+        (click)="
+          show({
+            title: 'Diagram legend',
+            kind: 'legend',
+            message:
+              'Layer colors follow the ArchiMate 3.2 reference cards. Select a symbol or line to inspect its meaning.',
+          })
+        "
+      >
+        <i icon="BookOpen"></i><span>Legend</span>
+      </button>
+    </div>
+    <div id="canvas">
+      <svg
+        #map
+        id="map"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-label="Architecture diagram"
+      ></svg>
+      @if (!current()?.nodes?.length) {
+        <div id="empty">
+          {{
+            current()
+              ? "This view has no elements."
+              : "Open a YAML project or mount a folder at /models."
+          }}
+        </div>
+      }
+      <div class="floating" id="zoom">
+        <button
+          brnButton
+          id="minus"
+          title="Zoom out"
+          aria-label="Zoom out"
+          (click)="graph.scale(0.8)"
+        >
+          <i icon="Minus"></i>
+        </button>
+        <button
+          brnButton
+          id="percent"
+          title="Reset zoom"
+          (click)="graph.fit(1)"
+        >
+          {{ percent() }}%
+        </button>
+        <button
+          brnButton
+          id="plus"
+          title="Zoom in"
+          aria-label="Zoom in"
+          (click)="graph.scale(1.25)"
+        >
+          <i icon="Plus"></i>
+        </button>
+        <button
+          brnButton
+          id="fit"
+          title="Fit diagram"
+          aria-label="Fit diagram"
+          (click)="graph.fit()"
+        >
+          <i icon="Maximize"></i>
+        </button>
+      </div>
+      <div id="layers" class="floating" [hidden]="!layers().length">
+        @for (group of layers(); track group) {
+          <span class="swatch"
+            ><i
+              class="dot"
+              [style.background-color]="colors[group][0]"
+              [style.border-color]="colors[group][1]"
+            ></i
+            >{{ groupName(group) }}</span
+          >
+        }
+      </div>
+    </div>
+    <aside #inspector id="details" [hidden]="!selected()">
+      <button
+        brnButton
+        class="close"
+        title="Close details"
+        aria-label="Close details"
+        (click)="inspect(null)"
+      >
+        <i icon="X"></i>
+      </button>
+      <div id="content">
+        @if (selectedInfo(); as info) {
+          @let item = info.item;
+          @if (item.group; as group) {
+            <span class="swatch"
+              ><i
+                class="dot"
+                [style.background-color]="colors[group][0]"
+                [style.border-color]="colors[group][1]"
+              ></i
+              >{{ groupName(group) }}</span
+            >
+          } @else {
+            <p>Relationship</p>
+          }
+          <h3>{{ displayName(item) }}</h3>
+          @if (!uploaded()) {
+            <button
+              brnButton
+              id="shareItem"
+              [class.copied]="copied() === item.id"
+              (click)="copy(item)"
+            >
+              <i icon="Link2"></i
+              ><span>{{
+                copied() === item.id
+                  ? "Copied!"
+                  : item.group
+                    ? "Copy element link"
+                    : "Copy relationship link"
+              }}</span>
+            </button>
+          }
+          @if (item.description) {
+            <p>{{ item.description }}</p>
+          }
+          <h2>{{ info.kind?.label }}</h2>
+          <p>{{ info.kind?.definition }}</p>
+          @for (section of info.fields; track section.name) {
+            @if (section.values.length) {
+              <h2>{{ section.name }}</h2>
+              <dl>
+                @for (field of section.values; track field.key) {
+                  <dt>{{ field.key }}</dt>
+                  <dd>{{ field.value }}</dd>
+                }
+              </dl>
+            }
+          }
+          @if (info.related.length || !info.visible) {
+            <h2>Other views</h2>
+            @if (!info.related.length) {
+              <p>No named views</p>
+            }
+            @for (v of info.related; track v.id) {
+              <button
+                brnButton
+                class="bordered"
+                (click)="query.set(''); choose(v, item)"
+              >
+                <i icon="ArrowRight"></i
+                ><span>{{ level(v) ? level(v) + " · " : "" }}{{ v.name }}</span>
+              </button>
+            }
+          }
+        }
+      </div>
+    </aside>
+  </main>
+</div>
+<dialog #dialog aria-labelledby="modal-title">
+  <button
+    brnButton
+    class="close"
+    title="Close"
+    aria-label="Close"
+    (click)="dialog.close()"
+  >
+    <i icon="X"></i>
+  </button>
+  <h3 id="modal-title">{{ modal().title }}</h3>
+  <div id="dialogBody">
+    @if (modal().message) {
+      <p>{{ modal().message }}</p>
+    }
+    @if (modal().url; as url) {
+      <input
+        brnInput
+        aria-label="Share address"
+        [value]="url"
+        readonly
+        (focus)="$any($event.target).select()"
+      />
+    }
+    @if (modal().kind === "upload") {
+      <button brnButton class="bordered" (click)="folder.click()">
+        <i icon="Folder"></i>Choose project folder
+      </button>
+      <button brnButton class="bordered" (click)="file.click()">
+        <i icon="FileUp"></i>Choose single YAML file
+      </button>
+    }
+    @if (modal().picker; as uploadData) {
+      @for (name of uploadData.projects; track name) {
+        <button
+          brnButton
+          class="bordered"
+          (click)="start(name, uploadData.files)"
+        >
+          <i icon="FileCode"></i>{{ name }}
+        </button>
+      }
+    }
+    @if (modal().kind === "legend") {
+      @for (group of groups; track group) {
+        <div class="legendRow">
+          <span class="swatch"
+            ><i
+              class="dot"
+              [style.background-color]="colors[group][0]"
+              [style.border-color]="colors[group][1]"
+            ></i
+            >{{ groupName(group) }}</span
+          >
+        </div>
+      }
+      <h3>Relationships</h3>
+      @for (type of relationshipTypes; track type) {
+        <div class="legendRow">
+          <svg [arrow]="type" viewBox="0 0 88 24"></svg
+          >{{ type === "Access" ? "Access (read/write)" : type }}
+        </div>
+      }
+    }
+  </div>
+</dialog>
+<input
+  #folder
+  type="file"
+  id="folder"
+  webkitdirectory
+  multiple
+  hidden
+  (change)="upload(folder)"
+/>
+<input
+  #file
+  type="file"
+  id="file"
+  accept=".yml,.yaml"
+  hidden
+  (change)="upload(file)"
+/>

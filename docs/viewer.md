@@ -67,6 +67,8 @@ Set `metadata.labels.architecture` on a view to `enterprise`, `domain`, `solutio
 
 ## Styling
 
+The Angular 22 viewer uses [spartan-ng Brain](https://www.spartan.ng/) for buttons, search input, collapsible navigation and layout and label toggles. The [template](../viewer/web/viewer.html) and [stylesheet](../viewer/web/app.css) control their appearance. The [canvas adapter](../viewer/web/canvas.ts) connects Angular selection and zoom controls to the diagram.
+
 The SVG renderer uses D3 for drawing and interactions, Dagre for directed layout, and hand-authored vector symbols based on the N221 cards. Colors are a display palette. Physical assets share Technology green. All 11 relationship types have marker and line conventions. Access arrows follow the access mode. An Association to another relationship attaches at its midpoint.
 
 Use three- or six-digit hexadecimal colors. Set defaults in the view's `style.node` and `style.edge`. Individual node and edge styles take precedence. Example view specification for [orders.yaml](../tests/fixtures/orders.yaml) follows.
@@ -92,7 +94,7 @@ Bounds use top-left coordinates in SVG units. Missing positions use Dagre layout
 
 ## Development
 
-The [HTTP adapter](../api/server.py) uses the ArchiYAML Python library. The [renderer](../viewer/web/diagram.js) consumes normalized model data and the selected view. The optional local workflow uses Python 3.11+ and Node 22+.
+The [HTTP adapter](../api/server.py) uses the ArchiYAML Python library. The [renderer](../viewer/web/diagram.js) consumes normalized model data and the selected view. The optional local workflow uses Python 3.11+ and Node 22.22.3+, 24.15.0+ or 26+.
 
 ```sh
 python -m pip install -e '.[test,api]'
@@ -103,6 +105,8 @@ npm run build --prefix viewer
 npm run preview --prefix viewer -- "$PWD/tests/fixtures/orders.yaml" overview "$PWD/viewer/dist/overview.svg"
 ARCHYAML_MODELS="$PWD/tests/fixtures" python -m uvicorn api.asgi:app --port 8000
 ```
+
+`npm test` compiles the Angular app and runs the Node and jsdom tests in `viewer/test/*.test.js`. The Docker image serves the production build from `viewer/dist/build/browser/`.
 
 The development API serves REST and [MCP](mcp.md). Use Compose to run the website. The preview command writes the selected diagram to SVG using the same renderer as the website.
 

@@ -1,6 +1,6 @@
 // Publish a single, explicitly selected project.
 import { execFileSync } from "node:child_process";
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, rmSync, readFileSync, writeFileSync } from "node:fs";
 
 import { basename, resolve } from "node:path";
 import { JSDOM } from "jsdom";
@@ -15,19 +15,10 @@ const model = execFileSync(
   { maxBuffer: 32 * 1024 * 1024 },
 );
 const out = "dist/pages";
-mkdirSync(out + "/assets", { recursive: true });
-for (const file of [
-  "app.js",
-  "app.css",
-  "inter-latin-wght-normal.woff2",
-  "Inter-LICENSE.txt",
-]) {
-  copyFileSync("dist/" + file, out + "/assets/" + file);
-}
-const page = new JSDOM(readFileSync("dist/index.html", "utf8"));
+rmSync(out, { recursive: true, force: true });
+cpSync("dist/build/browser", out, { recursive: true });
+const page = new JSDOM(readFileSync(out + "/index.html", "utf8"));
 const { document } = page.window;
-document.querySelector("script").src = "./assets/app.js";
-document.querySelector("link").href = "./assets/app.css";
 document.body.dataset.project = basename(project);
 if (source) {
   const url = new URL(source);
