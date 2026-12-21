@@ -2,7 +2,7 @@
 
 [Open the interactive model](https://endeavoury.github.io/ArchiYAML/) or inspect the [YAML project](../examples/intelligence.yaml). Select any element to read its description, properties and relationships. Each view shares the same underlying records.
 
-A storm has damaged a fictional overseas port. A relief coordinator has until 16:00 UTC to reserve transport. **Can a ship enter and unload within 72 hours?** Entering the channel and unloading cargo require different evidence. The exercise follows what happens when the first reports answer only half of the question.
+A storm has damaged a fictional overseas port. A relief coordinator has until 16:00 Coordinated Universal Time (UTC) to reserve transport. **Can a ship enter and unload within 72 hours?** Entering the channel and unloading cargo require different evidence. The exercise follows what happens when the first reports answer only half of the question.
 
 ## Choose an architecture level
 
@@ -13,7 +13,7 @@ A storm has damaged a fictional overseas port. A relief coordinator has until 16
 | [Solution](https://endeavoury.github.io/ArchiYAML/#solution) | 7 | Which applications and evidence support the brief? |
 | [System](https://endeavoury.github.io/ArchiYAML/#system) | 4 | Where does the portal run and how does it record each edition? |
 
-Select FBI in the enterprise directory and follow **Other views** to [Homeland and justice](https://endeavoury.github.io/ArchiYAML/#security). For a trace across all four levels, select All-source assessment in Enterprise architecture. Follow its link to Domain architecture, then Assess port readiness to Solution architecture, then Briefing delivery to System architecture.
+Select Federal Bureau of Investigation (FBI) in the enterprise directory and follow **Other views** to [Homeland and justice](https://endeavoury.github.io/ArchiYAML/#security). For a trace across all four levels, select All-source assessment in Enterprise architecture. Follow its link to Domain architecture, then Assess port readiness to Solution architecture, then Briefing delivery to System architecture.
 
 ## Follow the question through the cycle
 
@@ -32,16 +32,16 @@ Compare [value stages](https://endeavoury.github.io/ArchiYAML/#value) with [capa
 
 ## Understand agency roles
 
-[Agency profiles](https://endeavoury.github.io/ArchiYAML/#agencies) summarize selected missions from [ODNI's member directory](https://www.dni.gov/index.php/what-we-do/members-of-the-ic). The [agency capability map](https://endeavoury.github.io/ArchiYAML/#agency-capabilities) interprets those missions for discussion.
+[Agency profiles](https://endeavoury.github.io/ArchiYAML/#agencies) summarize selected missions from [the Intelligence Community member directory](https://www.dni.gov/index.php/what-we-do/members-of-the-ic). The [agency capability map](https://endeavoury.github.io/ArchiYAML/#agency-capabilities) interprets those missions for discussion.
 
 The directory covers all 18 members. The four portfolios below are teaching groups for this exercise. Each member has a distinct actor, role, capability and potential contribution.
 
 | Domain | Members | Contributions |
 | --- | --- | --- |
-| [National intelligence](https://endeavoury.github.io/ArchiYAML/#national) | ODNI, CIA, NSA, NGA, NRO | [Coordination, foreign developments, signals, geography and space reconnaissance](https://endeavoury.github.io/ArchiYAML/#national-reports) |
-| [Defense and services](https://endeavoury.github.io/ArchiYAML/#military) | DIA, Army, Navy, Marine Corps, Air Force and Space Force intelligence | [Military and service perspectives](https://endeavoury.github.io/ArchiYAML/#military-reports) |
-| [Homeland and justice](https://endeavoury.github.io/ArchiYAML/#security) | DHS I&A, Coast Guard Intelligence, FBI, DEA ONSI | [Homeland, maritime, domestic and trafficking issues](https://endeavoury.github.io/ArchiYAML/#security-reports) |
-| [Policy and science](https://endeavoury.github.io/ArchiYAML/#policy) | State INR, Energy IN, Treasury OIA | [Diplomatic, energy and financial issues](https://endeavoury.github.io/ArchiYAML/#policy-reports) |
+| [National intelligence](https://endeavoury.github.io/ArchiYAML/#national) | Office of the Director of National Intelligence (ODNI), Central Intelligence Agency (CIA), National Security Agency (NSA), National Geospatial-Intelligence Agency (NGA), National Reconnaissance Office (NRO) | [Coordination, foreign developments, signals, geography and space reconnaissance](https://endeavoury.github.io/ArchiYAML/#national-reports) |
+| [Defense and services](https://endeavoury.github.io/ArchiYAML/#military) | Defense Intelligence Agency (DIA), Army Intelligence, Navy Intelligence, Marine Corps Intelligence, Air Force Intelligence, Space Force Intelligence | [Military and service perspectives](https://endeavoury.github.io/ArchiYAML/#military-reports) |
+| [Homeland and justice](https://endeavoury.github.io/ArchiYAML/#security) | Office of Intelligence and Analysis (I&A), United States Coast Guard Intelligence, Federal Bureau of Investigation (FBI), Office of National Security Intelligence (ONSI) | [Homeland, maritime, domestic and trafficking issues](https://endeavoury.github.io/ArchiYAML/#security-reports) |
+| [Policy and science](https://endeavoury.github.io/ArchiYAML/#policy) | Bureau of Intelligence and Research (INR), Office of Intelligence and Counterintelligence (IN), Office of Intelligence and Analysis (OIA) | [Diplomatic, energy and financial issues](https://endeavoury.github.io/ArchiYAML/#policy-reports) |
 
 [Community coordination](https://endeavoury.github.io/ArchiYAML/#coordination) shows supporting capabilities. It conveys no chain of command. [Relevant perspectives](https://endeavoury.github.io/ArchiYAML/#perspectives) considers how geography, foreign developments and diplomacy might affect delivery. The scenario assigns no real agency to the exercise. All reports, systems, measures and assignments are fictional.
 

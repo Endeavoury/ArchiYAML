@@ -3,8 +3,7 @@ kind: BusinessObject
 metadata:
   name: record-process
   title: Evidence timeline
-  description: Channel inspection ends at 12:00 UTC. Berth inspection time remains
-    unknown.
+  description: Channel inspection ends at 12:00 Coordinated Universal Time (UTC). Berth inspection time remains unknown.
 spec:
   group: business
   properties:

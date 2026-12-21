@@ -3,14 +3,11 @@ kind: BusinessActor
 metadata:
   name: odni
   links:
-  - title: ODNI member directory
+  - title: Intelligence Community member directory
     url: https://www.dni.gov/index.php/what-we-do/members-of-the-ic
   tags:
   - public-mission
-  title: ODNI
-  description: Office of the Director of National Intelligence. Coordinates intelligence
-    across the community.
+  title: Office of the Director of National Intelligence (ODNI)
+  description: Coordinates intelligence across the community.
 spec:
   group: business
-  properties:
-    fullName: Office of the Director of National Intelligence

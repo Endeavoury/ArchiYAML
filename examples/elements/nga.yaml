@@ -3,14 +3,11 @@ kind: BusinessActor
 metadata:
   name: nga
   links:
-  - title: ODNI member directory
+  - title: Intelligence Community member directory
     url: https://www.dni.gov/index.php/what-we-do/members-of-the-ic
   tags:
   - public-mission
-  title: NGA
-  description: National Geospatial-Intelligence Agency. Provides analysis of imagery
-    and geographic information.
+  title: National Geospatial-Intelligence Agency (NGA)
+  description: Provides analysis of imagery and geographic information.
 spec:
   group: business
-  properties:
-    fullName: National Geospatial-Intelligence Agency

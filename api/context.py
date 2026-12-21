@@ -118,6 +118,7 @@ def create_server(root):
                 item["id"],
                 item.get("name", ""),
                 item.get("description", ""),
+                str(item.get("properties", {}).get("parentOrganization", "")),
                 *meta.get("tags", []),
             ]
             if query.casefold() in " ".join(terms).casefold():

@@ -3,7 +3,7 @@ kind: BusinessRole
 metadata:
   name: nro-role
   title: Space reconnaissance
-  description: Develops and operates U.S. reconnaissance satellites.
+  description: Develops and operates United States reconnaissance satellites.
 spec:
   group: business
   properties:

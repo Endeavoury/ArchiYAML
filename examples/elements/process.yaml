@@ -3,8 +3,8 @@ kind: BusinessProcess
 metadata:
   name: process
   title: Normalize observations
-  description: Convert local times to UTC and distinguish reopening of the channel
-    from reopening of the berths.
+  description: Convert local times to Coordinated Universal Time (UTC) and distinguish reopening of the channel from reopening of the
+    berths.
 spec:
   group: business
   properties:

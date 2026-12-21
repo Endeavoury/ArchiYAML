@@ -2,15 +2,12 @@ apiVersion: archyaml/v1
 kind: BusinessActor
 metadata:
   name: uscg
-  title: Coast Guard Intelligence
-  description: U.S. Coast Guard Intelligence. Provides intelligence for Coast Guard
-    missions and maritime security.
+  title: United States Coast Guard Intelligence
+  description: Provides intelligence for Coast Guard missions and maritime security.
   links:
-  - title: ODNI member directory
+  - title: Intelligence Community member directory
     url: https://www.dni.gov/index.php/what-we-do/members-of-the-ic
   tags:
   - public-mission
 spec:
   group: business
-  properties:
-    fullName: U.S. Coast Guard Intelligence

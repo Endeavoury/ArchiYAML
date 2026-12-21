@@ -3,14 +3,11 @@ kind: BusinessActor
 metadata:
   name: nsa
   links:
-  - title: ODNI member directory
+  - title: Intelligence Community member directory
     url: https://www.dni.gov/index.php/what-we-do/members-of-the-ic
   tags:
   - public-mission
-  title: NSA
-  description: National Security Agency. Provides foreign signals intelligence and
-    cybersecurity expertise.
+  title: National Security Agency (NSA)
+  description: Provides foreign signals intelligence and cybersecurity expertise.
 spec:
   group: business
-  properties:
-    fullName: National Security Agency

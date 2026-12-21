@@ -633,3 +633,13 @@ header a.bordered {
   width: 100%;
   padding: 8px;
 }
+.entry span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+  padding-block: 5px;
+}
+.entry .dot,
+.entry svg {
+  flex-shrink: 0;
+}

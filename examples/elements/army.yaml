@@ -3,14 +3,11 @@ kind: BusinessActor
 metadata:
   name: army
   title: Army Intelligence
-  description: Army Intelligence. Supports Army commanders with intelligence about
-    land operations.
+  description: Supports Army commanders with intelligence about land operations.
   links:
-  - title: ODNI member directory
+  - title: Intelligence Community member directory
     url: https://www.dni.gov/index.php/what-we-do/members-of-the-ic
   tags:
   - public-mission
 spec:
   group: business
-  properties:
-    fullName: Army Intelligence

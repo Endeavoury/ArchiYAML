@@ -6,7 +6,7 @@ Run the following command at the repository root with Docker Compose installed.
 docker compose up --build -d --wait
 ```
 
-Open [http://127.0.0.1:8080](http://127.0.0.1:8080). The web service serves static files and forwards `/api` to the [standalone JSON API](api.md). The API mounts [examples](../examples) read-only. The [U.S. intelligence project](../examples/intelligence.yaml) opens at Enterprise architecture.
+Open [http://127.0.0.1:8080](http://127.0.0.1:8080). The web service serves static files and forwards `/api` to the [standalone JSON API](api.md). The API mounts [examples](../examples) read-only. The [United States intelligence project](../examples/intelligence.yaml) opens at Enterprise architecture.
 
 ## Open your project
 
@@ -60,8 +60,8 @@ Use **Copy view link** in the toolbar for the diagram alone. Select a box or lin
 | Target | Published link |
 | --- | --- |
 | View | [Homeland and justice](https://endeavoury.github.io/ArchiYAML/#view/security) |
-| Element | [FBI in that view](https://endeavoury.github.io/ArchiYAML/#element/fbi?view=security) |
-| Relationship | [FBI assignment to domestic security](https://endeavoury.github.io/ArchiYAML/#relationship/fbi-assignment-fbi-role?view=security) |
+| Element | [Federal Bureau of Investigation (FBI) in that view](https://endeavoury.github.io/ArchiYAML/#element/fbi?view=security) |
+| Relationship | [Federal Bureau of Investigation (FBI) assignment to domestic security](https://endeavoury.github.io/ArchiYAML/#relationship/fbi-assignment-fbi-role?view=security) |
 
 Links use IDs and survive display renames. Without a matching view hint the viewer opens the first view containing the item. Existing links such as `#agencies` still work. Docker links also include the mounted project filename. Recipients need access to the same server and project. Temporary uploads have no persistent URL, so the copy buttons stay hidden.
 

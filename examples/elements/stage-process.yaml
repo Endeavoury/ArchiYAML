@@ -3,8 +3,8 @@ kind: ValueStream
 metadata:
   name: stage-process
   title: 3 · Processing
-  description: Make evidence comparable. Convert local times to UTC and distinguish
-    reopening of the channel from reopening of the berths.
+  description: Make evidence comparable. Convert local times to Coordinated Universal Time (UTC) and distinguish reopening of the channel
+    from reopening of the berths.
 spec:
   group: strategy
   properties:

@@ -92,3 +92,15 @@ def test_architecture_levels(monkeypatch):
             )
             for v in views
         )
+
+
+def test_agency_display_names():
+    data = arch.load("examples/intelligence.yaml")
+    assert (
+        arch.get_element(data, "fbi")["name"] == "Federal Bureau of Investigation (FBI)"
+    )
+    for actor in arch.resolve_view(data, "agencies")["elements"]:
+        name = actor["name"]
+        assert " / " not in name and len(name.split()) >= 2
+        assert "fullName" not in actor.get("properties", {})
+        assert not actor["description"].startswith(name.split(" (")[0] + ".")

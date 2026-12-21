@@ -3,14 +3,11 @@ kind: BusinessActor
 metadata:
   name: space-force
   title: Space Force Intelligence
-  description: Space Force Intelligence. Supports Space Force decisions with analysis
-    of the space environment.
+  description: Supports Space Force decisions with analysis of the space environment.
   links:
-  - title: ODNI member directory
+  - title: Intelligence Community member directory
     url: https://www.dni.gov/index.php/what-we-do/members-of-the-ic
   tags:
   - public-mission
 spec:
   group: business
-  properties:
-    fullName: Space Force Intelligence

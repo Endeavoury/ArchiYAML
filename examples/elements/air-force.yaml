@@ -3,14 +3,11 @@ kind: BusinessActor
 metadata:
   name: air-force
   title: Air Force Intelligence
-  description: Air Force Intelligence. Supports air operations with intelligence and
-    analysis.
+  description: Supports air operations with intelligence and analysis.
   links:
-  - title: ODNI member directory
+  - title: Intelligence Community member directory
     url: https://www.dni.gov/index.php/what-we-do/members-of-the-ic
   tags:
   - public-mission
 spec:
   group: business
-  properties:
-    fullName: Air Force Intelligence

@@ -2,15 +2,12 @@ apiVersion: archyaml/v1
 kind: BusinessActor
 metadata:
   name: nro
-  title: NRO
-  description: National Reconnaissance Office. Develops and operates U.S. reconnaissance
-    satellites.
+  title: National Reconnaissance Office (NRO)
+  description: Develops and operates United States reconnaissance satellites.
   links:
-  - title: ODNI member directory
+  - title: Intelligence Community member directory
     url: https://www.dni.gov/index.php/what-we-do/members-of-the-ic
   tags:
   - public-mission
 spec:
   group: business
-  properties:
-    fullName: National Reconnaissance Office

@@ -3,7 +3,7 @@ kind: Capability
 metadata:
   name: cap-fbi
   title: Domestic threat assessment
-  description: Assess threats to U.S. national security within the domestic mission.
+  description: Assess threats to United States national security within the domestic mission.
 spec:
   group: strategy
   properties:

@@ -225,6 +225,15 @@ function clearDetails() {
     .querySelectorAll(".entry.active")
     .forEach((e) => e.classList.remove("active"));
 }
+function displayName(item) {
+  if (item.name || !item.source) return item.name || item.id;
+  const endpoint = (id) => data.elements.find((e) => e.id === id)?.name || id;
+  return (
+    endpoint(item.source) +
+    (item.type === "Association" && !item.directed ? " — " : " → ") +
+    endpoint(item.target)
+  );
+}
 function inspect(item) {
   clearDetails();
   const info = kinds[item.type],
@@ -240,7 +249,7 @@ function inspect(item) {
     .forEach((b) => b.classList.toggle("active", b.dataset.id === item.id));
   content.replaceChildren(
     item.group ? layer(item.group) : html("p", "Relationship"),
-    html("h3", item.name || item.id),
+    html("h3", displayName(item)),
   );
   if (!uploads) {
     const title = item.group ? "Copy element link" : "Copy relationship link";
@@ -329,9 +338,13 @@ function populate() {
   if (!data) return;
   const query = $("search").value.toLowerCase().trim();
   const matches = (item) =>
-    [item.name, item.id, item.type, item.group].some((v) =>
-      v?.toLowerCase().includes(query),
-    );
+    [
+      item.name,
+      item.id,
+      item.type,
+      item.group,
+      item.properties?.parentOrganization,
+    ].some((v) => typeof v === "string" && v.toLowerCase().includes(query));
   const found = views.filter(
     (v) => matches(v) || architecture(v).toLowerCase().includes(query),
   );
@@ -392,7 +405,7 @@ function populate() {
       details.append(summary);
       for (const row of rows) {
         const entry = button(
-          row.name || (row.source ? row.source + " → " + row.target : row.id),
+          displayName(row),
           row.source ? ArrowRight : Box,
           () => inspect(row),
           "entry",

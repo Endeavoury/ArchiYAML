@@ -208,7 +208,10 @@ test("published views navigate between architecture levels without an API", asyn
   await new Promise((resolve) =>
     window.addEventListener("hashchange", resolve, { once: true }),
   );
-  assert.equal($("#content h3").textContent, "fbi-assignment-fbi-role");
+  assert.equal(
+    $("#content h3").textContent,
+    "Federal Bureau of Investigation (FBI) → Domestic security",
+  );
   $("#shareItem").click();
   assert.deepEqual(copied, [
     "https://example.org/ArchiYAML/#view/security",
@@ -257,5 +260,29 @@ test("links round-trip views, elements and relationships by stable ID", async ()
     "#other/fbi",
   ]) {
     assert.throws(() => resolveLink(hash, data, views));
+  }
+});
+
+test("every agency title is shown in full across all diagrams", () => {
+  const model = json("../examples/intelligence.json");
+  const agencies = model.elements.filter((e) => e.type === "BusinessActor");
+  assert.equal(agencies.length, 18);
+  for (const view of model.views) {
+    const svg = root();
+    render(svg, model, view);
+    for (const agency of agencies) {
+      if (!view.nodes.some((n) => n.ref === agency.id)) continue;
+      const labels = svg
+        .selectAll('[data-id="' + agency.id + '"] text')
+        .nodes();
+      assert.equal(
+        labels
+          .slice(1)
+          .map((n) => n.textContent)
+          .join(" "),
+        agency.name,
+        view.id,
+      );
+    }
   }
 });

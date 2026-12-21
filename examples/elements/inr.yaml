@@ -3,14 +3,13 @@ kind: BusinessActor
 metadata:
   name: inr
   links:
-  - title: ODNI member directory
+  - title: Intelligence Community member directory
     url: https://www.dni.gov/index.php/what-we-do/members-of-the-ic
   tags:
   - public-mission
-  title: State / INR
-  description: Bureau of Intelligence and Research. Provides independent analysis
-    for U.S. foreign policy.
+  title: Bureau of Intelligence and Research (INR)
+  description: Provides independent analysis for United States foreign policy.
 spec:
   group: business
   properties:
-    fullName: Bureau of Intelligence and Research
+    parentOrganization: Department of State

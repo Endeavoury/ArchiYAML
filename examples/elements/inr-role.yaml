@@ -3,7 +3,7 @@ kind: BusinessRole
 metadata:
   name: inr-role
   title: Diplomatic analysis
-  description: Provides independent analysis for U.S. foreign policy.
+  description: Provides independent analysis for United States foreign policy.
 spec:
   group: business
   properties:

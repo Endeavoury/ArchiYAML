@@ -3,13 +3,11 @@ kind: BusinessActor
 metadata:
   name: navy
   title: Navy Intelligence
-  description: Navy Intelligence. Informs Navy decisions about foreign maritime developments.
+  description: Informs Navy decisions about foreign maritime developments.
   links:
-  - title: ODNI member directory
+  - title: Intelligence Community member directory
     url: https://www.dni.gov/index.php/what-we-do/members-of-the-ic
   tags:
   - public-mission
 spec:
   group: business
-  properties:
-    fullName: Navy Intelligence

@@ -3,11 +3,11 @@ kind: Architecture
 metadata:
   name: intelligence
   links:
-  - title: How the IC works
+  - title: How the Intelligence Community works
     url: https://www.intelligence.gov/how-the-ic-works
-  - title: IC members
+  - title: Intelligence Community members
     url: https://www.dni.gov/index.php/what-we-do/members-of-the-ic
-  title: U.S. intelligence cycle
+  title: United States intelligence cycle
   description: Port Azure • A fictional relief-routing decision illustrates how intelligence
     informs policy. Public agency profiles are contextual. All operational details
     and products are invented.
@@ -16,7 +16,7 @@ spec:
     question: Can Port Azure receive and unload a relief ship within 72 hours?
     scenario: Port Azure
     scope: Public education
-    deadline: 16:00 UTC
+    deadline: 16:00 Coordinated Universal Time (UTC)
   archimate: '3.2'
   elements: elements
   relationships:
@@ -1884,7 +1884,7 @@ spec:
     metadata:
       name: coordination
       title: Community coordination
-      description: ODNI coordination supports the four illustrative portfolios. Each
+      description: The Office of the Director of National Intelligence (ODNI) supports the four illustrative portfolios. Each
         domain view provides additional detail.
       labels:
         architecture: enterprise

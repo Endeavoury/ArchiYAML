@@ -2,15 +2,14 @@ apiVersion: archyaml/v1
 kind: BusinessActor
 metadata:
   name: treasury
-  title: Treasury / OIA
-  description: Department of the Treasury Office of Intelligence and Analysis. Informs
-    Treasury policy with financial and economic intelligence.
+  title: Office of Intelligence and Analysis (OIA)
+  description: Informs Treasury policy with financial and economic intelligence.
   links:
-  - title: ODNI member directory
+  - title: Intelligence Community member directory
     url: https://www.dni.gov/index.php/what-we-do/members-of-the-ic
   tags:
   - public-mission
 spec:
   group: business
   properties:
-    fullName: Department of the Treasury Office of Intelligence and Analysis
+    parentOrganization: Department of the Treasury

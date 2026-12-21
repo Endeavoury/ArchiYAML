@@ -3,14 +3,11 @@ kind: BusinessActor
 metadata:
   name: fbi
   links:
-  - title: ODNI member directory
+  - title: Intelligence Community member directory
     url: https://www.dni.gov/index.php/what-we-do/members-of-the-ic
   tags:
   - public-mission
-  title: FBI
-  description: Federal Bureau of Investigation. Combines intelligence and law enforcement
-    responsibilities in the United States.
+  title: Federal Bureau of Investigation (FBI)
+  description: Combines intelligence and law enforcement responsibilities in the United States.
 spec:
   group: business
-  properties:
-    fullName: Federal Bureau of Investigation

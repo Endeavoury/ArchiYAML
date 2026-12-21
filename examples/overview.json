@@ -26,7 +26,7 @@
       "type": "ValueStream"
     },
     {
-      "description": "Make evidence comparable. Convert local times to UTC and distinguish reopening of the channel from reopening of the berths.",
+      "description": "Make evidence comparable. Convert local times to Coordinated Universal Time (UTC) and distinguish reopening of the channel from reopening of the berths.",
       "group": "strategy",
       "id": "stage-process",
       "name": "3 \u00b7 Processing",
@@ -147,18 +147,18 @@
     "metadata": {
       "links": [
         {
-          "title": "How the IC works",
+          "title": "How the Intelligence Community works",
           "url": "https://www.intelligence.gov/how-the-ic-works"
         },
         {
-          "title": "IC members",
+          "title": "Intelligence Community members",
           "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
         }
       ]
     },
-    "name": "U.S. intelligence cycle",
+    "name": "United States intelligence cycle",
     "properties": {
-      "deadline": "16:00 UTC",
+      "deadline": "16:00 Coordinated Universal Time (UTC)",
       "question": "Can Port Azure receive and unload a relief ship within 72 hours?",
       "scenario": "Port Azure",
       "scope": "Public education"

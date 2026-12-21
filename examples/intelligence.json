@@ -21,7 +21,7 @@
       "id": "decision",
       "name": "Decide before dispatch",
       "properties": {
-        "deadline": "16:00 UTC"
+        "deadline": "16:00 Coordinated Universal Time (UTC)"
       },
       "type": "Goal"
     },
@@ -96,7 +96,7 @@
       "type": "ValueStream"
     },
     {
-      "description": "Make evidence comparable. Convert local times to UTC and distinguish reopening of the channel from reopening of the berths.",
+      "description": "Make evidence comparable. Convert local times to Coordinated Universal Time (UTC) and distinguish reopening of the channel from reopening of the berths.",
       "group": "strategy",
       "id": "stage-process",
       "name": "3 \u00b7 Processing",
@@ -199,13 +199,13 @@
       "type": "Capability"
     },
     {
-      "description": "Office of the Director of National Intelligence. Coordinates intelligence across the community.",
+      "description": "Coordinates intelligence across the community.",
       "group": "business",
       "id": "odni",
       "metadata": {
         "links": [
           {
-            "title": "ODNI member directory",
+            "title": "Intelligence Community member directory",
             "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
           }
         ],
@@ -213,20 +213,17 @@
           "public-mission"
         ]
       },
-      "name": "ODNI",
-      "properties": {
-        "fullName": "Office of the Director of National Intelligence"
-      },
+      "name": "Office of the Director of National Intelligence (ODNI)",
       "type": "BusinessActor"
     },
     {
-      "description": "Central Intelligence Agency. Collects and analyzes foreign intelligence for national security customers.",
+      "description": "Collects and analyzes foreign intelligence for national security customers.",
       "group": "business",
       "id": "cia",
       "metadata": {
         "links": [
           {
-            "title": "ODNI member directory",
+            "title": "Intelligence Community member directory",
             "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
           }
         ],
@@ -234,20 +231,17 @@
           "public-mission"
         ]
       },
-      "name": "CIA",
-      "properties": {
-        "fullName": "Central Intelligence Agency"
-      },
+      "name": "Central Intelligence Agency (CIA)",
       "type": "BusinessActor"
     },
     {
-      "description": "National Security Agency. Provides foreign signals intelligence and cybersecurity expertise.",
+      "description": "Provides foreign signals intelligence and cybersecurity expertise.",
       "group": "business",
       "id": "nsa",
       "metadata": {
         "links": [
           {
-            "title": "ODNI member directory",
+            "title": "Intelligence Community member directory",
             "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
           }
         ],
@@ -255,20 +249,17 @@
           "public-mission"
         ]
       },
-      "name": "NSA",
-      "properties": {
-        "fullName": "National Security Agency"
-      },
+      "name": "National Security Agency (NSA)",
       "type": "BusinessActor"
     },
     {
-      "description": "National Geospatial-Intelligence Agency. Provides analysis of imagery and geographic information.",
+      "description": "Provides analysis of imagery and geographic information.",
       "group": "business",
       "id": "nga",
       "metadata": {
         "links": [
           {
-            "title": "ODNI member directory",
+            "title": "Intelligence Community member directory",
             "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
           }
         ],
@@ -276,20 +267,17 @@
           "public-mission"
         ]
       },
-      "name": "NGA",
-      "properties": {
-        "fullName": "National Geospatial-Intelligence Agency"
-      },
+      "name": "National Geospatial-Intelligence Agency (NGA)",
       "type": "BusinessActor"
     },
     {
-      "description": "National Reconnaissance Office. Develops and operates U.S. reconnaissance satellites.",
+      "description": "Develops and operates United States reconnaissance satellites.",
       "group": "business",
       "id": "nro",
       "metadata": {
         "links": [
           {
-            "title": "ODNI member directory",
+            "title": "Intelligence Community member directory",
             "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
           }
         ],
@@ -297,20 +285,17 @@
           "public-mission"
         ]
       },
-      "name": "NRO",
-      "properties": {
-        "fullName": "National Reconnaissance Office"
-      },
+      "name": "National Reconnaissance Office (NRO)",
       "type": "BusinessActor"
     },
     {
-      "description": "Defense Intelligence Agency. Produces military intelligence for defense decision makers.",
+      "description": "Produces military intelligence for defense decision makers.",
       "group": "business",
       "id": "dia",
       "metadata": {
         "links": [
           {
-            "title": "ODNI member directory",
+            "title": "Intelligence Community member directory",
             "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
           }
         ],
@@ -318,20 +303,17 @@
           "public-mission"
         ]
       },
-      "name": "DIA",
-      "properties": {
-        "fullName": "Defense Intelligence Agency"
-      },
+      "name": "Defense Intelligence Agency (DIA)",
       "type": "BusinessActor"
     },
     {
-      "description": "Army Intelligence. Supports Army commanders with intelligence about land operations.",
+      "description": "Supports Army commanders with intelligence about land operations.",
       "group": "business",
       "id": "army",
       "metadata": {
         "links": [
           {
-            "title": "ODNI member directory",
+            "title": "Intelligence Community member directory",
             "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
           }
         ],
@@ -340,19 +322,16 @@
         ]
       },
       "name": "Army Intelligence",
-      "properties": {
-        "fullName": "Army Intelligence"
-      },
       "type": "BusinessActor"
     },
     {
-      "description": "Navy Intelligence. Informs Navy decisions about foreign maritime developments.",
+      "description": "Informs Navy decisions about foreign maritime developments.",
       "group": "business",
       "id": "navy",
       "metadata": {
         "links": [
           {
-            "title": "ODNI member directory",
+            "title": "Intelligence Community member directory",
             "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
           }
         ],
@@ -361,19 +340,16 @@
         ]
       },
       "name": "Navy Intelligence",
-      "properties": {
-        "fullName": "Navy Intelligence"
-      },
       "type": "BusinessActor"
     },
     {
-      "description": "Marine Corps Intelligence. Supports Marine Corps planning and expeditionary operations.",
+      "description": "Supports Marine Corps planning and expeditionary operations.",
       "group": "business",
       "id": "marines",
       "metadata": {
         "links": [
           {
-            "title": "ODNI member directory",
+            "title": "Intelligence Community member directory",
             "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
           }
         ],
@@ -382,19 +358,16 @@
         ]
       },
       "name": "Marine Corps Intelligence",
-      "properties": {
-        "fullName": "Marine Corps Intelligence"
-      },
       "type": "BusinessActor"
     },
     {
-      "description": "Air Force Intelligence. Supports air operations with intelligence and analysis.",
+      "description": "Supports air operations with intelligence and analysis.",
       "group": "business",
       "id": "air-force",
       "metadata": {
         "links": [
           {
-            "title": "ODNI member directory",
+            "title": "Intelligence Community member directory",
             "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
           }
         ],
@@ -403,19 +376,16 @@
         ]
       },
       "name": "Air Force Intelligence",
-      "properties": {
-        "fullName": "Air Force Intelligence"
-      },
       "type": "BusinessActor"
     },
     {
-      "description": "Space Force Intelligence. Supports Space Force decisions with analysis of the space environment.",
+      "description": "Supports Space Force decisions with analysis of the space environment.",
       "group": "business",
       "id": "space-force",
       "metadata": {
         "links": [
           {
-            "title": "ODNI member directory",
+            "title": "Intelligence Community member directory",
             "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
           }
         ],
@@ -424,19 +394,16 @@
         ]
       },
       "name": "Space Force Intelligence",
-      "properties": {
-        "fullName": "Space Force Intelligence"
-      },
       "type": "BusinessActor"
     },
     {
-      "description": "Department of Homeland Security Office of Intelligence and Analysis. Shares homeland security intelligence with government and other partners.",
+      "description": "Shares homeland security intelligence with government and other partners.",
       "group": "business",
       "id": "dhs",
       "metadata": {
         "links": [
           {
-            "title": "ODNI member directory",
+            "title": "Intelligence Community member directory",
             "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
           }
         ],
@@ -444,20 +411,20 @@
           "public-mission"
         ]
       },
-      "name": "DHS / I&A",
+      "name": "Office of Intelligence and Analysis (I&A)",
       "properties": {
-        "fullName": "Department of Homeland Security Office of Intelligence and Analysis"
+        "parentOrganization": "Department of Homeland Security (DHS)"
       },
       "type": "BusinessActor"
     },
     {
-      "description": "U.S. Coast Guard Intelligence. Provides intelligence for Coast Guard missions and maritime security.",
+      "description": "Provides intelligence for Coast Guard missions and maritime security.",
       "group": "business",
       "id": "uscg",
       "metadata": {
         "links": [
           {
-            "title": "ODNI member directory",
+            "title": "Intelligence Community member directory",
             "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
           }
         ],
@@ -465,20 +432,17 @@
           "public-mission"
         ]
       },
-      "name": "Coast Guard Intelligence",
-      "properties": {
-        "fullName": "U.S. Coast Guard Intelligence"
-      },
+      "name": "United States Coast Guard Intelligence",
       "type": "BusinessActor"
     },
     {
-      "description": "Federal Bureau of Investigation. Combines intelligence and law enforcement responsibilities in the United States.",
+      "description": "Combines intelligence and law enforcement responsibilities in the United States.",
       "group": "business",
       "id": "fbi",
       "metadata": {
         "links": [
           {
-            "title": "ODNI member directory",
+            "title": "Intelligence Community member directory",
             "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
           }
         ],
@@ -486,20 +450,17 @@
           "public-mission"
         ]
       },
-      "name": "FBI",
-      "properties": {
-        "fullName": "Federal Bureau of Investigation"
-      },
+      "name": "Federal Bureau of Investigation (FBI)",
       "type": "BusinessActor"
     },
     {
-      "description": "Drug Enforcement Administration Office of National Security Intelligence. Provides national security intelligence about illicit drug trafficking.",
+      "description": "Provides national security intelligence about illicit drug trafficking.",
       "group": "business",
       "id": "dea",
       "metadata": {
         "links": [
           {
-            "title": "ODNI member directory",
+            "title": "Intelligence Community member directory",
             "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
           }
         ],
@@ -507,20 +468,20 @@
           "public-mission"
         ]
       },
-      "name": "DEA / ONSI",
+      "name": "Office of National Security Intelligence (ONSI)",
       "properties": {
-        "fullName": "Drug Enforcement Administration Office of National Security Intelligence"
+        "parentOrganization": "Drug Enforcement Administration (DEA)"
       },
       "type": "BusinessActor"
     },
     {
-      "description": "Bureau of Intelligence and Research. Provides independent analysis for U.S. foreign policy.",
+      "description": "Provides independent analysis for United States foreign policy.",
       "group": "business",
       "id": "inr",
       "metadata": {
         "links": [
           {
-            "title": "ODNI member directory",
+            "title": "Intelligence Community member directory",
             "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
           }
         ],
@@ -528,20 +489,20 @@
           "public-mission"
         ]
       },
-      "name": "State / INR",
+      "name": "Bureau of Intelligence and Research (INR)",
       "properties": {
-        "fullName": "Bureau of Intelligence and Research"
+        "parentOrganization": "Department of State"
       },
       "type": "BusinessActor"
     },
     {
-      "description": "Department of Energy Office of Intelligence and Counterintelligence. Provides expertise on energy, nuclear and scientific issues.",
+      "description": "Provides expertise on energy, nuclear and scientific issues.",
       "group": "business",
       "id": "doe",
       "metadata": {
         "links": [
           {
-            "title": "ODNI member directory",
+            "title": "Intelligence Community member directory",
             "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
           }
         ],
@@ -549,20 +510,20 @@
           "public-mission"
         ]
       },
-      "name": "DOE / IN",
+      "name": "Office of Intelligence and Counterintelligence (IN)",
       "properties": {
-        "fullName": "Department of Energy Office of Intelligence and Counterintelligence"
+        "parentOrganization": "Department of Energy (DOE)"
       },
       "type": "BusinessActor"
     },
     {
-      "description": "Department of the Treasury Office of Intelligence and Analysis. Informs Treasury policy with financial and economic intelligence.",
+      "description": "Informs Treasury policy with financial and economic intelligence.",
       "group": "business",
       "id": "treasury",
       "metadata": {
         "links": [
           {
-            "title": "ODNI member directory",
+            "title": "Intelligence Community member directory",
             "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
           }
         ],
@@ -570,9 +531,9 @@
           "public-mission"
         ]
       },
-      "name": "Treasury / OIA",
+      "name": "Office of Intelligence and Analysis (OIA)",
       "properties": {
-        "fullName": "Department of the Treasury Office of Intelligence and Analysis"
+        "parentOrganization": "Department of the Treasury"
       },
       "type": "BusinessActor"
     },
@@ -720,7 +681,7 @@
       "type": "Capability"
     },
     {
-      "description": "Assess threats to U.S. national security within the domestic mission.",
+      "description": "Assess threats to United States national security within the domestic mission.",
       "group": "strategy",
       "id": "cap-fbi",
       "name": "Domestic threat assessment",
@@ -908,7 +869,7 @@
       "type": "BusinessRole"
     },
     {
-      "description": "Develops and operates U.S. reconnaissance satellites.",
+      "description": "Develops and operates United States reconnaissance satellites.",
       "group": "business",
       "id": "nro-role",
       "name": "Space reconnaissance",
@@ -1018,7 +979,7 @@
       "type": "BusinessRole"
     },
     {
-      "description": "Provides independent analysis for U.S. foreign policy.",
+      "description": "Provides independent analysis for United States foreign policy.",
       "group": "business",
       "id": "inr-role",
       "name": "Diplomatic analysis",
@@ -1271,7 +1232,7 @@
       "type": "BusinessRole"
     },
     {
-      "description": "Convert local times to UTC and distinguish reopening of the channel from reopening of the berths.",
+      "description": "Convert local times to Coordinated Universal Time (UTC) and distinguish reopening of the channel from reopening of the berths.",
       "group": "business",
       "id": "process",
       "name": "Normalize observations",
@@ -1385,7 +1346,7 @@
       "type": "DataObject"
     },
     {
-      "description": "Decision due at 16:00 UTC. Compare direct delivery with an alternate port.",
+      "description": "Decision due at 16:00 Coordinated Universal Time (UTC). Compare direct delivery with an alternate port.",
       "group": "business",
       "id": "record-plan",
       "name": "Decision brief request",
@@ -1409,7 +1370,7 @@
       "type": "BusinessObject"
     },
     {
-      "description": "Channel inspection ends at 12:00 UTC. Berth inspection time remains unknown.",
+      "description": "Channel inspection ends at 12:00 Coordinated Universal Time (UTC). Berth inspection time remains unknown.",
       "group": "business",
       "id": "record-process",
       "name": "Evidence timeline",
@@ -1545,7 +1506,7 @@
       "type": "ApplicationFunction"
     },
     {
-      "description": "Illustrative application for the data steward. Convert local times to UTC and distinguish reopening of the channel from reopening of the berths.",
+      "description": "Illustrative application for the data steward. Convert local times to Coordinated Universal Time (UTC) and distinguish reopening of the channel from reopening of the berths.",
       "group": "application",
       "id": "app-process",
       "name": "Evidence workspace",
@@ -1808,18 +1769,18 @@
     "metadata": {
       "links": [
         {
-          "title": "How the IC works",
+          "title": "How the Intelligence Community works",
           "url": "https://www.intelligence.gov/how-the-ic-works"
         },
         {
-          "title": "IC members",
+          "title": "Intelligence Community members",
           "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
         }
       ]
     },
-    "name": "U.S. intelligence cycle",
+    "name": "United States intelligence cycle",
     "properties": {
-      "deadline": "16:00 UTC",
+      "deadline": "16:00 Coordinated Universal Time (UTC)",
       "question": "Can Port Azure receive and unload a relief ship within 72 hours?",
       "scenario": "Port Azure",
       "scope": "Public education"
@@ -3753,7 +3714,7 @@
       "viewpoint": "Enterprise architecture"
     },
     {
-      "description": "ODNI coordination supports the four illustrative portfolios. Each domain view provides additional detail.",
+      "description": "The Office of the Director of National Intelligence (ODNI) supports the four illustrative portfolios. Each domain view provides additional detail.",
       "direction": "LR",
       "edges": [
         {

@@ -3,8 +3,7 @@ kind: BusinessObject
 metadata:
   name: record-plan
   title: Decision brief request
-  description: Decision due at 16:00 UTC. Compare direct delivery with an alternate
-    port.
+  description: Decision due at 16:00 Coordinated Universal Time (UTC). Compare direct delivery with an alternate port.
 spec:
   group: business
   properties:

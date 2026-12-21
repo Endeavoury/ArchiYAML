@@ -7,4 +7,4 @@ metadata:
 spec:
   group: motivation
   properties:
-    deadline: 16:00 UTC
+    deadline: 16:00 Coordinated Universal Time (UTC)

@@ -217,21 +217,43 @@ function drawNode(group, n) {
     .attr("font-size", Math.min(12.5, (width - 60) / (type.length * 0.57)))
     .attr("fill", fg)
     .text(type);
-  const name = el.name || el.id,
-    max = Math.floor((width - 32) / 9.3);
-  let lines = [name];
-  if (name.length > max) {
-    const split = name.lastIndexOf(" ", max);
-    const at = split > max * 0.35 ? split : max;
-    lines = [name.slice(0, at), short(name.slice(at).trim(), max)];
+  const name = el.name || el.id;
+  const lines = [];
+  let size;
+  // Try progressively smaller type before truncating a label in fixed bounds.
+  for (size of [16.5, 15, 12.5]) {
+    const limit = Math.floor((width - 32) / (size * 0.6));
+    lines.length = 0;
+    for (const word of name.split(/\s+/)) {
+      if (lines.length && lines.at(-1).length + word.length + 1 <= limit)
+        lines[lines.length - 1] += " " + word;
+      else lines.push(word);
+    }
+    const rows = size === 16.5 ? 1 : size === 15 ? 2 : 3;
+    if (lines.length <= rows && lines.every((line) => line.length <= limit))
+      break;
+    if (rows === 3) {
+      if (lines.length > rows)
+        lines.splice(2, Infinity, lines.slice(2).join(" "));
+      lines.forEach((line, i) => {
+        lines[i] = short(line, limit);
+      });
+    }
   }
   lines.forEach((s, i) =>
     inner
       .append("text")
       .attr("x", 16)
-      .attr("y", lines.length === 1 ? 59 : 51 + i * 19)
+      .attr(
+        "y",
+        lines.length === 3
+          ? 44 + i * 17
+          : lines.length === 1
+            ? 59
+            : 51 + i * 19,
+      )
       .attr("font-weight", 650)
-      .attr("font-size", lines.length === 1 ? 16.5 : 15)
+      .attr("font-size", size)
       .attr("fill", color(style.color, "#18293a"))
       .text(s),
   );
