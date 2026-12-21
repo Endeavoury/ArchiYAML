@@ -1,0 +1,12 @@
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: flag-gaps
+  title: Flag unsupported judgments
+  description: Display judgments with missing evidence links or no recorded alternative.
+    Show the reviewer which claims need a second look.
+spec:
+  group: application
+  properties:
+    configuredWith: Workshop
+    output: Review queue

@@ -1734,6 +1734,80 @@
       "type": "TechnologyService"
     },
     {
+      "description": "Illustrative configuration for Port Azure. The team uses a pipeline to group reports, links claims to observations and prepares a review queue. People decide whether the evidence is sufficient.",
+      "group": "application",
+      "id": "foundry",
+      "name": "Palantir Foundry",
+      "properties": {
+        "reference": "https://www.palantir.com/docs/foundry/pipeline-builder/outputs-overview",
+        "scope": "Fictional training configuration"
+      },
+      "type": "ApplicationComponent"
+    },
+    {
+      "description": "Group observations by source family and time. Flag a newspaper story that repeats the port bulletin while retaining both records.",
+      "group": "application",
+      "id": "group-reports",
+      "name": "Group related reports",
+      "properties": {
+        "configuredWith": "Pipeline Builder",
+        "output": "Candidate duplicate groups"
+      },
+      "type": "ApplicationFunction"
+    },
+    {
+      "description": "Decide whether reports are independent before counting corroboration.",
+      "group": "business",
+      "id": "evidence-quality",
+      "name": "Evidence quality management",
+      "properties": {
+        "exampleDecision": "Count the bulletin and its reprint as one source family."
+      },
+      "type": "BusinessFunction"
+    },
+    {
+      "description": "Connect each judgment to its supporting observations through evidence identifiers. Keep channel access separate from berth capacity.",
+      "group": "application",
+      "id": "link-claims",
+      "name": "Link claims to observations",
+      "properties": {
+        "configuredWith": "Ontology",
+        "output": "Traceable claim links"
+      },
+      "type": "ApplicationFunction"
+    },
+    {
+      "description": "Weigh evidence for each part of the routing decision and record confidence separately.",
+      "group": "business",
+      "id": "assessment-management",
+      "name": "Assessment management",
+      "properties": {
+        "exampleDecision": "Leave unloading capacity uncertain until a berth test is available."
+      },
+      "type": "BusinessFunction"
+    },
+    {
+      "description": "Display judgments with missing evidence links or no recorded alternative. Show the reviewer which claims need a second look.",
+      "group": "application",
+      "id": "flag-gaps",
+      "name": "Flag unsupported judgments",
+      "properties": {
+        "configuredWith": "Workshop",
+        "output": "Review queue"
+      },
+      "type": "ApplicationFunction"
+    },
+    {
+      "description": "Challenge the assessment and retain dissent when another interpretation could change the decision.",
+      "group": "business",
+      "id": "independent-review",
+      "name": "Independent analytic review",
+      "properties": {
+        "exampleDecision": "Request a load test before endorsing full unloading capacity."
+      },
+      "type": "BusinessFunction"
+    },
+    {
       "description": "Structured form of the evidence timeline.",
       "group": "application",
       "id": "data-process",
@@ -1741,6 +1815,7 @@
       "properties": {
         "fields": [
           "sourceFamily",
+          "duplicateGroup",
           "observedAt",
           "claim"
         ]
@@ -2962,6 +3037,101 @@
       "id": "function-disseminate-access-data-analyze",
       "source": "function-disseminate",
       "target": "data-analyze",
+      "type": "Access"
+    },
+    {
+      "description": "The exercise uses Pipeline Builder for this behavior.",
+      "id": "foundry-assignment-group-reports",
+      "source": "foundry",
+      "target": "group-reports",
+      "type": "Assignment"
+    },
+    {
+      "description": "Candidate duplicate groups support the decision.",
+      "id": "group-reports-serving-evidence-quality",
+      "source": "group-reports",
+      "target": "evidence-quality",
+      "type": "Serving"
+    },
+    {
+      "description": "Count the bulletin and its reprint as one source family.",
+      "id": "role-process-assignment-evidence-quality",
+      "source": "role-process",
+      "target": "evidence-quality",
+      "type": "Assignment"
+    },
+    {
+      "accessMode": "readWrite",
+      "description": "Read source families and attach candidate duplicate groups.",
+      "id": "group-reports-access-data-process",
+      "source": "group-reports",
+      "target": "data-process",
+      "type": "Access"
+    },
+    {
+      "description": "The exercise uses Ontology for this behavior.",
+      "id": "foundry-assignment-link-claims",
+      "source": "foundry",
+      "target": "link-claims",
+      "type": "Assignment"
+    },
+    {
+      "description": "Traceable claim links support the decision.",
+      "id": "link-claims-serving-assessment-management",
+      "source": "link-claims",
+      "target": "assessment-management",
+      "type": "Serving"
+    },
+    {
+      "description": "Leave unloading capacity uncertain until a berth test is available.",
+      "id": "role-analyze-assignment-assessment-management",
+      "source": "role-analyze",
+      "target": "assessment-management",
+      "type": "Assignment"
+    },
+    {
+      "accessMode": "readWrite",
+      "description": "Update the evidence identifiers attached to a judgment.",
+      "id": "link-claims-access-data-analyze",
+      "source": "link-claims",
+      "target": "data-analyze",
+      "type": "Access"
+    },
+    {
+      "description": "The exercise uses Workshop for this behavior.",
+      "id": "foundry-assignment-flag-gaps",
+      "source": "foundry",
+      "target": "flag-gaps",
+      "type": "Assignment"
+    },
+    {
+      "description": "The queue directs the reviewer to missing support.",
+      "id": "flag-gaps-serving-independent-review",
+      "source": "flag-gaps",
+      "target": "independent-review",
+      "type": "Serving"
+    },
+    {
+      "description": "Request a load test before endorsing full unloading capacity.",
+      "id": "reviewer-assignment-independent-review",
+      "source": "reviewer",
+      "target": "independent-review",
+      "type": "Assignment"
+    },
+    {
+      "accessMode": "read",
+      "description": "Inspect confidence, alternatives and evidence identifiers without changing the judgment.",
+      "id": "flag-gaps-access-data-analyze",
+      "source": "flag-gaps",
+      "target": "data-analyze",
+      "type": "Access"
+    },
+    {
+      "accessMode": "read",
+      "description": "Look up the original observation before linking it to a judgment.",
+      "id": "link-claims-access-data-process",
+      "source": "link-claims",
+      "target": "data-process",
       "type": "Access"
     }
   ],
@@ -5917,6 +6087,236 @@
         },
         {
           "ref": "briefing-service"
+        }
+      ],
+      "viewpoint": "System architecture"
+    },
+    {
+      "description": "Follow each column from software to the business function it serves. The role below owns the decision in this fictional configuration.",
+      "direction": "TB",
+      "edges": [
+        {
+          "ref": "foundry-assignment-group-reports"
+        },
+        {
+          "ref": "group-reports-serving-evidence-quality"
+        },
+        {
+          "ref": "role-process-assignment-evidence-quality"
+        },
+        {
+          "ref": "foundry-assignment-link-claims"
+        },
+        {
+          "ref": "link-claims-serving-assessment-management"
+        },
+        {
+          "ref": "role-analyze-assignment-assessment-management"
+        },
+        {
+          "ref": "foundry-assignment-flag-gaps"
+        },
+        {
+          "ref": "flag-gaps-serving-independent-review"
+        },
+        {
+          "ref": "reviewer-assignment-independent-review"
+        }
+      ],
+      "id": "foundry-functions",
+      "metadata": {
+        "labels": {
+          "architecture": "system"
+        }
+      },
+      "name": "Palantir Foundry functions",
+      "nodes": [
+        {
+          "bounds": {
+            "height": 94,
+            "width": 252,
+            "x": 360,
+            "y": 0
+          },
+          "ref": "foundry"
+        },
+        {
+          "bounds": {
+            "height": 94,
+            "width": 252,
+            "x": 0,
+            "y": 180
+          },
+          "ref": "group-reports"
+        },
+        {
+          "bounds": {
+            "height": 94,
+            "width": 252,
+            "x": 0,
+            "y": 360
+          },
+          "ref": "evidence-quality"
+        },
+        {
+          "bounds": {
+            "height": 94,
+            "width": 252,
+            "x": 0,
+            "y": 540
+          },
+          "ref": "role-process"
+        },
+        {
+          "bounds": {
+            "height": 94,
+            "width": 252,
+            "x": 360,
+            "y": 180
+          },
+          "ref": "link-claims"
+        },
+        {
+          "bounds": {
+            "height": 94,
+            "width": 252,
+            "x": 360,
+            "y": 360
+          },
+          "ref": "assessment-management"
+        },
+        {
+          "bounds": {
+            "height": 94,
+            "width": 252,
+            "x": 360,
+            "y": 540
+          },
+          "ref": "role-analyze"
+        },
+        {
+          "bounds": {
+            "height": 94,
+            "width": 252,
+            "x": 720,
+            "y": 180
+          },
+          "ref": "flag-gaps"
+        },
+        {
+          "bounds": {
+            "height": 94,
+            "width": 252,
+            "x": 720,
+            "y": 360
+          },
+          "ref": "independent-review"
+        },
+        {
+          "bounds": {
+            "height": 94,
+            "width": 252,
+            "x": 720,
+            "y": 540
+          },
+          "ref": "reviewer"
+        }
+      ],
+      "viewpoint": "System architecture"
+    },
+    {
+      "description": "Which records can each function change? Follow the observation dataset into the judgment register and check that independent review only reads it.",
+      "direction": "TB",
+      "edges": [
+        {
+          "ref": "group-reports-access-data-process"
+        },
+        {
+          "ref": "link-claims-access-data-process"
+        },
+        {
+          "ref": "link-claims-access-data-analyze"
+        },
+        {
+          "ref": "flag-gaps-access-data-analyze"
+        },
+        {
+          "ref": "function-process-access-data-process"
+        },
+        {
+          "ref": "function-disseminate-access-data-analyze"
+        }
+      ],
+      "id": "foundry-records",
+      "metadata": {
+        "labels": {
+          "architecture": "system"
+        }
+      },
+      "name": "Palantir Foundry evidence links",
+      "nodes": [
+        {
+          "bounds": {
+            "height": 94,
+            "width": 252,
+            "x": 0,
+            "y": 0
+          },
+          "ref": "group-reports"
+        },
+        {
+          "bounds": {
+            "height": 94,
+            "width": 252,
+            "x": 360,
+            "y": 0
+          },
+          "ref": "link-claims"
+        },
+        {
+          "bounds": {
+            "height": 94,
+            "width": 252,
+            "x": 720,
+            "y": 0
+          },
+          "ref": "flag-gaps"
+        },
+        {
+          "bounds": {
+            "height": 94,
+            "width": 252,
+            "x": 180,
+            "y": 190
+          },
+          "ref": "data-process"
+        },
+        {
+          "bounds": {
+            "height": 94,
+            "width": 252,
+            "x": 540,
+            "y": 190
+          },
+          "ref": "data-analyze"
+        },
+        {
+          "bounds": {
+            "height": 94,
+            "width": 252,
+            "x": 180,
+            "y": 380
+          },
+          "ref": "function-process"
+        },
+        {
+          "bounds": {
+            "height": 94,
+            "width": 252,
+            "x": 540,
+            "y": 380
+          },
+          "ref": "function-disseminate"
         }
       ],
       "viewpoint": "System architecture"

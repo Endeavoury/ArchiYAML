@@ -1,0 +1,12 @@
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: group-reports
+  title: Group related reports
+  description: Group observations by source family and time. Flag a newspaper story
+    that repeats the port bulletin while retaining both records.
+spec:
+  group: application
+  properties:
+    configuredWith: Pipeline Builder
+    output: Candidate duplicate groups

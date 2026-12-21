@@ -9,5 +9,6 @@ spec:
   properties:
     fields:
     - sourceFamily
+    - duplicateGroup
     - observedAt
     - claim

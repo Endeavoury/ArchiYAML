@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: ApplicationComponent
+metadata:
+  name: foundry
+  title: Palantir Foundry
+  description: Illustrative configuration for Port Azure. The team uses a pipeline to
+    group reports, links claims to observations and prepares a review queue. People
+    decide whether the evidence is sufficient.
+spec:
+  group: application
+  properties:
+    scope: Fictional training configuration
+    reference: https://www.palantir.com/docs/foundry/pipeline-builder/outputs-overview

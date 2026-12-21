@@ -1,0 +1,12 @@
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: link-claims
+  title: Link claims to observations
+  description: Connect each judgment to its supporting observations through evidence
+    identifiers. Keep channel access separate from berth capacity.
+spec:
+  group: application
+  properties:
+    configuredWith: Ontology
+    output: Traceable claim links

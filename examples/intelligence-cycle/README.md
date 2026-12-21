@@ -13,7 +13,7 @@ A storm has damaged a fictional overseas port. A relief coordinator has until 16
 | [Enterprise](https://endeavoury.github.io/ArchiYAML/#enterprise) | 8 | What public missions, capabilities and goals shape the decision? |
 | [Domain](https://endeavoury.github.io/ArchiYAML/#domain) | 12 | Which roles own the work, and what subject areas can they contribute? |
 | [Solution](https://endeavoury.github.io/ArchiYAML/#solution) | 7 | Which applications and evidence support the brief? |
-| [System](https://endeavoury.github.io/ArchiYAML/#system) | 4 | Where does the portal run and how does it record each edition? |
+| [System](https://endeavoury.github.io/ArchiYAML/#system) | 6 | Which software supports each decision, and where does the portal run? |
 
 Select Federal Bureau of Investigation (FBI) in the enterprise directory and follow **Other views** to [Homeland and justice](https://endeavoury.github.io/ArchiYAML/#security). For a trace across all four levels, select All-source assessment in Enterprise architecture. Follow its link to Domain architecture, then Assess port readiness to Solution architecture, then Briefing delivery to System architecture.
 
@@ -45,7 +45,7 @@ The directory covers all 18 members. The four portfolios below are teaching grou
 | [Homeland and justice](https://endeavoury.github.io/ArchiYAML/#security) | Office of Intelligence and Analysis (I&A), United States Coast Guard Intelligence, Federal Bureau of Investigation (FBI), Office of National Security Intelligence (ONSI) | [Homeland, maritime, domestic and trafficking issues](https://endeavoury.github.io/ArchiYAML/#security-reports) |
 | [Policy and science](https://endeavoury.github.io/ArchiYAML/#policy) | Bureau of Intelligence and Research (INR), Office of Intelligence and Counterintelligence (IN), Office of Intelligence and Analysis (OIA) | [Diplomatic, energy and financial issues](https://endeavoury.github.io/ArchiYAML/#policy-reports) |
 
-[Community coordination](https://endeavoury.github.io/ArchiYAML/#coordination) shows supporting capabilities. It conveys no chain of command. [Relevant perspectives](https://endeavoury.github.io/ArchiYAML/#perspectives) considers how geography, foreign developments and diplomacy might affect delivery. The scenario assigns no real agency to the exercise. All reports, systems, measures and assignments are fictional.
+[Community coordination](https://endeavoury.github.io/ArchiYAML/#coordination) shows supporting capabilities. It conveys no chain of command. [Relevant perspectives](https://endeavoury.github.io/ArchiYAML/#perspectives) considers how geography, foreign developments and diplomacy might affect delivery. The scenario assigns no real agency to the exercise. The reports, system configurations, measures and assignments are fictional.
 
 ## Challenge the answer
 
@@ -57,6 +57,22 @@ The directory covers all 18 members. The four portfolios below are teaching grou
 ## Trace the supporting systems
 
 The [application view](https://endeavoury.github.io/ArchiYAML/#services) connects six fictional components to the services used by each process. [Digital records](https://endeavoury.github.io/ArchiYAML/#information) identifies the fields needed to connect a published edition to its evidence. The [briefing platform](https://endeavoury.github.io/ArchiYAML/#platform) shows where the portal runs. The [roadmap](https://endeavoury.github.io/ArchiYAML/#migration) tests whether reviewers can reproduce both the initial brief and its revision.
+
+### Palantir Foundry in the Port Azure exercise
+
+![Foundry application functions serving business functions and their accountable roles](foundry-functions.svg)
+
+Open **System → Palantir Foundry functions**. Read each column from the top. Foundry performs an application function that serves a business function. The role at the bottom owns the decision.
+
+| Application function | Business function | Human decision |
+| --- | --- | --- |
+| Group related reports | Evidence quality management | The data steward decides whether a reprinted bulletin counts as independent evidence. |
+| Link claims to observations | Assessment management | The lead analyst separates evidence for channel access from evidence for unloading capacity. |
+| Flag unsupported judgments | Independent analytic review | The independent reviewer decides whether a missing berth test warrants a challenge. |
+
+Select **Link claims to observations** and follow **Other views → Palantir Foundry evidence links**. The function reads observations and updates evidence identifiers in the judgment register. The review queue reads the register without changing it.
+
+This training configuration draws on [Palantir’s description of pipeline outputs, Ontology links and Workshop applications](https://www.palantir.com/docs/foundry/pipeline-builder/outputs-overview). The exercise invents the rules and responsibilities and makes no claim about agency deployments.
 
 For an agent-assisted review, ask “Which records support the port assessment, which application publishes the brief, and which unresolved question could change the decision? Cite element and relationship IDs.” Connect the [local MCP service](../../docs/mcp.md) to inspect the model programmatically.
 
@@ -88,6 +104,7 @@ With Node.js 22+ and the CLI installed, use the same renderer to generate the [p
 demo="$PWD/examples/intelligence-cycle"
 npm ci --prefix viewer
 npm run preview --prefix viewer -- "$demo/intelligence.yaml" overview "$demo/intelligence.svg"
+npm run preview --prefix viewer -- "$demo/intelligence.yaml" foundry-functions "$demo/foundry-functions.svg"
 npm run pages --prefix viewer -- "$demo/intelligence.yaml" https://github.com/Endeavoury/ArchiYAML/tree/master/examples/intelligence-cycle
 ARCHYAML_TEST_MODEL="$demo/exports/intelligence.json" npm test --prefix viewer
 ```

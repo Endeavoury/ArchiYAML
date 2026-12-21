@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: BusinessFunction
+metadata:
+  name: assessment-management
+  title: Assessment management
+  description: Weigh evidence for each part of the routing decision and record confidence
+    separately.
+spec:
+  group: business
+  properties:
+    exampleDecision: Leave unloading capacity uncertain until a berth test is available.

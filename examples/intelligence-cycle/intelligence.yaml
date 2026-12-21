@@ -1387,6 +1387,114 @@ spec:
       source: function-disseminate
       target: data-analyze
       accessMode: read
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: foundry-assignment-group-reports
+      description: The exercise uses Pipeline Builder for this behavior.
+    spec:
+      source: foundry
+      target: group-reports
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: group-reports-serving-evidence-quality
+      description: Candidate duplicate groups support the decision.
+    spec:
+      source: group-reports
+      target: evidence-quality
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: role-process-assignment-evidence-quality
+      description: Count the bulletin and its reprint as one source family.
+    spec:
+      source: role-process
+      target: evidence-quality
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: group-reports-access-data-process
+      description: Read source families and attach candidate duplicate groups.
+    spec:
+      source: group-reports
+      target: data-process
+      accessMode: readWrite
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: foundry-assignment-link-claims
+      description: The exercise uses Ontology for this behavior.
+    spec:
+      source: foundry
+      target: link-claims
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: link-claims-serving-assessment-management
+      description: Traceable claim links support the decision.
+    spec:
+      source: link-claims
+      target: assessment-management
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: role-analyze-assignment-assessment-management
+      description: Leave unloading capacity uncertain until a berth test is available.
+    spec:
+      source: role-analyze
+      target: assessment-management
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: link-claims-access-data-analyze
+      description: Update the evidence identifiers attached to a judgment.
+    spec:
+      source: link-claims
+      target: data-analyze
+      accessMode: readWrite
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: foundry-assignment-flag-gaps
+      description: The exercise uses Workshop for this behavior.
+    spec:
+      source: foundry
+      target: flag-gaps
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: flag-gaps-serving-independent-review
+      description: The queue directs the reviewer to missing support.
+    spec:
+      source: flag-gaps
+      target: independent-review
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: reviewer-assignment-independent-review
+      description: Request a load test before endorsing full unloading capacity.
+    spec:
+      source: reviewer
+      target: independent-review
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: flag-gaps-access-data-analyze
+      description: Inspect confidence, alternatives and evidence identifiers without changing the judgment.
+    spec:
+      source: flag-gaps
+      target: data-analyze
+      accessMode: read
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: link-claims-access-data-process
+      description: Look up the original observation before linking it to a judgment.
+    spec:
+      source: link-claims
+      target: data-process
+      accessMode: read
   views:
   - apiVersion: archyaml/v1
     kind: View
@@ -2970,6 +3078,81 @@ spec:
       - ref: function-disseminate-access-data-disseminate
       - ref: function-disseminate-realization-briefing-service
       viewpoint: System architecture
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: foundry-functions
+      title: Palantir Foundry functions
+      description: Follow each column from software to the business function it serves. The role below owns the decision in this fictional configuration.
+      labels:
+        architecture: system
+    spec:
+      viewpoint: System architecture
+      direction: TB
+      nodes:
+      - file: foundry.yaml
+        bounds: {x: 360, y: 0, width: 252, height: 94}
+      - file: group-reports.yaml
+        bounds: {x: 0, y: 180, width: 252, height: 94}
+      - file: evidence-quality.yaml
+        bounds: {x: 0, y: 360, width: 252, height: 94}
+      - file: role-process.yaml
+        bounds: {x: 0, y: 540, width: 252, height: 94}
+      - file: link-claims.yaml
+        bounds: {x: 360, y: 180, width: 252, height: 94}
+      - file: assessment-management.yaml
+        bounds: {x: 360, y: 360, width: 252, height: 94}
+      - file: role-analyze.yaml
+        bounds: {x: 360, y: 540, width: 252, height: 94}
+      - file: flag-gaps.yaml
+        bounds: {x: 720, y: 180, width: 252, height: 94}
+      - file: independent-review.yaml
+        bounds: {x: 720, y: 360, width: 252, height: 94}
+      - file: reviewer.yaml
+        bounds: {x: 720, y: 540, width: 252, height: 94}
+      edges:
+      - ref: foundry-assignment-group-reports
+      - ref: group-reports-serving-evidence-quality
+      - ref: role-process-assignment-evidence-quality
+      - ref: foundry-assignment-link-claims
+      - ref: link-claims-serving-assessment-management
+      - ref: role-analyze-assignment-assessment-management
+      - ref: foundry-assignment-flag-gaps
+      - ref: flag-gaps-serving-independent-review
+      - ref: reviewer-assignment-independent-review
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: foundry-records
+      title: Palantir Foundry evidence links
+      description: Which records can each function change? Follow the observation dataset into the judgment register and check that independent review only reads it.
+      labels:
+        architecture: system
+    spec:
+      viewpoint: System architecture
+      direction: TB
+      nodes:
+      - file: group-reports.yaml
+        bounds: {x: 0, y: 0, width: 252, height: 94}
+      - file: link-claims.yaml
+        bounds: {x: 360, y: 0, width: 252, height: 94}
+      - file: flag-gaps.yaml
+        bounds: {x: 720, y: 0, width: 252, height: 94}
+      - file: data-process.yaml
+        bounds: {x: 180, y: 190, width: 252, height: 94}
+      - file: data-analyze.yaml
+        bounds: {x: 540, y: 190, width: 252, height: 94}
+      - file: function-process.yaml
+        bounds: {x: 180, y: 380, width: 252, height: 94}
+      - file: function-disseminate.yaml
+        bounds: {x: 540, y: 380, width: 252, height: 94}
+      edges:
+      - ref: group-reports-access-data-process
+      - ref: link-claims-access-data-process
+      - ref: link-claims-access-data-analyze
+      - ref: flag-gaps-access-data-analyze
+      - ref: function-process-access-data-process
+      - ref: function-disseminate-access-data-analyze
   - apiVersion: archyaml/v1
     kind: View
     metadata:

@@ -103,3 +103,33 @@ def test_agency_display_names():
         assert " / " not in name and len(name.split()) >= 2
         assert "fullName" not in actor.get("properties", {})
         assert not actor["description"].startswith(name.split(" (")[0] + ".")
+
+
+def test_foundry_responsibilities_and_data_access():
+    model = arch.load(PROJECT)
+    view = arch.resolve_view(model, "foundry-functions")
+    kinds = {e["id"]: e["type"] for e in view["elements"]}
+    assert kinds["foundry"] == "ApplicationComponent"
+    edges = {(r["source"], r["type"], r["target"]) for r in view["relationships"]}
+    for app, business, owner in [
+        ("group-reports", "evidence-quality", "role-process"),
+        ("link-claims", "assessment-management", "role-analyze"),
+        ("flag-gaps", "independent-review", "reviewer"),
+    ]:
+        assert kinds[app] == "ApplicationFunction"
+        assert kinds[business] == "BusinessFunction"
+        assert ("foundry", "Assignment", app) in edges
+        assert (app, "Serving", business) in edges
+        assert (owner, "Assignment", business) in edges
+
+    records = arch.resolve_view(model, "foundry-records")
+    assert {
+        (r["source"], r["target"], r["accessMode"])
+        for r in records["relationships"]
+        if r["source"] in kinds
+    } == {
+        ("group-reports", "data-process", "readWrite"),
+        ("link-claims", "data-process", "read"),
+        ("link-claims", "data-analyze", "readWrite"),
+        ("flag-gaps", "data-analyze", "read"),
+    }

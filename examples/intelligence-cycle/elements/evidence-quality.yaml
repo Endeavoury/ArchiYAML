@@ -1,0 +1,10 @@
+apiVersion: archyaml/v1
+kind: BusinessFunction
+metadata:
+  name: evidence-quality
+  title: Evidence quality management
+  description: Decide whether reports are independent before counting corroboration.
+spec:
+  group: business
+  properties:
+    exampleDecision: Count the bulletin and its reprint as one source family.

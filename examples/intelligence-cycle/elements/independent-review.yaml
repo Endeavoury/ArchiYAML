@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: BusinessFunction
+metadata:
+  name: independent-review
+  title: Independent analytic review
+  description: Challenge the assessment and retain dissent when another interpretation
+    could change the decision.
+spec:
+  group: business
+  properties:
+    exampleDecision: Request a load test before endorsing full unloading capacity.
