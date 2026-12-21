@@ -15,7 +15,9 @@ services:
     security_opt:
       - no-new-privileges:true
   web:
-    build: ./src/frontend
+    build:
+      context: .
+      dockerfile: src/frontend/Dockerfile
     image: archyaml-web:local
     depends_on:
       api:

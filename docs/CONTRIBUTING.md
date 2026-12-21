@@ -45,6 +45,10 @@ PYTHONPATH=src/backend python tools/generate.py
 python -m pytest -q
 ```
 
+## Contribution terms
+
+Read the [project license](../LICENSE) before submitting code, documentation or examples. You retain your copyright and grant the rights described under **Permitted uses**. Submit only material you are authorized to contribute. Reference The Open Group’s publications by link or page number and keep restricted copies out of the repository.
+
 ## Open a pull request
 
 Use a short imperative commit subject. Describe the problem, explain the change, link any related issue and list the checks you ran. Document any changes to file formats, CLI behavior or API responses. Keep unrelated changes out of the pull request.

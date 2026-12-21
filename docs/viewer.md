@@ -33,8 +33,8 @@ docker compose up -d --build --wait web
 For deployment without Compose, these commands use a private Docker network and an explicit model mount.
 
 ```sh
-docker build -f api/Dockerfile -t archyaml-api:local .
-docker build -t archyaml-web:local viewer
+docker build -f src/backend/api/Dockerfile -t archyaml-api:local .
+docker build -f src/frontend/Dockerfile -t archyaml-web:local .
 docker network create archyaml
 docker run -d --name api --network archyaml -v "$PWD/models:/models:ro" -p 127.0.0.1:8000:8000 archyaml-api:local
 docker run -d --name web --network archyaml -p 127.0.0.1:8080:8080 archyaml-web:local
@@ -112,6 +112,8 @@ The development API serves REST and [MCP](mcp.md). Use Compose to run the websit
 
 
 ## GitHub Pages
+
+Hosting the interactive viewer for third parties requires [prior written permission](../LICENSE). You may share your own exported diagrams and model data.
 
 With the CLI installed, build a standalone static viewer for any project. Pass the manifest as an absolute path because npm runs the script inside `src/frontend/`. Optionally append a public HTTPS URL to show a **View YAML** button.
 

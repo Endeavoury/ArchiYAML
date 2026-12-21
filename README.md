@@ -3,7 +3,7 @@
 [![CI and release](https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml/badge.svg?branch=master)](https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml)
 [![Latest release](https://img.shields.io/github/v/release/Endeavoury/ArchiYAML)](https://github.com/Endeavoury/ArchiYAML/releases/latest)
 
-**Architecture as code for ArchiMate 3.2.** Define elements in YAML, review changes in Git and explore the same model across enterprise, domain, solution and system views.
+**Architecture as code in YAML.** Define elements in YAML, review changes in Git and explore the same model across enterprise, domain, solution and system views.
 
 [Live demo](https://endeavoury.github.io/ArchiYAML/) · [Getting started](docs/getting-started.md) · [Type reference](docs/reference.md) · [Releases](https://github.com/Endeavoury/ArchiYAML/releases) · [Contribute](#contribute)
 
@@ -52,4 +52,8 @@ See the [repository layout](docs/CONTRIBUTING.md#repository-layout) and [develop
 
 ## License
 
-This repository does not currently specify a license for ArchiYAML. See [sources and attribution](docs/sources.md) for the ArchiMate references.
+ArchiYAML is **source-available** under the [ArchiYAML Source-Available License 1.0](LICENSE). You can run and modify it internally, contribute changes and share your own models, reports and diagrams.
+
+Separate products, redistribution outside the license and hosted services for third parties require **prior written permission**. [Request permission](https://github.com/Endeavoury/ArchiYAML/issues/new?title=Licensing%20request) before proceeding.
+
+ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an independent project that references the ArchiMate 3.2 specification. No certification or endorsement by The Open Group is claimed. See [sources and attribution](docs/sources.md).

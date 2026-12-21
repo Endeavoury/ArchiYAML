@@ -37,6 +37,7 @@ def test_installed_skills(client, folder, tmp_path):
         archive.extractall(tmp_path)
     root = tmp_path / folder / "skills"
     for name in ("archyaml", "archyaml-context"):
+        assert (root / name / "LICENSE").read_bytes() == Path("LICENSE").read_bytes()
         body = (root / name / "SKILL.md").read_text()
         assert yaml.safe_load(body.split("---", 2)[1])["name"] == name
         if client == "codex":

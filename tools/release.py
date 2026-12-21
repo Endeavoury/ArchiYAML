@@ -31,6 +31,7 @@ def package_skills(output, version):
             for name in ("archyaml", "archyaml-context"):
                 src = Path("src/skill") / name
                 dest = f"{folder}/skills/{name}"
+                archive.write("LICENSE", f"{dest}/LICENSE")
                 text = (src / "SKILL.md").read_text()
                 if name == "archyaml":
                     text = text.replace(".agents/skills/archyaml", dest)

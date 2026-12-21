@@ -17,6 +17,7 @@ const model = execFileSync(
 const out = "dist/pages";
 rmSync(out, { recursive: true, force: true });
 cpSync("dist/build/browser", out, { recursive: true });
+cpSync("../../LICENSE", out + "/LICENSE");
 const page = new JSDOM(readFileSync(out + "/index.html", "utf8"));
 const { document } = page.window;
 document.body.dataset.project = basename(project);

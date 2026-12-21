@@ -1,0 +1,8 @@
+**
+!src/frontend/web/**
+!src/frontend/package*.json
+!src/frontend/Caddyfile
+
+!src/frontend/angular.json
+!src/frontend/tsconfig.json
+!LICENSE

@@ -2,12 +2,16 @@
 
 The [CI and release workflow](../.github/workflows/test.yml) publishes stable versions on pushes of matching `vMAJOR.MINOR.PATCH` tags. Branch pushes, pull requests and manual runs never publish. A manual run also archives both tested Linux AMD64 images for a dry run.
 
+## Licensing
+
+Review the [source-available license](../LICENSE) for this revision before deploying. Internal hosting is permitted. Obtain written permission before offering a hosted service to third parties. Check the terms shipped with the specific version you use.
+
 ## Download a version
 
-Choose a tag from [GitHub Releases](https://github.com/Endeavoury/ArchiYAML/releases). For version 0.2.1, download all assets into an empty directory with the GitHub CLI.
+Choose a tag from [GitHub Releases](https://github.com/Endeavoury/ArchiYAML/releases). For version 0.3.0, download all assets into an empty directory with the GitHub CLI.
 
 ```sh
-version=0.2.1
+version=0.3.0
 gh release download "v$version" --repo Endeavoury/ArchiYAML
 sha256sum -c SHA256SUMS
 ```
