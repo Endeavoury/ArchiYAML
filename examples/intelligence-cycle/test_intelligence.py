@@ -1,18 +1,22 @@
 from pathlib import Path
 
 import archyaml as arch
-from api.server import app
+
+ROOT = Path(__file__).resolve().parent
+PROJECT = ROOT / "intelligence.yaml"
 
 
-def test_single_project_and_complete_views(monkeypatch):
-    root = Path("examples")
-    monkeypatch.setitem(app.config, "MODELS", root)
-    client = app.test_client()
-    assert client.get("/api/projects").json == ["intelligence.yaml"]
-    project = root / "intelligence.yaml"
+def test_single_project_and_complete_views():
+    project = PROJECT
     model = arch.load(project)
     assert arch.validate(model, strict=True) == {"errors": [], "warnings": []}
-    assert client.get("/api/projects/intelligence.yaml").json["data"] == model
+    assert (
+        arch.export_json(model) == (ROOT / "exports" / "intelligence.json").read_text()
+    )
+    assert (
+        arch.export_json(arch.resolve_view(model, "overview"))
+        == (ROOT / "exports" / "overview.json").read_text()
+    )
     assert {r["type"] for r in model["relationships"]} == {
         kind for group in arch.list_types()["relationships"].values() for kind in group
     }
@@ -29,7 +33,7 @@ def test_single_project_and_complete_views(monkeypatch):
 
 
 def test_cycle_and_capabilities():
-    model = arch.load("examples/intelligence.yaml")
+    model = arch.load(PROJECT)
     stages = ["plan", "collect", "process", "analyze", "disseminate", "evaluate"]
     edges = {(r["source"], r["type"], r["target"]) for r in model["relationships"]}
     for index, step in enumerate(stages):
@@ -71,14 +75,9 @@ def test_cycle_and_capabilities():
         assert (agency + "-role", "Realization", "cap-" + agency) in edges
 
 
-def test_architecture_levels(monkeypatch):
-    monkeypatch.setitem(app.config, "MODELS", Path("examples"))
-    model = arch.load("examples/intelligence.yaml")
+def test_architecture_levels():
+    model = arch.load(PROJECT)
     views = arch.list_views(model)
-    assert (
-        app.test_client().get("/api/projects/intelligence.yaml/views").json["data"]
-        == views
-    )
     levels = ["enterprise", "domain", "solution", "system"]
     assert list(dict.fromkeys(v["architecture"] for v in views)) == levels
     for level in levels:
@@ -95,7 +94,7 @@ def test_architecture_levels(monkeypatch):
 
 
 def test_agency_display_names():
-    data = arch.load("examples/intelligence.yaml")
+    data = arch.load(PROJECT)
     assert (
         arch.get_element(data, "fbi")["name"] == "Federal Bureau of Investigation (FBI)"
     )

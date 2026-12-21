@@ -5,7 +5,7 @@
 ```python
 import archyaml as arch
 
-path = "examples/intelligence.yaml"
+path = "tests/fixtures/orders.yaml"
 data = arch.load(path)
 report = arch.validate(data, strict=True, file=path)
 if report["errors"]:
@@ -22,10 +22,10 @@ print(arch.export_json(arch.resolve_view(data, "overview")), end="")
 | `describe_kind(kind)` | A single [kind description](../kinds.json) by name or exact catalog URI |
 | `with_kind_context(data)` | Object with `data` and a `kinds` lookup table for a loaded model or resolved view |
 | `get_element(data, ident)` | One element or junction from the model |
-| `get_neighbors(data, ident)` | Array of `{"ref":"disseminate","relationship":"briefing-service-serving-disseminate"}` records for incident links in either direction. A relationship ID can also be an Association endpoint. |
+| `get_neighbors(data, ident)` | Array of `{"ref":"fulfill","relationship":"supports"}` records for incident links in either direction. A relationship ID can also be an Association endpoint. |
 | `list_views(data)` | Array of objects with string `id`, `name` and optional `architecture` from view labels |
 | `resolve_view(data, ident)` | [Resolved view](../resolved.schema.json) |
-| `export_json(data)` | Serialized input, for example [intelligence.json](../examples/intelligence.json) |
+| `export_json(data)` | Serialized input, for example [orders.json](../tests/fixtures/orders.json) |
 
 ## Kind context
 
@@ -34,7 +34,7 @@ A resource uses `kind: ApplicationService`. Its normalized record uses `type: Ap
 ```python
 import archyaml as arch
 
-model = arch.load("examples/intelligence.yaml")
+model = arch.load("tests/fixtures/orders.yaml")
 assert not arch.validate(model, strict=True)["errors"]
 view = arch.resolve_view(model, "overview")
 bundle = arch.with_kind_context(view)
@@ -62,7 +62,7 @@ Generated resource schemas include a titled, described constant and an `x-archya
 
 ## Rendering boundary
 
-A [resolved view](../examples/overview.json) carries `format`, `archimate`, `model`, `elements`, `relationships` and a single `view`. The first five fields use the [model schema](../model.schema.json). The two arrays contain only selected records, ordered by the corresponding view references. The view retains all presentation fields. Join `view.nodes[].ref` and `view.edges[].ref` to record IDs. Resolution copies data and leaves the source unchanged.
+A [resolved view](../tests/fixtures/overview.json) carries `format`, `archimate`, `model`, `elements`, `relationships` and a single `view`. The first five fields use the [model schema](../model.schema.json). The two arrays contain only selected records, ordered by the corresponding view references. The view retains all presentation fields. Join `view.nodes[].ref` and `view.edges[].ref` to record IDs. Resolution copies data and leaves the source unchanged.
 
 Implement the `archyaml.Renderer` protocol with `render(self, view: dict) -> bytes`. Accept the resolved object, lay out missing coordinates, honor supplied bounds and routes and return document bytes. Renderers own style interpretation and output media type.
 

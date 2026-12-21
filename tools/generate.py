@@ -93,9 +93,6 @@ def generate():
     orders = load_project("tests/fixtures/orders.yaml")
     write("tests/fixtures/orders.json", export_json(orders))
     write("tests/fixtures/overview.json", export_json(resolve_view(orders, "overview")))
-    intelligence = load_project("examples/intelligence.yaml")
-    write("examples/intelligence.json", export_json(intelligence))
-    write("examples/overview.json", export_json(resolve_view(intelligence, "overview")))
 
 
 if __name__ == "__main__":

@@ -1,6 +1,8 @@
-# The Port Azure intelligence exercise
+# Intelligence Cycle
 
-[Open the interactive model](https://endeavoury.github.io/ArchiYAML/) or inspect the [YAML project](../examples/intelligence.yaml). Select any element to read its description, properties and relationships. Each view shares the same underlying records.
+![Intelligence cycle and supporting capabilities](intelligence.svg)
+
+[Open the interactive model](https://endeavoury.github.io/ArchiYAML/) or inspect the [YAML project](intelligence.yaml). Select any element to read its description, properties and relationships. Each view shares the same underlying records.
 
 A storm has damaged a fictional overseas port. A relief coordinator has until 16:00 Coordinated Universal Time (UTC) to reserve transport. **Can a ship enter and unload within 72 hours?** Entering the channel and unloading cargo require different evidence. The exercise follows what happens when the first reports answer only half of the question.
 
@@ -21,12 +23,12 @@ The six stages follow the Intelligence Community's [public explanation of its wo
 
 | Stage | Capability | Exercise output |
 | --- | --- | --- |
-| Planning | Requirements management | [Request](../examples/elements/record-plan.yaml) with deadline and alternatives |
-| Collection | Evidence acquisition | [Source register](../examples/elements/record-collect.yaml) identifying reports that repeat one bulletin |
-| Processing | Information preparation | [Timeline](../examples/elements/record-process.yaml) distinguishing channel inspection from berth testing |
-| Analysis | All-source assessment | [Assessment](../examples/elements/record-analyze.yaml) explaining why entry looks plausible while unloading remains uncertain |
-| Dissemination | Product dissemination | [Brief](../examples/elements/record-disseminate.yaml) proposing a fallback reservation |
-| Evaluation | Learning and evaluation | [Feedback](../examples/elements/record-evaluate.yaml) requesting the usable berth's unloading rate |
+| Planning | Requirements management | [Request](elements/record-plan.yaml) with deadline and alternatives |
+| Collection | Evidence acquisition | [Source register](elements/record-collect.yaml) identifying reports that repeat one bulletin |
+| Processing | Information preparation | [Timeline](elements/record-process.yaml) distinguishing channel inspection from berth testing |
+| Analysis | All-source assessment | [Assessment](elements/record-analyze.yaml) explaining why entry looks plausible while unloading remains uncertain |
+| Dissemination | Product dissemination | [Brief](elements/record-disseminate.yaml) proposing a fallback reservation |
+| Evaluation | Learning and evaluation | [Feedback](elements/record-evaluate.yaml) requesting the usable berth's unloading rate |
 
 Compare [value stages](https://endeavoury.github.io/ArchiYAML/#value) with [capabilities](https://endeavoury.github.io/ArchiYAML/#capabilities). A stage captures the change for the customer. A capability describes a repeatable ability. A process explains how a role exercises that ability. The [strategy view](https://endeavoury.github.io/ArchiYAML/#strategy) connects regional expertise and independent review to the decision deadline. [Decision and safeguards](https://endeavoury.github.io/ArchiYAML/#purpose) adds the exercise constraints.
 
@@ -50,10 +52,44 @@ The directory covers all 18 members. The four portfolios below are teaching grou
 1. Trace the [handoffs](https://endeavoury.github.io/ArchiYAML/#handoffs) across the [first three stages](https://endeavoury.github.io/ArchiYAML/#sources) and the [last three stages](https://endeavoury.github.io/ArchiYAML/#products).
 2. Inspect [evidence provenance](https://endeavoury.github.io/ArchiYAML/#lineage). A syndicated article repeating the bulletin adds no independent confirmation.
 3. Compare [competing judgments](https://endeavoury.github.io/ArchiYAML/#challenge-view). A failed load test would undermine the limited-access assessment. The reviewer keeps the alternative visible.
-4. Ask what changes if a berth passes the test but can handle only half the cargo. Update the [terminal report](../examples/elements/terminal.yaml) in a local copy. Revise the assessment and brief, then check whether the feedback question has been answered.
+4. Ask what changes if a berth passes the test but can handle only half the cargo. Update the [terminal report](elements/terminal.yaml) in a local copy. Revise the assessment and brief, then check whether the feedback question has been answered.
 
 ## Trace the supporting systems
 
 The [application view](https://endeavoury.github.io/ArchiYAML/#services) connects six fictional components to the services used by each process. [Digital records](https://endeavoury.github.io/ArchiYAML/#information) identifies the fields needed to connect a published edition to its evidence. The [briefing platform](https://endeavoury.github.io/ArchiYAML/#platform) shows where the portal runs. The [roadmap](https://endeavoury.github.io/ArchiYAML/#migration) tests whether reviewers can reproduce both the initial brief and its revision.
 
-For an agent-assisted review, ask “Which records support the port assessment, which application publishes the brief, and which unresolved question could change the decision? Cite element and relationship IDs.” Connect the [local MCP service](mcp.md) to inspect the model programmatically.
+For an agent-assisted review, ask “Which records support the port assessment, which application publishes the brief, and which unresolved question could change the decision? Cite element and relationship IDs.” Connect the [local MCP service](../../docs/mcp.md) to inspect the model programmatically.
+
+## Run this example
+
+Run these commands from the [repository root](../../README.md). Compose mounts only the example folder read-only. Open the [local diagram](http://127.0.0.1:8080).
+
+```sh
+ARCHYAML_MODELS=./examples/intelligence-cycle docker compose up --build -d --wait
+```
+
+## Edit and verify
+
+Edit [intelligence.yaml](intelligence.yaml) and [elements](elements/). Keep stable IDs to preserve shared URLs. With the ArchiYAML CLI and pytest installed, regenerate the exports and run the example tests independently of the library suite.
+
+```sh
+demo=examples/intelligence-cycle
+archyaml validate "$demo/intelligence.yaml" --strict
+archyaml export "$demo/intelligence.yaml" --json > "$demo/exports/intelligence.json"
+archyaml view "$demo/intelligence.yaml" overview --json > "$demo/exports/overview.json"
+python -m pytest -q "$demo"
+```
+
+## Build the public viewer
+
+With Node.js 22+ and the CLI installed, use the same renderer to generate the [preview](intelligence.svg) and [static website](../../docs/viewer.md#github-pages).
+
+```sh
+demo="$PWD/examples/intelligence-cycle"
+npm ci --prefix viewer
+npm run preview --prefix viewer -- "$demo/intelligence.yaml" overview "$demo/intelligence.svg"
+npm run pages --prefix viewer -- "$demo/intelligence.yaml" https://github.com/Endeavoury/ArchiYAML/tree/master/examples/intelligence-cycle
+ARCHYAML_TEST_MODEL="$demo/exports/intelligence.json" npm test --prefix viewer
+```
+
+Publish the contents of `viewer/dist/pages`, including `.nojekyll`, to the `gh-pages` branch.

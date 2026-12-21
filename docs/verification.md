@@ -18,16 +18,18 @@ uv venv --python 3.11 "$work/release"
 uv pip install --python "$work/release/bin/python" "$work/dist/archyaml-0.1.0-py3-none-any.whl[test]"
 source "$work/release/bin/activate"
 python -m pytest -q
-cp -r examples README.md "$work"
+mkdir "$work/tests"
+cp -r tests/fixtures "$work/tests/"
+cp README.md "$work/"
 cd "$work"
 mkdir copy
-cp -r examples/elements copy/
-cp -n examples/intelligence.yaml copy/first.yaml
+cp -r tests/fixtures/orders-elements copy/
+cp -n tests/fixtures/orders.yaml copy/first.yaml
 archyaml validate copy/first.yaml --strict
 archyaml view copy/first.yaml overview --json > first.json
 archyaml init my-model.yaml
-archyaml template BusinessProcess --name disseminate --title "Brief the decision desk" --output elements/disseminate.yaml
-archyaml template ApplicationService --name briefing-service --title "Briefing delivery" --owner exercise-team --lifecycle pilot --output elements/briefing-service.yaml
+archyaml template BusinessProcess --name fulfill --title "Fulfill order" --output elements/fulfill.yaml
+archyaml template ApplicationService --name tracking --title "Order tracking" --owner order-platform --lifecycle pilot --output elements/tracking.yaml
 archyaml types > types.json
 python - <<'PY'
 from pathlib import Path
@@ -38,12 +40,12 @@ PY
 archyaml validate my-model.yaml --strict
 archyaml export my-model.yaml --json > my-model.json
 archyaml view my-model.yaml services --json > services.json
-archyaml validate examples/intelligence.yaml
-archyaml validate examples/intelligence.yaml --strict
-archyaml export examples/intelligence.yaml --json > intelligence.json
-archyaml view examples/intelligence.yaml overview --json > overview.json
-cmp intelligence.json examples/intelligence.json
-cmp overview.json examples/overview.json
+archyaml validate tests/fixtures/orders.yaml
+archyaml validate tests/fixtures/orders.yaml --strict
+archyaml export tests/fixtures/orders.yaml --json > orders.json
+archyaml view tests/fixtures/orders.yaml overview --json > overview.json
+cmp orders.json tests/fixtures/orders.json
+cmp overview.json tests/fixtures/overview.json
 cmp first.json overview.json
 ```
 

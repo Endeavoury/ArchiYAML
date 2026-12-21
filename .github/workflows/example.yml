@@ -1,0 +1,25 @@
+name: Example project
+on:
+  push:
+    paths: ['examples/**', '.github/workflows/example.yml']
+  pull_request:
+    paths: ['examples/**', '.github/workflows/example.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install . pytest
+      - run: python -m pytest -q examples/intelligence-cycle
+      - run: npm ci --prefix viewer
+      - run: ARCHYAML_TEST_MODEL="$PWD/examples/intelligence-cycle/exports/intelligence.json" npm test --prefix viewer
+      - run: npm run pages --prefix viewer -- "$PWD/examples/intelligence-cycle/intelligence.yaml"

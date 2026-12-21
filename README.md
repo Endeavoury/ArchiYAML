@@ -2,11 +2,7 @@
 
 Store each ArchiMate 3.2 element in a separate YAML file and reuse it by filename in any view. ArchiYAML validates definitions, exports JSON and renders interactive diagrams.
 
-[**Explore the United States intelligence cycle**](https://endeavoury.github.io/ArchiYAML/) · [Agency roles](https://endeavoury.github.io/ArchiYAML/#agencies) · [Capability map](https://endeavoury.github.io/ArchiYAML/#capabilities)
-
-Can a relief ship unload at a storm-damaged port within 72 hours? The [Port Azure walkthrough](docs/intelligence.md) follows this fictional question across 31 views, 156 elements and 190 relationships. Explore all 18 members of the United States Intelligence Community across [Enterprise](https://endeavoury.github.io/ArchiYAML/#enterprise), [Domain](https://endeavoury.github.io/ArchiYAML/#domain), [Solution](https://endeavoury.github.io/ArchiYAML/#solution) and [System](https://endeavoury.github.io/ArchiYAML/#system) architecture.
-
-[Share a view](https://endeavoury.github.io/ArchiYAML/#view/security), [an element](https://endeavoury.github.io/ArchiYAML/#element/fbi?view=security) or [a relationship](https://endeavoury.github.io/ArchiYAML/#relationship/fbi-assignment-fbi-role?view=security) using the copy buttons in the toolbar and details panel.
+[Open the live viewer](https://endeavoury.github.io/ArchiYAML/) · [Intelligence Cycle example](examples/intelligence-cycle/README.md)
 
 ## Docker viewer and API
 
@@ -16,15 +12,15 @@ docker compose up --build -d
 
 Open [the viewer](http://127.0.0.1:8080) and select **Open YAML** to load a project folder. Select a view in the sidebar. Select an element or a relationship to inspect it. [Viewer instructions](docs/viewer.md) cover read-only mounts, colors, layout and SVG export.
 
-![Six intelligence stages with their supporting capabilities](docs/intelligence.svg)
+Docker starts with an empty `models/` directory. Mount any project with `ARCHYAML_MODELS=/absolute/path/to/models docker compose up -d --wait`. To run the bundled example, set `ARCHYAML_MODELS=./examples/intelligence-cycle` before the Compose command. The library, Docker images and default test suite work independently of the example.
 
-The [web viewer](http://127.0.0.1:8080) and [JSON API](http://127.0.0.1:8000/api) run in separate containers. Only the API reads the YAML directory. To run it independently and query a model, use the following commands.
+The [web viewer](http://127.0.0.1:8080) and [JSON API](http://127.0.0.1:8000/api) run in separate containers. Only the API reads the YAML directory. To query the small order fixture, mount the test directory explicitly.
 
 ```sh
-docker compose up -d --build --wait api
+ARCHYAML_MODELS=./tests/fixtures docker compose up -d --build --wait api
 curl -fsS http://127.0.0.1:8000/api/projects
-curl -fsS http://127.0.0.1:8000/api/projects/intelligence.yaml/elements/briefing-service
-curl -fsS http://127.0.0.1:8000/api/projects/intelligence.yaml/views/overview
+curl -fsS http://127.0.0.1:8000/api/projects/orders.yaml/elements/tracking
+curl -fsS http://127.0.0.1:8000/api/projects/orders.yaml/views/overview
 ```
 
 See the [API reference](docs/api.md) for relationships, neighbors, filters, kind definitions and uploads. Stop both services with `docker compose down`.
@@ -33,10 +29,10 @@ See the [API reference](docs/api.md) for relationships, neighbors, filters, kind
 
 Connect an MCP client to the API's Streamable HTTP endpoint at `http://127.0.0.1:8000/mcp`. The [MCP guide](docs/mcp.md) includes client configuration, 11 read-only tools, resource URIs and access limits.
 
-Try asking “In intelligence.yaml, who owns the briefing delivery service and which business processes depend on it? Include the relationship IDs and views.”
+Try asking “In orders.yaml, which business processes use Order tracking? Include the relationship IDs and views.”
 
 ```sh
-docker compose up --build -d --wait api
+ARCHYAML_MODELS=./tests/fixtures docker compose up --build -d --wait api
 docker compose exec -T api python - < tools/check_mcp.py
 ```
 
@@ -47,20 +43,20 @@ Follow the [quick start](#quick-start) to install ArchiYAML. Launch Codex or Cla
 In Codex, try this prompt.
 
 ```text
-$archyaml Create models/briefing. The Briefing delivery application service supports a business process called Brief the decision desk. Show both in an overview. Validate strictly.
+$archyaml Create models/orders. The Order tracking application service supports the Fulfill order business process. Show both in an overview. Validate strictly.
 ```
 
 In Claude Code, use the same prompt with `/archyaml`, or extend the result.
 
 ```text
-/archyaml Add a service inventory view to models/briefing/architecture.yaml. Reuse Briefing delivery and keep the overview intact.
+/archyaml Add a service inventory view to models/orders/architecture.yaml. Reuse Order tracking and keep the overview intact.
 ```
 
-The agent interprets the prompt and writes local files. The creation helper accepts an architecture/v1 model on stdin and refuses existing output directories. Open `models/briefing` in the viewer or check the result locally.
+The agent interprets the prompt and writes local files. The creation helper accepts an architecture/v1 model on stdin and refuses existing output directories. Open `models/orders` in the viewer or check the result locally.
 
 ```sh
-archyaml validate models/briefing/architecture.yaml --strict
-archyaml view models/briefing/architecture.yaml overview --json
+archyaml validate models/orders/architecture.yaml --strict
+archyaml view models/orders/architecture.yaml overview --json
 ```
 
 ## Quick start
@@ -73,12 +69,12 @@ source .venv/bin/activate
 python -m pip install .
 ```
 
-For a first diagram, copy the [intelligence.yaml](examples/intelligence.yaml) example and its elements, change the display names and resolve the overview. The output contains the concepts and presentation settings for this view.
+For a first diagram, copy the [orders.yaml](tests/fixtures/orders.yaml) example and its elements, change the display names and resolve the overview. The output contains the concepts and presentation settings for this view.
 
 ```sh
 mkdir first
-cp -r examples/elements first/
-cp -n examples/intelligence.yaml first/architecture.yaml
+cp -r tests/fixtures/orders-elements first/
+cp -n tests/fixtures/orders.yaml first/architecture.yaml
 archyaml validate first/architecture.yaml --strict
 archyaml view first/architecture.yaml overview --json > first.json
 ```
@@ -89,50 +85,50 @@ Run these commands in a new project directory. The CLI creates a project and two
 
 ```sh
 archyaml init my-model.yaml
-archyaml template BusinessProcess --name disseminate --title "Brief the decision desk" --output elements/disseminate.yaml
-archyaml template ApplicationService --name briefing-service --title "Briefing delivery" --owner exercise-team --lifecycle pilot --output elements/briefing-service.yaml
+archyaml template BusinessProcess --name fulfill --title "Fulfill order" --output elements/fulfill.yaml
+archyaml template ApplicationService --name tracking --title "Order tracking" --owner order-platform --lifecycle pilot --output elements/tracking.yaml
 ```
 
-See [the service file](examples/elements/briefing-service.yaml) for tags, ownership and output. Replace sample data with your own values. Keep `metadata.name` equal to the filename without `.yaml`. Change `metadata.title` to rename the element on a diagram.
+See [the service file](tests/fixtures/enterprise-elements/tracking.yaml) for tags, ownership and output. Replace sample data with your own values. Keep `metadata.name` equal to the filename without `.yaml`. Change `metadata.title` to rename the element on a diagram.
 
-Use the following content for `my-model.yaml`. The two views share `briefing-service.yaml`. The Serving relationship references the stable IDs.
+Use the following content for `my-model.yaml`. The two views share `tracking.yaml`. The Serving relationship references the stable IDs.
 
 ```yaml
 apiVersion: archyaml/v1
 kind: Architecture
 metadata:
-  name: briefing
-  title: Briefing workflow
-  labels: {domain: analysis}
+  name: orders
+  title: Order fulfillment
+  labels: {domain: logistics}
 spec:
   archimate: '3.2'
-  owner: exercise-team
+  owner: order-platform
   elements: elements
   relationships:
     - apiVersion: archyaml/v1
       kind: Serving
       metadata:
-        name: briefing-service-serving-disseminate
+        name: supports
       spec:
-        source: briefing-service
-        target: disseminate
+        source: tracking
+        target: fulfill
   views:
     - apiVersion: archyaml/v1
       kind: View
       metadata:
         name: overview
-        title: Briefing support
+        title: Business support
       spec:
         direction: TB
-        nodes: [disseminate.yaml, briefing-service.yaml]
-        edges: [{ref: briefing-service-serving-disseminate}]
+        nodes: [fulfill.yaml, tracking.yaml]
+        edges: [{ref: supports}]
     - apiVersion: archyaml/v1
       kind: View
       metadata:
         name: services
         title: Service inventory
       spec:
-        nodes: [briefing-service.yaml]
+        nodes: [tracking.yaml]
         edges: []
 ```
 
@@ -142,16 +138,15 @@ archyaml export my-model.yaml --json > my-model.json
 archyaml view my-model.yaml services --json
 ```
 
-### Explore the intelligence cycle
+### Check a complete project
 
 ```sh
-archyaml validate examples/intelligence.yaml --strict
-archyaml export examples/intelligence.yaml --json
-archyaml view examples/intelligence.yaml overview --json
-archyaml view examples/intelligence.yaml agency-capabilities --json
+archyaml validate tests/fixtures/orders.yaml --strict
+archyaml export tests/fixtures/orders.yaml --json
+archyaml view tests/fixtures/orders.yaml overview --json
 ```
 
-Compare [model JSON](examples/intelligence.json) with [resolved view JSON](examples/overview.json). The [project](examples/intelligence.yaml) uses all 11 relationship types.
+Compare [model JSON](tests/fixtures/orders.json) with [resolved view JSON](tests/fixtures/overview.json).
 
 ## Look up what a kind means
 
@@ -160,17 +155,17 @@ The [kind index](kinds.json) gives software a definition, modeling question, exa
 ```sh
 archyaml describe ApplicationService
 archyaml describe archyaml://catalog/archimate/3.2/Serving
-archyaml export examples/intelligence.yaml --with-context > intelligence-context.json
-archyaml view examples/intelligence.yaml capabilities --with-context > capabilities-context.json
+archyaml export tests/fixtures/orders.yaml --with-context > orders-context.json
+archyaml view tests/fixtures/orders.yaml overview --with-context > overview-context.json
 ```
 
 With `--with-context`, read the original JSON from `data` and look up each record's `type` in `kinds`. A view includes only the kinds it uses. See the [integration guide](docs/interfaces.md#kind-context) for field meanings.
 
 ## Element files and view loading
 
-The `spec.elements` field (`elements` in compact files) names a directory beside the project file. Each element or junction lives directly inside it as `<id>.yaml`. For example, [intelligence.yaml](examples/intelligence.yaml) names `elements` and loads [disseminate.yaml](examples/elements/disseminate.yaml) and [briefing-service.yaml](examples/elements/briefing-service.yaml). Use plain filenames, without paths or symlinks. Change the display name in one file to update every view.
+The `spec.elements` field (`elements` in compact files) names a directory beside the project file. Each element or junction lives directly inside it as `<id>.yaml`. For example, [orders.yaml](tests/fixtures/orders.yaml) names `orders-elements` and loads [fulfill.yaml](tests/fixtures/orders-elements/fulfill.yaml) and [tracking.yaml](tests/fixtures/orders-elements/tracking.yaml). Use plain filenames, without paths or symlinks. Change the display name in one file to update every view.
 
-For custom presentation, replace a filename in `nodes` with a mapping such as `{file: briefing-service.yaml, style: {fill: '#bde'}}`. The [intelligence cycle](examples/intelligence.yaml) also sets bounds.
+For custom presentation, replace a filename in `nodes` with a mapping such as `{file: tracking.yaml, style: {fill: '#bde'}}`. See [explicit bounds](tests/fixtures/enterprise.yaml) for an example.
 
 The `view` command checks the project structure, then reads only the element files named by that view. It checks the selected edges and their visible endpoints. Run `validate` before committing. It checks every `.yaml` file in the element directory, all relationships and all views, including global IDs and junction degree. `export` also loads the complete project.
 
@@ -185,13 +180,13 @@ The `view` command checks the project structure, then reads only the element fil
 
 ## Troubleshooting
 
-If you remove `stage-collect` from the overview while keeping the first Triggering edge, validation reports the missing target.
+If you remove `fulfill` from the overview while keeping the Serving edge, validation reports the missing target.
 
 ```text
-errors examples/intelligence.yaml: $.views[1].edges[0] (id=overview): Show target stage-collect or hide stage-plan-triggering-stage-collect
+errors tests/fixtures/orders.yaml: $.views[0].edges[0] (id=overview): Show target fulfill or hide supports
 ```
 
-Restore `stage-collect.yaml` in that view's nodes or remove the edge from its edges. The underlying relationship can stay.
+Restore `fulfill.yaml` in that view's nodes or remove the edge from its edges. The underlying relationship can stay.
 
 Errors return nonzero. JSON goes to stdout and diagnostics to stderr. Unknown triples produce `unchecked` warnings. Pass `--strict` to validate, export or view to make these fatal. Verified denials always fail. Read the [coverage limits](docs/sources.md) before relying on strict mode.
 
@@ -199,7 +194,7 @@ Errors return nonzero. JSON goes to stdout and diagnostics to stderr. Unknown tr
 
 New projects use `apiVersion: archyaml/v1` with `kind: Architecture` and `spec.archimate: '3.2'`. Compact `architecture/v2` projects and self-contained `architecture/v1` models remain readable. JSON exports use the self-contained model format. See the [field mapping](docs/resources.md) to migrate one file at a time.
 
-To migrate v1, move each item in `elements` into `elements/<id>.yaml` as a single mapping without the list dash. Set `elements: elements` and `format: architecture/v2`. Replace node entries like `{ref: briefing-service}` with `briefing-service.yaml`. For styled nodes replace `ref: briefing-service` with `file: briefing-service.yaml` and keep other fields. Preserve relationship IDs, endpoints and edge references. Validate the migrated project and compare its resolved views with the originals.
+To migrate v1, move each item in `elements` into `elements/<id>.yaml` as a single mapping without the list dash. Set `elements: elements` and `format: architecture/v2`. Replace node entries like `{ref: tracking}` with `tracking.yaml`. For styled nodes replace `ref: tracking` with `file: tracking.yaml` and keep other fields. Preserve relationship IDs, endpoints and edge references. Validate the migrated project and compare its resolved views with the originals.
 
 ## Development
 

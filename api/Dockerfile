@@ -4,7 +4,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 COPY pyproject.toml *.schema.json base.yaml catalog.yaml rules.yaml ./
 COPY src/ src/
 RUN pip install --no-cache-dir ".[api]"
-COPY examples/ /models/
+RUN mkdir /models
 COPY api/*.py api/
 USER 65534:65534
 EXPOSE 8000

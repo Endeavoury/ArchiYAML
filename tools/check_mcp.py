@@ -1,4 +1,4 @@
-"""Integration check for the example workspace via a running MCP HTTP endpoint."""
+"""Integration check for the orders test fixture via a running MCP HTTP endpoint."""
 
 import asyncio
 import json
@@ -14,16 +14,16 @@ async def check(url, mode):
         tools = (await client.list_tools()).tools
         assert tools and all(t.annotations.read_only_hint for t in tools)
         result = await client.call_tool(
-            "get_neighbors", {"path": "intelligence.yaml", "id": "briefing-service"}
+            "get_neighbors", {"path": "orders.yaml", "id": "tracking"}
         )
         assert not result.is_error, result.content
         link = result.structured_content["items"][0]
         assert (
             link["relationship"]["type"] == "Serving"
-            and link["neighbor"]["id"] == "disseminate"
+            and link["neighbor"]["id"] == "fulfill"
         )
         view = await client.read_resource(
-            "archyaml://workspace/intelligence.yaml/views/overview"
+            "archyaml://workspace/orders.yaml/views/overview"
         )
         assert json.loads(view.contents[0].text)["data"]["view"]["id"] == "overview"
         print(

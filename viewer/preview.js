@@ -5,22 +5,19 @@ import { JSDOM } from "jsdom";
 import { select } from "d3-selection";
 import { render } from "./web/diagram.js";
 
+const [, , input, viewId, output] = process.argv;
+if (!input || !viewId || !output)
+  throw Error("Supply a project YAML path, view ID and SVG output path.");
 const data = JSON.parse(
-  execFileSync("archyaml", [
-    "export",
-    "../examples/intelligence.yaml",
-    "--strict",
-  ]),
+  execFileSync("archyaml", ["export", input, "--strict"]),
 );
+const view = data.views.find((v) => v.id === viewId);
+if (!view) throw Error("Unknown view " + viewId);
 const { document } = new JSDOM('<svg xmlns="http://www.w3.org/2000/svg"></svg>')
   .window;
 const svg = select(document.querySelector("svg"));
 const {
   box: [x, y, w, h],
-} = render(
-  svg,
-  data,
-  data.views.find((v) => v.id === "overview"),
-);
+} = render(svg, data, view);
 svg.attr("viewBox", [x - 25, y - 25, w + 50, h + 50].join(" "));
-writeFileSync("../docs/intelligence.svg", svg.node().outerHTML + "\n");
+writeFileSync(output, svg.node().outerHTML + "\n");

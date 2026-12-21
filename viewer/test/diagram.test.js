@@ -148,8 +148,24 @@ test("view colors, edge overrides and fill sanitization", () => {
   assert.doesNotMatch(svg.node().outerHTML, /example.org/);
 });
 
-test("every intelligence view renders its selected nodes and links", () => {
-  const model = json("../examples/intelligence.json");
+function layeredModel() {
+  const data = structuredClone(orders);
+  data.views = ["enterprise", "domain", "solution", "system"].map(
+    (architecture, index) => ({
+      ...data.views[0],
+      id: architecture,
+      name: architecture,
+      metadata: { labels: { architecture } },
+      edges: index ? data.views[0].edges : [],
+    }),
+  );
+  return data;
+}
+
+test("every supplied view renders its selected nodes and links", () => {
+  const model = process.env.ARCHYAML_TEST_MODEL
+    ? json(process.env.ARCHYAML_TEST_MODEL)
+    : layeredModel();
   for (const view of model.views) {
     const svg = root();
     render(svg, model, view);
@@ -160,12 +176,12 @@ test("every intelligence view renders its selected nodes and links", () => {
 });
 
 test("published views navigate between architecture levels without an API", async () => {
-  const data = json("../examples/intelligence.json");
+  const data = layeredModel();
   const { window } = new JSDOM(readFileSync("web/index.html", "utf8"), {
-    url: "https://example.org/ArchiYAML/#agencies",
+    url: "https://example.org/ArchiYAML/#enterprise",
   });
   const { document } = window;
-  document.body.dataset.example = "intelligence.yaml";
+  document.body.dataset.project = "orders.yaml";
   Object.assign(globalThis, {
     document,
     window,
@@ -192,31 +208,28 @@ test("published views navigate between architecture levels without an API", asyn
     ),
     ["Enterprise", "Domain", "Solution", "System"],
   );
-  assert.equal(document.querySelectorAll(".shape").length, 18);
-  $('#map [data-id="fbi"]').dispatchEvent(
+  assert.equal(document.querySelectorAll(".shape").length, 2);
+  $('#map [data-id="tracking"]').dispatchEvent(
     new window.MouseEvent("click", { bubbles: true }),
   );
   $("#content button:not(#shareItem)").click();
-  assert.equal(window.location.hash, "#element/fbi?view=security");
+  assert.equal(window.location.hash, "#element/tracking?view=domain");
   const copied = [];
   Object.defineProperty(window.navigator, "clipboard", {
     value: { writeText: async (url) => copied.push(url) },
   });
   $("#shareView").click();
   $("#shareItem").click();
-  window.location.hash = "#relationship/fbi-assignment-fbi-role";
+  window.location.hash = "#relationship/supports";
   await new Promise((resolve) =>
     window.addEventListener("hashchange", resolve, { once: true }),
   );
-  assert.equal(
-    $("#content h3").textContent,
-    "Federal Bureau of Investigation (FBI) → Domestic security",
-  );
+  assert.equal($("#content h3").textContent, "Order tracking → Fulfill order");
   $("#shareItem").click();
   assert.deepEqual(copied, [
-    "https://example.org/ArchiYAML/#view/security",
-    "https://example.org/ArchiYAML/#element/fbi?view=security",
-    "https://example.org/ArchiYAML/#relationship/fbi-assignment-fbi-role?view=security",
+    "https://example.org/ArchiYAML/#view/domain",
+    "https://example.org/ArchiYAML/#element/tracking?view=domain",
+    "https://example.org/ArchiYAML/#relationship/supports?view=domain",
   ]);
   assert.equal($("#views details[open] summary span").textContent, "Domain");
   $("#search").value = "system";
@@ -226,7 +239,7 @@ test("published views navigate between architecture levels without an API", asyn
 
 test("links round-trip views, elements and relationships by stable ID", async () => {
   const { linkFor, resolveLink } = await import("../web/links.js");
-  const data = json("../examples/intelligence.json");
+  const data = layeredModel();
   const views = data.views;
   const location = new URL("https://example.org/ArchiYAML/?unused=test");
   for (const view of views) {
@@ -238,51 +251,44 @@ test("links round-trip views, elements and relationships by stable ID", async ()
       if (![...view.nodes, ...view.edges].some((r) => r.ref === item.id))
         continue;
       const target = new URL(
-        linkFor(location, "intel & policy.yaml", view, item),
+        linkFor(location, "orders & stock.yaml", view, item),
       );
-      assert.equal(target.searchParams.get("project"), "intel & policy.yaml");
+      assert.equal(target.searchParams.get("project"), "orders & stock.yaml");
       assert.deepEqual(resolveLink(target.hash, data, views), { view, item });
     }
   }
-  assert.equal(resolveLink("#element/fbi", data, views).view.id, "agencies");
   assert.equal(
-    resolveLink(
-      "#relationship/fbi-assignment-fbi-role?view=absent",
-      data,
-      views,
-    ).view.id,
-    "security",
+    resolveLink("#element/tracking", data, views).view.id,
+    "enterprise",
+  );
+  assert.equal(
+    resolveLink("#relationship/supports?view=absent", data, views).view.id,
+    "domain",
   );
   for (const hash of [
-    "#view/fbi",
+    "#view/tracking",
     "#element/missing",
-    "#relationship/fbi",
-    "#other/fbi",
+    "#relationship/tracking",
+    "#other/tracking",
   ]) {
     assert.throws(() => resolveLink(hash, data, views));
   }
 });
 
-test("every agency title is shown in full across all diagrams", () => {
-  const model = json("../examples/intelligence.json");
-  const agencies = model.elements.filter((e) => e.type === "BusinessActor");
-  assert.equal(agencies.length, 18);
-  for (const view of model.views) {
-    const svg = root();
-    render(svg, model, view);
-    for (const agency of agencies) {
-      if (!view.nodes.some((n) => n.ref === agency.id)) continue;
-      const labels = svg
-        .selectAll('[data-id="' + agency.id + '"] text')
-        .nodes();
-      assert.equal(
-        labels
-          .slice(1)
-          .map((n) => n.textContent)
-          .join(" "),
-        agency.name,
-        view.id,
-      );
-    }
-  }
+test("long element names wrap across lines without losing words", () => {
+  const data = structuredClone(orders);
+  const title = "International Distribution and Fulfillment Center";
+  data.elements[0].name = title;
+  const svg = root();
+  render(svg, data, data.views[0]);
+  const labels = svg
+    .selectAll('[data-id="' + data.elements[0].id + '"] text')
+    .nodes();
+  assert.equal(
+    labels
+      .slice(1)
+      .map((n) => n.textContent)
+      .join(" "),
+    title,
+  );
 });

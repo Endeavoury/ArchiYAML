@@ -23,3 +23,9 @@ archyaml = "archyaml.cli:main"
 "project.schema.json" = "archyaml/project.schema.json"
 "element.schema.json" = "archyaml/element.schema.json"
 "relationship.schema.json" = "archyaml/relationship.schema.json"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/examples", "/models"]

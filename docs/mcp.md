@@ -5,11 +5,11 @@ The API serves a read-only [Model Context Protocol](https://modelcontextprotocol
 ## Connect
 
 ```sh
-docker compose up -d --build --wait api
+ARCHYAML_MODELS=./tests/fixtures docker compose up -d --build --wait api
 docker compose exec -T api python - < tools/check_mcp.py
 ```
 
-The check uses the default example workspace. For your own directory, run `ARCHYAML_MODELS="$HOME/my-architecture" docker compose up -d --wait api`. The host port follows `ARCHYAML_API_PORT` when you override it.
+The check uses the orders fixture in the test workspace. For your own directory, run `ARCHYAML_MODELS="$HOME/my-architecture" docker compose up -d --wait api`. The host port follows `ARCHYAML_API_PORT` when you override it.
 
 For a local [Codex client](https://developers.openai.com/codex/mcp/), add the following entry to the client's configuration.
 
@@ -35,14 +35,14 @@ Use the API port directly. A client on the same Compose network can use `http://
 
 ## Example investigation
 
-Ask the agent “In intelligence.yaml, who owns the briefing service, which processes depend on it, and which views show it? Cite IDs and flag unchecked links.”
+Ask the agent “In orders.yaml, which processes depend on Order tracking, and which views show it? Cite IDs and flag unchecked links.”
 
 1. Call `list_projects` to discover mounted filenames.
-2. Call `search_elements` with `{"path":"intelligence.yaml","query":"briefing-service","kind":"ApplicationService"}`.
-3. Call `get_element` with `{"path":"intelligence.yaml","id":"briefing-service"}` to find the owner and view IDs.
-4. Call `get_neighbors` with the same arguments. Follow `briefing-service-serving-disseminate` using `get_relationship` to see why the target consumes the service.
+2. Call `search_elements` with `{"path":"orders.yaml","query":"tracking","kind":"ApplicationService"}`.
+3. Call `get_element` with `{"path":"orders.yaml","id":"tracking"}` to find the view IDs.
+4. Call `get_neighbors` with the same arguments. Follow `supports` using `get_relationship` to see why the target consumes the service.
 
-The sample's `briefing-service` service belongs to `exercise-team`. It serves `disseminate` and appears in `services` and `platform`. An agent can trace further by passing each neighbor's ID back to `get_neighbors`.
+The `tracking` service serves `fulfill` and appears in `overview`. An agent can trace further by passing each neighbor's ID back to `get_neighbors`.
 
 ## Tools
 
@@ -72,9 +72,9 @@ The following URIs are available through MCP `resources/read`. The last four are
 | --- | --- |
 | `archyaml://workspace/projects` | `list_projects` |
 | `archyaml://catalog/types` | `list_types` |
-| `archyaml://workspace/intelligence.yaml` | `export_json` |
-| `archyaml://workspace/intelligence.yaml/views/overview` | `resolve_view` |
-| `archyaml://workspace/intelligence.yaml/elements/briefing-service` | `get_element` |
+| `archyaml://workspace/orders.yaml` | `export_json` |
+| `archyaml://workspace/orders.yaml/views/overview` | `resolve_view` |
+| `archyaml://workspace/orders.yaml/elements/tracking` | `get_element` |
 | `archyaml://catalog/archimate/3.2/Serving` | `describe_kind` |
 
 ## Data access and errors

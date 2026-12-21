@@ -39,8 +39,8 @@ def test_shared_skill_example(tmp_path):
 
 
 def test_skill_round_trip(tmp_path):
-    name = "intelligence"
-    original = load("examples/intelligence.yaml")
+    name = "enterprise"
+    original = load("tests/fixtures/enterprise.yaml")
     folder = tmp_path / name
     result = run(folder, dump(original))
     assert result.returncode == 0, result.stderr

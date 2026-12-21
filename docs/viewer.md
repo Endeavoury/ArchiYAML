@@ -6,7 +6,7 @@ Run the following command at the repository root with Docker Compose installed.
 docker compose up --build -d --wait
 ```
 
-Open [http://127.0.0.1:8080](http://127.0.0.1:8080). The web service serves static files and forwards `/api` to the [standalone JSON API](api.md). The API mounts [examples](../examples) read-only. The [United States intelligence project](../examples/intelligence.yaml) opens at Enterprise architecture.
+Open [http://127.0.0.1:8080](http://127.0.0.1:8080). The web service serves static files and forwards `/api` to the [standalone JSON API](api.md). The API mounts `models/` read-only by default. It starts empty. Use **Open YAML** or point `ARCHYAML_MODELS` at a directory containing your project manifests.
 
 ## Open your project
 
@@ -30,13 +30,13 @@ curl -fsS http://127.0.0.1:8000/api/projects
 docker compose up -d --build --wait web
 ```
 
-For deployment without Compose, these commands use a private Docker network and the bundled example.
+For deployment without Compose, these commands use a private Docker network and an explicit model mount.
 
 ```sh
 docker build -f api/Dockerfile -t archyaml-api:local .
 docker build -t archyaml-web:local viewer
 docker network create archyaml
-docker run -d --name api --network archyaml -p 127.0.0.1:8000:8000 archyaml-api:local
+docker run -d --name api --network archyaml -v "$PWD/models:/models:ro" -p 127.0.0.1:8000:8000 archyaml-api:local
 docker run -d --name web --network archyaml -p 127.0.0.1:8080:8080 archyaml-web:local
 ```
 
@@ -57,13 +57,9 @@ The HTTP service has no authentication. Keep the port local. Every visitor can r
 
 Use **Copy view link** in the toolbar for the diagram alone. Select a box or line, then use **Copy element link** or **Copy relationship link** in the details panel. The browser address also follows the current selection.
 
-| Target | Published link |
-| --- | --- |
-| View | [Homeland and justice](https://endeavoury.github.io/ArchiYAML/#view/security) |
-| Element | [Federal Bureau of Investigation (FBI) in that view](https://endeavoury.github.io/ArchiYAML/#element/fbi?view=security) |
-| Relationship | [Federal Bureau of Investigation (FBI) assignment to domestic security](https://endeavoury.github.io/ArchiYAML/#relationship/fbi-assignment-fbi-role?view=security) |
+For a mounted `orders.yaml` the URL ends in `?project=orders.yaml#view/overview`, `?project=orders.yaml#element/tracking?view=overview` or `?project=orders.yaml#relationship/supports?view=overview`. Static sites omit the project query parameter.
 
-Links use IDs and survive display renames. Without a matching view hint the viewer opens the first view containing the item. Existing links such as `#agencies` still work. Docker links also include the mounted project filename. Recipients need access to the same server and project. Temporary uploads have no persistent URL, so the copy buttons stay hidden.
+Links use IDs and survive display renames. Without a matching view hint the viewer opens the first view containing the item. Existing links such as `#overview` still work. Docker links also include the mounted project filename. Recipients need access to the same server and project. Temporary uploads have no persistent URL, so the copy buttons stay hidden.
 
 ## Architecture levels
 
@@ -73,7 +69,7 @@ Set `metadata.labels.architecture` on a view to `enterprise`, `domain`, `solutio
 
 The SVG renderer uses D3 for drawing and interactions, Dagre for directed layout, and hand-authored vector symbols based on the N221 cards. Colors are a display palette. Physical assets share Technology green. All 11 relationship types have marker and line conventions. Access arrows follow the access mode. An Association to another relationship attaches at its midpoint.
 
-Use three- or six-digit hexadecimal colors. Set defaults in the view's `style.node` and `style.edge`. Individual node and edge styles take precedence. Example view specification for [intelligence.yaml](../examples/intelligence.yaml) follows.
+Use three- or six-digit hexadecimal colors. Set defaults in the view's `style.node` and `style.edge`. Individual node and edge styles take precedence. Example view specification for [orders.yaml](../tests/fixtures/orders.yaml) follows.
 
 ```yaml
 direction: BT
@@ -81,13 +77,13 @@ style:
   node: {color: '#18293a'}
   edge: {stroke: '#435169'}
 nodes:
-  - file: disseminate.yaml
+  - file: fulfill.yaml
     bounds: {x: 40, y: 30, width: 218, height: 88}
     style: {fill: '#fff1ae', stroke: '#c59222'}
-  - file: briefing-service.yaml
+  - file: tracking.yaml
     bounds: {x: 40, y: 230, width: 218, height: 88}
 edges:
-  - ref: briefing-service-serving-disseminate
+  - ref: supports
     style: {stroke: '#005a76'}
     bendpoints: [{x: 149, y: 174}]
 ```
@@ -104,13 +100,21 @@ python -m pytest -q
 npm ci --prefix viewer
 npm test --prefix viewer
 npm run build --prefix viewer
-npm run preview --prefix viewer
-ARCHYAML_MODELS="$PWD/examples" python -m uvicorn api.asgi:app --port 8000
+npm run preview --prefix viewer -- "$PWD/tests/fixtures/orders.yaml" overview "$PWD/viewer/dist/overview.svg"
+ARCHYAML_MODELS="$PWD/tests/fixtures" python -m uvicorn api.asgi:app --port 8000
 ```
 
-The development API serves REST and [MCP](mcp.md). Use Compose to run the website. The preview command regenerates [the intelligence diagram](intelligence.svg) using the same renderer as the website.
+The development API serves REST and [MCP](mcp.md). Use Compose to run the website. The preview command writes the selected diagram to SVG using the same renderer as the website.
 
 
 ## GitHub Pages
 
-Run `npm ci --prefix viewer` and `npm run pages --prefix viewer` with the ArchiYAML CLI on PATH. The build validates the public exercise strictly and places the static site in `viewer/dist/pages`. Serve that directory over HTTP to preview. To update the hosted exercise, publish its contents including `.nojekyll` at the root of the `gh-pages` branch. Only the exercise and its kind definitions are bundled. REST, MCP and uploads require the Docker deployment.
+With the CLI installed, build a standalone static viewer for any project. Pass the manifest as an absolute path because npm runs the script inside `viewer/`. Optionally append a public HTTPS URL to show a **View YAML** button.
+
+```sh
+npm ci --prefix viewer
+npm run pages --prefix viewer -- "$PWD/tests/fixtures/orders.yaml"
+python -m http.server 8081 --bind 127.0.0.1 --directory viewer/dist/pages
+```
+
+Review the complete model, including its properties, before publishing `viewer/dist/pages`. The build validates the selected project strictly and includes its JSON export and kind definitions. Only the API deployment provides REST, MCP and uploads.

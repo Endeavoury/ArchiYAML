@@ -1,14 +1,19 @@
-// Bundle only the public exercise. Never copy a mounted API workspace.
+// Publish a single, explicitly selected project.
 import { execFileSync } from "node:child_process";
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const project = "intelligence.yaml";
-const model = execFileSync("archyaml", [
-  "export",
-  "../examples/" + project,
-  "--strict",
-  "--with-context",
-]);
+import { basename, resolve } from "node:path";
+import { JSDOM } from "jsdom";
+
+const [, , input, source] = process.argv;
+if (!input)
+  throw Error("Supply a project YAML path and optionally an HTTPS source URL.");
+const project = resolve(input);
+const model = execFileSync(
+  "archyaml",
+  ["export", project, "--strict", "--with-context"],
+  { maxBuffer: 32 * 1024 * 1024 },
+);
 const out = "dist/pages";
 mkdirSync(out + "/assets", { recursive: true });
 for (const file of [
@@ -19,9 +24,17 @@ for (const file of [
 ]) {
   copyFileSync("dist/" + file, out + "/assets/" + file);
 }
-const html = readFileSync("dist/index.html", "utf8")
-  .replaceAll('"/assets/', '"./assets/')
-  .replace("<body>", `<body data-example="${project}">`);
-writeFileSync(out + "/index.html", html);
+const page = new JSDOM(readFileSync("dist/index.html", "utf8"));
+const { document } = page.window;
+document.querySelector("script").src = "./assets/app.js";
+document.querySelector("link").href = "./assets/app.css";
+document.body.dataset.project = basename(project);
+if (source) {
+  const url = new URL(source);
+  if (url.protocol !== "https:" || url.username || url.password)
+    throw Error("Supply a public HTTPS source URL.");
+  document.body.dataset.source = url.href;
+}
+writeFileSync(out + "/index.html", page.serialize());
 writeFileSync(out + "/model.json", model);
 writeFileSync(out + "/.nojekyll", "");

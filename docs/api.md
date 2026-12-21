@@ -1,20 +1,21 @@
 # ArchiYAML HTTP API
 
-Use the API directly at [http://127.0.0.1:8000/api](http://127.0.0.1:8000/api). It returns JSON and runs independently of the website. Start just the API from the repository root with `docker compose up -d --build --wait api`.
+Use the API directly at [http://127.0.0.1:8000/api](http://127.0.0.1:8000/api). It returns JSON and runs independently of the website. The following commands mount test fixtures read-only. Substitute your own model directory for regular use.
 
 Agents can also use [MCP over Streamable HTTP](mcp.md) on the same API server at `/mcp`.
 
 ## Read a model
 
 ```sh
+ARCHYAML_MODELS=./tests/fixtures docker compose up -d --build --wait api
 api=http://127.0.0.1:8000/api
 curl -fsS "$api/projects"
-curl -fsS "$api/projects/intelligence.yaml/views"
-curl -fsS "$api/projects/intelligence.yaml/views/overview"
-curl -fsS "$api/projects/intelligence.yaml/elements?kind=ApplicationService"
-curl -fsS "$api/projects/intelligence.yaml/elements/briefing-service"
-curl -fsS "$api/projects/intelligence.yaml/neighbors/briefing-service"
-curl -fsS "$api/projects/intelligence.yaml/relationships/briefing-service-serving-disseminate"
+curl -fsS "$api/projects/orders.yaml/views"
+curl -fsS "$api/projects/orders.yaml/views/overview"
+curl -fsS "$api/projects/orders.yaml/elements?kind=ApplicationService"
+curl -fsS "$api/projects/orders.yaml/elements/tracking"
+curl -fsS "$api/projects/orders.yaml/neighbors/tracking"
+curl -fsS "$api/projects/orders.yaml/relationships/supports"
 curl -fsS "$api/kinds/Serving"
 ```
 
@@ -22,8 +23,7 @@ For example, the neighbors request returns the other endpoint and the relationsh
 
 ```json
 {
-  "data": [{"ref": "disseminate", "relationship": "briefing-service-serving-disseminate"},
-           {"ref": "function-disseminate", "relationship": "function-disseminate-realization-briefing-service"}],
+  "data": [{"ref": "fulfill", "relationship": "supports"}],
   "warnings": []
 }
 ```
@@ -46,7 +46,7 @@ Use a filename from `GET /api/projects` as `{file}`, including its extension. UR
 | `/api/types` | Full type registry |
 | `/api/kinds/{kind}` | One kind description, for example `ApplicationService` |
 
-The previous `GET /api/model?name=intelligence.yaml` remains available. The website proxies these routes under `/api` on port 8080. Direct service calls use port 8000. Browser clients on other origins should use a same-origin proxy.
+The previous `GET /api/model?name=orders.yaml` remains available. The website proxies these routes under `/api` on port 8080. Direct service calls use port 8000. Browser clients on other origins should use a same-origin proxy.
 
 ## Validate a temporary project
 
@@ -58,10 +58,10 @@ import json
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-root = Path("examples")
-paths = [root / "intelligence.yaml", *(root / "elements").glob("*.yaml")]
+root = Path("tests/fixtures")
+paths = [root / "orders.yaml", *(root / "orders-elements").glob("*.yaml")]
 files = {str(path.relative_to(root)): path.read_text() for path in paths}
-body = json.dumps({"name": "intelligence.yaml", "files": files}).encode()
+body = json.dumps({"name": "orders.yaml", "files": files}).encode()
 request = Request("http://127.0.0.1:8000/api/open", data=body,
                   headers={"Content-Type": "application/json"})
 print(json.load(urlopen(request))["data"]["model"])

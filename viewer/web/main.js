@@ -61,7 +61,7 @@ for (const [id, icon] of Object.entries({
 })) {
   $(id).prepend(createElement(icon));
 }
-const example = document.body?.dataset.example;
+const staticProject = document.body?.dataset.project;
 const picker = document.querySelector(".picker");
 picker.prepend(createElement(FileCode));
 picker.append(createElement(ChevronDown));
@@ -188,7 +188,7 @@ function showLegend() {
 }
 $("legend").onclick = showLegend;
 function shareUrl(item) {
-  return linkFor(window.location, example ? null : project, view, item);
+  return linkFor(window.location, staticProject ? null : project, view, item);
 }
 function address(item) {
   if (!view || window.location.protocol === "about:") return;
@@ -493,7 +493,7 @@ window.addEventListener("hashchange", () => {
 async function openProject(name, files = null) {
   const sequence = ++requestId;
   try {
-    const result = example
+    const result = staticProject
       ? { warnings: [], ...(await request("./model.json")) }
       : files
         ? await request("/api/open", {
@@ -595,19 +595,23 @@ document.addEventListener("keydown", (ev) => {
 });
 async function init() {
   try {
-    if (example) {
+    if (staticProject) {
       $("open").hidden = true;
       $("reload").hidden = true;
       $("projects").disabled = true;
-      const source = html("a", "View YAML", "bordered");
-      source.href =
-        "https://github.com/Endeavoury/ArchiYAML/tree/master/examples";
-      $("open").before(source);
+      if (document.body.dataset.source) {
+        const source = html("a", "View YAML", "bordered");
+        source.href = document.body.dataset.source;
+        $("open").before(source);
+      }
     }
-    const names = example ? [example] : await request("/api/projects");
+    const names = staticProject
+      ? [staticProject]
+      : await request("/api/projects");
     for (const name of names) $("projects").add(new Option(name, name));
     const requested =
-      !example && new URL(window.location.href).searchParams.get("project");
+      !staticProject &&
+      new URL(window.location.href).searchParams.get("project");
     if (requested && !names.includes(requested))
       throw Error("This project is no longer available.");
     if (names.length) await openProject(requested || names[0]);

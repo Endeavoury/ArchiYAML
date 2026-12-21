@@ -46,9 +46,6 @@ def test_cli(tmp_path):
 
 def test_drift(tmp_path):
     shutil.copytree(
-        "examples", tmp_path / "examples", ignore=shutil.ignore_patterns("*.json")
-    )
-    shutil.copytree(
         "tests/fixtures/orders-elements", tmp_path / "tests/fixtures/orders-elements"
     )
     for name in ("catalog.yaml", "base.yaml", "tests/fixtures/orders.yaml"):
@@ -70,7 +67,6 @@ def test_drift(tmp_path):
         "tests/fixtures/relationship-elements/*.yaml",
         "tests/fixtures/orders.json",
         "tests/fixtures/overview.json",
-        "examples/*.json",
     ]
 
     def files(root):
