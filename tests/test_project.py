@@ -73,7 +73,8 @@ def test_symlinks(project):
 
 def test_unused_file(project):
     shutil.copy(
-        "templates/motivation/Goal.yaml", project.parent / "orders-elements/goal.yaml"
+        "src/contract/templates/motivation/Goal.yaml",
+        project.parent / "orders-elements/goal.yaml",
     )
     assert api.get_element(api.load(project), "goal")["type"] == "Goal"
     assert len(api.load(project, view="overview")["elements"]) == 2

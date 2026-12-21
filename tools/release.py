@@ -29,7 +29,7 @@ def package_skills(output, version):
         path = output / f"archyaml-{client}-skills-{version}.zip"
         with ZipFile(path, "w", ZIP_DEFLATED) as archive:
             for name in ("archyaml", "archyaml-context"):
-                src = Path(".agents/skills") / name
+                src = Path("src/skill") / name
                 dest = f"{folder}/skills/{name}"
                 text = (src / "SKILL.md").read_text()
                 if name == "archyaml":
@@ -37,7 +37,9 @@ def package_skills(output, version):
                     archive.write(
                         src / "scripts/create.py", f"{dest}/scripts/create.py"
                     )
-                    archive.write("model.schema.json", f"{dest}/model.schema.json")
+                    archive.write(
+                        "src/contract/model.schema.json", f"{dest}/model.schema.json"
+                    )
                 archive.writestr(f"{dest}/SKILL.md", text)
                 if client == "codex":
                     archive.write(

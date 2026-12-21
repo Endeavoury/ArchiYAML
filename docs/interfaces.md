@@ -13,23 +13,23 @@ if report["errors"]:
 print(arch.export_json(arch.resolve_view(data, "overview")), end="")
 ```
 
-`load(path)` expands an [Architecture or compact v2 project](../project.schema.json) and its [element files](../element.schema.json) into the self-contained [v1 model](../model.schema.json). See the [resource field mapping](resources.md) for metadata and ownership. It converts node filenames to ID references and preserves presentation metadata. For a single view, use `data = arch.load(path, view="overview")`, then `arch.validate(data, partial=True)` and `arch.resolve_view(data, "overview")`. Partial validation skips the minimum junction degree because the view can hide incident edges. Use full validation for global checks. It raises `ValueError` on invalid input or `OSError` on file errors. Validate the returned data before calling queries. Missing lookup IDs raise `KeyError`. Lists preserve input order. `export_json(data)` returns JSON text with sorted keys, two-space indentation and a final newline.
+`load(path)` expands an [Architecture or compact v2 project](../src/contract/project.schema.json) and its [element files](../src/contract/element.schema.json) into the self-contained [v1 model](../src/contract/model.schema.json). See the [resource field mapping](resources.md) for metadata and ownership. It converts node filenames to ID references and preserves presentation metadata. For a single view, use `data = arch.load(path, view="overview")`, then `arch.validate(data, partial=True)` and `arch.resolve_view(data, "overview")`. Partial validation skips the minimum junction degree because the view can hide incident edges. Use full validation for global checks. It raises `ValueError` on invalid input or `OSError` on file errors. Validate the returned data before calling queries. Missing lookup IDs raise `KeyError`. Lists preserve input order. `export_json(data)` returns JSON text with sorted keys, two-space indentation and a final newline.
 
 | Call | JSON result |
 | --- | --- |
 | `validate(data, strict=False, file="<memory>")` | Object with `errors` and `warnings` arrays of diagnostic strings |
-| `list_types()` | [Catalog](../catalog.schema.json) including examples and endpoints |
-| `describe_kind(kind)` | A single [kind description](../kinds.json) by name or exact catalog URI |
+| `list_types()` | [Catalog](../src/contract/catalog.schema.json) including examples and endpoints |
+| `describe_kind(kind)` | A single [kind description](../src/contract/kinds.json) by name or exact catalog URI |
 | `with_kind_context(data)` | Object with `data` and a `kinds` lookup table for a loaded model or resolved view |
 | `get_element(data, ident)` | One element or junction from the model |
 | `get_neighbors(data, ident)` | Array of `{"ref":"fulfill","relationship":"supports"}` records for incident links in either direction. A relationship ID can also be an Association endpoint. |
 | `list_views(data)` | Array of objects with string `id`, `name` and optional `architecture` from view labels |
-| `resolve_view(data, ident)` | [Resolved view](../resolved.schema.json) |
+| `resolve_view(data, ident)` | [Resolved view](../src/contract/resolved.schema.json) |
 | `export_json(data)` | Serialized input, for example [orders.json](../tests/fixtures/orders.json) |
 
 ## Kind context
 
-A resource uses `kind: ApplicationService`. Its normalized record uses `type: ApplicationService`. Both values are keys into [kinds.json](../kinds.json). The index covers 60 elements, two junction variants, 11 relationships and the ArchiYAML resources `Architecture` and `View`.
+A resource uses `kind: ApplicationService`. Its normalized record uses `type: ApplicationService`. Both values are keys into [kinds.json](../src/contract/kinds.json). The index covers 60 elements, two junction variants, 11 relationships and the ArchiYAML resources `Architecture` and `View`.
 
 ```python
 import archyaml as arch
@@ -56,13 +56,13 @@ The `data` member retains the original model or resolved view. The `kinds` membe
 | `sourceRole`, `targetRole`, `direction`, `attributes` | Relationship endpoint meanings, semantic direction and supported fields |
 | `sameRelationshipType` | Junction branches share a relationship type |
 
-Relationship direction describes the stored endpoints. Access always lists the accessor first, including reads. Association is undirected unless `directed` is true. Example endpoints illustrate one use. Consult [rules.yaml](../rules.yaml) and validation diagnostics for legality.
+Relationship direction describes the stored endpoints. Access always lists the accessor first, including reads. Association is undirected unless `directed` is true. Example endpoints illustrate one use. Consult [rules.yaml](../src/contract/rules.yaml) and validation diagnostics for legality.
 
 Generated resource schemas include a titled, described constant and an `x-archyaml-kind` URI for each `kind` alternative. Generated templates also carry `metadata.annotations["archyaml.io/kind-ref"]`. The annotation is optional. When present it must match the declared kind. Pass that URI to `describe_kind` or `archyaml describe` for an offline lookup. Change the instance description freely without affecting the catalog definition. No network request or local PDF is needed.
 
 ## Rendering boundary
 
-A [resolved view](../tests/fixtures/overview.json) carries `format`, `archimate`, `model`, `elements`, `relationships` and a single `view`. The first five fields use the [model schema](../model.schema.json). The two arrays contain only selected records, ordered by the corresponding view references. The view retains all presentation fields. Join `view.nodes[].ref` and `view.edges[].ref` to record IDs. Resolution copies data and leaves the source unchanged.
+A [resolved view](../tests/fixtures/overview.json) carries `format`, `archimate`, `model`, `elements`, `relationships` and a single `view`. The first five fields use the [model schema](../src/contract/model.schema.json). The two arrays contain only selected records, ordered by the corresponding view references. The view retains all presentation fields. Join `view.nodes[].ref` and `view.edges[].ref` to record IDs. Resolution copies data and leaves the source unchanged.
 
 Implement the `archyaml.Renderer` protocol with `render(self, view: dict) -> bytes`. Accept the resolved object, lay out missing coordinates, honor supplied bounds and routes and return document bytes. Renderers own style interpretation and output media type.
 

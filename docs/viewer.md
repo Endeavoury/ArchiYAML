@@ -67,7 +67,7 @@ Set `metadata.labels.architecture` on a view to `enterprise`, `domain`, `solutio
 
 ## Styling
 
-The Angular 22 viewer uses [spartan-ng Brain](https://www.spartan.ng/) for buttons, search input, collapsible navigation and layout and label toggles. The [template](../viewer/web/viewer.html) and [stylesheet](../viewer/web/app.css) control their appearance. The [canvas adapter](../viewer/web/canvas.ts) connects Angular selection and zoom controls to the diagram.
+The Angular 22 viewer uses [spartan-ng Brain](https://www.spartan.ng/) for buttons, search input, collapsible navigation and layout and label toggles. The [template](../src/frontend/web/viewer.html) and [stylesheet](../src/frontend/web/app.css) control their appearance. The [canvas adapter](../src/frontend/web/canvas.ts) connects Angular selection and zoom controls to the diagram.
 
 The SVG renderer uses D3 for drawing and interactions, Dagre for directed layout, and hand-authored vector symbols based on the N221 cards. Colors are a display palette. Physical assets share Technology green. All 11 relationship types have marker and line conventions. Access arrows follow the access mode. An Association to another relationship attaches at its midpoint.
 
@@ -94,31 +94,31 @@ Bounds use top-left coordinates in SVG units. Missing positions use Dagre layout
 
 ## Development
 
-The [HTTP adapter](../api/server.py) uses the ArchiYAML Python library. The [renderer](../viewer/web/diagram.js) consumes normalized model data and the selected view. The optional local workflow uses Python 3.11+ and Node 22.22.3+, 24.15.0+ or 26+.
+The [HTTP adapter](../src/backend/api/server.py) uses the ArchiYAML Python library. The [renderer](../src/frontend/web/diagram.js) consumes normalized model data and the selected view. The optional local workflow uses Python 3.11+ and Node 22.22.3+, 24.15.0+ or 26+.
 
 ```sh
 python -m pip install -e '.[test,api]'
 python -m pytest -q
-npm ci --prefix viewer
-npm test --prefix viewer
-npm run build --prefix viewer
-npm run preview --prefix viewer -- "$PWD/tests/fixtures/orders.yaml" overview "$PWD/viewer/dist/overview.svg"
-ARCHYAML_MODELS="$PWD/tests/fixtures" python -m uvicorn api.asgi:app --port 8000
+npm ci --prefix src/frontend
+npm test --prefix src/frontend
+npm run build --prefix src/frontend
+npm run preview --prefix src/frontend -- "$PWD/tests/fixtures/orders.yaml" overview "$PWD/src/frontend/dist/overview.svg"
+ARCHYAML_MODELS="$PWD/tests/fixtures" python -m uvicorn --app-dir src/backend api.asgi:app --port 8000
 ```
 
-`npm test` compiles the Angular app and runs the Node and jsdom tests in `viewer/test/*.test.js`. The Docker image serves the production build from `viewer/dist/build/browser/`.
+`npm test` compiles the Angular app and runs the Node and jsdom tests in `src/frontend/test/*.test.js`. The Docker image serves the production build from `src/frontend/dist/build/browser/`.
 
 The development API serves REST and [MCP](mcp.md). Use Compose to run the website. The preview command writes the selected diagram to SVG using the same renderer as the website.
 
 
 ## GitHub Pages
 
-With the CLI installed, build a standalone static viewer for any project. Pass the manifest as an absolute path because npm runs the script inside `viewer/`. Optionally append a public HTTPS URL to show a **View YAML** button.
+With the CLI installed, build a standalone static viewer for any project. Pass the manifest as an absolute path because npm runs the script inside `src/frontend/`. Optionally append a public HTTPS URL to show a **View YAML** button.
 
 ```sh
-npm ci --prefix viewer
-npm run pages --prefix viewer -- "$PWD/tests/fixtures/orders.yaml"
-python -m http.server 8081 --bind 127.0.0.1 --directory viewer/dist/pages
+npm ci --prefix src/frontend
+npm run pages --prefix src/frontend -- "$PWD/tests/fixtures/orders.yaml"
+python -m http.server 8081 --bind 127.0.0.1 --directory src/frontend/dist/pages
 ```
 
-Review the complete model, including its properties, before publishing `viewer/dist/pages`. The build validates the selected project strictly and includes its JSON export and kind definitions. Only the API deployment provides REST, MCP and uploads.
+Review the complete model, including its properties, before publishing `src/frontend/dist/pages`. The build validates the selected project strictly and includes its JSON export and kind definitions. Only the API deployment provides REST, MCP and uploads.

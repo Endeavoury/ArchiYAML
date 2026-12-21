@@ -1,8 +1,6 @@
 **
 !pyproject.toml
-!*.schema.json
-!base.yaml
-!catalog.yaml
-!rules.yaml
-!src/archyaml/*.py
-!api/*.py
+!src/contract/*.schema.json
+!src/contract/*.yaml
+!src/backend/archyaml/*.py
+!src/backend/api/*.py

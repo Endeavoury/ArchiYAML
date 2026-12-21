@@ -7,8 +7,8 @@ import { render } from "../web/diagram.js";
 import { glyph, lineStyle, relationshipTypes } from "../web/notation.js";
 
 const json = (file) => JSON.parse(readFileSync(file, "utf8"));
-const kinds = json("../kinds.json"),
-  orders = json("../tests/fixtures/orders.json");
+const kinds = json("../contract/kinds.json"),
+  orders = json("../../tests/fixtures/orders.json");
 const root = () =>
   select(new JSDOM("<svg></svg>").window.document.querySelector("svg"));
 

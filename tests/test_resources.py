@@ -45,7 +45,7 @@ def test_resource_round_trip():
     ],
 )
 def test_bad_element(tmp_path, section, key, bad):
-    record = read_yaml("templates/application/ApplicationService.yaml")
+    record = read_yaml("src/contract/templates/application/ApplicationService.yaml")
     target = record if section is None else record[section]
     target[key] = bad
     path = tmp_path / "tracking.yaml"
@@ -55,7 +55,7 @@ def test_bad_element(tmp_path, section, key, bad):
 
 
 def test_wrong_attribute(tmp_path):
-    record = read_yaml("templates/dependency/Serving.yaml")
+    record = read_yaml("src/contract/templates/dependency/Serving.yaml")
     record[0]["spec"]["accessMode"] = "read"
     path = tmp_path / "edge.yaml"
     path.write_text(yaml.safe_dump(record))
@@ -65,7 +65,7 @@ def test_wrong_attribute(tmp_path):
 
 def test_catalog_completeness():
     catalog = api.list_types()
-    snippets = list(Path("templates").glob("*/*.yaml"))
+    snippets = list(Path("src/contract/templates").glob("*/*.yaml"))
     assert {p.stem for p in snippets} == catalog["templates"]["properties"].keys()
     assert {p.parent.name for p in snippets} == catalog["templates"]["owners"].keys()
     for path in snippets:

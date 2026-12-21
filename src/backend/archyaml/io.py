@@ -8,7 +8,7 @@ import yaml
 
 DATA = Path(__file__).parent
 if not (DATA / "catalog.yaml").exists():
-    DATA = DATA.parents[1]  # source checkout
+    DATA = DATA.parents[1] / "contract"  # source checkout
 
 
 class Loader(yaml.SafeLoader):

@@ -19,6 +19,13 @@ def run(folder, content, *args):
     )
 
 
+def test_skill_discovery():
+    for name in ("archyaml", "archyaml-context"):
+        source = Path("src/skill") / name / "SKILL.md"
+        for client in (".agents", ".claude"):
+            assert (Path(client) / "skills" / name / "SKILL.md").samefile(source)
+
+
 def test_shared_skill_example(tmp_path):
     instructions = (SKILL / "SKILL.md").read_text()
     assert Path(".claude/skills/archyaml/SKILL.md").read_text() == instructions

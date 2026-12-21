@@ -20,7 +20,7 @@ def write(path, text):
 
 
 def generate():
-    c = load("catalog.yaml")
+    c = load("src/contract/catalog.yaml")
     Draft202012Validator(registry()).validate(c)
     for name, schema in (
         ("catalog", registry()),
@@ -31,9 +31,9 @@ def generate():
         ("relationship", relationship_snippet(c)),
     ):
         Draft202012Validator.check_schema(schema)
-        write(f"{name}.schema.json", export_json(schema))
+        write(f"src/contract/{name}.schema.json", export_json(schema))
     index = build_index(c)
-    write("kinds.json", export_json(index))
+    write("src/contract/kinds.json", export_json(index))
     groups = {k: g for g, items in c["elements"].items() for k in items}
     endpoints = [
         {"id": k, "group": groups[t], "type": t, "name": n}
@@ -41,7 +41,7 @@ def generate():
     ]
     doc = [
         "# ArchiMate 3.2 type reference",
-        "Generated from [catalog.yaml](../catalog.yaml). See the [machine-readable kind index](../kinds.json) and [verification notes](sources.md).",
+        "Generated from [catalog.yaml](../src/contract/catalog.yaml). See the [machine-readable kind index](../src/contract/kinds.json) and [verification notes](sources.md).",
         "Save each element or junction as its own file named `<id>.yaml` in the element directory. Copy relationship list items into `relationships`. Set `metadata.name` to a stable ID and edit `metadata.title` for display. See the [resource guide](resources.md) for field meanings and optional example data.",
         "Relationships point from `spec.source` to `spec.target` by ID. Undirected Association has no semantic order. The examples share these endpoint elements.",
     ]
@@ -53,7 +53,7 @@ def generate():
         f"- [{n['name']}](../tests/fixtures/relationship-elements/{n['id']}.yaml)"
         for n in endpoints
     )
-    fixture = load("base.yaml")
+    fixture = load("src/contract/base.yaml")
     contents = fixture["spec"]
     contents["elements"] = "relationship-elements"
     for n in endpoints:
@@ -78,7 +78,7 @@ def generate():
                             )
                     contents[section].append(item)
                 snippet = block([item] if section == "relationships" else item)
-                path = f"templates/{group}/{kind}.yaml"
+                path = f"src/contract/templates/{group}/{kind}.yaml"
                 write(path, snippet)
                 doc.extend(
                     [

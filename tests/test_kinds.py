@@ -10,7 +10,7 @@ from archyaml.kinds import build_index
 
 
 def test_catalog_index():
-    index = load("kinds.json")
+    index = load("src/contract/kinds.json")
     assert len(index) == 75
     assert len({item["uri"] for item in index.values()}) == 75
     for name, item in index.items():
@@ -39,9 +39,10 @@ def test_catalog_index():
 
 def test_references_and_schemas():
     schemas = {
-        name: load(f"{name}.schema.json") for name in ("element", "relationship")
+        name: load(f"src/contract/{name}.schema.json")
+        for name in ("element", "relationship")
     }
-    for path in Path("templates").glob("*/*.yaml"):
+    for path in Path("src/contract/templates").glob("*/*.yaml"):
         data = load(path)
         if isinstance(data, list):
             (record,) = data
@@ -64,7 +65,7 @@ def test_invalid_context(tmp_path):
     catalog["semantics"]["Device"]["contrast"] = "Unknown"
     with pytest.raises(ValueError, match="Device"):
         build_index(catalog)
-    record = load("templates/technology/Device.yaml")
+    record = load("src/contract/templates/technology/Device.yaml")
     record["metadata"]["annotations"]["archyaml.io/kind-ref"] = (
         "archyaml://catalog/archimate/3.2/Node"
     )

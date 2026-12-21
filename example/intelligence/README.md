@@ -81,7 +81,7 @@ For an agent-assisted review, ask “Which records support the port assessment, 
 Run these commands from the [repository root](../../README.md). Compose mounts only the example folder read-only. Open the [local diagram](http://127.0.0.1:8080).
 
 ```sh
-ARCHYAML_MODELS=./examples/intelligence-cycle docker compose up --build -d --wait
+ARCHYAML_MODELS=./example/intelligence docker compose up --build -d --wait
 ```
 
 ## Edit and verify
@@ -89,7 +89,7 @@ ARCHYAML_MODELS=./examples/intelligence-cycle docker compose up --build -d --wai
 Edit [intelligence.yaml](intelligence.yaml) and [elements](elements/). Keep stable IDs to preserve shared URLs. With the ArchiYAML CLI and pytest installed, regenerate the exports and run the example tests independently of the library suite.
 
 ```sh
-demo=examples/intelligence-cycle
+demo=example/intelligence
 archyaml validate "$demo/intelligence.yaml" --strict
 archyaml export "$demo/intelligence.yaml" --json > "$demo/exports/intelligence.json"
 archyaml view "$demo/intelligence.yaml" overview --json > "$demo/exports/overview.json"
@@ -101,12 +101,12 @@ python -m pytest -q "$demo"
 With Node.js 22+ and the CLI installed, use the same renderer to generate the [preview](intelligence.svg) and [static website](../../docs/viewer.md#github-pages).
 
 ```sh
-demo="$PWD/examples/intelligence-cycle"
-npm ci --prefix viewer
-npm run preview --prefix viewer -- "$demo/intelligence.yaml" overview "$demo/intelligence.svg"
-npm run preview --prefix viewer -- "$demo/intelligence.yaml" foundry-functions "$demo/foundry-functions.svg"
-npm run pages --prefix viewer -- "$demo/intelligence.yaml" https://github.com/Endeavoury/ArchiYAML/tree/master/examples/intelligence-cycle
-ARCHYAML_TEST_MODEL="$demo/exports/intelligence.json" npm test --prefix viewer
+demo="$PWD/example/intelligence"
+npm ci --prefix src/frontend
+npm run preview --prefix src/frontend -- "$demo/intelligence.yaml" overview "$demo/intelligence.svg"
+npm run preview --prefix src/frontend -- "$demo/intelligence.yaml" foundry-functions "$demo/foundry-functions.svg"
+npm run pages --prefix src/frontend -- "$demo/intelligence.yaml" https://github.com/Endeavoury/ArchiYAML/tree/master/example/intelligence
+ARCHYAML_TEST_MODEL="$demo/exports/intelligence.json" npm test --prefix src/frontend
 ```
 
-Publish the contents of `viewer/dist/pages`, including `.nojekyll`, to the `gh-pages` branch.
+Publish the contents of `src/frontend/dist/pages`, including `.nojekyll`, to the `gh-pages` branch.

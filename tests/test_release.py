@@ -51,7 +51,7 @@ def test_installed_skills(client, folder, tmp_path):
         ]["archyaml"]
     assert server["url"] == "http://127.0.0.1:8000/mcp"
     assert (root / "archyaml/model.schema.json").read_bytes() == Path(
-        "model.schema.json"
+        "src/contract/model.schema.json"
     ).read_bytes()
     subprocess.run(
         [sys.executable, root / "archyaml/scripts/create.py", "sample", "--strict"],

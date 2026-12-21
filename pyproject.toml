@@ -15,17 +15,24 @@ api = ["Flask>=3.1,<4", "mcp>=2.4,<3", "a2wsgi>=1.10,<2", "uvicorn>=0.35,<1"]
 [project.scripts]
 archyaml = "archyaml.cli:main"
 
+[tool.hatch.build.targets.wheel]
+packages = ["src/backend/archyaml"]
+
 [tool.hatch.build.targets.wheel.force-include]
-"base.yaml" = "archyaml/base.yaml"
-"catalog.yaml" = "archyaml/catalog.yaml"
-"rules.yaml" = "archyaml/rules.yaml"
-"model.schema.json" = "archyaml/model.schema.json"
-"project.schema.json" = "archyaml/project.schema.json"
-"element.schema.json" = "archyaml/element.schema.json"
-"relationship.schema.json" = "archyaml/relationship.schema.json"
+"src/contract/base.yaml" = "archyaml/base.yaml"
+"src/contract/catalog.yaml" = "archyaml/catalog.yaml"
+"src/contract/rules.yaml" = "archyaml/rules.yaml"
+"src/contract/model.schema.json" = "archyaml/model.schema.json"
+"src/contract/project.schema.json" = "archyaml/project.schema.json"
+"src/contract/element.schema.json" = "archyaml/element.schema.json"
+"src/contract/relationship.schema.json" = "archyaml/relationship.schema.json"
 
 [tool.pytest.ini_options]
+pythonpath = ["src"]
 testpaths = ["tests"]
 
 [tool.hatch.build.targets.sdist]
-exclude = ["/examples", "/models"]
+exclude = ["/example", "/models"]
+
+[tool.ruff]
+src = ["src", "src/backend", "."]

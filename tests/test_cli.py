@@ -17,7 +17,7 @@ def cli(*args):
 def test_cli(tmp_path):
     p = tmp_path / "new.yaml"
     assert cli("init", p).returncode == 0
-    assert p.read_bytes() == Path("base.yaml").read_bytes()
+    assert p.read_bytes() == Path("src/contract/base.yaml").read_bytes()
     p.write_text("keep")
     assert cli("init", p).returncode != 0
     assert p.read_text() == "keep"
@@ -48,7 +48,11 @@ def test_drift(tmp_path):
     shutil.copytree(
         "tests/fixtures/orders-elements", tmp_path / "tests/fixtures/orders-elements"
     )
-    for name in ("catalog.yaml", "base.yaml", "tests/fixtures/orders.yaml"):
+    for name in (
+        "src/contract/catalog.yaml",
+        "src/contract/base.yaml",
+        "tests/fixtures/orders.yaml",
+    ):
         target = tmp_path / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(name, target)
@@ -56,12 +60,12 @@ def test_drift(tmp_path):
         [sys.executable, ROOT / "tools/generate.py"],
         cwd=tmp_path,
         check=True,
-        env={**os.environ, "PYTHONPATH": str(ROOT / "src")},
+        env={**os.environ, "PYTHONPATH": str(ROOT / "src/backend")},
     )
     generated = [
-        "*.schema.json",
-        "kinds.json",
-        "templates/**/*.yaml",
+        "src/contract/*.schema.json",
+        "src/contract/kinds.json",
+        "src/contract/templates/**/*.yaml",
         "docs/reference.md",
         "tests/fixtures/relationships.yaml",
         "tests/fixtures/relationship-elements/*.yaml",
@@ -77,7 +81,7 @@ def test_drift(tmp_path):
         }
 
     assert files(tmp_path) == files(ROOT)
-    assert len(list(tmp_path.glob("templates/**/*.yaml"))) == 73
+    assert len(list(tmp_path.glob("src/contract/templates/**/*.yaml"))) == 73
 
 
 def test_selective_loading(tmp_path):

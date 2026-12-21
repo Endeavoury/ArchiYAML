@@ -1,4 +1,4 @@
-// Run from viewer/ with the Python CLI installed. No server is required.
+// Run from src/frontend/ with the Python CLI installed. No server is required.
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { JSDOM } from "jsdom";

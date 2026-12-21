@@ -1,6 +1,6 @@
 # Authoring ArchiYAML resources
 
-Use [Architecture](../tests/fixtures/enterprise.yaml) for a project, [ApplicationService](../tests/fixtures/enterprise-elements/tracking.yaml) for a service and [Serving](../templates/dependency/Serving.yaml) for a relationship. Each resource has the same four top-level fields.
+Use [Architecture](../tests/fixtures/enterprise.yaml) for a project, [ApplicationService](../tests/fixtures/enterprise-elements/tracking.yaml) for a service and [Serving](../src/contract/templates/dependency/Serving.yaml) for a relationship. Each resource has the same four top-level fields.
 
 ```yaml
 apiVersion: archyaml/v1
@@ -54,7 +54,7 @@ archyaml template Serving --name supports --source tracking --target fulfill --o
 
 With no output path, the CLI prints a JSON preview. With `--output` it creates YAML and refuses to overwrite an existing file. Run `archyaml init my-model.yaml` first to create the element directory. Relationship templates are list items. Copy the contents of `serving.yaml` under `spec.relationships` and indent them to match the list. Keep relationship snippets outside the element directory.
 
-Use `--name`, `--title`, `--owner`, `--system` and `--lifecycle` to customize any catalog entry. Only relationships accept `--source` and `--target`. Changing an endpoint removes the example title unless you supply one. To create a project use `init`. Copy the [view example](../README.md#build-from-templates) into `spec.views` to add a view.
+Use `--name`, `--title`, `--owner`, `--system` and `--lifecycle` to customize any catalog entry. Only relationships accept `--source` and `--target`. Changing an endpoint removes the example title unless you supply one. To create a project use `init`. Copy a view from the [two-view example](getting-started.md#build-from-templates) into `spec.views`.
 
 ## Fields and migration
 

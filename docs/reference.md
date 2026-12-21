@@ -1,6 +1,6 @@
 # ArchiMate 3.2 type reference
 
-Generated from [catalog.yaml](../catalog.yaml). See the [machine-readable kind index](../kinds.json) and [verification notes](sources.md).
+Generated from [catalog.yaml](../src/contract/catalog.yaml). See the [machine-readable kind index](../src/contract/kinds.json) and [verification notes](sources.md).
 
 Save each element or junction as its own file named `<id>.yaml` in the element directory. Copy relationship list items into `relationships`. Set `metadata.name` to a stable ID and edit `metadata.title` for display. See the [resource guide](resources.md) for field meanings and optional example data.
 
@@ -34,7 +34,7 @@ Relationships point from `spec.source` to `spec.target` by ID. Undirected Associ
 
 ## motivation in `elements`
 
-### [Stakeholder](../templates/motivation/Stakeholder.yaml)
+### [Stakeholder](../src/contract/templates/motivation/Stakeholder.yaml)
 
 An interest represented by a person, team or organization affected by architectural choices.
 
@@ -72,7 +72,7 @@ spec:
     reviewCadence: monthly
 ```
 
-### [Driver](../templates/motivation/Driver.yaml)
+### [Driver](../src/contract/templates/motivation/Driver.yaml)
 
 A condition inside or outside the organization that creates pressure to set goals or make changes.
 
@@ -108,7 +108,7 @@ spec:
     annualIncreasePercent: 12
 ```
 
-### [Assessment](../templates/motivation/Assessment.yaml)
+### [Assessment](../src/contract/templates/motivation/Assessment.yaml)
 
 A conclusion reached by evaluating the enterprise in light of a driver.
 
@@ -143,7 +143,7 @@ spec:
     impact: high
 ```
 
-### [Goal](../templates/motivation/Goal.yaml)
+### [Goal](../src/contract/templates/motivation/Goal.yaml)
 
 A direction or future state that stakeholders want the organization to pursue.
 
@@ -179,7 +179,7 @@ spec:
     target: 48
 ```
 
-### [Outcome](../templates/motivation/Outcome.yaml)
+### [Outcome](../src/contract/templates/motivation/Outcome.yaml)
 
 A consequence or result of a situation, decision or action, whether intended or incidental.
 
@@ -215,7 +215,7 @@ spec:
     period: 2026-Q3
 ```
 
-### [Principle](../templates/motivation/Principle.yaml)
+### [Principle](../src/contract/templates/motivation/Principle.yaml)
 
 A general expectation that guides design decisions across systems in a defined context.
 
@@ -251,7 +251,7 @@ spec:
     exceptionAuthority: data-governance
 ```
 
-### [Requirement](../templates/motivation/Requirement.yaml)
+### [Requirement](../src/contract/templates/motivation/Requirement.yaml)
 
 A specific property or behavior needed from a particular system in the architecture.
 
@@ -287,7 +287,7 @@ spec:
     acceptance: Notify the customer within five minutes
 ```
 
-### [Constraint](../templates/motivation/Constraint.yaml)
+### [Constraint](../src/contract/templates/motivation/Constraint.yaml)
 
 A boundary on architectural choices, implementation work or the way a solution can be realized.
 
@@ -324,7 +324,7 @@ spec:
     - EU
 ```
 
-### [Meaning](../templates/motivation/Meaning.yaml)
+### [Meaning](../src/contract/templates/motivation/Meaning.yaml)
 
 The interpretation or knowledge attached to a concept within a particular context.
 
@@ -360,7 +360,7 @@ spec:
     code: SHIPPED
 ```
 
-### [Value](../templates/motivation/Value.yaml)
+### [Value](../src/contract/templates/motivation/Value.yaml)
 
 The worth or usefulness that a party attributes to a concept in context.
 
@@ -397,7 +397,7 @@ spec:
 
 ## strategy in `elements`
 
-### [Resource](../templates/strategy/Resource.yaml)
+### [Resource](../src/contract/templates/strategy/Resource.yaml)
 
 An asset a person or organization controls and can put to use in pursuit of a strategy.
 
@@ -433,7 +433,7 @@ spec:
     availability: weekdays
 ```
 
-### [Capability](../templates/strategy/Capability.yaml)
+### [Capability](../src/contract/templates/strategy/Capability.yaml)
 
 An ability possessed by an organization, person or system that can be exercised in different ways.
 
@@ -469,7 +469,7 @@ spec:
     targetMaturity: 4
 ```
 
-### [ValueStream](../templates/strategy/ValueStream.yaml)
+### [ValueStream](../src/contract/templates/strategy/ValueStream.yaml)
 
 A progression of activities whose combined result delivers value to a customer or other stakeholder.
 
@@ -508,7 +508,7 @@ spec:
     beneficiary: buyer
 ```
 
-### [CourseOfAction](../templates/strategy/CourseOfAction.yaml)
+### [CourseOfAction](../src/contract/templates/strategy/CourseOfAction.yaml)
 
 A strategic approach that arranges resources and capabilities to pursue a goal.
 
@@ -546,7 +546,7 @@ spec:
 
 ## business in `elements`
 
-### [BusinessActor](../templates/business/BusinessActor.yaml)
+### [BusinessActor](../src/contract/templates/business/BusinessActor.yaml)
 
 A person, organizational unit or other business entity able to carry out business behavior.
 
@@ -582,7 +582,7 @@ spec:
     region: north
 ```
 
-### [BusinessRole](../templates/business/BusinessRole.yaml)
+### [BusinessRole](../src/contract/templates/business/BusinessRole.yaml)
 
 A set of responsibilities or a part in an activity that a business actor can take on.
 
@@ -619,7 +619,7 @@ spec:
     - confirm departure
 ```
 
-### [BusinessCollaboration](../templates/business/BusinessCollaboration.yaml)
+### [BusinessCollaboration](../src/contract/templates/business/BusinessCollaboration.yaml)
 
 Two or more business participants organized to perform behavior together.
 
@@ -656,7 +656,7 @@ spec:
     agreement: joint-dispatch
 ```
 
-### [BusinessInterface](../templates/business/BusinessInterface.yaml)
+### [BusinessInterface](../src/contract/templates/business/BusinessInterface.yaml)
 
 A channel or contact point through which consumers reach a business service.
 
@@ -694,7 +694,7 @@ spec:
     - nl
 ```
 
-### [BusinessProcess](../templates/business/BusinessProcess.yaml)
+### [BusinessProcess](../src/contract/templates/business/BusinessProcess.yaml)
 
 An ordered set of business activities organized around producing a particular business result.
 
@@ -731,7 +731,7 @@ spec:
     targetHours: 8
 ```
 
-### [BusinessFunction](../templates/business/BusinessFunction.yaml)
+### [BusinessFunction](../src/contract/templates/business/BusinessFunction.yaml)
 
 Business activities grouped by a shared criterion such as skills, resources or organizational responsibility.
 
@@ -767,7 +767,7 @@ spec:
     planningHorizonDays: 7
 ```
 
-### [BusinessInteraction](../templates/business/BusinessInteraction.yaml)
+### [BusinessInteraction](../src/contract/templates/business/BusinessInteraction.yaml)
 
 Business behavior carried out jointly by multiple actors, roles or collaborations.
 
@@ -805,7 +805,7 @@ spec:
     result: confirmed-slot
 ```
 
-### [BusinessEvent](../templates/business/BusinessEvent.yaml)
+### [BusinessEvent](../src/contract/templates/business/BusinessEvent.yaml)
 
 A change in a business situation that matters to the organization.
 
@@ -840,7 +840,7 @@ spec:
     eventCode: ORDER_RECEIVED
 ```
 
-### [BusinessService](../templates/business/BusinessService.yaml)
+### [BusinessService](../src/contract/templates/business/BusinessService.yaml)
 
 Defined business behavior made available by an actor, role or collaboration to its environment.
 
@@ -877,7 +877,7 @@ spec:
     serviceWindow: weekdays
 ```
 
-### [BusinessObject](../templates/business/BusinessObject.yaml)
+### [BusinessObject](../src/contract/templates/business/BusinessObject.yaml)
 
 A concept in the business domain that participants reason about or act upon.
 
@@ -913,7 +913,7 @@ spec:
     classification: confidential
 ```
 
-### [Contract](../templates/business/Contract.yaml)
+### [Contract](../src/contract/templates/business/Contract.yaml)
 
 An agreement defining provider and consumer obligations, rights and terms of interaction for an offering.
 
@@ -949,7 +949,7 @@ spec:
     noticeDays: 30
 ```
 
-### [Representation](../templates/business/Representation.yaml)
+### [Representation](../src/contract/templates/business/Representation.yaml)
 
 A form in which information about a business object can be perceived by a person.
 
@@ -985,7 +985,7 @@ spec:
     paperSize: A5
 ```
 
-### [Product](../templates/business/Product.yaml)
+### [Product](../src/contract/templates/business/Product.yaml)
 
 A bundle of services or other business items offered together to a customer under agreed terms.
 
@@ -1023,7 +1023,7 @@ spec:
 
 ## application in `elements`
 
-### [ApplicationComponent](../templates/application/ApplicationComponent.yaml)
+### [ApplicationComponent](../src/contract/templates/application/ApplicationComponent.yaml)
 
 A replaceable software module that packages application functionality along implementation boundaries.
 
@@ -1059,7 +1059,7 @@ spec:
     repository: https://example.org/orders/backend
 ```
 
-### [ApplicationCollaboration](../templates/application/ApplicationCollaboration.yaml)
+### [ApplicationCollaboration](../src/contract/templates/application/ApplicationCollaboration.yaml)
 
 A combination of application participants that cooperate to carry out shared application behavior.
 
@@ -1097,7 +1097,7 @@ spec:
     - dispatch
 ```
 
-### [ApplicationInterface](../templates/application/ApplicationInterface.yaml)
+### [ApplicationInterface](../src/contract/templates/application/ApplicationInterface.yaml)
 
 A point where users, other applications or nodes can access application services.
 
@@ -1134,7 +1134,7 @@ spec:
     path: /v1/shipments
 ```
 
-### [ApplicationFunction](../templates/application/ApplicationFunction.yaml)
+### [ApplicationFunction](../src/contract/templates/application/ApplicationFunction.yaml)
 
 Automated behavior performed by an application component to carry out a responsibility.
 
@@ -1172,7 +1172,7 @@ spec:
     output: estimated-arrival
 ```
 
-### [ApplicationProcess](../templates/application/ApplicationProcess.yaml)
+### [ApplicationProcess](../src/contract/templates/application/ApplicationProcess.yaml)
 
 A sequence of application activities that produces a particular result.
 
@@ -1207,7 +1207,7 @@ spec:
     retryLimit: 3
 ```
 
-### [ApplicationInteraction](../templates/application/ApplicationInteraction.yaml)
+### [ApplicationInteraction](../src/contract/templates/application/ApplicationInteraction.yaml)
 
 A unit of behavior that two or more application components perform together.
 
@@ -1245,7 +1245,7 @@ spec:
     transport: AMQP
 ```
 
-### [ApplicationEvent](../templates/application/ApplicationEvent.yaml)
+### [ApplicationEvent](../src/contract/templates/application/ApplicationEvent.yaml)
 
 A transition in application state that can be observed or acted upon.
 
@@ -1280,7 +1280,7 @@ spec:
     schemaVersion: 1
 ```
 
-### [ApplicationService](../templates/application/ApplicationService.yaml)
+### [ApplicationService](../src/contract/templates/application/ApplicationService.yaml)
 
 Defined application behavior made available to consumers independently of the component that implements it or the interface used to reach it.
 
@@ -1317,7 +1317,7 @@ spec:
     supportWindow: 24x7
 ```
 
-### [DataObject](../templates/application/DataObject.yaml)
+### [DataObject](../src/contract/templates/application/DataObject.yaml)
 
 Information arranged in a form that software can process automatically.
 
@@ -1355,7 +1355,7 @@ spec:
 
 ## technology in `elements`
 
-### [Node](../templates/technology/Node.yaml)
+### [Node](../src/contract/templates/technology/Node.yaml)
 
 A computational or physical resource that hosts, manipulates or interacts with other resources in the technology environment.
 
@@ -1391,7 +1391,7 @@ spec:
     memoryGiB: 32
 ```
 
-### [Device](../templates/technology/Device.yaml)
+### [Device](../src/contract/templates/technology/Device.yaml)
 
 Physical computing equipment capable of storing or running deployed software and artifacts.
 
@@ -1427,7 +1427,7 @@ spec:
     connectivity: Wi-Fi
 ```
 
-### [SystemSoftware](../templates/technology/SystemSoftware.yaml)
+### [SystemSoftware](../src/contract/templates/technology/SystemSoftware.yaml)
 
 Software that supplies an environment for executing other software or storing and using data.
 
@@ -1463,7 +1463,7 @@ spec:
     updateChannel: stable
 ```
 
-### [TechnologyCollaboration](../templates/technology/TechnologyCollaboration.yaml)
+### [TechnologyCollaboration](../src/contract/templates/technology/TechnologyCollaboration.yaml)
 
 A combination of infrastructure participants organized to perform technology behavior together.
 
@@ -1499,7 +1499,7 @@ spec:
     quorum: 2
 ```
 
-### [TechnologyInterface](../templates/technology/TechnologyInterface.yaml)
+### [TechnologyInterface](../src/contract/templates/technology/TechnologyInterface.yaml)
 
 An access point through which a consumer reaches an infrastructure service.
 
@@ -1535,7 +1535,7 @@ spec:
     port: 443
 ```
 
-### [Path](../templates/technology/Path.yaml)
+### [Path](../src/contract/templates/technology/Path.yaml)
 
 A connection through which technology participants can exchange data, energy or physical material.
 
@@ -1571,7 +1571,7 @@ spec:
     redundant: true
 ```
 
-### [CommunicationNetwork](../templates/technology/CommunicationNetwork.yaml)
+### [CommunicationNetwork](../src/contract/templates/technology/CommunicationNetwork.yaml)
 
 The infrastructure and behavior connecting devices or system software to carry and route data.
 
@@ -1607,7 +1607,7 @@ spec:
     medium: ethernet
 ```
 
-### [TechnologyFunction](../templates/technology/TechnologyFunction.yaml)
+### [TechnologyFunction](../src/contract/templates/technology/TechnologyFunction.yaml)
 
 A related set of infrastructure operations performed by a technology resource.
 
@@ -1643,7 +1643,7 @@ spec:
     logDrops: true
 ```
 
-### [TechnologyProcess](../templates/technology/TechnologyProcess.yaml)
+### [TechnologyProcess](../src/contract/templates/technology/TechnologyProcess.yaml)
 
 An ordered set of infrastructure activities that produces a defined operational result.
 
@@ -1679,7 +1679,7 @@ spec:
     drillFrequency: quarterly
 ```
 
-### [TechnologyInteraction](../templates/technology/TechnologyInteraction.yaml)
+### [TechnologyInteraction](../src/contract/templates/technology/TechnologyInteraction.yaml)
 
 An infrastructure operation performed jointly by multiple technology participants.
 
@@ -1717,7 +1717,7 @@ spec:
     - standby
 ```
 
-### [TechnologyEvent](../templates/technology/TechnologyEvent.yaml)
+### [TechnologyEvent](../src/contract/templates/technology/TechnologyEvent.yaml)
 
 A transition in the state of infrastructure or its operating environment.
 
@@ -1752,7 +1752,7 @@ spec:
     threshold: 98
 ```
 
-### [TechnologyService](../templates/technology/TechnologyService.yaml)
+### [TechnologyService](../src/contract/templates/technology/TechnologyService.yaml)
 
 Defined infrastructure behavior offered to consumers through the technology environment.
 
@@ -1788,7 +1788,7 @@ spec:
     versioning: true
 ```
 
-### [Artifact](../templates/technology/Artifact.yaml)
+### [Artifact](../src/contract/templates/technology/Artifact.yaml)
 
 A concrete data item used or produced when software is built, deployed or operated.
 
@@ -1826,7 +1826,7 @@ spec:
 
 ## physical in `elements`
 
-### [Equipment](../templates/physical/Equipment.yaml)
+### [Equipment](../src/contract/templates/physical/Equipment.yaml)
 
 A machine, tool or instrument used to handle, transform, move or store physical materials.
 
@@ -1862,7 +1862,7 @@ spec:
     maintenanceDays: 30
 ```
 
-### [Facility](../templates/physical/Facility.yaml)
+### [Facility](../src/contract/templates/physical/Facility.yaml)
 
 A physical structure or environment in which resources or activities can be situated.
 
@@ -1898,7 +1898,7 @@ spec:
     loadingBays: 12
 ```
 
-### [DistributionNetwork](../templates/physical/DistributionNetwork.yaml)
+### [DistributionNetwork](../src/contract/templates/physical/DistributionNetwork.yaml)
 
 Physical infrastructure used to transport material or energy between places.
 
@@ -1936,7 +1936,7 @@ spec:
     - Rotterdam
 ```
 
-### [Material](../templates/physical/Material.yaml)
+### [Material](../src/contract/templates/physical/Material.yaml)
 
 Physical matter or energy that can be handled, transferred or transformed.
 
@@ -1973,7 +1973,7 @@ spec:
 
 ## implementation_migration in `elements`
 
-### [WorkPackage](../templates/implementation_migration/WorkPackage.yaml)
+### [WorkPackage](../src/contract/templates/implementation_migration/WorkPackage.yaml)
 
 A defined set of implementation activities with a specified result, timeframe and resource limits.
 
@@ -2010,7 +2010,7 @@ spec:
     budgetEUR: 45000
 ```
 
-### [Deliverable](../templates/implementation_migration/Deliverable.yaml)
+### [Deliverable](../src/contract/templates/implementation_migration/Deliverable.yaml)
 
 A precisely identified output that a work package must produce.
 
@@ -2045,7 +2045,7 @@ spec:
     revision: '1.0'
 ```
 
-### [ImplementationEvent](../templates/implementation_migration/ImplementationEvent.yaml)
+### [ImplementationEvent](../src/contract/templates/implementation_migration/ImplementationEvent.yaml)
 
 A change of state that matters to an implementation or migration effort.
 
@@ -2080,7 +2080,7 @@ spec:
     plannedDate: '2026-05-31'
 ```
 
-### [Plateau](../templates/implementation_migration/Plateau.yaml)
+### [Plateau](../src/contract/templates/implementation_migration/Plateau.yaml)
 
 An architecture configuration that remains relatively stable for a period of time.
 
@@ -2116,7 +2116,7 @@ spec:
     scope: depot-operations
 ```
 
-### [Gap](../templates/implementation_migration/Gap.yaml)
+### [Gap](../src/contract/templates/implementation_migration/Gap.yaml)
 
 A stated difference between two relatively stable architecture states.
 
@@ -2154,7 +2154,7 @@ spec:
 
 ## composite in `elements`
 
-### [Grouping](../templates/composite/Grouping.yaml)
+### [Grouping](../src/contract/templates/composite/Grouping.yaml)
 
 A collection of concepts that share a chosen characteristic and are treated together.
 
@@ -2190,7 +2190,7 @@ spec:
     scope: dispatch
 ```
 
-### [Location](../templates/composite/Location.yaml)
+### [Location](../src/contract/templates/composite/Location.yaml)
 
 A conceptual or physical position where structures are situated or behavior occurs.
 
@@ -2228,7 +2228,7 @@ spec:
 
 ## connector in `elements`
 
-### [AndJunction](../templates/connector/AndJunction.yaml)
+### [AndJunction](../src/contract/templates/connector/AndJunction.yaml)
 
 A connector combining or splitting relationships of one type where every participating branch applies.
 
@@ -2263,7 +2263,7 @@ spec:
     condition: Complete inventory and payment checks
 ```
 
-### [OrJunction](../templates/connector/OrJunction.yaml)
+### [OrJunction](../src/contract/templates/connector/OrJunction.yaml)
 
 A connector combining or splitting relationships of one type where at least one branch applies.
 
@@ -2300,7 +2300,7 @@ spec:
 
 ## structural in `relationships`
 
-### [Composition](../templates/structural/Composition.yaml)
+### [Composition](../src/contract/templates/structural/Composition.yaml)
 
 A whole includes a constituent as an integral part of its structure. Fulfill order → Pack order.
 
@@ -2335,7 +2335,7 @@ Which concept forms an integral part of this whole? Compare [`Aggregation`](#agg
       partResponsibility: Pack the confirmed order
 ```
 
-### [Aggregation](../templates/structural/Aggregation.yaml)
+### [Aggregation](../src/contract/templates/structural/Aggregation.yaml)
 
 A collection brings together members that can retain their independent identities. Regional operations → North depot.
 
@@ -2371,7 +2371,7 @@ Which members are collected together? Compare [`Composition`](#composition). See
       membership: regional
 ```
 
-### [Assignment](../templates/structural/Assignment.yaml)
+### [Assignment](../src/contract/templates/structural/Assignment.yaml)
 
 A participant takes on responsibility for a role, behavior, storage or execution. North depot → Dispatcher.
 
@@ -2407,7 +2407,7 @@ Who performs the work or what hosts the item? Compare [`Realization`](#realizati
       coverage: weekday-shift
 ```
 
-### [Realization](../templates/structural/Realization.yaml)
+### [Realization](../src/contract/templates/structural/Realization.yaml)
 
 A concrete concept helps create, maintain or implement a more abstract concept. Compute arrival time → Order tracking.
 
@@ -2445,7 +2445,7 @@ What concrete implementation makes this abstraction possible? Compare [`Serving`
 
 ## dependency in `relationships`
 
-### [Serving](../templates/dependency/Serving.yaml)
+### [Serving](../src/contract/templates/dependency/Serving.yaml)
 
 A provider makes its functionality available for use by a consumer. Order tracking → Fulfill order.
 
@@ -2481,7 +2481,7 @@ Which provider supports this consumer? Compare [`Realization`](#realization). Se
       fallback: manual-tracking
 ```
 
-### [Access](../templates/dependency/Access.yaml)
+### [Access](../src/contract/templates/dependency/Access.yaml)
 
 An active participant or behavior observes or changes passive information or material. Fulfill order → Sales order. `accessMode` — How the source uses the target (`read`, `write`, `readWrite`, `unspecified`).
 
@@ -2518,7 +2518,7 @@ What does the participant read or write? Compare [`Flow`](#flow). See N221, p. 2
       purpose: update-fulfillment-status
 ```
 
-### [Influence](../templates/dependency/Influence.yaml)
+### [Influence](../src/contract/templates/dependency/Influence.yaml)
 
 A factor affects how a motivation element is achieved or implemented. Rising delivery costs → Faster delivery. `strength` — Qualitative effect on the target (`--`, `-`, `0`, `+`, `++`).
 
@@ -2554,7 +2554,7 @@ What affects the attainment of the target? Compare [`Triggering`](#triggering). 
       rationale: Delays increase the cost of each delivery
 ```
 
-### [Association](../templates/dependency/Association.yaml)
+### [Association](../src/contract/templates/dependency/Association.yaml)
 
 A connection whose meaning is unspecified or is outside the more specific relationship kinds. Dispatcher → Sales order. `directed` — True for source to target direction (default undirected).
 
@@ -2593,7 +2593,7 @@ Is there a relevant link without a more precise relationship type? Compare [`Ser
 
 ## dynamic in `relationships`
 
-### [Triggering](../templates/dynamic/Triggering.yaml)
+### [Triggering](../src/contract/templates/dynamic/Triggering.yaml)
 
 One occurrence or behavior precedes or causes another in time. Order received → Fulfill order.
 
@@ -2628,7 +2628,7 @@ What starts or precedes the next behavior? Compare [`Flow`](#flow). See N221, p.
       condition: Payment confirmed
 ```
 
-### [Flow](../templates/dynamic/Flow.yaml)
+### [Flow](../src/contract/templates/dynamic/Flow.yaml)
 
 Something passes from a sender to a receiver, such as a package, message or payment. Pack order → Ship order. `label` — Item transferred along the flow.
 
@@ -2668,7 +2668,7 @@ What is transferred and between whom? Compare [`Triggering`](#triggering). See N
 
 ## other in `relationships`
 
-### [Specialization](../templates/other/Specialization.yaml)
+### [Specialization](../src/contract/templates/other/Specialization.yaml)
 
 A specific concept is a particular kind of a more general concept. Senior dispatcher → Dispatcher.
 

@@ -17,7 +17,10 @@ def errors(data, strict=False):
 
 
 def test_examples(model):
-    for path in [Path("base.yaml"), *Path("tests/fixtures").glob("*.yaml")]:
+    for path in [
+        Path("src/contract/base.yaml"),
+        *Path("tests/fixtures").glob("*.yaml"),
+    ]:
         assert not errors(api.load(path), True)
     exported = api.export_json(model)
     assert exported == Path("tests/fixtures/orders.json").read_text()
@@ -134,7 +137,7 @@ def test_diagnostic(model):
 
 def test_registry():
     c = api.list_types()
-    Draft202012Validator(api.load("catalog.schema.json")).validate(c)
+    Draft202012Validator(api.load("src/contract/catalog.schema.json")).validate(c)
     counts = {}
     for section in ("elements", "connectors", "relationships"):
         types = [k for items in c[section].values() for k in items]
@@ -142,12 +145,14 @@ def test_registry():
         assert len(types) == counts[section]
     assert counts == {"elements": 60, "connectors": 2, "relationships": 11}
     assert set(c["connectors"]["connector"]) == {"AndJunction", "OrJunction"}
-    rows = api.load("rules.yaml")["rows"]
+    rows = api.load("src/contract/rules.yaml")["rows"]
     assert len({tuple(row[:3]) for row in rows}) == len(rows)
 
 
 @pytest.mark.parametrize(
-    "path", sorted(Path("templates").glob("*/*.yaml")), ids=lambda p: p.stem
+    "path",
+    sorted(Path("src/contract/templates").glob("*/*.yaml")),
+    ids=lambda p: p.stem,
 )
 def test_snippet(model, path):
     item = api.load(path)
@@ -224,11 +229,11 @@ def test_rules(model):
 def test_resolved_schema(model):
     from referencing import Registry, Resource
 
-    schema = api.load("resolved.schema.json")
+    schema = api.load("src/contract/resolved.schema.json")
     schema["$id"] = "https://example.org/resolved.schema.json"
     registry = Registry().with_resource(
         "https://example.org/model.schema.json",
-        Resource.from_contents(api.load("model.schema.json")),
+        Resource.from_contents(api.load("src/contract/model.schema.json")),
     )
     result = api.resolve_view(model, "overview")
     Draft202012Validator(schema, registry=registry).validate(result)

@@ -7,7 +7,7 @@ from archyaml import list_types, load
 
 
 def verify():
-    table = load("rules.yaml")
+    table = load("src/contract/rules.yaml")
     url = (
         table["source"]
         .replace("github.com", "raw.githubusercontent.com")

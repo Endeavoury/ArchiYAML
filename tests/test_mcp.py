@@ -4,7 +4,7 @@ from pathlib import Path
 
 from mcp import Client
 
-from api.context import create_server
+from backend.api.context import create_server
 
 
 def test_agent_queries():

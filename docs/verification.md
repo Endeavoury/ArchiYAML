@@ -8,7 +8,7 @@ work=$(mktemp -d)
 python -m venv "$work/dev"
 source "$work/dev/bin/activate"
 python -m pip install -q -e '.[test]' build uv
-PYTHONPATH=src python tools/generate.py
+PYTHONPATH=src/backend python tools/generate.py
 python tools/verify_rules.py
 ruff check src tools tests
 ruff format --check src tools tests
@@ -20,7 +20,7 @@ source "$work/release/bin/activate"
 python -m pytest -q
 mkdir "$work/tests"
 cp -r tests/fixtures "$work/tests/"
-cp README.md "$work/"
+cp docs/getting-started.md "$work/"
 cd "$work"
 mkdir copy
 cp -r tests/fixtures/orders-elements copy/
@@ -34,7 +34,7 @@ archyaml types > types.json
 python - <<'PY'
 from pathlib import Path
 p = Path("my-model.yaml")
-snippet = Path("README.md").read_text().split("```yaml\n")[1].split("```")[0]
+snippet = Path("getting-started.md").read_text().split("```yaml\n")[1].split("```")[0]
 p.write_text(snippet)
 PY
 archyaml validate my-model.yaml --strict

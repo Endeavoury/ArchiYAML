@@ -18,7 +18,7 @@ For layered views, use `metadata.labels.architecture` on each view. Use `enterpr
 
 ## Create a project
 
-Use a fresh directory, defaulting to `models/<model-id>`. Translate the prompt into an architecture/v1 model matching `model.schema.json` (in the checkout root or alongside this skill). Pass it to the helper through stdin. Use a quoted heredoc or a temporary file. Keep prompt content out of shell commands.
+Use a fresh directory, defaulting to `models/<model-id>`. Translate the prompt into an architecture/v1 model matching `model.schema.json` (in `src/contract/` or alongside this skill). Pass it to the helper through stdin. Use a quoted heredoc or a temporary file. Keep prompt content out of shell commands.
 
 For “Show how order tracking supports fulfillment”, adapt this example.
 

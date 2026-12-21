@@ -35,9 +35,9 @@ Use a filename from `GET /api/projects` as `{file}`, including its extension. UR
 | `/api` | Endpoint directory |
 | `/api/health` | API process health |
 | `/api/projects` | Array of top-level YAML filenames |
-| `/api/projects/{file}` | [Normalized model](../model.schema.json), context and warnings |
+| `/api/projects/{file}` | [Normalized model](../src/contract/model.schema.json), context and warnings |
 | `/api/projects/{file}/views` | Declared view IDs, names and optional architecture level |
-| `/api/projects/{file}/views/{id}` | [Resolved view](../resolved.schema.json), context and warnings |
+| `/api/projects/{file}/views/{id}` | [Resolved view](../src/contract/resolved.schema.json), context and warnings |
 | `/api/projects/{file}/elements` | Elements and junctions, optionally filtered with `?kind=BusinessProcess` |
 | `/api/projects/{file}/elements/{id}` | One element or junction |
 | `/api/projects/{file}/relationships` | Relationships, optionally filtered with `?kind=Serving` |

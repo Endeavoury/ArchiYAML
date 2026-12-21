@@ -63,8 +63,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm ci --prefix viewer
-      - run: npm test --prefix viewer
+      - run: npm ci --prefix src/frontend
+      - run: npm test --prefix src/frontend
       - run: docker compose up --build --wait --wait-timeout 60
       - run: |
           curl -fsS http://127.0.0.1:8080/ | grep ArchiYAML

@@ -2,7 +2,7 @@ services:
   api:
     build:
       context: .
-      dockerfile: api/Dockerfile
+      dockerfile: src/backend/api/Dockerfile
     image: archyaml-api:local
     ports:
       - "127.0.0.1:${ARCHYAML_API_PORT:-8000}:8000"
@@ -15,7 +15,7 @@ services:
     security_opt:
       - no-new-privileges:true
   web:
-    build: ./viewer
+    build: ./src/frontend
     image: archyaml-web:local
     depends_on:
       api:

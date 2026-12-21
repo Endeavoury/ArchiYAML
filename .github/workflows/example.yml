@@ -1,9 +1,9 @@
 name: Example project
 on:
   push:
-    paths: ['examples/**', '.github/workflows/example.yml']
+    paths: ['example/**', '.github/workflows/example.yml']
   pull_request:
-    paths: ['examples/**', '.github/workflows/example.yml']
+    paths: ['example/**', '.github/workflows/example.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: '22'
       - run: python -m pip install . pytest
-      - run: python -m pytest -q examples/intelligence-cycle
-      - run: npm ci --prefix viewer
-      - run: ARCHYAML_TEST_MODEL="$PWD/examples/intelligence-cycle/exports/intelligence.json" npm test --prefix viewer
-      - run: npm run pages --prefix viewer -- "$PWD/examples/intelligence-cycle/intelligence.yaml"
+      - run: python -m pytest -q example/intelligence
+      - run: npm ci --prefix src/frontend
+      - run: ARCHYAML_TEST_MODEL="$PWD/example/intelligence/exports/intelligence.json" npm test --prefix src/frontend
+      - run: npm run pages --prefix src/frontend -- "$PWD/example/intelligence/intelligence.yaml"

@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from api.server import app
+from backend.api.server import app
 
 
 @pytest.fixture

@@ -1,0 +1,50 @@
+# Contributing to ArchiYAML
+
+Use [GitHub issues](https://github.com/Endeavoury/ArchiYAML/issues) to report bugs or propose changes. For a bug, include the smallest YAML project that reproduces it, the version, the command you ran and what you expected. Remove sensitive model data.
+
+## Repository layout
+
+| Project | Contents |
+| --- | --- |
+| [src/frontend](../src/frontend) | Angular viewer, diagram renderer and browser tests |
+| [src/backend](../src/backend) | Python library and CLI in `archyaml/`, REST and MCP servers in `api/` |
+| [src/contract](../src/contract) | Shared type catalog, validation rules, schemas and YAML templates |
+| [src/skill](../src/skill) | Authoring and context skills linked from `.agents/skills` and `.claude/skills` |
+| [example/intelligence](../example/intelligence) | Standalone Intelligence Cycle model, diagrams, exports and example tests |
+
+Run commands from the repository root. Shared tests, generation tools and Helm charts live in [tests](../tests), [tools](../tools) and [charts](../charts). Keep local models in `models/` or mount a different directory with `ARCHYAML_MODELS`.
+
+## Development setup
+
+Use Python 3.11 or newer. For frontend work, see the [Node.js requirements](viewer.md#development). Run these commands from the repository root.
+
+```sh
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[test,api]'
+python -m pytest -q
+ruff check src tools tests
+ruff format --check src tools tests
+```
+
+## Check your changes
+
+| Area | Verification |
+| --- | --- |
+| Python library, REST or MCP | Add a regression test in `tests/test_*.py`. Run `python -m pytest -q`. |
+| Viewer | Run `npm ci --prefix src/frontend`, then `npm test --prefix src/frontend`. Check the [Docker viewer](viewer.md) and include a screenshot for visible changes. |
+| Example | Follow the [example checks](../example/intelligence/README.md#edit-and-verify) to validate all views and refresh exports. |
+| Distribution | Run the [release checks](verification.md). Install Helm to exercise chart tests locally. |
+
+## Update the YAML contract
+
+Edit [the catalog](../src/contract/catalog.yaml) for vocabulary changes. Regenerate the schemas, templates, reference and sample exports. Commit generated changes together. The generator validates the registry against [its schema](../src/contract/catalog.schema.json). Tests in `tests/test_*.py` check every snippet in a model and compare regenerated files byte for byte. Run `python tools/verify_rules.py` separately with network access to audit the pinned relationship data.
+
+```sh
+PYTHONPATH=src/backend python tools/generate.py
+python -m pytest -q
+```
+
+## Open a pull request
+
+Use a short imperative commit subject. Describe the problem, explain the change, link any related issue and list the checks you ran. Document any changes to file formats, CLI behavior or API responses. Keep unrelated changes out of the pull request.
