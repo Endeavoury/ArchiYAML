@@ -1,30 +1,61 @@
-// Publish a single, explicitly selected project.
+// The default demo opens Google at the root. Explicit manifests stay standalone.
 import { execFileSync } from "node:child_process";
 import { cpSync, rmSync, readFileSync, writeFileSync } from "node:fs";
-
 import { basename, resolve } from "node:path";
+import { deepStrictEqual } from "node:assert";
 import { JSDOM } from "jsdom";
 
-const [, , input = "../../example/google/google.yaml", source] = process.argv;
-const project = resolve(input);
-const model = execFileSync(
-  "archyaml",
-  ["export", project, "--strict", "--with-context"],
-  { maxBuffer: 32 * 1024 * 1024 },
-);
+const [, , input, source] = process.argv;
 const out = "dist/pages";
 rmSync(out, { recursive: true, force: true });
-cpSync("dist/build/browser", out, { recursive: true });
-cpSync("../../LICENSE", out + "/LICENSE");
-const page = new JSDOM(readFileSync(out + "/index.html", "utf8"));
-const { document } = page.window;
-document.body.dataset.project = basename(project);
-if (source) {
-  const url = new URL(source);
-  if (url.protocol !== "https:" || url.username || url.password)
-    throw Error("Supply a public HTTPS source URL.");
-  document.body.dataset.source = url.href;
+
+function publish(project, directory, yamlUrl, examples) {
+  const model = execFileSync(
+    "archyaml",
+    ["export", project, "--strict", "--with-context"],
+    { maxBuffer: 32 * 1024 * 1024 },
+  );
+  cpSync("dist/build/browser", directory, { recursive: true });
+  cpSync("../../LICENSE", directory + "/LICENSE");
+  const page = new JSDOM(readFileSync(directory + "/index.html", "utf8"));
+  const { document } = page.window;
+  document.body.dataset.project = basename(project);
+  if (examples) document.body.dataset.examples = JSON.stringify(examples);
+  if (yamlUrl) {
+    const url = new URL(yamlUrl);
+    if (url.protocol !== "https:" || url.username || url.password)
+      throw Error("Supply a public HTTPS source URL.");
+    document.body.dataset.source = url.href;
+  }
+  writeFileSync(directory + "/index.html", page.serialize());
+  writeFileSync(directory + "/model.json", model);
+  writeFileSync(directory + "/.nojekyll", "");
+  return JSON.parse(model).data;
 }
-writeFileSync(out + "/index.html", page.serialize());
-writeFileSync(out + "/model.json", model);
-writeFileSync(out + "/.nojekyll", "");
+
+if (input && input !== "--examples") {
+  publish(resolve(input), out, source);
+} else {
+  const examples = [
+    { id: "google", name: "Google", path: "./" },
+    { id: "intelligence", name: "US Intelligence", path: "intelligence/" },
+  ];
+  for (const { id, path } of examples) {
+    const root = resolve("../../example", id);
+    const projects = examples.map((entry) => ({
+      name: entry.name,
+      file: entry.id + ".yaml",
+      href: (path === "./" ? "" : "../") + entry.path,
+    }));
+    const data = publish(
+      root + "/" + id + ".yaml",
+      out + "/" + path,
+      source && source + "/" + id,
+      projects,
+    );
+    deepStrictEqual(
+      data,
+      JSON.parse(readFileSync(root + "/exports/" + id + ".json", "utf8")),
+    );
+  }
+}

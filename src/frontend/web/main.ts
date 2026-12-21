@@ -144,6 +144,14 @@ type Modal = {
 class Viewer {
   readonly staticProject = document.body.dataset.project;
   readonly source = document.body.dataset.source;
+  readonly examples: { name: string; file: string; href: string }[] =
+    JSON.parse(document.body.dataset.examples ?? "[]");
+  switchExample(picker: HTMLSelectElement) {
+    const destination = this.examples.find((e) => e.file === picker.value);
+    picker.value = this.staticProject!;
+    if (destination && destination.file !== this.staticProject)
+      location.assign(destination.href);
+  }
   readonly projects = signal<string[]>([]);
   readonly project = signal("");
   readonly uploaded = signal(false);

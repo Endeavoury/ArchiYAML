@@ -19,7 +19,21 @@
     ><span id="projectName">{{
       data()?.model?.name || "Select a project"
     }}</span>
-    @if (!staticProject) {
+    @if (examples.length) {
+      <i icon="ChevronDown"></i>
+      <select
+        #examplePicker
+        id="projects"
+        aria-label="Switch example"
+        (change)="switchExample(examplePicker)"
+      >
+        @for (example of examples; track example.file) {
+          <option [value]="example.file" [selected]="example.file === staticProject">
+            {{ example.name }}
+          </option>
+        }
+      </select>
+    } @else if (!staticProject) {
       <i icon="ChevronDown"></i>
       <select
         #picker
