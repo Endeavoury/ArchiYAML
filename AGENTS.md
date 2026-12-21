@@ -2,7 +2,7 @@
 
 ## Project Structure
 
-Archiyaml currently contains a root `README.md` with the project name and this contributor guide. There are no source, test, or asset directories yet. Keep the project overview and getting-started instructions in `README.md`. When adding the first implementation, document its entry point, directory layout, and prerequisites there.
+ArchiYAML currently contains a root `README.md` with the project name and this contributor guide. There are no source, test, or asset directories yet. Keep the project overview and getting-started instructions in `README.md`. When adding the first implementation, document its entry point, directory layout, and prerequisites there.
 
 ## Local Development and Checks
 
