@@ -5,7 +5,7 @@ description: Create or update ArchiYAML architecture projects from natural-langu
 
 # Author ArchiYAML
 
-Write the requested files in the workspace. Run commands from the ArchiYAML repository root with its Python environment active. If needed, follow the README quick start to install the CLI.
+Write the requested files in the workspace. Run commands from the workspace root with the ArchiYAML CLI installed in the active Python environment. Use the matching release wheel or follow the source checkout quick start.
 
 ## Interpret the request
 
@@ -18,7 +18,7 @@ For layered views, use `metadata.labels.architecture` on each view. Use `enterpr
 
 ## Create a project
 
-Use a fresh directory, defaulting to `models/<model-id>`. Translate the prompt into an architecture/v1 model matching `model.schema.json`. Pass it to the helper through stdin. Use a quoted heredoc or a temporary file. Keep prompt content out of shell commands.
+Use a fresh directory, defaulting to `models/<model-id>`. Translate the prompt into an architecture/v1 model matching `model.schema.json` (in the checkout root or alongside this skill). Pass it to the helper through stdin. Use a quoted heredoc or a temporary file. Keep prompt content out of shell commands.
 
 For “Show how order tracking supports fulfillment”, adapt this example.
 
@@ -45,7 +45,7 @@ The helper writes `architecture.yaml` and `elements/<id>.yaml` as archyaml/v1 re
 
 ## Update an existing project
 
-Edit the relevant files directly, preserving the existing format, comments and unrelated changes. Follow `docs/resources.md` for rich resources. Keep `metadata.name` and filenames stable on display renames. Add relationships to `spec.relationships` using endpoint IDs. Views reference element filenames and edge IDs. For a second view, reuse files and give the view its own ID.
+Edit the relevant files directly, preserving the existing format, comments and unrelated changes. Use `archyaml template <Kind>` to inspect rich resource fields. Keep `metadata.name` and filenames stable on display renames. Add relationships to `spec.relationships` using endpoint IDs. Views reference element filenames and edge IDs. For a second view, reuse files and give the view its own ID.
 
 ## Verify the result
 

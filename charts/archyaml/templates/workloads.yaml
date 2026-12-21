@@ -1,0 +1,100 @@
+{{- if and .Values.models.subPath (not .Values.models.existingClaim) }}
+{{- fail "models.subPath requires models.existingClaim" }}
+{{- end }}
+{{- range $component := list "api" "web" }}
+{{- $config := index $.Values $component }}
+{{- $api := eq $component "api" }}
+{{- $port := ternary 8000 8080 $api }}
+{{- $name := printf "%s-%s" $.Release.Name $component }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  labels: &labels
+    app.kubernetes.io/name: archyaml
+    app.kubernetes.io/instance: {{ $.Release.Name | quote }}
+    app.kubernetes.io/component: {{ $component }}
+spec:
+  type: ClusterIP
+  selector: *labels
+  ports:
+    - name: http
+      port: {{ $port }}
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels: &labels
+    app.kubernetes.io/name: archyaml
+    app.kubernetes.io/instance: {{ $.Release.Name | quote }}
+    app.kubernetes.io/component: {{ $component }}
+spec:
+  replicas: {{ $config.replicas }}
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      automountServiceAccountToken: false
+      {{- with $.Values.imagePullSecrets }}
+      imagePullSecrets: {{ toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        runAsGroup: 65534
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: {{ $component }}
+          image: {{ printf "%s:%s" $config.repository (default $.Chart.AppVersion $config.tag) | quote }}
+          imagePullPolicy: {{ $.Values.imagePullPolicy }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          ports:
+            - name: http
+              containerPort: {{ $port }}
+          env:
+            - name: {{ ternary "ARCHYAML_MCP_HOST" "API_UPSTREAM" $api }}
+              value: {{ printf "%s-api:8000" $.Release.Name | quote }}
+          readinessProbe:
+            httpGet:
+              path: {{ ternary "/api/health" "/" $api }}
+              port: http
+          livenessProbe:
+            httpGet:
+              path: {{ ternary "/api/health" "/" $api }}
+              port: http
+          resources: {{ toYaml $config.resources | nindent 12 }}
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            {{- if $api }}
+            - name: models
+              mountPath: /models
+              readOnly: true
+              {{- with $.Values.models.subPath }}
+              subPath: {{ . | quote }}
+              {{- end }}
+            {{- end }}
+      volumes:
+        - name: tmp
+          emptyDir: {}
+        {{- if $api }}
+        - name: models
+          {{- if $.Values.models.existingClaim }}
+          persistentVolumeClaim:
+            claimName: {{ $.Values.models.existingClaim | quote }}
+            readOnly: true
+          {{- else }}
+          emptyDir: {}
+          {{- end }}
+        {{- end }}
+{{- end }}

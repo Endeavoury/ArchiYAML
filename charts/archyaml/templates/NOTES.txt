@@ -1,0 +1,12 @@
+Forward the viewer and the REST/MCP service in separate terminals.
+
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ .Release.Name }}-web 8080:8080
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ .Release.Name }}-api 8000:8000
+
+Viewer  http://127.0.0.1:8080
+API     http://127.0.0.1:8000/api
+MCP     http://127.0.0.1:8000/mcp
+
+{{- if not .Values.models.existingClaim }}
+No model volume is configured. Use Open YAML in the viewer or set models.existingClaim for API and MCP access.
+{{- end }}

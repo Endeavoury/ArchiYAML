@@ -4,6 +4,10 @@ Store each ArchiMate 3.2 element in a separate YAML file and reuse it by filenam
 
 [Open the live viewer](https://endeavoury.github.io/ArchiYAML/) · [Intelligence Cycle example](examples/intelligence-cycle/README.md)
 
+## Releases
+
+The [release guide](docs/releases.md) covers versioned Docker images, Kubernetes installation with Helm, and the Codex and Claude Code skill packages. Push a matching stable version tag to publish. A manual workflow run builds the downloads without publishing.
+
 ## Docker viewer and API
 
 ```sh

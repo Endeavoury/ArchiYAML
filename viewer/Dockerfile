@@ -6,6 +6,7 @@ COPY web/ web/
 RUN npm run build
 
 FROM caddy:2.10-alpine
+LABEL org.opencontainers.image.source="https://github.com/Endeavoury/ArchiYAML"
 ENV XDG_DATA_HOME=/tmp/data XDG_CONFIG_HOME=/tmp/config
 RUN setcap -r /usr/bin/caddy
 COPY Caddyfile /etc/caddy/Caddyfile

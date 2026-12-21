@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArchiYAML Context"
+  short_description: "Trace architecture dependencies through read-only MCP"
+  default_prompt: "Use $archyaml-context to trace which processes depend on a service and cite the supporting views."

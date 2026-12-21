@@ -2,6 +2,8 @@
 
 The API serves a read-only [Model Context Protocol](https://modelcontextprotocol.io/specification/latest/basic/transports) endpoint at `http://127.0.0.1:8000/mcp`. It uses Streamable HTTP and the [official Python SDK](https://github.com/modelcontextprotocol/python-sdk). REST remains under `/api`. The web container is optional.
 
+Install the [client skills](releases.md#install-the-skills) or use the ones in this checkout. Invoke `$archyaml-context` in Codex or `/archyaml-context` in Claude Code after configuring the connection.
+
 ## Connect
 
 ```sh

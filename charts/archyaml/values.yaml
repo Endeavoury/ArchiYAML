@@ -1,0 +1,16 @@
+imagePullSecrets: []
+imagePullPolicy: IfNotPresent
+# Supply a claim containing regular project files and their element directories.
+models:
+  existingClaim: ""
+  subPath: ""
+api:
+  repository: ghcr.io/endeavoury/archyaml-api
+  tag: ""
+  replicas: 1
+  resources: {}
+web:
+  repository: ghcr.io/endeavoury/archyaml-web
+  tag: ""
+  replicas: 1
+  resources: {}

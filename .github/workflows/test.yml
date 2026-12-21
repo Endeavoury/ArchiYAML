@@ -1,5 +1,10 @@
-name: Test
-on: [push, pull_request]
+name: CI and release
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -16,7 +21,40 @@ jobs:
       - run: python -m pip install '.[test,api]'
       - run: python -m pytest -q
       - run: archyaml validate tests/fixtures/orders.yaml --strict
+  package:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: azure/setup-helm@v4
+        with:
+          version: v3.19.0
+      - run: python -m pip install build PyYAML pytest
+      - id: version
+        run: |
+          args=()
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then args=(--tag "$GITHUB_REF_NAME"); fi
+          version=$(python tools/release.py "${args[@]}" --output release)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - run: |
+          python -m build --wheel --outdir release
+          python -m pip install release/*.whl
+          helm lint --strict charts/archyaml
+          helm package charts/archyaml --destination release
+          python -m pytest -q tests/test_release.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: client-and-chart
+          path: release/*
+          if-no-files-found: error
+          retention-days: 7
+
   viewer:
+    needs: package
     env:
       ARCHYAML_MODELS: ./tests/fixtures
     runs-on: ubuntu-latest
@@ -34,5 +72,70 @@ jobs:
           curl -fsS http://127.0.0.1:8080/api/projects/orders.yaml > proxied.json
           cmp direct.json proxied.json
       - run: docker compose exec -T api python - < tools/check_mcp.py
+      - name: Save tested Linux AMD64 images
+        if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
+        env:
+          VERSION: ${{ needs.package.outputs.version }}
+        run: |
+          mkdir release
+          for component in api web; do
+            image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/archyaml-$component:$VERSION"
+            docker tag "archyaml-$component:local" "$image"
+            docker save "$image" | gzip -1 > "release/archyaml-$component-$VERSION-linux-amd64.tar.gz"
+          done
+      - uses: actions/upload-artifact@v4
+        if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
+        with:
+          name: tested-images
+          path: release/*.tar.gz
+          if-no-files-found: error
+          retention-days: 7
       - if: always()
         run: docker compose down
+
+  publish:
+    needs: [test, viewer, package]
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    concurrency: release-${{ github.ref }}
+    permissions:
+      contents: write
+      packages: write
+    env:
+      VERSION: ${{ needs.package.outputs.version }}
+    steps:
+      - uses: azure/setup-helm@v4
+        with:
+          version: v3.19.0
+      - uses: actions/download-artifact@v4
+        with:
+          path: release
+          merge-multiple: true
+      - name: Publish images and Helm chart to GitHub Container Registry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists. Use a new version."
+            exit 1
+          fi
+          registry="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}"
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          echo "$GH_TOKEN" | helm registry login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for component in api web; do
+            docker load -i "release/archyaml-$component-$VERSION-linux-amd64.tar.gz"
+            image="$registry/archyaml-$component:$VERSION"
+            docker push "$image"
+            docker inspect --format '{{index .RepoDigests 0}}' "$image" >> release/images.txt
+          done
+          helm push "release/archyaml-$VERSION.tgz" "oci://$registry/charts"
+          echo "Helm chart: oci://$registry/charts/archyaml --version $VERSION" > notes.md
+          echo "Installation: https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/docs/releases.md" >> notes.md
+      - name: Publish checksummed downloads and release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd release && sha256sum * > SHA256SUMS)
+          gh release create "$GITHUB_REF_NAME" release/* --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --title "ArchiYAML $VERSION" --generate-notes --notes-file notes.md
