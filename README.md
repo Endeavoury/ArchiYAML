@@ -5,7 +5,7 @@
 
 **Architecture as code in YAML.** Define elements in YAML, review changes in Git and explore the same model across enterprise, domain, solution and system views.
 
-[Live demo](https://endeavoury.github.io/ArchiYAML/) · [Getting started](docs/getting-started.md) · [Type reference](docs/reference.md) · [Releases](https://github.com/Endeavoury/ArchiYAML/releases) · [Contribute](#contribute)
+[Google demo](https://endeavoury.github.io/ArchiYAML/) · [US Intelligence demo](https://endeavoury.github.io/ArchiYAML/intelligence/) · [Getting started](docs/getting-started.md) · [Type reference](docs/reference.md) · [Releases](https://github.com/Endeavoury/ArchiYAML/releases) · [Contribute](#contribute)
 
 ## How it works
 

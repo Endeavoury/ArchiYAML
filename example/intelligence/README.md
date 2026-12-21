@@ -6,7 +6,7 @@ Select any element and open its **Sources** links. Public references explain mis
 
 ![Intelligence cycle and supporting capabilities](intelligence.svg)
 
-[Open the interactive model](https://endeavoury.github.io/ArchiYAML/) or inspect the [YAML project](intelligence.yaml). Select any element to read its description, properties and relationships. Each view shares the same underlying records.
+[Open the interactive model](https://endeavoury.github.io/ArchiYAML/intelligence/) or inspect the [YAML project](intelligence.yaml). Select any element to read its description, properties and relationships. Each view shares the same underlying records.
 
 A storm has damaged a fictional overseas port. A relief coordinator has until 16:00 Coordinated Universal Time (UTC) to reserve transport. **Can a ship enter and unload within 72 hours?** Entering the channel and unloading cargo require different evidence. The exercise follows what happens when the first reports answer only half of the question.
 
@@ -14,27 +14,27 @@ A storm has damaged a fictional overseas port. A relief coordinator has until 16
 
 Select an element and use **Connections** to follow a relationship to its other end. The button names the view that will open. **Other views** keeps the same element selected while changing diagrams.
 
-For example, start in [Intelligence software](https://endeavoury.github.io/ArchiYAML/#intelligence-tools). Follow **Esri ArcGIS** to **Map berth access**, then **Observation dataset**. Switch to **Digital records** to see how those observations inform the assessment. The data links describe the fictional exercise.
+For example, start in [Intelligence software](https://endeavoury.github.io/ArchiYAML/intelligence/#intelligence-tools). Follow **Esri ArcGIS** to **Map berth access**, then **Observation dataset**. Switch to **Digital records** to see how those observations inform the assessment. The data links describe the fictional exercise.
 
 Every element appears in at least two views. Select an arrow to open either endpoint under **Connections**. Try these paths through the exercise.
 
 | Question | Views to follow |
 | --- | --- |
-| Which disciplines could inform the decision? | [Disciplines and assessment](https://endeavoury.github.io/ArchiYAML/#all-source) connects the collection disciplines to all-source assessment and selected agency capabilities. |
-| Why might unloading be delayed? | [Evidence behind the judgments](https://endeavoury.github.io/ArchiYAML/#evidence-check) connects the terminal update to both interpretations. Select the update to inspect its provenance. |
-| What happens to an unanswered question? | Follow the review register from [Portal pilot and feedback](https://endeavoury.github.io/ArchiYAML/#pilot-review) to [From feedback to collection](https://endeavoury.github.io/ArchiYAML/#follow-up). |
-| How can a reviewer reproduce a brief? | Start with [Review observation sources](https://endeavoury.github.io/ArchiYAML/#observation-review), follow Foundry to [Review judgment revisions](https://endeavoury.github.io/ArchiYAML/#judgment-review), then follow the judgment register to [Locate a published edition](https://endeavoury.github.io/ArchiYAML/#edition-lookup). |
+| Which disciplines could inform the decision? | [Disciplines and assessment](https://endeavoury.github.io/ArchiYAML/intelligence/#all-source) connects the collection disciplines to all-source assessment and selected agency capabilities. |
+| Why might unloading be delayed? | [Evidence behind the judgments](https://endeavoury.github.io/ArchiYAML/intelligence/#evidence-check) connects the terminal update to both interpretations. Select the update to inspect its provenance. |
+| What happens to an unanswered question? | Follow the review register from [Portal pilot and feedback](https://endeavoury.github.io/ArchiYAML/intelligence/#pilot-review) to [From feedback to collection](https://endeavoury.github.io/ArchiYAML/intelligence/#follow-up). |
+| How can a reviewer reproduce a brief? | Start with [Review observation sources](https://endeavoury.github.io/ArchiYAML/intelligence/#observation-review), follow Foundry to [Review judgment revisions](https://endeavoury.github.io/ArchiYAML/intelligence/#judgment-review), then follow the judgment register to [Locate a published edition](https://endeavoury.github.io/ArchiYAML/intelligence/#edition-lookup). |
 
 ## Choose an architecture level
 
 | Level | Views | Question |
 | --- | ---: | --- |
-| [Enterprise](https://endeavoury.github.io/ArchiYAML/#enterprise) | 14 | What public missions, capabilities and goals shape the decision? |
-| [Domain](https://endeavoury.github.io/ArchiYAML/#domain) | 21 | Which roles own the work, and what subject areas can they contribute? |
-| [Solution](https://endeavoury.github.io/ArchiYAML/#solution) | 17 | Which applications and evidence support the brief? |
-| [System](https://endeavoury.github.io/ArchiYAML/#system) | 18 | Which software supports each decision, and where does the portal run? |
+| [Enterprise](https://endeavoury.github.io/ArchiYAML/intelligence/#enterprise) | 14 | What public missions, capabilities and goals shape the decision? |
+| [Domain](https://endeavoury.github.io/ArchiYAML/intelligence/#domain) | 21 | Which roles own the work, and what subject areas can they contribute? |
+| [Solution](https://endeavoury.github.io/ArchiYAML/intelligence/#solution) | 17 | Which applications and evidence support the brief? |
+| [System](https://endeavoury.github.io/ArchiYAML/intelligence/#system) | 18 | Which software supports each decision, and where does the portal run? |
 
-Select Federal Bureau of Investigation (FBI) in the enterprise directory and follow **Other views** to [Homeland and justice](https://endeavoury.github.io/ArchiYAML/#security). For a trace across all four levels, select All-source assessment in Enterprise architecture. Follow its link to Domain architecture, then Assess port readiness to Solution architecture, then Briefing delivery to System architecture.
+Select Federal Bureau of Investigation (FBI) in the enterprise directory and follow **Other views** to [Homeland and justice](https://endeavoury.github.io/ArchiYAML/intelligence/#security). For a trace across all four levels, select All-source assessment in Enterprise architecture. Follow its link to Domain architecture, then Assess port readiness to Solution architecture, then Briefing delivery to System architecture.
 
 ### Recommended ArchiMate views
 
@@ -42,31 +42,31 @@ Search the viewer by view name or viewpoint. For example, search for `Applicatio
 
 | Architecture level | Recommended view | ArchiMate viewpoint |
 | --- | --- | --- |
-| Enterprise | [Business strategy](https://endeavoury.github.io/ArchiYAML/#business-strategy) | Strategy |
-| Enterprise | [Business capability map](https://endeavoury.github.io/ArchiYAML/#business-capability-map) | Capability Map |
-| Enterprise | [Enterprise value streams](https://endeavoury.github.io/ArchiYAML/#enterprise-value-streams) | Value Stream |
-| Enterprise | [Strategic objectives](https://endeavoury.github.io/ArchiYAML/#strategic-objectives) | Goal Realization |
-| Enterprise | [Enterprise landscape](https://endeavoury.github.io/ArchiYAML/#enterprise-landscape) | Layered |
-| Enterprise | [Transformation roadmap](https://endeavoury.github.io/ArchiYAML/#transformation-roadmap) | Implementation and Migration |
-| Domain | [Domain capability map](https://endeavoury.github.io/ArchiYAML/#domain-capability-map) | Capability Map |
-| Domain | [Domain business processes](https://endeavoury.github.io/ArchiYAML/#domain-business-processes) | Business Process Cooperation |
-| Domain | [Domain application landscape](https://endeavoury.github.io/ArchiYAML/#domain-application-landscape) | Application Cooperation |
-| Domain | [Domain information model](https://endeavoury.github.io/ArchiYAML/#domain-information-model) | Information Structure |
-| Domain | [Domain services](https://endeavoury.github.io/ArchiYAML/#domain-services) | Service Realization |
-| Domain | [Domain target architecture](https://endeavoury.github.io/ArchiYAML/#domain-target-architecture) | Layered |
-| Solution | [Solution context](https://endeavoury.github.io/ArchiYAML/#solution-context) | Layered |
-| Solution | [Requirements traceability](https://endeavoury.github.io/ArchiYAML/#requirements-traceability) | Requirement Realization |
-| Solution | [Business-to-application mapping](https://endeavoury.github.io/ArchiYAML/#business-to-application-mapping) | Application Usage |
-| Solution | [Application integration](https://endeavoury.github.io/ArchiYAML/#application-integration) | Application Cooperation |
-| Solution | [Solution data model](https://endeavoury.github.io/ArchiYAML/#solution-data-model) | Information Structure |
-| Solution | [Infrastructure dependencies](https://endeavoury.github.io/ArchiYAML/#infrastructure-dependencies) | Technology Usage |
-| Solution | [Solution migration](https://endeavoury.github.io/ArchiYAML/#solution-migration) | Migration |
-| System | [Internal component architecture](https://endeavoury.github.io/ArchiYAML/#internal-component-architecture) | Application Structure |
-| System | [System interfaces](https://endeavoury.github.io/ArchiYAML/#system-interfaces) | Application Cooperation |
-| System | [System data structure](https://endeavoury.github.io/ArchiYAML/#system-data-structure) | Information Structure |
-| System | [Infrastructure architecture](https://endeavoury.github.io/ArchiYAML/#infrastructure-architecture) | Technology |
-| System | [Deployment architecture](https://endeavoury.github.io/ArchiYAML/#deployment-architecture) | Implementation and Deployment |
-| System | [Technical service dependencies](https://endeavoury.github.io/ArchiYAML/#technical-service-dependencies) | Technology Usage |
+| Enterprise | [Business strategy](https://endeavoury.github.io/ArchiYAML/intelligence/#business-strategy) | Strategy |
+| Enterprise | [Business capability map](https://endeavoury.github.io/ArchiYAML/intelligence/#business-capability-map) | Capability Map |
+| Enterprise | [Enterprise value streams](https://endeavoury.github.io/ArchiYAML/intelligence/#enterprise-value-streams) | Value Stream |
+| Enterprise | [Strategic objectives](https://endeavoury.github.io/ArchiYAML/intelligence/#strategic-objectives) | Goal Realization |
+| Enterprise | [Enterprise landscape](https://endeavoury.github.io/ArchiYAML/intelligence/#enterprise-landscape) | Layered |
+| Enterprise | [Transformation roadmap](https://endeavoury.github.io/ArchiYAML/intelligence/#transformation-roadmap) | Implementation and Migration |
+| Domain | [Domain capability map](https://endeavoury.github.io/ArchiYAML/intelligence/#domain-capability-map) | Capability Map |
+| Domain | [Domain business processes](https://endeavoury.github.io/ArchiYAML/intelligence/#domain-business-processes) | Business Process Cooperation |
+| Domain | [Domain application landscape](https://endeavoury.github.io/ArchiYAML/intelligence/#domain-application-landscape) | Application Cooperation |
+| Domain | [Domain information model](https://endeavoury.github.io/ArchiYAML/intelligence/#domain-information-model) | Information Structure |
+| Domain | [Domain services](https://endeavoury.github.io/ArchiYAML/intelligence/#domain-services) | Service Realization |
+| Domain | [Domain target architecture](https://endeavoury.github.io/ArchiYAML/intelligence/#domain-target-architecture) | Layered |
+| Solution | [Solution context](https://endeavoury.github.io/ArchiYAML/intelligence/#solution-context) | Layered |
+| Solution | [Requirements traceability](https://endeavoury.github.io/ArchiYAML/intelligence/#requirements-traceability) | Requirement Realization |
+| Solution | [Business-to-application mapping](https://endeavoury.github.io/ArchiYAML/intelligence/#business-to-application-mapping) | Application Usage |
+| Solution | [Application integration](https://endeavoury.github.io/ArchiYAML/intelligence/#application-integration) | Application Cooperation |
+| Solution | [Solution data model](https://endeavoury.github.io/ArchiYAML/intelligence/#solution-data-model) | Information Structure |
+| Solution | [Infrastructure dependencies](https://endeavoury.github.io/ArchiYAML/intelligence/#infrastructure-dependencies) | Technology Usage |
+| Solution | [Solution migration](https://endeavoury.github.io/ArchiYAML/intelligence/#solution-migration) | Migration |
+| System | [Internal component architecture](https://endeavoury.github.io/ArchiYAML/intelligence/#internal-component-architecture) | Application Structure |
+| System | [System interfaces](https://endeavoury.github.io/ArchiYAML/intelligence/#system-interfaces) | Application Cooperation |
+| System | [System data structure](https://endeavoury.github.io/ArchiYAML/intelligence/#system-data-structure) | Information Structure |
+| System | [Infrastructure architecture](https://endeavoury.github.io/ArchiYAML/intelligence/#infrastructure-architecture) | Technology |
+| System | [Deployment architecture](https://endeavoury.github.io/ArchiYAML/intelligence/#deployment-architecture) | Implementation and Deployment |
+| System | [Technical service dependencies](https://endeavoury.github.io/ArchiYAML/intelligence/#technical-service-dependencies) | Technology Usage |
 
 ## Follow the question through the cycle
 
@@ -81,11 +81,11 @@ The six stages follow the Intelligence Community's [public explanation of its wo
 | Dissemination | Product dissemination | [Brief](elements/record-disseminate.yaml) proposing a fallback reservation |
 | Evaluation | Learning and evaluation | [Feedback](elements/record-evaluate.yaml) requesting the usable berth's unloading rate |
 
-Compare [value stages](https://endeavoury.github.io/ArchiYAML/#value) with [capabilities](https://endeavoury.github.io/ArchiYAML/#capabilities). A stage captures the change for the customer. A capability describes a repeatable ability. A process explains how a role exercises that ability. The [strategy view](https://endeavoury.github.io/ArchiYAML/#strategy) connects regional expertise and independent review to the decision deadline. [Decision and safeguards](https://endeavoury.github.io/ArchiYAML/#purpose) adds the exercise constraints.
+Compare [value stages](https://endeavoury.github.io/ArchiYAML/intelligence/#value) with [capabilities](https://endeavoury.github.io/ArchiYAML/intelligence/#capabilities). A stage captures the change for the customer. A capability describes a repeatable ability. A process explains how a role exercises that ability. The [strategy view](https://endeavoury.github.io/ArchiYAML/intelligence/#strategy) connects regional expertise and independent review to the decision deadline. [Decision and safeguards](https://endeavoury.github.io/ArchiYAML/intelligence/#purpose) adds the exercise constraints.
 
 ## Compare intelligence disciplines
 
-The [Intelligence disciplines view](https://endeavoury.github.io/ArchiYAML/#disciplines) shows how [ODNI’s six collection disciplines](https://archive.dni.gov/index.php/what-we-do/what-is-intelligence) support Evidence acquisition. Select a discipline to explore a possible source and its limits. The exercise uses the original source register throughout.
+The [Intelligence disciplines view](https://endeavoury.github.io/ArchiYAML/intelligence/#disciplines) shows how [ODNI’s six collection disciplines](https://archive.dni.gov/index.php/what-we-do/what-is-intelligence) support Evidence acquisition. Select a discipline to explore a possible source and its limits. The exercise uses the original source register throughout.
 
 | Discipline | What could it tell us? |
 | --- | --- |
@@ -100,7 +100,7 @@ If the imagery report and the berth map use the same photograph, count it once. 
 
 ## Compare NATO doctrine
 
-The [NATO doctrine view](https://endeavoury.github.io/ArchiYAML/#nato-doctrine) links four Allied Joint Publications (AJPs) to the exercise. These are discussion prompts. The six stages above follow the US model.
+The [NATO doctrine view](https://endeavoury.github.io/ArchiYAML/intelligence/#nato-doctrine) links four Allied Joint Publications (AJPs) to the exercise. These are discussion prompts. The six stages above follow the US model.
 
 The [preface and references of AJP-2.1](https://coi.nato.int/EWCOI/C2%20of%20EW%20Library/CRB%20Development%20Working%20Folder/Doctrine%20Concepts%20%28DOC%29/AJP-2.1%20EDB%20V1%20E.pdf) explain how the intelligence publications fit together.
 
@@ -113,33 +113,33 @@ The [preface and references of AJP-2.1](https://coi.nato.int/EWCOI/C2%20of%20EW%
 
 ## Understand agency roles
 
-[Agency profiles](https://endeavoury.github.io/ArchiYAML/#agencies) summarize selected missions from [the Intelligence Community member directory](https://archive.dni.gov/index.php/what-we-do/members-of-the-ic). The [agency capability map](https://endeavoury.github.io/ArchiYAML/#agency-capabilities) interprets those missions for discussion.
+[Agency profiles](https://endeavoury.github.io/ArchiYAML/intelligence/#agencies) summarize selected missions from [the Intelligence Community member directory](https://archive.dni.gov/index.php/what-we-do/members-of-the-ic). The [agency capability map](https://endeavoury.github.io/ArchiYAML/intelligence/#agency-capabilities) interprets those missions for discussion.
 
 The directory covers all 18 members. The four portfolios below are teaching groups for this exercise. Each member has a distinct actor, role, capability and potential contribution.
 
 | Domain | Members | Contributions |
 | --- | --- | --- |
-| [National intelligence](https://endeavoury.github.io/ArchiYAML/#national) | Office of the Director of National Intelligence (ODNI), Central Intelligence Agency (CIA), National Security Agency (NSA), National Geospatial-Intelligence Agency (NGA), National Reconnaissance Office (NRO) | [Coordination, foreign developments, signals, geography and space reconnaissance](https://endeavoury.github.io/ArchiYAML/#national-reports) |
-| [Defense and services](https://endeavoury.github.io/ArchiYAML/#military) | Defense Intelligence Agency (DIA), Army Intelligence, Navy Intelligence, Marine Corps Intelligence, Air Force Intelligence, Space Force Intelligence | [Military and service perspectives](https://endeavoury.github.io/ArchiYAML/#military-reports) |
-| [Homeland and justice](https://endeavoury.github.io/ArchiYAML/#security) | Office of Intelligence and Analysis (I&A), United States Coast Guard Intelligence, Federal Bureau of Investigation (FBI), Office of National Security Intelligence (ONSI) | [Homeland, maritime, domestic and trafficking issues](https://endeavoury.github.io/ArchiYAML/#security-reports) |
-| [Policy and science](https://endeavoury.github.io/ArchiYAML/#policy) | Bureau of Intelligence and Research (INR), Office of Intelligence and Counterintelligence (IN), Office of Intelligence and Analysis (OIA) | [Diplomatic, energy and financial issues](https://endeavoury.github.io/ArchiYAML/#policy-reports) |
+| [National intelligence](https://endeavoury.github.io/ArchiYAML/intelligence/#national) | Office of the Director of National Intelligence (ODNI), Central Intelligence Agency (CIA), National Security Agency (NSA), National Geospatial-Intelligence Agency (NGA), National Reconnaissance Office (NRO) | [Coordination, foreign developments, signals, geography and space reconnaissance](https://endeavoury.github.io/ArchiYAML/intelligence/#national-reports) |
+| [Defense and services](https://endeavoury.github.io/ArchiYAML/intelligence/#military) | Defense Intelligence Agency (DIA), Army Intelligence, Navy Intelligence, Marine Corps Intelligence, Air Force Intelligence, Space Force Intelligence | [Military and service perspectives](https://endeavoury.github.io/ArchiYAML/intelligence/#military-reports) |
+| [Homeland and justice](https://endeavoury.github.io/ArchiYAML/intelligence/#security) | Office of Intelligence and Analysis (I&A), United States Coast Guard Intelligence, Federal Bureau of Investigation (FBI), Office of National Security Intelligence (ONSI) | [Homeland, maritime, domestic and trafficking issues](https://endeavoury.github.io/ArchiYAML/intelligence/#security-reports) |
+| [Policy and science](https://endeavoury.github.io/ArchiYAML/intelligence/#policy) | Bureau of Intelligence and Research (INR), Office of Intelligence and Counterintelligence (IN), Office of Intelligence and Analysis (OIA) | [Diplomatic, energy and financial issues](https://endeavoury.github.io/ArchiYAML/intelligence/#policy-reports) |
 
-[Community coordination](https://endeavoury.github.io/ArchiYAML/#coordination) shows supporting capabilities. It conveys no chain of command. [Relevant perspectives](https://endeavoury.github.io/ArchiYAML/#perspectives) considers how geography, foreign developments and diplomacy might affect delivery. The scenario assigns no real agency to the exercise. The reports, system configurations, measures and assignments are fictional.
+[Community coordination](https://endeavoury.github.io/ArchiYAML/intelligence/#coordination) shows supporting capabilities. It conveys no chain of command. [Relevant perspectives](https://endeavoury.github.io/ArchiYAML/intelligence/#perspectives) considers how geography, foreign developments and diplomacy might affect delivery. The scenario assigns no real agency to the exercise. The reports, system configurations, measures and assignments are fictional.
 
 ## Challenge the answer
 
-1. Trace the [handoffs](https://endeavoury.github.io/ArchiYAML/#handoffs) across the [first three stages](https://endeavoury.github.io/ArchiYAML/#sources) and the [last three stages](https://endeavoury.github.io/ArchiYAML/#products).
-2. Inspect [evidence provenance](https://endeavoury.github.io/ArchiYAML/#lineage). A syndicated article repeating the bulletin adds no independent confirmation.
-3. Compare [competing judgments](https://endeavoury.github.io/ArchiYAML/#challenge-view). A failed load test would undermine the limited-access assessment. The reviewer keeps the alternative visible.
+1. Trace the [handoffs](https://endeavoury.github.io/ArchiYAML/intelligence/#handoffs) across the [first three stages](https://endeavoury.github.io/ArchiYAML/intelligence/#sources) and the [last three stages](https://endeavoury.github.io/ArchiYAML/intelligence/#products).
+2. Inspect [evidence provenance](https://endeavoury.github.io/ArchiYAML/intelligence/#lineage). A syndicated article repeating the bulletin adds no independent confirmation.
+3. Compare [competing judgments](https://endeavoury.github.io/ArchiYAML/intelligence/#challenge-view). A failed load test would undermine the limited-access assessment. The reviewer keeps the alternative visible.
 4. Ask what changes if a berth passes the test but can handle only half the cargo. Update the [terminal report](elements/terminal.yaml) in a local copy. Revise the assessment and brief, then check whether the feedback question has been answered.
 
 ## Trace the supporting systems
 
-The [application view](https://endeavoury.github.io/ArchiYAML/#services) connects six fictional components to the services used by each process. [Digital records](https://endeavoury.github.io/ArchiYAML/#information) identifies the fields needed to connect a published edition to its evidence. The [briefing platform](https://endeavoury.github.io/ArchiYAML/#platform) shows where the portal runs. The [roadmap](https://endeavoury.github.io/ArchiYAML/#migration) tests whether reviewers can reproduce both the initial brief and its revision.
+The [application view](https://endeavoury.github.io/ArchiYAML/intelligence/#services) connects six fictional components to the services used by each process. [Digital records](https://endeavoury.github.io/ArchiYAML/intelligence/#information) identifies the fields needed to connect a published edition to its evidence. The [briefing platform](https://endeavoury.github.io/ArchiYAML/intelligence/#platform) shows where the portal runs. The [roadmap](https://endeavoury.github.io/ArchiYAML/intelligence/#migration) tests whether reviewers can reproduce both the initial brief and its revision.
 
 ### Technology at the training center
 
-Open [Data infrastructure](https://endeavoury.github.io/ArchiYAML/#infrastructure) to follow each technology service to the application that uses it. These are fictional deployment choices for Port Azure. The linked documentation explains the software features.
+Open [Data infrastructure](https://endeavoury.github.io/ArchiYAML/intelligence/#infrastructure) to follow each technology service to the application that uses it. These are fictional deployment choices for Port Azure. The linked documentation explains the software features.
 
 | Technology | Exercise application | Stored record |
 | --- | --- | --- |
@@ -147,11 +147,11 @@ Open [Data infrastructure](https://endeavoury.github.io/ArchiYAML/#infrastructur
 | [PostgreSQL](https://www.postgresql.org/docs/18/ddl-basics.html) | Analysis workbench | A table keeps each revision of a judgment and its evidence identifiers. |
 | [OpenSearch](https://docs.opensearch.org/latest/getting-started/manage-data/) | Briefing portal | An index helps reviewers find the edition sent to a particular audience. |
 
-Select **Assessment database node** and switch to [Stored evidence and brief editions](https://endeavoury.github.io/ArchiYAML/#storage). Follow **Judgment revision table** to **Judgment register**, then **Publish reviewed brief**. Which edition would a reviewer need to check if the unloading estimate changed?
+Select **Assessment database node** and switch to [Stored evidence and brief editions](https://endeavoury.github.io/ArchiYAML/intelligence/#storage). Follow **Judgment revision table** to **Judgment register**, then **Publish reviewed brief**. Which edition would a reviewer need to check if the unloading estimate changed?
 
 ### Intelligence software
 
-Open [Intelligence software](https://endeavoury.github.io/ArchiYAML/#intelligence-tools) under **System**. The sources document examples of US intelligence use at different times. The Port Azure tasks are fictional and do not imply that these tools run together or remain in service today.
+Open [Intelligence software](https://endeavoury.github.io/ArchiYAML/intelligence/#intelligence-tools) under **System**. The sources document examples of US intelligence use at different times. The Port Azure tasks are fictional and do not imply that these tools run together or remain in service today.
 
 | Tool | Port Azure task | Public source |
 | --- | --- | --- |
@@ -214,4 +214,4 @@ npm run pages --prefix src/frontend -- "$demo/intelligence.yaml" https://github.
 ARCHYAML_TEST_MODEL="$demo/exports/intelligence.json" npm test --prefix src/frontend
 ```
 
-Publish the contents of `src/frontend/dist/pages`, including `.nojekyll`, to the `gh-pages` branch.
+This command builds a standalone preview. The [release workflow](../../docs/releases.md#publish-the-pages-demos) publishes this example under `/intelligence/` and keeps Google at the site root.

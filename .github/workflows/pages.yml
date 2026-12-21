@@ -1,0 +1,92 @@
+name: Release demo
+on:
+  workflow_call:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: read
+
+concurrency:
+  group: release-demo
+  cancel-in-progress: false
+
+jobs:
+  pages:
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - name: Select the latest published release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ steps.release.outputs.tag }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and verify both static examples
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          python -m pip install .
+          npm ci --prefix src/frontend
+          npm run build --prefix src/frontend
+          cd src/frontend
+          for project in intelligence google; do
+            node pages.js "$GITHUB_WORKSPACE/example/$project/$project.yaml" \
+              "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$TAG/example/$project"
+            node -e 'const {data} = require("./dist/pages/model.json"); require("node:assert/strict").deepEqual(data, require(process.argv[1]))' \
+              "$GITHUB_WORKSPACE/example/$project/exports/$project.json"
+            if [[ "$project" == intelligence ]]; then
+              mv dist/pages dist/intelligence
+            fi
+          done
+          mv dist/intelligence dist/pages/intelligence
+          echo "$TAG" > dist/pages/version.txt
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: published
+      - name: Update the Pages branch and request a build
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rsync -a --delete --exclude=/.git --exclude=/CNAME src/frontend/dist/pages/ published/
+          cd published
+          git add -A
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Publish ArchiYAML $TAG demos"
+            git push origin HEAD:gh-pages
+          fi
+          # Pushes made with GITHUB_TOKEN do not start branch-based Pages builds.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Verify the deployed release
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          site=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url)
+          for attempt in {1..30}; do
+            if [[ "$(curl -fsSL --max-time 10 "${site%/}/version.txt?run=$GITHUB_RUN_ID-$attempt")" == "$TAG" ]]; then
+              echo "Published $TAG at $site"
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1

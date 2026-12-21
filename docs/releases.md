@@ -89,6 +89,14 @@ git tag -a "v$version" -m "Release ArchiYAML $version"
 git push origin "v$version"
 ```
 
-Only the publishing job has write access to contents and packages. It uses GitHub's built-in token. Restrict tag creation to maintainers. Publishing first pushes the tested images and chart, then creates the release with downloaded artifacts and generated notes. Inspect the registry before retrying an interrupted run. Never move an existing release tag.
+The publishing job has write access to contents and packages. It uses GitHub's built-in token. Restrict tag creation to maintainers. Publishing first pushes the tested images and chart, then creates the release with downloaded artifacts and generated notes. Inspect the registry before retrying an interrupted run. Never move an existing release tag.
 
 [GitHub defaults new registry packages to private visibility](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry). Check visibility for each image and the chart before announcing anonymous pulls. Downloadable archives can also be loaded without registry access. This workflow does not deploy to a cluster.
+
+## Publish the Pages demos
+
+After a successful release, the [Release demo workflow](../.github/workflows/pages.yml) builds both examples from the latest stable tag and checks them against the exported models. It publishes [Google](https://endeavoury.github.io/ArchiYAML/) at the site root and [US Intelligence](https://endeavoury.github.io/ArchiYAML/intelligence/) under `intelligence/`. Each **View YAML** link points to that release tag.
+
+Keep GitHub Pages configured to deploy from the root of `gh-pages`. The demo job needs `contents: write` to update that branch and `pages: write` to [request a Pages build](https://docs.github.com/en/rest/pages/pages#request-a-github-pages-build). GitHub [does not start branch builds on pushes made by the workflow token](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). The job preserves `CNAME` and replaces the generated files.
+
+To retry a failed deployment without republishing packages, run **Actions → Release demo → Run workflow** on `master`. Check [the deployed version](https://endeavoury.github.io/ArchiYAML/version.txt) against the release tag.

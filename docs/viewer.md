@@ -113,6 +113,8 @@ The development API serves REST and [MCP](mcp.md). Use Compose to run the websit
 
 ## GitHub Pages
 
+The [release workflow](releases.md#publish-the-pages-demos) updates both public demos on each stable release. The following commands build a standalone local preview.
+
 Hosting the interactive viewer for third parties requires [prior written permission](../LICENSE). You may share your own exported diagrams and model data.
 
 With the CLI installed, the static build opens Google by default. For a different project, append `-- "$PWD/example/intelligence/intelligence.yaml"` to the build command. Use an absolute path because npm runs the script inside `src/frontend/`. Optionally append a public HTTPS URL to show a **View YAML** button.

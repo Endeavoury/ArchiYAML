@@ -143,14 +143,23 @@ jobs:
         run: |
           registry="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}"
           helm push "release/archyaml-$VERSION.tgz" "oci://$registry/charts"
-          echo "This release uses the [ArchiYAML Source-Available License 1.0](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/LICENSE). Internal use and contributions are permitted. Separate products and third-party hosting require prior written permission." > notes.md
-          echo >> notes.md
-          echo "Helm chart: oci://$registry/charts/archyaml --version $VERSION" >> notes.md
-          echo "Installation: https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/docs/releases.md" >> notes.md
+          {
+            echo "This release uses the [ArchiYAML Source-Available License 1.0](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/LICENSE). Internal use and contributions are permitted. Separate products and third-party hosting require prior written permission."
+            echo
+            echo "Helm chart: oci://$registry/charts/archyaml --version $VERSION"
+            echo "Installation: https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/docs/releases.md"
+          } > notes.md
       - name: Publish checksummed downloads and release notes
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          (cd release && sha256sum * > SHA256SUMS)
+          (cd release && sha256sum -- * > SHA256SUMS)
           gh release create "$GITHUB_REF_NAME" release/* --repo "$GITHUB_REPOSITORY" \
             --verify-tag --title "ArchiYAML $VERSION" --generate-notes --notes-file notes.md
+
+  pages:
+    needs: publish
+    permissions:
+      contents: write
+      pages: write
+    uses: ./.github/workflows/pages.yml
