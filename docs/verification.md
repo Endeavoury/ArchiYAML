@@ -15,7 +15,7 @@ ruff format --check src tools tests
 python -m pytest -q
 python -m build --wheel --outdir "$work/dist"
 uv venv --python 3.11 "$work/release"
-uv pip install --python "$work/release/bin/python" "$work/dist/archyaml-0.2.0-py3-none-any.whl[test]"
+uv pip install --python "$work/release/bin/python" "$work/dist/archyaml-0.2.1-py3-none-any.whl[test]"
 source "$work/release/bin/activate"
 python -m pytest -q
 mkdir "$work/tests"
