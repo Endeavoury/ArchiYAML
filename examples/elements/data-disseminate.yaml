@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: DataObject
+metadata:
+  name: data-disseminate
+  title: Brief edition
+  description: Structured form of the decision brief.
+spec:
+  group: application
+  properties:
+    fields:
+    - edition
+    - audience
+    - approvedAt
+    - judgmentIds

@@ -1,0 +1,9 @@
+apiVersion: archyaml/v1
+kind: BusinessProcess
+metadata:
+  name: challenge
+  title: Challenge the assessment
+  description: Check for circular reporting, compare competing explanations and retain
+    unresolved disagreements.
+spec:
+  group: business

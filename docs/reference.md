@@ -6,31 +6,31 @@ Save each element or junction as its own file named `<id>.yaml` in the element d
 
 Relationships point from `spec.source` to `spec.target` by ID. Undirected Association has no semantic order. The examples share these endpoint elements.
 
-- [Fulfill order](../examples/relationship-elements/fulfill.yaml)
+- [Fulfill order](../tests/fixtures/relationship-elements/fulfill.yaml)
 
-- [Pack order](../examples/relationship-elements/pack.yaml)
+- [Pack order](../tests/fixtures/relationship-elements/pack.yaml)
 
-- [Ship order](../examples/relationship-elements/ship.yaml)
+- [Ship order](../tests/fixtures/relationship-elements/ship.yaml)
 
-- [Regional operations](../examples/relationship-elements/team.yaml)
+- [Regional operations](../tests/fixtures/relationship-elements/team.yaml)
 
-- [North depot](../examples/relationship-elements/depot.yaml)
+- [North depot](../tests/fixtures/relationship-elements/depot.yaml)
 
-- [Dispatcher](../examples/relationship-elements/dispatcher.yaml)
+- [Dispatcher](../tests/fixtures/relationship-elements/dispatcher.yaml)
 
-- [Senior dispatcher](../examples/relationship-elements/senior.yaml)
+- [Senior dispatcher](../tests/fixtures/relationship-elements/senior.yaml)
 
-- [Compute arrival time](../examples/relationship-elements/compute.yaml)
+- [Compute arrival time](../tests/fixtures/relationship-elements/compute.yaml)
 
-- [Order tracking](../examples/relationship-elements/tracking.yaml)
+- [Order tracking](../tests/fixtures/relationship-elements/tracking.yaml)
 
-- [Sales order](../examples/relationship-elements/order.yaml)
+- [Sales order](../tests/fixtures/relationship-elements/order.yaml)
 
-- [Rising delivery costs](../examples/relationship-elements/cost.yaml)
+- [Rising delivery costs](../tests/fixtures/relationship-elements/cost.yaml)
 
-- [Faster delivery](../examples/relationship-elements/speed.yaml)
+- [Faster delivery](../tests/fixtures/relationship-elements/speed.yaml)
 
-- [Order received](../examples/relationship-elements/received.yaml)
+- [Order received](../tests/fixtures/relationship-elements/received.yaml)
 
 ## motivation in `elements`
 

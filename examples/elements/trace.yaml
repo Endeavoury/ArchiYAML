@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: Requirement
+metadata:
+  name: trace
+  title: Trace every judgment
+  description: Record evidence references and an alternative explanation for each
+    key judgment.
+spec:
+  group: motivation
+  properties:
+    acceptance: Every key judgment links to at least one source family.

@@ -1,0 +1,10 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: inr-role
+  title: Diplomatic analysis
+  description: Provides independent analysis for U.S. foreign policy.
+spec:
+  group: business
+  properties:
+    scope: Selected public mission

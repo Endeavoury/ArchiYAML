@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: dia-context
+  title: Defense implications
+  description: Illustrative subject area for defense intelligence. Inclusion depends
+    on relevance and authority.
+spec:
+  group: business
+  properties:
+    requiredForExercise: false

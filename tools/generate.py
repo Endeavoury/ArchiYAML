@@ -50,14 +50,14 @@ def generate():
         return yaml.safe_dump(items, sort_keys=False, allow_unicode=True)
 
     doc.extend(
-        f"- [{n['name']}](../examples/relationship-elements/{n['id']}.yaml)"
+        f"- [{n['name']}](../tests/fixtures/relationship-elements/{n['id']}.yaml)"
         for n in endpoints
     )
     fixture = load("base.yaml")
     contents = fixture["spec"]
     contents["elements"] = "relationship-elements"
     for n in endpoints:
-        write(f"examples/relationship-elements/{n['id']}.yaml", block(n))
+        write(f"tests/fixtures/relationship-elements/{n['id']}.yaml", block(n))
     for family in ("elements", "connectors", "relationships"):
         for group, items in c[family].items():
             section = "relationships" if family == "relationships" else "elements"
@@ -88,11 +88,14 @@ def generate():
                         f"```yaml\n{snippet}```",
                     ]
                 )
-    write("examples/relationships.yaml", block(fixture))
+    write("tests/fixtures/relationships.yaml", block(fixture))
     write("docs/reference.md", "\n\n".join(doc) + "\n")
-    orders = load_project("examples/orders.yaml")
-    write("examples/orders.json", export_json(orders))
-    write("examples/overview.json", export_json(resolve_view(orders, "overview")))
+    orders = load_project("tests/fixtures/orders.yaml")
+    write("tests/fixtures/orders.json", export_json(orders))
+    write("tests/fixtures/overview.json", export_json(resolve_view(orders, "overview")))
+    intelligence = load_project("examples/intelligence.yaml")
+    write("examples/intelligence.json", export_json(intelligence))
+    write("examples/overview.json", export_json(resolve_view(intelligence, "overview")))
 
 
 if __name__ == "__main__":

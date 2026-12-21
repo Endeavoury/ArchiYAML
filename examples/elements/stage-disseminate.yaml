@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: ValueStream
+metadata:
+  name: stage-disseminate
+  title: 5 · Dissemination
+  description: Deliver usable advice. Communicate the assessment, limits and update
+    triggers to the intended audience before route selection.
+spec:
+  group: strategy
+  properties:
+    addedValue: Deliver usable advice
+    exitCriteria: Audience and version checked, receipt recorded
+    sequence: 5

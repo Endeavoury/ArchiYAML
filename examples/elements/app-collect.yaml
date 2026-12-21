@@ -1,0 +1,12 @@
+apiVersion: archyaml/v1
+kind: ApplicationComponent
+metadata:
+  name: app-collect
+  title: Source catalog
+  description: Illustrative application for the report coordinator. Gather the fictional
+    port bulletin, storm forecast and terminal status report. Record which reports
+    quote the same bulletin.
+spec:
+  group: application
+  properties:
+    scope: training

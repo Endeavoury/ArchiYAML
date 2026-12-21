@@ -1,0 +1,12 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: forecast
+  title: Weather forecast
+  description: High winds could delay repair crews. The forecast does not confirm
+    actual damage.
+spec:
+  group: business
+  properties:
+    origin: Port Azure simulation
+    sourceFamily: forecast

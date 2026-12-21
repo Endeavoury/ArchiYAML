@@ -1,0 +1,8 @@
+apiVersion: archyaml/v1
+kind: Deliverable
+metadata:
+  name: report
+  title: Evaluation report
+  description: Document traceability findings and unresolved questions.
+spec:
+  group: implementation_migration

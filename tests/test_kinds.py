@@ -77,7 +77,7 @@ def test_invalid_context(tmp_path):
 
 
 def test_view_context():
-    data = archyaml.load("examples/enterprise.yaml")
+    data = archyaml.load("tests/fixtures/enterprise.yaml")
     view = archyaml.resolve_view(data, "outcomes")
     before = archyaml.export_json(view)
     bundle = archyaml.with_kind_context(view)

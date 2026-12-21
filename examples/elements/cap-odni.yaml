@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-odni
+  title: Community coordination
+  description: Align a shared question across contributors and identify unmet needs.
+spec:
+  group: strategy
+  properties:
+    illustrativeMeasure: Unresolved responsibility gaps
+    scope: Educational interpretation of public mission

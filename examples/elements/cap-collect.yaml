@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-collect
+  title: Evidence acquisition
+  description: Ability to obtain relevant evidence across missions.
+spec:
+  group: strategy
+  properties:
+    measure: Share of reports with known origin
+    qualityCheck: Source, timestamp and permitted use captured

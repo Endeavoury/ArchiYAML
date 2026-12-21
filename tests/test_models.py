@@ -9,7 +9,7 @@ import archyaml as api
 
 @pytest.fixture
 def model():
-    return api.load("examples/orders.yaml")
+    return api.load("tests/fixtures/orders.yaml")
 
 
 def errors(data, strict=False):
@@ -17,10 +17,10 @@ def errors(data, strict=False):
 
 
 def test_examples(model):
-    for path in [Path("base.yaml"), *Path("examples").glob("*.yaml")]:
+    for path in [Path("base.yaml"), *Path("tests/fixtures").glob("*.yaml")]:
         assert not errors(api.load(path), True)
     exported = api.export_json(model)
-    assert exported == Path("examples/orders.json").read_text()
+    assert exported == Path("tests/fixtures/orders.json").read_text()
     assert api.export_json(json.loads(exported)) == exported
     assert api.get_neighbors(model, "tracking") == [
         {"ref": "fulfill", "relationship": "supports"}
@@ -31,7 +31,7 @@ def test_examples(model):
 
 
 def test_reuse():
-    data = api.load("examples/enterprise.yaml")
+    data = api.load("tests/fixtures/enterprise.yaml")
     api.validate(data)
     next(n for n in data["elements"] if n["id"] == "tracking")["name"] = "Renamed"
     before = api.export_json(data)
@@ -155,7 +155,7 @@ def test_snippet(model, path):
         (item,) = item
     assert item["type"] == path.stem
     if "source" in item:
-        model = api.load("examples/relationships.yaml")
+        model = api.load("tests/fixtures/relationships.yaml")
         model["relationships"] = [item]
     elif item["group"] == "connector":
         model["elements"].append(item)
@@ -212,7 +212,7 @@ def test_rules(model):
     assert not errors(model)
     assert "unchecked" in api.validate(model)["warnings"][0]
     assert "unchecked" in errors(model, True)[0]
-    data = api.load("examples/relationships.yaml")
+    data = api.load("tests/fixtures/relationships.yaml")
     next(r for r in data["relationships"] if r["type"] == "Access").update(
         type="Serving"
     )
@@ -232,7 +232,7 @@ def test_resolved_schema(model):
     )
     result = api.resolve_view(model, "overview")
     Draft202012Validator(schema, registry=registry).validate(result)
-    assert result == api.load("examples/overview.json")
+    assert result == api.load("tests/fixtures/overview.json")
 
 
 def test_extensions(model):

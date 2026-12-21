@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: terminal
+  title: Terminal update
+  description: One berth awaits a load test. Its handling rate has not been measured.
+spec:
+  group: business
+  properties:
+    origin: Port Azure simulation
+    sourceFamily: terminal

@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: DataObject
+metadata:
+  name: data-analyze
+  title: Judgment register
+  description: Structured form of the analytic assessment.
+spec:
+  group: application
+  properties:
+    fields:
+    - claim
+    - confidence
+    - alternative
+    - evidenceIds

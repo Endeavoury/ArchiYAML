@@ -1,0 +1,10 @@
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: function-analyze
+  title: Compare hypotheses
+  description: Maintain the analytic assessment and its revision history.
+spec:
+  group: application
+  properties:
+    check: Independent challenge complete and dissent preserved

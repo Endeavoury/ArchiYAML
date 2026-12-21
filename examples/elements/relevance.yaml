@@ -1,0 +1,9 @@
+apiVersion: archyaml/v1
+kind: BusinessProcess
+metadata:
+  name: relevance
+  title: Screen for relevance
+  description: Decide which perspectives could change the answer. Exclude unrelated
+    reporting and document the reason.
+spec:
+  group: business

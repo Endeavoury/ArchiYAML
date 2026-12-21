@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: ApplicationService
+metadata:
+  name: feedback-service
+  tags:
+  - exercise
+  - evaluate
+  title: Feedback capture
+  description: Provides feedback capture to the evaluation lead during evaluation.
+spec:
+  group: application
+  properties:
+    output: Feedback record
+  owner: exercise-team
+  system: port-azure

@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-analyze
+  title: All-source assessment
+  description: Ability to explain likely outcomes across missions.
+spec:
+  group: strategy
+  properties:
+    measure: Judgments with explicit confidence rationale
+    qualityCheck: Independent challenge complete and dissent preserved

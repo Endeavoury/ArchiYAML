@@ -1,0 +1,102 @@
+# ArchiYAML viewer
+
+Run the following command at the repository root with Docker Compose installed.
+
+```sh
+docker compose up --build -d --wait
+```
+
+Open [http://127.0.0.1:8080](http://127.0.0.1:8080). The web service serves static files and forwards `/api` to the [standalone JSON API](api.md). The API mounts [examples](../examples) read-only. The first diagram is [U.S. intelligence cycle](../examples/intelligence.yaml).
+
+## Open your project
+
+**Open YAML** accepts a self-contained model file or a folder. For a multi-file project, select the folder containing the project YAML and its element directory. Choose the top-level project if several files appear. The viewer sends YAML files at the root and one level below to its server, up to 1,000 files and 8 MiB per JSON request. Select a dedicated folder without secrets. The server deletes the temporary files when it finishes loading. Reopen the folder to read edits.
+
+For regular use, mount a dedicated project directory instead. The directory must be readable by the non-root container user. Use the reload button next to the project name to see saved changes.
+
+```sh
+ARCHYAML_MODELS="$HOME/my-architecture" ARCHYAML_PORT=8080 docker compose up -d --wait
+docker compose logs web api
+docker compose down
+```
+
+## Independent images
+
+The Compose services use separate build contexts. Only the API has access to YAML files. Start either the API alone or both services.
+
+```sh
+docker compose up -d --build --wait api
+curl -fsS http://127.0.0.1:8000/api/projects
+docker compose up -d --build --wait web
+```
+
+For deployment without Compose, these commands use a private Docker network and the bundled example.
+
+```sh
+docker build -f api/Dockerfile -t archyaml-api:local .
+docker build -t archyaml-web:local viewer
+docker network create archyaml
+docker run -d --name api --network archyaml -p 127.0.0.1:8000:8000 archyaml-api:local
+docker run -d --name web --network archyaml -p 127.0.0.1:8080:8080 archyaml-web:local
+```
+
+Set `ARCHYAML_PORT` and `ARCHYAML_API_PORT` to change the host ports in Compose. For a separately hosted API, set `API_UPSTREAM` in the web container to a reachable backend address such as `api.internal:8000`. The default is `api:8000`.
+
+The HTTP service has no authentication. Keep the port local. Every visitor can read the models in the mounted directory. The viewer bundles scripts, icons and the Inter font locally and requires no CDN.
+
+## Explore the diagram
+
+- Select a view in the sidebar. A model without views gets an automatic overview of all elements and relationships.
+- Search names, IDs, groups and types with `/`. Select an item to inspect its type definition, properties and metadata. When it belongs to another view, the inspector links to that view.
+- Drag the canvas to pan. Use the wheel or zoom controls to change scale and **Fit diagram** to recenter. **Auto layout** temporarily ignores saved bounds and bendpoints.
+- **Labels** toggles automatic relationship type captions. Explicit names, flow labels and influence strengths remain visible when space allows. **Legend** lists colors and relationship notation.
+- Select the validation status for diagnostics. The server validates the complete model. Unknown relationship triples are marked unchecked according to the [coverage policy](sources.md).
+- **Export SVG** downloads the entire current diagram, including off-screen content. The viewer never edits source YAML.
+
+## Styling
+
+The SVG renderer uses D3 for drawing and interactions, Dagre for directed layout, and hand-authored vector symbols based on the N221 cards. Colors are a display palette. Physical assets share Technology green. All 11 relationship types have marker and line conventions. Access arrows follow the access mode. An Association to another relationship attaches at its midpoint.
+
+Use three- or six-digit hexadecimal colors. Set defaults in the view's `style.node` and `style.edge`. Individual node and edge styles take precedence. Example view specification for [intelligence.yaml](../examples/intelligence.yaml) follows.
+
+```yaml
+direction: BT
+style:
+  node: {color: '#18293a'}
+  edge: {stroke: '#435169'}
+nodes:
+  - file: disseminate.yaml
+    bounds: {x: 40, y: 30, width: 218, height: 88}
+    style: {fill: '#fff1ae', stroke: '#c59222'}
+  - file: briefing-service.yaml
+    bounds: {x: 40, y: 230, width: 218, height: 88}
+edges:
+  - ref: briefing-service-serving-disseminate
+    style: {stroke: '#005a76'}
+    bendpoints: [{x: 149, y: 174}]
+```
+
+Bounds use top-left coordinates in SVG units. Missing positions use Dagre layout. Dense diagrams can have crossings or overlapping labels. Use separate views or explicit routes for precise placement. Cyclic edge-to-edge attachments cannot be drawn.
+
+## Development
+
+The [HTTP adapter](../api/server.py) uses the ArchiYAML Python library. The [renderer](../viewer/web/diagram.js) consumes normalized model data and the selected view. The optional local workflow uses Python 3.11+ and Node 22+.
+
+```sh
+python -m pip install -e '.[test,api]'
+python -m pytest -q
+npm ci --prefix viewer
+npm test --prefix viewer
+npm run build --prefix viewer
+npm run preview --prefix viewer
+ARCHYAML_MODELS="$PWD/examples" python -m uvicorn api.asgi:app --port 8000
+```
+
+The development API serves REST and [MCP](mcp.md). Use Compose to run the website. The preview command regenerates [the intelligence diagram](intelligence.svg) using the same renderer as the website.
+
+
+## GitHub Pages
+
+Run `npm ci --prefix viewer` and `npm run pages --prefix viewer` with the ArchiYAML CLI on PATH. The build validates the public exercise strictly and places the static site in `viewer/dist/pages`. Serve that directory over HTTP to preview. To update the hosted exercise, publish its contents including `.nojekyll` at the root of the `gh-pages` branch. Only the exercise and its kind definitions are bundled. REST, MCP and uploads require the Docker deployment.
+
+Share a view by copying the URL after selecting it. For example, [competing judgments](https://endeavoury.github.io/ArchiYAML/#challenge-view) opens the review step.

@@ -1,0 +1,12 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: record-evaluate
+  title: Feedback record
+  description: What unloading rate can the relief ship expect at the surviving berth?
+spec:
+  group: business
+  properties:
+    exercise: true
+    qualityCheck: Follow-up owner and review date agreed
+    version: 1

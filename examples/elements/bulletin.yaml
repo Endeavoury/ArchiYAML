@@ -1,0 +1,12 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: bulletin
+  title: Port bulletin
+  description: The channel may reopen after inspection. The notice gives no berth
+    capacity.
+spec:
+  group: business
+  properties:
+    origin: Port Azure simulation
+    sourceFamily: bulletin

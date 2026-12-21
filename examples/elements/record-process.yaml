@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: record-process
+  title: Evidence timeline
+  description: Channel inspection ends at 12:00 UTC. Berth inspection time remains
+    unknown.
+spec:
+  group: business
+  properties:
+    exercise: true
+    qualityCheck: Duplicate reports grouped and times aligned
+    version: 1

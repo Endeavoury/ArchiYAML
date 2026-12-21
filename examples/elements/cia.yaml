@@ -1,0 +1,16 @@
+apiVersion: archyaml/v1
+kind: BusinessActor
+metadata:
+  name: cia
+  links:
+  - title: ODNI member directory
+    url: https://www.dni.gov/index.php/what-we-do/members-of-the-ic
+  tags:
+  - public-mission
+  title: CIA
+  description: Central Intelligence Agency. Collects and analyzes foreign intelligence
+    for national security customers.
+spec:
+  group: business
+  properties:
+    fullName: Central Intelligence Agency

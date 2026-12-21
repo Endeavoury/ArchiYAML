@@ -1,0 +1,28 @@
+{
+	admin off
+	persist_config off
+	auto_https off
+}
+
+:8080 {
+	header {
+		X-Content-Type-Options nosniff
+		Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'"
+	}
+	encode gzip
+	@api path /api /api/*
+	handle @api {
+		reverse_proxy {$API_UPSTREAM:api:8000}
+	}
+	handle /assets/* {
+		root * /srv
+		file_server
+	}
+	handle / {
+		root * /srv/assets
+		file_server
+	}
+	handle {
+		respond 404
+	}
+}

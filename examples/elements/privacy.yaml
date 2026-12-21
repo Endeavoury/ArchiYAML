@@ -1,0 +1,8 @@
+apiVersion: archyaml/v1
+kind: Constraint
+metadata:
+  name: privacy
+  title: Use exercise data only
+  description: Exclude real personal information and operational reporting.
+spec:
+  group: motivation

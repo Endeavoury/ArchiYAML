@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ArchiYAML · Architecture viewer</title>
+    <link rel="stylesheet" href="/assets/app.css" />
+    <script defer src="/assets/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <path fill="#4338ca" d="M1 22l15-8 15 8-15 8z" />
+          <path
+            fill="#8478ff"
+            stroke="white"
+            stroke-width="1.5"
+            d="M1 16l15-8 15 8-15 8z"
+          />
+          <path
+            fill="#5545e8"
+            stroke="white"
+            stroke-width="1.5"
+            d="M1 10l15-8 15 8-15 8z"
+          /></svg
+        >ArchiYAML
+      </div>
+      <button
+        id="toggle"
+        aria-label="Toggle sidebar"
+        title="Toggle sidebar"
+      ></button>
+      <label class="picker"
+        ><span id="projectName">Select a project</span
+        ><select id="projects" aria-label="Project file"></select
+      ></label>
+      <button
+        id="reload"
+        title="Reload project"
+        aria-label="Reload project"
+      ></button>
+      <div class="spacer"></div>
+      <button class="bordered" id="open" title="Open YAML">
+        <span>Open YAML</span>
+      </button>
+      <button
+        class="primary"
+        id="export"
+        title="Export diagram as SVG"
+        disabled
+      >
+        <span>Export SVG</span>
+      </button>
+    </header>
+    <div id="workspace">
+      <aside id="nav">
+        <div class="scroll">
+          <label id="searchBox"
+            ><input
+              id="search"
+              type="search"
+              placeholder="Search model…"
+              aria-label="Search model"
+            /><kbd>/</kbd></label
+          >
+          <section>
+            <h2>Views <span id="viewCount"></span></h2>
+            <nav id="views"></nav>
+          </section>
+          <section>
+            <h2>Elements <span id="elementCount"></span></h2>
+            <div id="tree"></div>
+          </section>
+          <section>
+            <h2>Relationships <span id="relCount"></span></h2>
+            <div id="relations"></div>
+          </section>
+        </div>
+        <footer>
+          <button id="status">No model</button><small>ArchiMate 3.2</small>
+        </footer>
+      </aside>
+      <main>
+        <div class="bar">
+          <div class="heading">
+            <h1 id="title">Architecture viewer</h1>
+            <div id="counts"></div>
+          </div>
+          <div class="spacer"></div>
+          <button
+            id="layout"
+            title="Toggle automatic layout"
+            aria-pressed="false"
+          >
+            <span>Auto layout</span>
+          </button>
+          <button
+            id="labels"
+            title="Toggle relationship types"
+            aria-pressed="true"
+          >
+            <span>Labels</span>
+          </button>
+          <button id="legend" title="Diagram legend">
+            <span>Legend</span>
+          </button>
+        </div>
+        <div id="canvas">
+          <svg
+            id="map"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-label="Architecture diagram"
+          ></svg>
+          <div id="empty" hidden></div>
+          <div class="floating" id="zoom">
+            <button id="minus" title="Zoom out" aria-label="Zoom out"></button>
+            <button id="percent" title="Reset zoom">100%</button>
+            <button id="plus" title="Zoom in" aria-label="Zoom in"></button>
+            <button
+              id="fit"
+              title="Fit diagram"
+              aria-label="Fit diagram"
+            ></button>
+          </div>
+          <div id="layers" class="floating"></div>
+        </div>
+        <aside id="details" hidden>
+          <button
+            class="close"
+            title="Close details"
+            aria-label="Close details"
+          ></button>
+          <div id="content"></div>
+        </aside>
+      </main>
+    </div>
+    <dialog>
+      <button class="close" title="Close" aria-label="Close"></button>
+      <h3></h3>
+      <div id="dialogBody"></div>
+    </dialog>
+    <input type="file" id="folder" webkitdirectory multiple hidden />
+    <input type="file" id="file" accept=".yml,.yaml" hidden />
+  </body>
+</html>

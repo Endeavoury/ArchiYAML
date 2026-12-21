@@ -1,0 +1,15 @@
+apiVersion: archyaml/v1
+kind: ApplicationService
+metadata:
+  name: timeline-service
+  tags:
+  - exercise
+  - process
+  title: Timeline alignment
+  description: Provides timeline alignment to the data steward during processing.
+spec:
+  group: application
+  properties:
+    output: Evidence timeline
+  owner: exercise-team
+  system: port-azure

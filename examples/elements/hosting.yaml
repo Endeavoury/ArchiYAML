@@ -1,0 +1,8 @@
+apiVersion: archyaml/v1
+kind: TechnologyService
+metadata:
+  name: hosting
+  title: Application hosting
+  description: Run the exercise applications for the duration of a workshop.
+spec:
+  group: technology

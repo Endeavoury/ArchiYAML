@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: mirror
+  title: Syndicated report
+  description: Reprints the port bulletin without independent confirmation.
+spec:
+  group: business
+  properties:
+    origin: Port Azure simulation
+    sourceFamily: bulletin

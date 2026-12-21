@@ -1,0 +1,9 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: role-analyze
+  title: Lead analyst
+  description: Accountable in this exercise for the following check. Independent challenge
+    complete and dissent preserved.
+spec:
+  group: business

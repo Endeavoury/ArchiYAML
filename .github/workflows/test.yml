@@ -13,6 +13,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install '.[test]'
+      - run: python -m pip install '.[test,api]'
       - run: python -m pytest -q
-      - run: archyaml validate examples/orders.yaml --strict
+      - run: archyaml validate examples/intelligence.yaml --strict
+  viewer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --prefix viewer
+      - run: npm test --prefix viewer
+      - run: docker compose up --build --wait --wait-timeout 60
+      - run: |
+          curl -fsS http://127.0.0.1:8080/ | grep ArchiYAML
+          curl -fsS http://127.0.0.1:8000/api/projects/intelligence.yaml > direct.json
+          curl -fsS http://127.0.0.1:8080/api/projects/intelligence.yaml > proxied.json
+          cmp direct.json proxied.json
+      - run: docker compose exec -T api python - < tools/check_mcp.py
+      - if: always()
+        run: docker compose down

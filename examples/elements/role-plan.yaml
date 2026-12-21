@@ -1,0 +1,9 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: role-plan
+  title: Request manager
+  description: Accountable in this exercise for the following check. Decision deadline,
+    audience and alternatives recorded.
+spec:
+  group: business

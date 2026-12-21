@@ -1,0 +1,8 @@
+apiVersion: archyaml/v1
+kind: Node
+metadata:
+  name: host
+  title: Exercise runtime
+  description: Isolated training environment with synthetic information only.
+spec:
+  group: technology

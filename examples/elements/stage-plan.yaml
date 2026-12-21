@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: ValueStream
+metadata:
+  name: stage-plan
+  title: 1 · Planning
+  description: Define the decision. Will Port Azure accept a relief ship within 72
+    hours? Separate permission to enter from capacity to unload.
+spec:
+  group: strategy
+  properties:
+    addedValue: Define the decision
+    exitCriteria: Decision deadline, audience and alternatives recorded
+    sequence: 1

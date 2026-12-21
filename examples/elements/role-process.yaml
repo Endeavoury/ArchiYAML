@@ -1,0 +1,9 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: role-process
+  title: Data steward
+  description: Accountable in this exercise for the following check. Duplicate reports
+    grouped and times aligned.
+spec:
+  group: business

@@ -1,0 +1,9 @@
+apiVersion: archyaml/v1
+kind: Principle
+metadata:
+  name: standard
+  title: Show uncertainty
+  description: Separate observations, assumptions and judgments. Explain the confidence
+    level.
+spec:
+  group: motivation

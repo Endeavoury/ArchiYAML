@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: ValueStream
+metadata:
+  name: stage-analyze
+  title: 4 · Analysis
+  description: Explain likely outcomes. Compare repair delays with partial reopening.
+    Record assumptions, alternatives, gaps and confidence separately.
+spec:
+  group: strategy
+  properties:
+    addedValue: Explain likely outcomes
+    exitCriteria: Independent challenge complete and dissent preserved
+    sequence: 4

@@ -1,0 +1,1831 @@
+apiVersion: archyaml/v1
+kind: Architecture
+metadata:
+  name: intelligence
+  links:
+  - title: How the IC works
+    url: https://www.intelligence.gov/how-the-ic-works
+  - title: IC members
+    url: https://www.dni.gov/index.php/what-we-do/members-of-the-ic
+  title: U.S. intelligence cycle
+  description: Port Azure • A fictional relief-routing decision illustrates how intelligence
+    informs policy. Public agency profiles are contextual. All operational details
+    and products are invented.
+spec:
+  properties:
+    question: Can Port Azure receive and unload a relief ship within 72 hours?
+    scenario: Port Azure
+    scope: Public education
+    deadline: 16:00 UTC
+  archimate: '3.2'
+  elements: elements
+  relationships:
+  - apiVersion: archyaml/v1
+    kind: Triggering
+    metadata:
+      name: stage-plan-triggering-stage-collect
+      description: A scoped decision question initiates the search for relevant reports.
+    spec:
+      source: stage-plan
+      target: stage-collect
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: cap-plan-serving-stage-plan
+    spec:
+      source: cap-plan
+      target: stage-plan
+  - apiVersion: archyaml/v1
+    kind: Composition
+    metadata:
+      name: mission-composition-stage-plan
+    spec:
+      source: mission
+      target: stage-plan
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: role-plan-assignment-plan
+    spec:
+      source: role-plan
+      target: plan
+  - apiVersion: archyaml/v1
+    kind: Flow
+    metadata:
+      name: plan-flow-collect
+    spec:
+      label: Question
+      source: plan
+      target: collect
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: plan-access-record-plan
+    spec:
+      accessMode: write
+      source: plan
+      target: record-plan
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: collect-access-record-plan
+    spec:
+      accessMode: read
+      source: collect
+      target: record-plan
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: plan-realization-cap-plan
+    spec:
+      source: plan
+      target: cap-plan
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: request-service-serving-plan
+    spec:
+      source: request-service
+      target: plan
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: app-plan-assignment-function-plan
+    spec:
+      source: app-plan
+      target: function-plan
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: function-plan-realization-request-service
+    spec:
+      source: function-plan
+      target: request-service
+  - apiVersion: archyaml/v1
+    kind: Triggering
+    metadata:
+      name: stage-collect-triggering-stage-process
+      description: Source, timestamp and permitted use captured.
+    spec:
+      source: stage-collect
+      target: stage-process
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: cap-collect-serving-stage-collect
+    spec:
+      source: cap-collect
+      target: stage-collect
+  - apiVersion: archyaml/v1
+    kind: Composition
+    metadata:
+      name: mission-composition-stage-collect
+    spec:
+      source: mission
+      target: stage-collect
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: role-collect-assignment-collect
+    spec:
+      source: role-collect
+      target: collect
+  - apiVersion: archyaml/v1
+    kind: Flow
+    metadata:
+      name: collect-flow-process
+    spec:
+      label: Reports
+      source: collect
+      target: process
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: collect-access-record-collect
+    spec:
+      accessMode: write
+      source: collect
+      target: record-collect
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: process-access-record-collect
+    spec:
+      accessMode: read
+      source: process
+      target: record-collect
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: collect-realization-cap-collect
+    spec:
+      source: collect
+      target: cap-collect
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: catalog-service-serving-collect
+    spec:
+      source: catalog-service
+      target: collect
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: app-collect-assignment-function-collect
+    spec:
+      source: app-collect
+      target: function-collect
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: function-collect-realization-catalog-service
+    spec:
+      source: function-collect
+      target: catalog-service
+  - apiVersion: archyaml/v1
+    kind: Triggering
+    metadata:
+      name: stage-process-triggering-stage-analyze
+      description: Duplicate reports grouped and times aligned.
+    spec:
+      source: stage-process
+      target: stage-analyze
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: cap-process-serving-stage-process
+    spec:
+      source: cap-process
+      target: stage-process
+  - apiVersion: archyaml/v1
+    kind: Composition
+    metadata:
+      name: mission-composition-stage-process
+    spec:
+      source: mission
+      target: stage-process
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: role-process-assignment-process
+    spec:
+      source: role-process
+      target: process
+  - apiVersion: archyaml/v1
+    kind: Flow
+    metadata:
+      name: process-flow-analyze
+    spec:
+      label: Timeline
+      source: process
+      target: analyze
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: process-access-record-process
+    spec:
+      accessMode: write
+      source: process
+      target: record-process
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: analyze-access-record-process
+    spec:
+      accessMode: read
+      source: analyze
+      target: record-process
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: process-realization-cap-process
+    spec:
+      source: process
+      target: cap-process
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: timeline-service-serving-process
+    spec:
+      source: timeline-service
+      target: process
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: app-process-assignment-function-process
+    spec:
+      source: app-process
+      target: function-process
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: function-process-realization-timeline-service
+    spec:
+      source: function-process
+      target: timeline-service
+  - apiVersion: archyaml/v1
+    kind: Triggering
+    metadata:
+      name: stage-analyze-triggering-stage-disseminate
+      description: Independent challenge complete and dissent preserved.
+    spec:
+      source: stage-analyze
+      target: stage-disseminate
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: cap-analyze-serving-stage-analyze
+    spec:
+      source: cap-analyze
+      target: stage-analyze
+  - apiVersion: archyaml/v1
+    kind: Composition
+    metadata:
+      name: mission-composition-stage-analyze
+    spec:
+      source: mission
+      target: stage-analyze
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: role-analyze-assignment-analyze
+    spec:
+      source: role-analyze
+      target: analyze
+  - apiVersion: archyaml/v1
+    kind: Flow
+    metadata:
+      name: analyze-flow-disseminate
+    spec:
+      label: Judgments
+      source: analyze
+      target: disseminate
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: analyze-access-record-analyze
+    spec:
+      accessMode: write
+      source: analyze
+      target: record-analyze
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: disseminate-access-record-analyze
+    spec:
+      accessMode: read
+      source: disseminate
+      target: record-analyze
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: analyze-realization-cap-analyze
+    spec:
+      source: analyze
+      target: cap-analyze
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: analysis-service-serving-analyze
+    spec:
+      source: analysis-service
+      target: analyze
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: app-analyze-assignment-function-analyze
+    spec:
+      source: app-analyze
+      target: function-analyze
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: function-analyze-realization-analysis-service
+    spec:
+      source: function-analyze
+      target: analysis-service
+  - apiVersion: archyaml/v1
+    kind: Triggering
+    metadata:
+      name: stage-disseminate-triggering-stage-evaluate
+      description: Audience and version checked, receipt recorded.
+    spec:
+      source: stage-disseminate
+      target: stage-evaluate
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: cap-disseminate-serving-stage-disseminate
+    spec:
+      source: cap-disseminate
+      target: stage-disseminate
+  - apiVersion: archyaml/v1
+    kind: Composition
+    metadata:
+      name: mission-composition-stage-disseminate
+    spec:
+      source: mission
+      target: stage-disseminate
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: role-disseminate-assignment-disseminate
+    spec:
+      source: role-disseminate
+      target: disseminate
+  - apiVersion: archyaml/v1
+    kind: Flow
+    metadata:
+      name: disseminate-flow-evaluate
+    spec:
+      label: Brief
+      source: disseminate
+      target: evaluate
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: disseminate-access-record-disseminate
+    spec:
+      accessMode: write
+      source: disseminate
+      target: record-disseminate
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: evaluate-access-record-disseminate
+    spec:
+      accessMode: read
+      source: evaluate
+      target: record-disseminate
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: disseminate-realization-cap-disseminate
+    spec:
+      source: disseminate
+      target: cap-disseminate
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: briefing-service-serving-disseminate
+    spec:
+      source: briefing-service
+      target: disseminate
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: app-disseminate-assignment-function-disseminate
+    spec:
+      source: app-disseminate
+      target: function-disseminate
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: function-disseminate-realization-briefing-service
+    spec:
+      source: function-disseminate
+      target: briefing-service
+  - apiVersion: archyaml/v1
+    kind: Triggering
+    metadata:
+      name: stage-evaluate-triggering-stage-plan
+      description: Revisit the decision question with customer feedback.
+    spec:
+      source: stage-evaluate
+      target: stage-plan
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: cap-evaluate-serving-stage-evaluate
+    spec:
+      source: cap-evaluate
+      target: stage-evaluate
+  - apiVersion: archyaml/v1
+    kind: Composition
+    metadata:
+      name: mission-composition-stage-evaluate
+    spec:
+      source: mission
+      target: stage-evaluate
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: role-evaluate-assignment-evaluate
+    spec:
+      source: role-evaluate
+      target: evaluate
+  - apiVersion: archyaml/v1
+    kind: Flow
+    metadata:
+      name: evaluate-flow-plan
+    spec:
+      label: Feedback
+      source: evaluate
+      target: plan
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: evaluate-access-record-evaluate
+    spec:
+      accessMode: write
+      source: evaluate
+      target: record-evaluate
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: plan-access-record-evaluate
+    spec:
+      accessMode: read
+      source: plan
+      target: record-evaluate
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: evaluate-realization-cap-evaluate
+    spec:
+      source: evaluate
+      target: cap-evaluate
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: feedback-service-serving-evaluate
+    spec:
+      source: feedback-service
+      target: evaluate
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: app-evaluate-assignment-function-evaluate
+    spec:
+      source: app-evaluate
+      target: function-evaluate
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: function-evaluate-realization-feedback-service
+    spec:
+      source: function-evaluate
+      target: feedback-service
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: desk-association-uncertainty
+    spec:
+      source: desk
+      target: uncertainty
+  - apiVersion: archyaml/v1
+    kind: Influence
+    metadata:
+      name: uncertainty-influence-decision
+    spec:
+      source: uncertainty
+      strength: ++
+      target: decision
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: option-realization-decision
+    spec:
+      source: option
+      target: decision
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: mission-realization-option
+    spec:
+      source: mission
+      target: option
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: mission-association-trust
+    spec:
+      source: mission
+      target: trust
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: trace-realization-decision
+    spec:
+      source: trace
+      target: decision
+  - apiVersion: archyaml/v1
+    kind: Influence
+    metadata:
+      name: standard-influence-decision
+    spec:
+      source: standard
+      strength: +
+      target: decision
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: privacy-realization-decision
+    spec:
+      source: privacy
+      target: decision
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: analyze-realization-trace
+    spec:
+      source: analyze
+      target: trace
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: odni-assignment-odni-role
+    spec:
+      source: odni
+      target: odni-role
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: odni-role-association-odni-context
+    spec:
+      source: odni-role
+      target: odni-context
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: fbi-assignment-fbi-role
+    spec:
+      source: fbi
+      target: fbi-role
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: fbi-role-association-fbi-context
+    spec:
+      source: fbi-role
+      target: fbi-context
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: nsa-assignment-nsa-role
+    spec:
+      source: nsa
+      target: nsa-role
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: nsa-role-association-nsa-context
+    spec:
+      source: nsa-role
+      target: nsa-context
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: cia-assignment-cia-role
+    spec:
+      source: cia
+      target: cia-role
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: cia-role-association-cia-context
+    spec:
+      source: cia-role
+      target: cia-context
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: nga-assignment-nga-role
+    spec:
+      source: nga
+      target: nga-role
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: nga-role-association-nga-context
+    spec:
+      source: nga-role
+      target: nga-context
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: dia-assignment-dia-role
+    spec:
+      source: dia
+      target: dia-role
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: dia-role-association-dia-context
+    spec:
+      source: dia-role
+      target: dia-context
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: inr-assignment-inr-role
+    spec:
+      source: inr
+      target: inr-role
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: inr-role-association-inr-context
+    spec:
+      source: inr-role
+      target: inr-context
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: relevance-access-cia-context
+    spec:
+      accessMode: read
+      source: relevance
+      target: cia-context
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: relevance-access-nga-context
+    spec:
+      accessMode: read
+      source: relevance
+      target: nga-context
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: relevance-access-inr-context
+    spec:
+      accessMode: read
+      source: relevance
+      target: inr-context
+  - apiVersion: archyaml/v1
+    kind: Triggering
+    metadata:
+      name: relevance-triggering-collect
+    spec:
+      source: relevance
+      target: collect
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: record-collect-aggregation-bulletin
+    spec:
+      source: record-collect
+      target: bulletin
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: record-collect-aggregation-forecast
+    spec:
+      source: record-collect
+      target: forecast
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: record-collect-aggregation-terminal
+    spec:
+      source: record-collect
+      target: terminal
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: record-collect-aggregation-mirror
+    spec:
+      source: record-collect
+      target: mirror
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: mirror-association-bulletin
+      title: Quotes
+    spec:
+      directed: true
+      source: mirror
+      target: bulletin
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: partial-association-record-analyze
+    spec:
+      source: partial
+      target: record-analyze
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: delay-association-record-analyze
+    spec:
+      source: delay
+      target: record-analyze
+  - apiVersion: archyaml/v1
+    kind: Specialization
+    metadata:
+      name: reviewer-specialization-analyst
+    spec:
+      source: reviewer
+      target: analyst
+  - apiVersion: archyaml/v1
+    kind: Specialization
+    metadata:
+      name: role-analyze-specialization-analyst
+    spec:
+      source: role-analyze
+      target: analyst
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: reviewer-assignment-challenge
+    spec:
+      source: reviewer
+      target: challenge
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: challenge-access-record-analyze
+    spec:
+      accessMode: readWrite
+      source: challenge
+      target: record-analyze
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: challenge-realization-trace
+    spec:
+      source: challenge
+      target: trace
+  - apiVersion: archyaml/v1
+    kind: Triggering
+    metadata:
+      name: challenge-triggering-disseminate
+    spec:
+      source: challenge
+      target: disseminate
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: function-process-access-data-process
+    spec:
+      accessMode: write
+      source: function-process
+      target: data-process
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: data-process-realization-record-process
+    spec:
+      source: data-process
+      target: record-process
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: function-analyze-access-data-analyze
+    spec:
+      accessMode: write
+      source: function-analyze
+      target: data-analyze
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: data-analyze-realization-record-analyze
+    spec:
+      source: data-analyze
+      target: record-analyze
+  - apiVersion: archyaml/v1
+    kind: Access
+    metadata:
+      name: function-disseminate-access-data-disseminate
+    spec:
+      accessMode: write
+      source: function-disseminate
+      target: data-disseminate
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: data-disseminate-realization-record-disseminate
+    spec:
+      source: data-disseminate
+      target: record-disseminate
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: package-realization-app-disseminate
+    spec:
+      source: package
+      target: app-disseminate
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: site-aggregation-host
+    spec:
+      source: site
+      target: host
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: host-assignment-package
+    spec:
+      source: host
+      target: package
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: host-assignment-runtime
+    spec:
+      source: host
+      target: runtime
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: runtime-realization-hosting
+    spec:
+      source: runtime
+      target: hosting
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: hosting-serving-app-disseminate
+    spec:
+      source: hosting
+      target: app-disseminate
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: before-association-gap
+    spec:
+      source: before
+      target: gap
+  - apiVersion: archyaml/v1
+    kind: Association
+    metadata:
+      name: gap-association-after
+    spec:
+      source: gap
+      target: after
+  - apiVersion: archyaml/v1
+    kind: Triggering
+    metadata:
+      name: before-triggering-pilot
+    spec:
+      source: before
+      target: pilot
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: pilot-realization-release
+    spec:
+      source: pilot
+      target: release
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: release-realization-package
+    spec:
+      source: release
+      target: package
+  - apiVersion: archyaml/v1
+    kind: Triggering
+    metadata:
+      name: pilot-triggering-test
+    spec:
+      source: pilot
+      target: test
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: test-realization-report
+    spec:
+      source: test
+      target: report
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: test-realization-after
+    spec:
+      source: test
+      target: after
+  - apiVersion: archyaml/v1
+    kind: Aggregation
+    metadata:
+      name: after-aggregation-app-disseminate
+    spec:
+      source: after
+      target: app-disseminate
+  - apiVersion: archyaml/v1
+    kind: Assignment
+    metadata:
+      name: pool-assignment-cap-analyze
+    spec:
+      source: pool
+      target: cap-analyze
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: approach-serving-cap-analyze
+    spec:
+      source: approach
+      target: cap-analyze
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: cap-analyze-realization-decision
+    spec:
+      source: cap-analyze
+      target: decision
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: stage-analyze-realization-option
+    spec:
+      source: stage-analyze
+      target: option
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: odni-role-realization-cap-odni
+    spec:
+      source: odni-role
+      target: cap-odni
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: fbi-role-realization-cap-fbi
+    spec:
+      source: fbi-role
+      target: cap-fbi
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: cap-odni-serving-cap-fbi
+    spec:
+      source: cap-odni
+      target: cap-fbi
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: nsa-role-realization-cap-nsa
+    spec:
+      source: nsa-role
+      target: cap-nsa
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: cap-odni-serving-cap-nsa
+    spec:
+      source: cap-odni
+      target: cap-nsa
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: cia-role-realization-cap-cia
+    spec:
+      source: cia-role
+      target: cap-cia
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: cap-odni-serving-cap-cia
+    spec:
+      source: cap-odni
+      target: cap-cia
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: nga-role-realization-cap-nga
+    spec:
+      source: nga-role
+      target: cap-nga
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: cap-odni-serving-cap-nga
+    spec:
+      source: cap-odni
+      target: cap-nga
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: dia-role-realization-cap-dia
+    spec:
+      source: dia-role
+      target: cap-dia
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: cap-odni-serving-cap-dia
+    spec:
+      source: cap-odni
+      target: cap-dia
+  - apiVersion: archyaml/v1
+    kind: Realization
+    metadata:
+      name: inr-role-realization-cap-inr
+    spec:
+      source: inr-role
+      target: cap-inr
+  - apiVersion: archyaml/v1
+    kind: Serving
+    metadata:
+      name: cap-odni-serving-cap-inr
+    spec:
+      source: cap-odni
+      target: cap-inr
+  views:
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: overview
+      title: 01 · Intelligence cycle
+      description: Follow stages clockwise from planning. Each supporting capability
+        describes a repeatable ability. Feedback reopens the question.
+    spec:
+      direction: TB
+      edges:
+      - ref: stage-plan-triggering-stage-collect
+        style:
+          stroke: '#155b78'
+      - ref: stage-collect-triggering-stage-process
+        style:
+          stroke: '#155b78'
+      - ref: stage-process-triggering-stage-analyze
+        style:
+          stroke: '#155b78'
+      - ref: stage-analyze-triggering-stage-disseminate
+        style:
+          stroke: '#155b78'
+      - ref: stage-disseminate-triggering-stage-evaluate
+        style:
+          stroke: '#155b78'
+      - ref: stage-evaluate-triggering-stage-plan
+        style:
+          stroke: '#155b78'
+      - ref: cap-plan-serving-stage-plan
+      - ref: cap-collect-serving-stage-collect
+      - ref: cap-process-serving-stage-process
+      - ref: cap-analyze-serving-stage-analyze
+      - ref: cap-disseminate-serving-stage-disseminate
+      - ref: cap-evaluate-serving-stage-evaluate
+      nodes:
+      - file: stage-plan.yaml
+        bounds:
+          height: 88
+          width: 232
+          x: 0
+          y: 172
+        style:
+          fill: '#ffce87'
+          stroke: '#a85b10'
+      - file: stage-collect.yaml
+        bounds:
+          height: 88
+          width: 232
+          x: 370
+          y: 172
+        style:
+          fill: '#ffce87'
+          stroke: '#a85b10'
+      - file: stage-process.yaml
+        bounds:
+          height: 88
+          width: 232
+          x: 740
+          y: 172
+        style:
+          fill: '#ffce87'
+          stroke: '#a85b10'
+      - file: stage-analyze.yaml
+        bounds:
+          height: 88
+          width: 232
+          x: 740
+          y: 344
+        style:
+          fill: '#ffce87'
+          stroke: '#a85b10'
+      - file: stage-disseminate.yaml
+        bounds:
+          height: 88
+          width: 232
+          x: 370
+          y: 344
+        style:
+          fill: '#ffce87'
+          stroke: '#a85b10'
+      - file: stage-evaluate.yaml
+        bounds:
+          height: 88
+          width: 232
+          x: 0
+          y: 344
+        style:
+          fill: '#ffce87'
+          stroke: '#a85b10'
+      - file: cap-plan.yaml
+        bounds:
+          height: 88
+          width: 232
+          x: 0
+          y: 0
+        style:
+          fill: '#ffefd2'
+          stroke: '#b87828'
+      - file: cap-collect.yaml
+        bounds:
+          height: 88
+          width: 232
+          x: 370
+          y: 0
+        style:
+          fill: '#ffefd2'
+          stroke: '#b87828'
+      - file: cap-process.yaml
+        bounds:
+          height: 88
+          width: 232
+          x: 740
+          y: 0
+        style:
+          fill: '#ffefd2'
+          stroke: '#b87828'
+      - file: cap-analyze.yaml
+        bounds:
+          height: 88
+          width: 232
+          x: 740
+          y: 516
+        style:
+          fill: '#ffefd2'
+          stroke: '#b87828'
+      - file: cap-disseminate.yaml
+        bounds:
+          height: 88
+          width: 232
+          x: 370
+          y: 516
+        style:
+          fill: '#ffefd2'
+          stroke: '#b87828'
+      - file: cap-evaluate.yaml
+        bounds:
+          height: 88
+          width: 232
+          x: 0
+          y: 516
+        style:
+          fill: '#ffefd2'
+          stroke: '#b87828'
+      viewpoint: Intelligence cycle
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: value
+      title: 02 · Value stages
+      description: What does each part of the end-to-end value stream add for the
+        decision maker? Inspect exit criteria on each stage.
+    spec:
+      direction: LR
+      edges:
+      - ref: mission-composition-stage-plan
+      - ref: mission-composition-stage-collect
+      - ref: mission-composition-stage-process
+      - ref: mission-composition-stage-analyze
+      - ref: mission-composition-stage-disseminate
+      - ref: mission-composition-stage-evaluate
+      nodes:
+      - mission.yaml
+      - stage-plan.yaml
+      - stage-collect.yaml
+      - stage-process.yaml
+      - stage-analyze.yaml
+      - stage-disseminate.yaml
+      - stage-evaluate.yaml
+      viewpoint: Value stages
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: purpose
+      title: 03 · Decision and safeguards
+      description: Why is the assessment needed and what constrains it?
+    spec:
+      direction: TB
+      edges:
+      - ref: desk-association-uncertainty
+      - ref: uncertainty-influence-decision
+      - ref: option-realization-decision
+      - ref: mission-realization-option
+      - ref: mission-association-trust
+      - ref: trace-realization-decision
+      - ref: standard-influence-decision
+      - ref: privacy-realization-decision
+      - ref: analyze-realization-trace
+      nodes:
+      - desk.yaml
+      - uncertainty.yaml
+      - decision.yaml
+      - option.yaml
+      - mission.yaml
+      - trust.yaml
+      - trace.yaml
+      - standard.yaml
+      - privacy.yaml
+      - analyze.yaml
+      viewpoint: Decision and safeguards
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: capabilities
+      title: 04 · Capability map
+      description: Read across each row from the role performing the work to the ability
+        it realizes and the stage it supports.
+    spec:
+      direction: LR
+      edges:
+      - ref: role-plan-assignment-plan
+      - ref: role-collect-assignment-collect
+      - ref: role-process-assignment-process
+      - ref: role-analyze-assignment-analyze
+      - ref: role-disseminate-assignment-disseminate
+      - ref: role-evaluate-assignment-evaluate
+      - ref: plan-realization-cap-plan
+      - ref: collect-realization-cap-collect
+      - ref: process-realization-cap-process
+      - ref: analyze-realization-cap-analyze
+      - ref: disseminate-realization-cap-disseminate
+      - ref: evaluate-realization-cap-evaluate
+      - ref: cap-plan-serving-stage-plan
+      - ref: cap-collect-serving-stage-collect
+      - ref: cap-process-serving-stage-process
+      - ref: cap-analyze-serving-stage-analyze
+      - ref: cap-disseminate-serving-stage-disseminate
+      - ref: cap-evaluate-serving-stage-evaluate
+      nodes:
+      - role-plan.yaml
+      - plan.yaml
+      - role-collect.yaml
+      - collect.yaml
+      - role-process.yaml
+      - process.yaml
+      - role-analyze.yaml
+      - analyze.yaml
+      - role-disseminate.yaml
+      - disseminate.yaml
+      - role-evaluate.yaml
+      - evaluate.yaml
+      - cap-plan.yaml
+      - cap-collect.yaml
+      - cap-process.yaml
+      - cap-analyze.yaml
+      - cap-disseminate.yaml
+      - cap-evaluate.yaml
+      - stage-plan.yaml
+      - stage-collect.yaml
+      - stage-process.yaml
+      - stage-analyze.yaml
+      - stage-disseminate.yaml
+      - stage-evaluate.yaml
+      viewpoint: Capability map
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: agencies
+      title: 05 · U.S. intelligence community
+      description: Selected public missions and possible subject areas. These links
+        do not assign agencies to the fictional relief exercise.
+    spec:
+      direction: LR
+      edges:
+      - ref: odni-assignment-odni-role
+      - ref: fbi-assignment-fbi-role
+      - ref: nsa-assignment-nsa-role
+      - ref: cia-assignment-cia-role
+      - ref: nga-assignment-nga-role
+      - ref: dia-assignment-dia-role
+      - ref: inr-assignment-inr-role
+      - ref: odni-role-association-odni-context
+      - ref: fbi-role-association-fbi-context
+      - ref: nsa-role-association-nsa-context
+      - ref: cia-role-association-cia-context
+      - ref: nga-role-association-nga-context
+      - ref: dia-role-association-dia-context
+      - ref: inr-role-association-inr-context
+      nodes:
+      - odni.yaml
+      - odni-role.yaml
+      - fbi.yaml
+      - fbi-role.yaml
+      - nsa.yaml
+      - nsa-role.yaml
+      - cia.yaml
+      - cia-role.yaml
+      - nga.yaml
+      - nga-role.yaml
+      - dia.yaml
+      - dia-role.yaml
+      - inr.yaml
+      - inr-role.yaml
+      - odni-context.yaml
+      - fbi-context.yaml
+      - nsa-context.yaml
+      - cia-context.yaml
+      - nga-context.yaml
+      - dia-context.yaml
+      - inr-context.yaml
+      viewpoint: U.S. intelligence community
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: perspectives
+      title: 06 · Relevant perspectives
+      description: Which perspectives help answer a port question? Compare geography,
+        foreign developments and diplomatic reporting. No domestic or signals reporting
+        is assumed.
+    spec:
+      direction: TB
+      edges:
+      - ref: cia-assignment-cia-role
+      - ref: nga-assignment-nga-role
+      - ref: inr-assignment-inr-role
+      - ref: cia-role-association-cia-context
+      - ref: nga-role-association-nga-context
+      - ref: inr-role-association-inr-context
+      - ref: relevance-access-cia-context
+      - ref: relevance-access-nga-context
+      - ref: relevance-access-inr-context
+      - ref: relevance-triggering-collect
+      nodes:
+      - cia.yaml
+      - cia-role.yaml
+      - nga.yaml
+      - nga-role.yaml
+      - inr.yaml
+      - inr-role.yaml
+      - cia-context.yaml
+      - nga-context.yaml
+      - inr-context.yaml
+      - relevance.yaml
+      - collect.yaml
+      viewpoint: Relevant perspectives
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: handoffs
+      title: 07 · Information handoffs
+      description: Read the arrow labels to see what moves between teams. Evaluation
+        returns feedback to planning.
+    spec:
+      direction: TB
+      edges:
+      - ref: plan-flow-collect
+      - ref: collect-flow-process
+      - ref: process-flow-analyze
+      - ref: analyze-flow-disseminate
+      - ref: disseminate-flow-evaluate
+      - ref: evaluate-flow-plan
+      nodes:
+      - file: plan.yaml
+        bounds:
+          height: 88
+          width: 232
+          x: 0
+          y: 172
+      - file: collect.yaml
+        bounds:
+          height: 88
+          width: 232
+          x: 370
+          y: 172
+      - file: process.yaml
+        bounds:
+          height: 88
+          width: 232
+          x: 740
+          y: 172
+      - file: analyze.yaml
+        bounds:
+          height: 88
+          width: 232
+          x: 740
+          y: 344
+      - file: disseminate.yaml
+        bounds:
+          height: 88
+          width: 232
+          x: 370
+          y: 344
+      - file: evaluate.yaml
+        bounds:
+          height: 88
+          width: 232
+          x: 0
+          y: 344
+      viewpoint: Information handoffs
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: sources
+      title: 08 · Request to evidence
+      description: Follow the products from writer to reader. A read arrow points
+        from the record to the consuming process.
+    spec:
+      direction: LR
+      edges:
+      - ref: plan-access-record-plan
+      - ref: collect-access-record-collect
+      - ref: process-access-record-process
+      - ref: collect-access-record-plan
+      - ref: process-access-record-collect
+      - ref: analyze-access-record-process
+      - ref: role-plan-assignment-plan
+      - ref: role-collect-assignment-collect
+      - ref: role-process-assignment-process
+      nodes:
+      - plan.yaml
+      - record-plan.yaml
+      - collect.yaml
+      - record-collect.yaml
+      - process.yaml
+      - record-process.yaml
+      - analyze.yaml
+      - role-plan.yaml
+      - role-collect.yaml
+      - role-process.yaml
+      viewpoint: Request to evidence
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: products
+      title: 09 · Assessment to feedback
+      description: Follow the products from writer to reader. A read arrow points
+        from the record to the consuming process.
+    spec:
+      direction: LR
+      edges:
+      - ref: analyze-access-record-analyze
+      - ref: disseminate-access-record-disseminate
+      - ref: evaluate-access-record-evaluate
+      - ref: disseminate-access-record-analyze
+      - ref: evaluate-access-record-disseminate
+      - ref: plan-access-record-evaluate
+      - ref: role-analyze-assignment-analyze
+      - ref: role-disseminate-assignment-disseminate
+      - ref: role-evaluate-assignment-evaluate
+      nodes:
+      - analyze.yaml
+      - record-analyze.yaml
+      - disseminate.yaml
+      - record-disseminate.yaml
+      - evaluate.yaml
+      - record-evaluate.yaml
+      - plan.yaml
+      - role-analyze.yaml
+      - role-disseminate.yaml
+      - role-evaluate.yaml
+      viewpoint: Assessment to feedback
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: lineage
+      title: 10 · Evidence provenance
+      description: Two publications share one origin. Count the bulletin once and
+        retain the citation trail.
+    spec:
+      direction: TB
+      edges:
+      - ref: record-collect-aggregation-bulletin
+      - ref: record-collect-aggregation-forecast
+      - ref: record-collect-aggregation-terminal
+      - ref: record-collect-aggregation-mirror
+      - ref: mirror-association-bulletin
+      - ref: process-access-record-collect
+      - ref: process-access-record-process
+      - ref: analyze-access-record-process
+      - ref: analyze-access-record-analyze
+      nodes:
+      - record-collect.yaml
+      - bulletin.yaml
+      - forecast.yaml
+      - terminal.yaml
+      - mirror.yaml
+      - process.yaml
+      - record-process.yaml
+      - analyze.yaml
+      - record-analyze.yaml
+      viewpoint: Evidence provenance
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: challenge-view
+      title: 11 · Competing judgments
+      description: Review the two explanations and their revision triggers before
+        releasing a brief.
+    spec:
+      direction: TB
+      edges:
+      - ref: partial-association-record-analyze
+      - ref: delay-association-record-analyze
+      - ref: reviewer-specialization-analyst
+      - ref: role-analyze-specialization-analyst
+      - ref: reviewer-assignment-challenge
+      - ref: challenge-access-record-analyze
+      - ref: challenge-realization-trace
+      - ref: challenge-triggering-disseminate
+      - ref: role-analyze-assignment-analyze
+      - ref: analyze-access-record-analyze
+      nodes:
+      - partial.yaml
+      - record-analyze.yaml
+      - delay.yaml
+      - reviewer.yaml
+      - analyst.yaml
+      - role-analyze.yaml
+      - challenge.yaml
+      - trace.yaml
+      - disseminate.yaml
+      - analyze.yaml
+      viewpoint: Competing judgments
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: services
+      title: 12 · Application support
+      description: Each row traces the component through its function and exposed
+        service to the business process.
+    spec:
+      direction: LR
+      edges:
+      - ref: app-plan-assignment-function-plan
+      - ref: app-collect-assignment-function-collect
+      - ref: app-process-assignment-function-process
+      - ref: app-analyze-assignment-function-analyze
+      - ref: app-disseminate-assignment-function-disseminate
+      - ref: app-evaluate-assignment-function-evaluate
+      - ref: function-plan-realization-request-service
+      - ref: function-collect-realization-catalog-service
+      - ref: function-process-realization-timeline-service
+      - ref: function-analyze-realization-analysis-service
+      - ref: function-disseminate-realization-briefing-service
+      - ref: function-evaluate-realization-feedback-service
+      - ref: request-service-serving-plan
+      - ref: catalog-service-serving-collect
+      - ref: timeline-service-serving-process
+      - ref: analysis-service-serving-analyze
+      - ref: briefing-service-serving-disseminate
+      - ref: feedback-service-serving-evaluate
+      nodes:
+      - app-plan.yaml
+      - function-plan.yaml
+      - app-collect.yaml
+      - function-collect.yaml
+      - app-process.yaml
+      - function-process.yaml
+      - app-analyze.yaml
+      - function-analyze.yaml
+      - app-disseminate.yaml
+      - function-disseminate.yaml
+      - app-evaluate.yaml
+      - function-evaluate.yaml
+      - request-service.yaml
+      - catalog-service.yaml
+      - timeline-service.yaml
+      - analysis-service.yaml
+      - briefing-service.yaml
+      - feedback-service.yaml
+      - plan.yaml
+      - collect.yaml
+      - process.yaml
+      - analyze.yaml
+      - disseminate.yaml
+      - evaluate.yaml
+      viewpoint: Application support
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: information
+      title: 13 · Digital records
+      description: Map structured data to its business meaning. Inspect the fields
+        used to preserve provenance.
+    spec:
+      direction: LR
+      edges:
+      - ref: app-process-assignment-function-process
+      - ref: function-process-access-data-process
+      - ref: data-process-realization-record-process
+      - ref: process-access-record-process
+      - ref: app-analyze-assignment-function-analyze
+      - ref: function-analyze-access-data-analyze
+      - ref: data-analyze-realization-record-analyze
+      - ref: analyze-access-record-analyze
+      - ref: app-disseminate-assignment-function-disseminate
+      - ref: function-disseminate-access-data-disseminate
+      - ref: data-disseminate-realization-record-disseminate
+      - ref: disseminate-access-record-disseminate
+      nodes:
+      - app-process.yaml
+      - function-process.yaml
+      - data-process.yaml
+      - record-process.yaml
+      - process.yaml
+      - app-analyze.yaml
+      - function-analyze.yaml
+      - data-analyze.yaml
+      - record-analyze.yaml
+      - analyze.yaml
+      - app-disseminate.yaml
+      - function-disseminate.yaml
+      - data-disseminate.yaml
+      - record-disseminate.yaml
+      - disseminate.yaml
+      viewpoint: Digital records
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: platform
+      title: 14 · Briefing platform
+      description: Follow the training deployment through to the decision desk. These
+        systems are fictional.
+    spec:
+      direction: TB
+      edges:
+      - ref: site-aggregation-host
+      - ref: host-assignment-package
+      - ref: package-realization-app-disseminate
+      - ref: host-assignment-runtime
+      - ref: runtime-realization-hosting
+      - ref: hosting-serving-app-disseminate
+      - ref: app-disseminate-assignment-function-disseminate
+      - ref: function-disseminate-realization-briefing-service
+      - ref: briefing-service-serving-disseminate
+      - ref: disseminate-access-record-disseminate
+      nodes:
+      - site.yaml
+      - host.yaml
+      - package.yaml
+      - app-disseminate.yaml
+      - runtime.yaml
+      - hosting.yaml
+      - function-disseminate.yaml
+      - briefing-service.yaml
+      - disseminate.yaml
+      - record-disseminate.yaml
+      viewpoint: Briefing platform
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: migration
+      title: 15 · Improvement roadmap
+      description: How can the exercise move from manual notes to reproducible assessments?
+    spec:
+      direction: LR
+      edges:
+      - ref: before-association-gap
+      - ref: gap-association-after
+      - ref: before-triggering-pilot
+      - ref: pilot-realization-release
+      - ref: release-realization-package
+      - ref: package-realization-app-disseminate
+      - ref: pilot-triggering-test
+      - ref: test-realization-report
+      - ref: test-realization-after
+      - ref: after-aggregation-app-disseminate
+      nodes:
+      - before.yaml
+      - gap.yaml
+      - after.yaml
+      - pilot.yaml
+      - release.yaml
+      - package.yaml
+      - app-disseminate.yaml
+      - test.yaml
+      - report.yaml
+      viewpoint: Improvement roadmap
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: strategy
+      title: 16 · Analytic strategy
+      description: Why invest in review capacity? Trace the resource and the chosen
+        approach to the decision goal.
+    spec:
+      direction: TB
+      edges:
+      - ref: pool-assignment-cap-analyze
+      - ref: approach-serving-cap-analyze
+      - ref: analyze-realization-cap-analyze
+      - ref: cap-analyze-serving-stage-analyze
+      - ref: cap-analyze-realization-decision
+      - ref: stage-analyze-realization-option
+      - ref: option-realization-decision
+      nodes:
+      - pool.yaml
+      - cap-analyze.yaml
+      - approach.yaml
+      - analyze.yaml
+      - stage-analyze.yaml
+      - decision.yaml
+      - option.yaml
+      viewpoint: Analytic strategy
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: agency-capabilities
+      title: 17 · Agency capabilities
+      description: Read each row as one public mission interpreted as an organizational
+        ability. Measures are suggestions for discussion.
+    spec:
+      direction: LR
+      viewpoint: Capability map
+      nodes:
+      - odni.yaml
+      - odni-role.yaml
+      - cap-odni.yaml
+      - fbi.yaml
+      - fbi-role.yaml
+      - cap-fbi.yaml
+      - nsa.yaml
+      - nsa-role.yaml
+      - cap-nsa.yaml
+      - cia.yaml
+      - cia-role.yaml
+      - cap-cia.yaml
+      - nga.yaml
+      - nga-role.yaml
+      - cap-nga.yaml
+      - dia.yaml
+      - dia-role.yaml
+      - cap-dia.yaml
+      - inr.yaml
+      - inr-role.yaml
+      - cap-inr.yaml
+      edges:
+      - ref: odni-assignment-odni-role
+      - ref: odni-role-realization-cap-odni
+      - ref: fbi-assignment-fbi-role
+      - ref: fbi-role-realization-cap-fbi
+      - ref: nsa-assignment-nsa-role
+      - ref: nsa-role-realization-cap-nsa
+      - ref: cia-assignment-cia-role
+      - ref: cia-role-realization-cap-cia
+      - ref: nga-assignment-nga-role
+      - ref: nga-role-realization-cap-nga
+      - ref: dia-assignment-dia-role
+      - ref: dia-role-realization-cap-dia
+      - ref: inr-assignment-inr-role
+      - ref: inr-role-realization-cap-inr
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata:
+      name: coordination
+      title: 18 · Community coordination
+      description: Coordination supports distinct analytic capabilities. The arrows
+        do not represent command authority or reporting lines.
+    spec:
+      direction: LR
+      viewpoint: Strategy
+      nodes:
+      - cap-odni.yaml
+      - cap-fbi.yaml
+      - cap-nsa.yaml
+      - cap-cia.yaml
+      - cap-nga.yaml
+      - cap-dia.yaml
+      - cap-inr.yaml
+      edges:
+      - ref: cap-odni-serving-cap-fbi
+      - ref: cap-odni-serving-cap-nsa
+      - ref: cap-odni-serving-cap-cia
+      - ref: cap-odni-serving-cap-nga
+      - ref: cap-odni-serving-cap-dia
+      - ref: cap-odni-serving-cap-inr

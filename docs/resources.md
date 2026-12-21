@@ -1,31 +1,26 @@
 # Authoring ArchiYAML resources
 
-Use [Architecture](../examples/enterprise.yaml) for a project, [ApplicationService](../examples/enterprise-elements/tracking.yaml) for a service and [Serving](../templates/dependency/Serving.yaml) for a relationship. Each resource has the same four top-level fields.
+Use [Architecture](../examples/intelligence.yaml) for a project, [ApplicationService](../examples/elements/briefing-service.yaml) for a service and [Serving](../templates/dependency/Serving.yaml) for a relationship. Each resource has the same four top-level fields.
 
 ```yaml
 apiVersion: archyaml/v1
 kind: ApplicationService
 metadata:
-  name: tracking
-  title: Order tracking
-  description: Show dispatchers the latest carrier scan and estimated arrival.
-  labels: {domain: logistics, criticality: high}
-  annotations: {example.org/service-id: svc-042}
-  tags: [orders, customer-facing]
-  links:
-    - title: Tracking runbook
-      url: https://example.org/runbooks/tracking
+  name: briefing-service
+  tags:
+  - exercise
+  - disseminate
+  title: Briefing delivery
+  description: Provides briefing delivery to the briefing officer during dissemination.
 spec:
   group: application
-  owner: order-platform
-  system: order-fulfillment
-  lifecycle: pilot
   properties:
-    availabilityPercent: 99.9
-    latencyP95Ms: 250
+    output: Decision brief
+  owner: exercise-team
+  system: port-azure
 ```
 
-Save this as `tracking.yaml` in the project's element directory. A view includes it with `nodes: [tracking.yaml]`. A relationship targets it with `target: tracking`. Keep coordinates and styling in the view.
+Save this as `briefing-service.yaml` in the project's element directory. A view includes it with `nodes: [briefing-service.yaml]`. A relationship targets it with `target: briefing-service`. Keep coordinates and styling in the view.
 
 ## Design choices
 
@@ -43,9 +38,9 @@ These are ArchiYAML documents. Kubernetes and Backstage have their own APIs, kin
 Use `archyaml types` to inspect the catalog. Each of the [73 templates](reference.md) supplies editable logistics examples. Review all values before committing, especially team assignments, production status, example.org URLs and performance targets. Example properties describe a particular scenario. They are optional and have no built-in operational effect.
 
 ```sh
-archyaml template ApplicationService --name tracking --owner order-platform
-archyaml template Capability --name dispatch --title "Automated dispatch" --output elements/dispatch.yaml
-archyaml template Serving --name supports --source tracking --target fulfill --output serving.yaml
+archyaml template ApplicationService --name briefing-service --owner exercise-team
+archyaml template Capability --name cap-analyze --title "All-source assessment" --output elements/cap-analyze.yaml
+archyaml template Serving --name briefing-service-serving-disseminate --source briefing-service --target disseminate --output serving.yaml
 ```
 
 With no output path, the CLI prints a JSON preview. With `--output` it creates YAML and refuses to overwrite an existing file. Run `archyaml init my-model.yaml` first to create the element directory. Relationship templates are list items. Copy the contents of `serving.yaml` under `spec.relationships` and indent them to match the list. Keep relationship snippets outside the element directory.

@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-plan
+  title: Requirements management
+  description: Ability to define the decision across missions.
+spec:
+  group: strategy
+  properties:
+    measure: Questions with a named decision owner
+    qualityCheck: Decision deadline, audience and alternatives recorded

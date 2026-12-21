@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-evaluate
+  title: Learning and evaluation
+  description: Ability to improve the next answer across missions.
+spec:
+  group: strategy
+  properties:
+    measure: Open questions returned to planning
+    qualityCheck: Follow-up owner and review date agreed

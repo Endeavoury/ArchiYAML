@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-process
+  title: Information preparation
+  description: Ability to make evidence comparable across missions.
+spec:
+  group: strategy
+  properties:
+    measure: Unresolved timestamp conflicts
+    qualityCheck: Duplicate reports grouped and times aligned

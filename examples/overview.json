@@ -2,47 +2,467 @@
   "archimate": "3.2",
   "elements": [
     {
-      "group": "business",
-      "id": "fulfill",
-      "name": "Fulfill order",
-      "type": "BusinessProcess"
+      "description": "Define the decision. Will Port Azure accept a relief ship within 72 hours? Separate permission to enter from capacity to unload.",
+      "group": "strategy",
+      "id": "stage-plan",
+      "name": "1 \u00b7 Planning",
+      "properties": {
+        "addedValue": "Define the decision",
+        "exitCriteria": "Decision deadline, audience and alternatives recorded",
+        "sequence": 1
+      },
+      "type": "ValueStream"
     },
     {
-      "group": "application",
-      "id": "tracking",
-      "name": "Order tracking",
-      "type": "ApplicationService"
+      "description": "Obtain relevant evidence. Gather the fictional port bulletin, storm forecast and terminal status report. Record which reports quote the same bulletin.",
+      "group": "strategy",
+      "id": "stage-collect",
+      "name": "2 \u00b7 Collection",
+      "properties": {
+        "addedValue": "Obtain relevant evidence",
+        "exitCriteria": "Source, timestamp and permitted use captured",
+        "sequence": 2
+      },
+      "type": "ValueStream"
+    },
+    {
+      "description": "Make evidence comparable. Convert local times to UTC and distinguish reopening of the channel from reopening of the berths.",
+      "group": "strategy",
+      "id": "stage-process",
+      "name": "3 \u00b7 Processing",
+      "properties": {
+        "addedValue": "Make evidence comparable",
+        "exitCriteria": "Duplicate reports grouped and times aligned",
+        "sequence": 3
+      },
+      "type": "ValueStream"
+    },
+    {
+      "description": "Explain likely outcomes. Compare repair delays with partial reopening. Record assumptions, alternatives, gaps and confidence separately.",
+      "group": "strategy",
+      "id": "stage-analyze",
+      "name": "4 \u00b7 Analysis",
+      "properties": {
+        "addedValue": "Explain likely outcomes",
+        "exitCriteria": "Independent challenge complete and dissent preserved",
+        "sequence": 4
+      },
+      "type": "ValueStream"
+    },
+    {
+      "description": "Deliver usable advice. Communicate the assessment, limits and update triggers to the intended audience before route selection.",
+      "group": "strategy",
+      "id": "stage-disseminate",
+      "name": "5 \u00b7 Dissemination",
+      "properties": {
+        "addedValue": "Deliver usable advice",
+        "exitCriteria": "Audience and version checked, receipt recorded",
+        "sequence": 5
+      },
+      "type": "ValueStream"
+    },
+    {
+      "description": "Improve the next answer. Ask whether the brief resolved the choice. Feed the unanswered berth capacity question back into planning. Assess quality throughout the cycle.",
+      "group": "strategy",
+      "id": "stage-evaluate",
+      "name": "6 \u00b7 Evaluation",
+      "properties": {
+        "addedValue": "Improve the next answer",
+        "exitCriteria": "Follow-up owner and review date agreed",
+        "sequence": 6
+      },
+      "type": "ValueStream"
+    },
+    {
+      "description": "Ability to define the decision across missions.",
+      "group": "strategy",
+      "id": "cap-plan",
+      "name": "Requirements management",
+      "properties": {
+        "measure": "Questions with a named decision owner",
+        "qualityCheck": "Decision deadline, audience and alternatives recorded"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Ability to obtain relevant evidence across missions.",
+      "group": "strategy",
+      "id": "cap-collect",
+      "name": "Evidence acquisition",
+      "properties": {
+        "measure": "Share of reports with known origin",
+        "qualityCheck": "Source, timestamp and permitted use captured"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Ability to make evidence comparable across missions.",
+      "group": "strategy",
+      "id": "cap-process",
+      "name": "Information preparation",
+      "properties": {
+        "measure": "Unresolved timestamp conflicts",
+        "qualityCheck": "Duplicate reports grouped and times aligned"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Ability to explain likely outcomes across missions.",
+      "group": "strategy",
+      "id": "cap-analyze",
+      "name": "All-source assessment",
+      "properties": {
+        "measure": "Judgments with explicit confidence rationale",
+        "qualityCheck": "Independent challenge complete and dissent preserved"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Ability to deliver usable advice across missions.",
+      "group": "strategy",
+      "id": "cap-disseminate",
+      "name": "Product dissemination",
+      "properties": {
+        "measure": "Minutes between approval and receipt",
+        "qualityCheck": "Audience and version checked, receipt recorded"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Ability to improve the next answer across missions.",
+      "group": "strategy",
+      "id": "cap-evaluate",
+      "name": "Learning and evaluation",
+      "properties": {
+        "measure": "Open questions returned to planning",
+        "qualityCheck": "Follow-up owner and review date agreed"
+      },
+      "type": "Capability"
     }
   ],
   "format": "architecture/v1",
   "model": {
-    "id": "orders",
-    "name": "Order fulfillment"
+    "description": "Port Azure \u2022 A fictional relief-routing decision illustrates how intelligence informs policy. Public agency profiles are contextual. All operational details and products are invented.",
+    "id": "intelligence",
+    "metadata": {
+      "links": [
+        {
+          "title": "How the IC works",
+          "url": "https://www.intelligence.gov/how-the-ic-works"
+        },
+        {
+          "title": "IC members",
+          "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
+        }
+      ]
+    },
+    "name": "U.S. intelligence cycle",
+    "properties": {
+      "deadline": "16:00 UTC",
+      "question": "Can Port Azure receive and unload a relief ship within 72 hours?",
+      "scenario": "Port Azure",
+      "scope": "Public education"
+    }
   },
   "relationships": [
     {
-      "id": "supports",
-      "source": "tracking",
-      "target": "fulfill",
+      "description": "A scoped decision question initiates the search for relevant reports.",
+      "id": "stage-plan-triggering-stage-collect",
+      "source": "stage-plan",
+      "target": "stage-collect",
+      "type": "Triggering"
+    },
+    {
+      "description": "Source, timestamp and permitted use captured.",
+      "id": "stage-collect-triggering-stage-process",
+      "source": "stage-collect",
+      "target": "stage-process",
+      "type": "Triggering"
+    },
+    {
+      "description": "Duplicate reports grouped and times aligned.",
+      "id": "stage-process-triggering-stage-analyze",
+      "source": "stage-process",
+      "target": "stage-analyze",
+      "type": "Triggering"
+    },
+    {
+      "description": "Independent challenge complete and dissent preserved.",
+      "id": "stage-analyze-triggering-stage-disseminate",
+      "source": "stage-analyze",
+      "target": "stage-disseminate",
+      "type": "Triggering"
+    },
+    {
+      "description": "Audience and version checked, receipt recorded.",
+      "id": "stage-disseminate-triggering-stage-evaluate",
+      "source": "stage-disseminate",
+      "target": "stage-evaluate",
+      "type": "Triggering"
+    },
+    {
+      "description": "Revisit the decision question with customer feedback.",
+      "id": "stage-evaluate-triggering-stage-plan",
+      "source": "stage-evaluate",
+      "target": "stage-plan",
+      "type": "Triggering"
+    },
+    {
+      "id": "cap-plan-serving-stage-plan",
+      "source": "cap-plan",
+      "target": "stage-plan",
+      "type": "Serving"
+    },
+    {
+      "id": "cap-collect-serving-stage-collect",
+      "source": "cap-collect",
+      "target": "stage-collect",
+      "type": "Serving"
+    },
+    {
+      "id": "cap-process-serving-stage-process",
+      "source": "cap-process",
+      "target": "stage-process",
+      "type": "Serving"
+    },
+    {
+      "id": "cap-analyze-serving-stage-analyze",
+      "source": "cap-analyze",
+      "target": "stage-analyze",
+      "type": "Serving"
+    },
+    {
+      "id": "cap-disseminate-serving-stage-disseminate",
+      "source": "cap-disseminate",
+      "target": "stage-disseminate",
+      "type": "Serving"
+    },
+    {
+      "id": "cap-evaluate-serving-stage-evaluate",
+      "source": "cap-evaluate",
+      "target": "stage-evaluate",
       "type": "Serving"
     }
   ],
   "view": {
+    "description": "Follow stages clockwise from planning. Each supporting capability describes a repeatable ability. Feedback reopens the question.",
     "direction": "TB",
     "edges": [
       {
-        "ref": "supports"
+        "ref": "stage-plan-triggering-stage-collect",
+        "style": {
+          "stroke": "#155b78"
+        }
+      },
+      {
+        "ref": "stage-collect-triggering-stage-process",
+        "style": {
+          "stroke": "#155b78"
+        }
+      },
+      {
+        "ref": "stage-process-triggering-stage-analyze",
+        "style": {
+          "stroke": "#155b78"
+        }
+      },
+      {
+        "ref": "stage-analyze-triggering-stage-disseminate",
+        "style": {
+          "stroke": "#155b78"
+        }
+      },
+      {
+        "ref": "stage-disseminate-triggering-stage-evaluate",
+        "style": {
+          "stroke": "#155b78"
+        }
+      },
+      {
+        "ref": "stage-evaluate-triggering-stage-plan",
+        "style": {
+          "stroke": "#155b78"
+        }
+      },
+      {
+        "ref": "cap-plan-serving-stage-plan"
+      },
+      {
+        "ref": "cap-collect-serving-stage-collect"
+      },
+      {
+        "ref": "cap-process-serving-stage-process"
+      },
+      {
+        "ref": "cap-analyze-serving-stage-analyze"
+      },
+      {
+        "ref": "cap-disseminate-serving-stage-disseminate"
+      },
+      {
+        "ref": "cap-evaluate-serving-stage-evaluate"
       }
     ],
     "id": "overview",
-    "name": "Business support",
+    "name": "01 \u00b7 Intelligence cycle",
     "nodes": [
       {
-        "ref": "fulfill"
+        "bounds": {
+          "height": 88,
+          "width": 232,
+          "x": 0,
+          "y": 172
+        },
+        "ref": "stage-plan",
+        "style": {
+          "fill": "#ffce87",
+          "stroke": "#a85b10"
+        }
       },
       {
-        "ref": "tracking"
+        "bounds": {
+          "height": 88,
+          "width": 232,
+          "x": 370,
+          "y": 172
+        },
+        "ref": "stage-collect",
+        "style": {
+          "fill": "#ffce87",
+          "stroke": "#a85b10"
+        }
+      },
+      {
+        "bounds": {
+          "height": 88,
+          "width": 232,
+          "x": 740,
+          "y": 172
+        },
+        "ref": "stage-process",
+        "style": {
+          "fill": "#ffce87",
+          "stroke": "#a85b10"
+        }
+      },
+      {
+        "bounds": {
+          "height": 88,
+          "width": 232,
+          "x": 740,
+          "y": 344
+        },
+        "ref": "stage-analyze",
+        "style": {
+          "fill": "#ffce87",
+          "stroke": "#a85b10"
+        }
+      },
+      {
+        "bounds": {
+          "height": 88,
+          "width": 232,
+          "x": 370,
+          "y": 344
+        },
+        "ref": "stage-disseminate",
+        "style": {
+          "fill": "#ffce87",
+          "stroke": "#a85b10"
+        }
+      },
+      {
+        "bounds": {
+          "height": 88,
+          "width": 232,
+          "x": 0,
+          "y": 344
+        },
+        "ref": "stage-evaluate",
+        "style": {
+          "fill": "#ffce87",
+          "stroke": "#a85b10"
+        }
+      },
+      {
+        "bounds": {
+          "height": 88,
+          "width": 232,
+          "x": 0,
+          "y": 0
+        },
+        "ref": "cap-plan",
+        "style": {
+          "fill": "#ffefd2",
+          "stroke": "#b87828"
+        }
+      },
+      {
+        "bounds": {
+          "height": 88,
+          "width": 232,
+          "x": 370,
+          "y": 0
+        },
+        "ref": "cap-collect",
+        "style": {
+          "fill": "#ffefd2",
+          "stroke": "#b87828"
+        }
+      },
+      {
+        "bounds": {
+          "height": 88,
+          "width": 232,
+          "x": 740,
+          "y": 0
+        },
+        "ref": "cap-process",
+        "style": {
+          "fill": "#ffefd2",
+          "stroke": "#b87828"
+        }
+      },
+      {
+        "bounds": {
+          "height": 88,
+          "width": 232,
+          "x": 740,
+          "y": 516
+        },
+        "ref": "cap-analyze",
+        "style": {
+          "fill": "#ffefd2",
+          "stroke": "#b87828"
+        }
+      },
+      {
+        "bounds": {
+          "height": 88,
+          "width": 232,
+          "x": 370,
+          "y": 516
+        },
+        "ref": "cap-disseminate",
+        "style": {
+          "fill": "#ffefd2",
+          "stroke": "#b87828"
+        }
+      },
+      {
+        "bounds": {
+          "height": 88,
+          "width": 232,
+          "x": 0,
+          "y": 516
+        },
+        "ref": "cap-evaluate",
+        "style": {
+          "fill": "#ffefd2",
+          "stroke": "#b87828"
+        }
       }
-    ]
+    ],
+    "viewpoint": "Intelligence cycle"
   }
 }

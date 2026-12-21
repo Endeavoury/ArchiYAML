@@ -1,0 +1,12 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: record-disseminate
+  title: Decision brief
+  description: Reserve alternate capacity pending confirmation of a usable berth.
+spec:
+  group: business
+  properties:
+    exercise: true
+    qualityCheck: Audience and version checked, receipt recorded
+    version: 1

@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: fbi-role
+  title: Domestic security
+  description: Combines intelligence and law enforcement responsibilities in the United
+    States.
+spec:
+  group: business
+  properties:
+    scope: Selected public mission

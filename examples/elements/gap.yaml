@@ -1,0 +1,8 @@
+apiVersion: archyaml/v1
+kind: Gap
+metadata:
+  name: gap
+  title: Missing revision history
+  description: A reviewer cannot tell which assessment a recipient saw.
+spec:
+  group: implementation_migration

@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-cia
+  title: Foreign affairs analysis
+  description: Integrate foreign reporting to explain developments abroad.
+spec:
+  group: strategy
+  properties:
+    illustrativeMeasure: Judgments tested against alternatives
+    scope: Educational interpretation of public mission

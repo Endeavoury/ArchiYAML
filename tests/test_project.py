@@ -8,20 +8,22 @@ import archyaml as api
 
 @pytest.fixture
 def project(tmp_path):
-    shutil.copytree("examples/orders-elements", tmp_path / "orders-elements")
+    shutil.copytree("tests/fixtures/orders-elements", tmp_path / "orders-elements")
     path = tmp_path / "orders.yaml"
-    shutil.copy("examples/orders.yaml", path)
+    shutil.copy("tests/fixtures/orders.yaml", path)
     return path
 
 
 def test_file_reuse_and_style():
-    data = api.load("examples/enterprise.yaml", view="rollout")
+    data = api.load("tests/fixtures/enterprise.yaml", view="rollout")
     result = api.resolve_view(data, "rollout")
     node = result["view"]["nodes"][0]
     assert node["ref"] == "tracking" and node["bounds"]["width"] == 140
     assert node["style"] == {"fill": "#bde"}
     assert "style" not in api.get_element(data, "tracking")
-    assert result == api.resolve_view(api.load("examples/enterprise.yaml"), "rollout")
+    assert result == api.resolve_view(
+        api.load("tests/fixtures/enterprise.yaml"), "rollout"
+    )
 
 
 def test_missing(project):
@@ -80,5 +82,5 @@ def test_unused_file(project):
 def test_inline_compatibility(tmp_path):
     # Self-contained v1 exports can still be read without any project files.
     path = tmp_path / "legacy.yaml"
-    path.write_text(Path("examples/orders.json").read_text())
-    assert api.load(path) == api.load("examples/orders.yaml")
+    path.write_text(Path("tests/fixtures/orders.json").read_text())
+    assert api.load(path) == api.load("tests/fixtures/orders.yaml")

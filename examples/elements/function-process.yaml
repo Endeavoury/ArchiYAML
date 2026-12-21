@@ -1,0 +1,10 @@
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: function-process
+  title: Reconcile timestamps
+  description: Maintain the evidence timeline and its revision history.
+spec:
+  group: application
+  properties:
+    check: Duplicate reports grouped and times aligned

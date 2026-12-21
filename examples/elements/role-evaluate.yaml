@@ -1,0 +1,9 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: role-evaluate
+  title: Evaluation lead
+  description: Accountable in this exercise for the following check. Follow-up owner
+    and review date agreed.
+spec:
+  group: business

@@ -1,0 +1,10 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: dia-role
+  title: Defense intelligence
+  description: Produces military intelligence for defense decision makers.
+spec:
+  group: business
+  properties:
+    scope: Selected public mission

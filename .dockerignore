@@ -1,0 +1,10 @@
+**
+!pyproject.toml
+!*.schema.json
+!base.yaml
+!catalog.yaml
+!rules.yaml
+!src/archyaml/*.py
+!examples/**/*.yaml
+!examples/*.yaml
+!api/*.py

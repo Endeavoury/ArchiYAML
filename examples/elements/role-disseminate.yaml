@@ -1,0 +1,9 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: role-disseminate
+  title: Briefing officer
+  description: Accountable in this exercise for the following check. Audience and
+    version checked, receipt recorded.
+spec:
+  group: business

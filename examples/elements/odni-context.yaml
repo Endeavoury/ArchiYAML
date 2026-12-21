@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: odni-context
+  title: Cross-agency priorities
+  description: Illustrative subject area for community integration. Inclusion depends
+    on relevance and authority.
+spec:
+  group: business
+  properties:
+    requiredForExercise: false

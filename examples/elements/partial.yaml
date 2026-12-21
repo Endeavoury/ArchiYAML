@@ -1,0 +1,12 @@
+apiVersion: archyaml/v1
+kind: Assessment
+metadata:
+  name: partial
+  title: Limited access likely
+  description: Moderate confidence. The port notice supports entry after inspection,
+    but unloading remains unconfirmed.
+spec:
+  group: motivation
+  properties:
+    assumption: Channel inspection succeeds
+    wouldChange: An adverse inspection result

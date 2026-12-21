@@ -1,0 +1,9 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: reviewer
+  title: Independent reviewer
+  description: Tests whether a different interpretation of the same observations would
+    change the decision.
+spec:
+  group: business

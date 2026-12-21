@@ -1,0 +1,12 @@
+apiVersion: archyaml/v1
+kind: BusinessProcess
+metadata:
+  name: analyze
+  title: Assess port readiness
+  description: Compare repair delays with partial reopening. Record assumptions, alternatives,
+    gaps and confidence separately.
+spec:
+  group: business
+  properties:
+    completion: Independent challenge complete and dissent preserved
+    output: Analytic assessment

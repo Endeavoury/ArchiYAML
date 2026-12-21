@@ -1,0 +1,10 @@
+apiVersion: archyaml/v1
+kind: Artifact
+metadata:
+  name: package
+  title: Portal package
+  description: Versioned build of the exercise briefing portal.
+spec:
+  group: technology
+  properties:
+    release: '1.0'

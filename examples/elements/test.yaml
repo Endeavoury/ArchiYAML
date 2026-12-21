@@ -1,0 +1,9 @@
+apiVersion: archyaml/v1
+kind: WorkPackage
+metadata:
+  name: test
+  title: Evaluate the pilot
+  description: Check edition history and collect feedback from the exercise decision
+    desk.
+spec:
+  group: implementation_migration

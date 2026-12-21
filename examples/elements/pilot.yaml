@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: WorkPackage
+metadata:
+  name: pilot
+  title: Pilot the briefing portal
+  description: Run one tabletop exercise and replay it after changing the berth inspection
+    result.
+spec:
+  group: implementation_migration
+  properties:
+    acceptance: A reviewer can reproduce both editions.

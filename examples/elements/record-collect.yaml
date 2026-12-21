@@ -1,0 +1,12 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: record-collect
+  title: Source register
+  description: Bulletin A and two reports repeating A count as one source family.
+spec:
+  group: business
+  properties:
+    exercise: true
+    qualityCheck: Source, timestamp and permitted use captured
+    version: 1

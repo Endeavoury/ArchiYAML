@@ -1,0 +1,10 @@
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: function-evaluate
+  title: Track open questions
+  description: Maintain the feedback record and its revision history.
+spec:
+  group: application
+  properties:
+    check: Follow-up owner and review date agreed

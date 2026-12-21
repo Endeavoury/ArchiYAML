@@ -1,0 +1,12 @@
+apiVersion: archyaml/v1
+kind: BusinessProcess
+metadata:
+  name: collect
+  title: Gather approved reports
+  description: Gather the fictional port bulletin, storm forecast and terminal status
+    report. Record which reports quote the same bulletin.
+spec:
+  group: business
+  properties:
+    completion: Source, timestamp and permitted use captured
+    output: Source register

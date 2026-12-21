@@ -1,0 +1,10 @@
+apiVersion: archyaml/v1
+kind: Goal
+metadata:
+  name: decision
+  title: Decide before dispatch
+  description: Provide a defensible assessment before the fictional booking deadline.
+spec:
+  group: motivation
+  properties:
+    deadline: 16:00 UTC

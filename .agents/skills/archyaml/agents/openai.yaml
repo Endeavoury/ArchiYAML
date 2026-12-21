@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArchiYAML"
+  short_description: "Turn architecture prompts into validated ArchiMate YAML"
+  default_prompt: "Use $archyaml to turn my architecture description into a validated YAML project with reusable elements and views."

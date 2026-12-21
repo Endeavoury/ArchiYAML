@@ -1,0 +1,8 @@
+apiVersion: archyaml/v1
+kind: TechnologyFunction
+metadata:
+  name: runtime
+  title: Run exercise workloads
+  description: Start and stop the simulation applications for a workshop.
+spec:
+  group: technology

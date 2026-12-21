@@ -1,0 +1,10 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: odni-role
+  title: Community integration
+  description: Coordinates intelligence across the community.
+spec:
+  group: business
+  properties:
+    scope: Selected public mission

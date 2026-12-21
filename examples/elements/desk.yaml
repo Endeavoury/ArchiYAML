@@ -1,0 +1,8 @@
+apiVersion: archyaml/v1
+kind: Stakeholder
+metadata:
+  name: desk
+  title: Relief policy desk
+  description: Needs a timely assessment before reserving cargo capacity.
+spec:
+  group: motivation

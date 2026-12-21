@@ -1,0 +1,10 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: cia-role
+  title: Foreign intelligence
+  description: Collects and analyzes foreign intelligence for national security customers.
+spec:
+  group: business
+  properties:
+    scope: Selected public mission

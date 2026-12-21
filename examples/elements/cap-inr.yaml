@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-inr
+  title: Foreign policy assessment
+  description: Explain the implications of international developments for diplomacy.
+spec:
+  group: strategy
+  properties:
+    illustrativeMeasure: Policy questions addressed
+    scope: Educational interpretation of public mission

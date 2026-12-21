@@ -1,0 +1,12 @@
+apiVersion: archyaml/v1
+kind: ValueStream
+metadata:
+  name: mission
+  title: Inform a relief decision
+  description: Turn uncertainty about Port Azure into a decision on when to dispatch
+    relief cargo.
+spec:
+  group: strategy
+  properties:
+    beneficiary: Relief policy desk
+    horizonHours: 72

@@ -1,0 +1,12 @@
+apiVersion: archyaml/v1
+kind: BusinessProcess
+metadata:
+  name: plan
+  title: Scope the question
+  description: Will Port Azure accept a relief ship within 72 hours? Separate permission
+    to enter from capacity to unload.
+spec:
+  group: business
+  properties:
+    completion: Decision deadline, audience and alternatives recorded
+    output: Decision brief request

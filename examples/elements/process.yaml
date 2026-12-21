@@ -1,0 +1,12 @@
+apiVersion: archyaml/v1
+kind: BusinessProcess
+metadata:
+  name: process
+  title: Normalize observations
+  description: Convert local times to UTC and distinguish reopening of the channel
+    from reopening of the berths.
+spec:
+  group: business
+  properties:
+    completion: Duplicate reports grouped and times aligned
+    output: Evidence timeline

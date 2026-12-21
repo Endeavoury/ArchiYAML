@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: Assessment
+metadata:
+  name: delay
+  title: Extended closure possible
+  description: Lower confidence. High winds could delay inspection. No independent
+    damage survey is available.
+spec:
+  group: motivation
+  properties:
+    wouldChange: A failed berth test or prolonged warning

@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: record-plan
+  title: Decision brief request
+  description: Decision due at 16:00 UTC. Compare direct delivery with an alternate
+    port.
+spec:
+  group: business
+  properties:
+    exercise: true
+    qualityCheck: Decision deadline, audience and alternatives recorded
+    version: 1

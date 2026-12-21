@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-nsa
+  title: Signals analysis
+  description: Interpret authorized foreign signals reporting in context.
+spec:
+  group: strategy
+  properties:
+    illustrativeMeasure: Reports with stated interpretive limitations
+    scope: Educational interpretation of public mission

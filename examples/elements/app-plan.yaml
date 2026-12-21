@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: ApplicationComponent
+metadata:
+  name: app-plan
+  title: Question register
+  description: Illustrative application for the request manager. Will Port Azure accept
+    a relief ship within 72 hours? Separate permission to enter from capacity to unload.
+spec:
+  group: application
+  properties:
+    scope: training

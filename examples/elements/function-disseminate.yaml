@@ -1,0 +1,10 @@
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: function-disseminate
+  title: Publish reviewed brief
+  description: Maintain the decision brief and its revision history.
+spec:
+  group: application
+  properties:
+    check: Audience and version checked, receipt recorded

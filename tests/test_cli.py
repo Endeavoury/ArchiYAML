@@ -22,11 +22,11 @@ def test_cli(tmp_path):
     assert cli("init", p).returncode != 0
     assert p.read_text() == "keep"
     assert json.loads(cli("types").stdout)["version"] == "3.2"
-    source = "examples/orders.yaml"
+    source = "tests/fixtures/orders.yaml"
     assert cli("validate", source, "--strict").returncode == 0
     assert (
         cli("export", source, "--json").stdout
-        == Path("examples/orders.json").read_text()
+        == Path("tests/fixtures/orders.json").read_text()
     )
     assert (
         json.loads(cli("view", source, "overview", "--json").stdout)["view"]["id"]
@@ -34,7 +34,7 @@ def test_cli(tmp_path):
     )
     bad = cli("view", source, "nope")
     assert bad.returncode and not bad.stdout and "nope" in bad.stderr
-    shutil.copytree("examples/orders-elements", tmp_path / "orders-elements")
+    shutil.copytree("tests/fixtures/orders-elements", tmp_path / "orders-elements")
     p.write_text(Path(source).read_text().replace("Serving", "Flow"))
     assert cli("validate", p, "--strict").returncode
     result = cli("export", p)
@@ -45,10 +45,15 @@ def test_cli(tmp_path):
 
 
 def test_drift(tmp_path):
-    shutil.copytree("examples/orders-elements", tmp_path / "examples/orders-elements")
-    for name in ("catalog.yaml", "base.yaml", "examples/orders.yaml"):
+    shutil.copytree(
+        "examples", tmp_path / "examples", ignore=shutil.ignore_patterns("*.json")
+    )
+    shutil.copytree(
+        "tests/fixtures/orders-elements", tmp_path / "tests/fixtures/orders-elements"
+    )
+    for name in ("catalog.yaml", "base.yaml", "tests/fixtures/orders.yaml"):
         target = tmp_path / name
-        target.parent.mkdir(exist_ok=True)
+        target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(name, target)
     subprocess.run(
         [sys.executable, ROOT / "tools/generate.py"],
@@ -61,10 +66,11 @@ def test_drift(tmp_path):
         "kinds.json",
         "templates/**/*.yaml",
         "docs/reference.md",
-        "examples/relationships.yaml",
-        "examples/relationship-elements/*.yaml",
-        "examples/orders.json",
-        "examples/overview.json",
+        "tests/fixtures/relationships.yaml",
+        "tests/fixtures/relationship-elements/*.yaml",
+        "tests/fixtures/orders.json",
+        "tests/fixtures/overview.json",
+        "examples/*.json",
     ]
 
     def files(root):
@@ -80,9 +86,9 @@ def test_drift(tmp_path):
 
 def test_selective_loading(tmp_path):
     project = tmp_path / "model.yaml"
-    shutil.copy("examples/enterprise.yaml", project)
+    shutil.copy("tests/fixtures/enterprise.yaml", project)
     directory = tmp_path / "enterprise-elements"
-    shutil.copytree("examples/enterprise-elements", directory)
+    shutil.copytree("tests/fixtures/enterprise-elements", directory)
     (directory / "host.yaml").write_text("bad: [")
     result = cli("view", project, "outcomes", "--strict")
     assert result.returncode == 0, result.stderr
@@ -173,11 +179,13 @@ def test_kind_cli():
     bad = cli("describe", "MissingKind")
     assert bad.returncode != 0 and not bad.stdout and "MissingKind" in bad.stderr
     for args, sample in [
-        (("export", "examples/orders.yaml"), "orders"),
-        (("view", "examples/orders.yaml", "overview"), "overview"),
+        (("export", "tests/fixtures/orders.yaml"), "orders"),
+        (("view", "tests/fixtures/orders.yaml", "overview"), "overview"),
     ]:
         result = cli(*args, "--with-context", "--strict")
         assert result.returncode == 0, result.stderr
         bundle = json.loads(result.stdout)
-        assert bundle["data"] == json.loads(Path(f"examples/{sample}.json").read_text())
+        assert bundle["data"] == json.loads(
+            Path(f"tests/fixtures/{sample}.json").read_text()
+        )
         assert bundle["kinds"]["ApplicationService"] == definition

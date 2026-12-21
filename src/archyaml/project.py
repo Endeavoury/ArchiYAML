@@ -23,11 +23,11 @@ def check_document(name, path, data):
         )
 
 
-def _element(directory, filename):
+def _element(directory, filename, reader):
     path = directory / filename
     if path.is_symlink() or not path.is_file():
         raise ValueError(f"{path}: provide a regular element file without symlinks")
-    item = read_yaml(path)
+    item = reader(path)
     check_document("element", path, item)
     field = "metadata.name" if "apiVersion" in item else "id"
     item = unpack(item)
@@ -38,10 +38,10 @@ def _element(directory, filename):
     return item
 
 
-def load(path, *, view=None):
+def load(path, *, view=None, reader=read_yaml):
     """Load a full project, a selected view's dependencies, or legacy YAML."""
     path = Path(path)
-    data = read_yaml(path)
+    data = reader(path)
     if (
         isinstance(data, list)
         and data
@@ -90,7 +90,7 @@ def load(path, *, view=None):
     data["elements"] = []
     for filename, origin in files.items():
         try:
-            data["elements"].append(_element(directory, filename))
+            data["elements"].append(_element(directory, filename, reader))
         except (ValueError, OSError) as exc:
             raise ValueError(f"{path}: {origin}: {exc}") from exc
     data["format"] = "architecture/v1"

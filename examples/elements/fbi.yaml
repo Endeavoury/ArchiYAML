@@ -1,0 +1,16 @@
+apiVersion: archyaml/v1
+kind: BusinessActor
+metadata:
+  name: fbi
+  links:
+  - title: ODNI member directory
+    url: https://www.dni.gov/index.php/what-we-do/members-of-the-ic
+  tags:
+  - public-mission
+  title: FBI
+  description: Federal Bureau of Investigation. Combines intelligence and law enforcement
+    responsibilities in the United States.
+spec:
+  group: business
+  properties:
+    fullName: Federal Bureau of Investigation

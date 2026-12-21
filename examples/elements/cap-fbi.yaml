@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-fbi
+  title: Domestic threat assessment
+  description: Assess threats to U.S. national security within the domestic mission.
+spec:
+  group: strategy
+  properties:
+    illustrativeMeasure: Assessments with a documented scope
+    scope: Educational interpretation of public mission

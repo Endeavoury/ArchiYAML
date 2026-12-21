@@ -1,0 +1,8 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: analyst
+  title: Analyst
+  description: Evaluates evidence, tests assumptions and communicates uncertainty.
+spec:
+  group: business

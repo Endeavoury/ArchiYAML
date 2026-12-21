@@ -1,0 +1,14 @@
+apiVersion: archyaml/v1
+kind: ValueStream
+metadata:
+  name: stage-evaluate
+  title: 6 · Evaluation
+  description: Improve the next answer. Ask whether the brief resolved the choice.
+    Feed the unanswered berth capacity question back into planning. Assess quality
+    throughout the cycle.
+spec:
+  group: strategy
+  properties:
+    addedValue: Improve the next answer
+    exitCriteria: Follow-up owner and review date agreed
+    sequence: 6

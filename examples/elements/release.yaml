@@ -1,0 +1,8 @@
+apiVersion: archyaml/v1
+kind: Deliverable
+metadata:
+  name: release
+  title: Reviewed portal release
+  description: Portal, evidence links and acceptance record for the exercise.
+spec:
+  group: implementation_migration

@@ -1,0 +1,12 @@
+apiVersion: archyaml/v1
+kind: ApplicationComponent
+metadata:
+  name: app-evaluate
+  title: Review register
+  description: Illustrative application for the evaluation lead. Ask whether the brief
+    resolved the choice. Feed the unanswered berth capacity question back into planning.
+    Assess quality throughout the cycle.
+spec:
+  group: application
+  properties:
+    scope: training

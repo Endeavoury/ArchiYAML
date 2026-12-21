@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: ValueStream
+metadata:
+  name: stage-collect
+  title: 2 · Collection
+  description: Obtain relevant evidence. Gather the fictional port bulletin, storm
+    forecast and terminal status report. Record which reports quote the same bulletin.
+spec:
+  group: strategy
+  properties:
+    addedValue: Obtain relevant evidence
+    exitCriteria: Source, timestamp and permitted use captured
+    sequence: 2

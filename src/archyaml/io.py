@@ -51,8 +51,13 @@ def check_json(value, path="$", active=None):
 
 
 def load(path):
+    return parse_yaml(Path(path).read_bytes(), path)
+
+
+def parse_yaml(raw, path, loader=Loader):
+    """Apply the same YAML and JSON checks to disk and workspace inputs."""
     try:
-        data = yaml.load(Path(path).read_text(encoding="utf-8"), Loader=Loader)
+        data = yaml.load(raw.decode("utf-8"), Loader=loader)
         check_json(data)
         return data
     except (ValueError, yaml.YAMLError, RecursionError, OverflowError) as exc:

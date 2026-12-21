@@ -1,0 +1,9 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: role-collect
+  title: Report coordinator
+  description: Accountable in this exercise for the following check. Source, timestamp
+    and permitted use captured.
+spec:
+  group: business

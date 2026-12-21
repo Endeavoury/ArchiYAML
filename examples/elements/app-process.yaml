@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: ApplicationComponent
+metadata:
+  name: app-process
+  title: Evidence workspace
+  description: Illustrative application for the data steward. Convert local times
+    to UTC and distinguish reopening of the channel from reopening of the berths.
+spec:
+  group: application
+  properties:
+    scope: training

@@ -1,0 +1,48 @@
+{
+  "archimate": "3.2",
+  "elements": [
+    {
+      "group": "business",
+      "id": "fulfill",
+      "name": "Fulfill order",
+      "type": "BusinessProcess"
+    },
+    {
+      "group": "application",
+      "id": "tracking",
+      "name": "Order tracking",
+      "type": "ApplicationService"
+    }
+  ],
+  "format": "architecture/v1",
+  "model": {
+    "id": "orders",
+    "name": "Order fulfillment"
+  },
+  "relationships": [
+    {
+      "id": "supports",
+      "source": "tracking",
+      "target": "fulfill",
+      "type": "Serving"
+    }
+  ],
+  "view": {
+    "direction": "TB",
+    "edges": [
+      {
+        "ref": "supports"
+      }
+    ],
+    "id": "overview",
+    "name": "Business support",
+    "nodes": [
+      {
+        "ref": "fulfill"
+      },
+      {
+        "ref": "tracking"
+      }
+    ]
+  }
+}

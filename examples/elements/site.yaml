@@ -1,0 +1,8 @@
+apiVersion: archyaml/v1
+kind: Facility
+metadata:
+  name: site
+  title: Training center
+  description: Fictional site for the exercise environment.
+spec:
+  group: physical

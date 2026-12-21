@@ -1,0 +1,3767 @@
+{
+  "archimate": "3.2",
+  "elements": [
+    {
+      "description": "Define the decision. Will Port Azure accept a relief ship within 72 hours? Separate permission to enter from capacity to unload.",
+      "group": "strategy",
+      "id": "stage-plan",
+      "name": "1 \u00b7 Planning",
+      "properties": {
+        "addedValue": "Define the decision",
+        "exitCriteria": "Decision deadline, audience and alternatives recorded",
+        "sequence": 1
+      },
+      "type": "ValueStream"
+    },
+    {
+      "description": "Obtain relevant evidence. Gather the fictional port bulletin, storm forecast and terminal status report. Record which reports quote the same bulletin.",
+      "group": "strategy",
+      "id": "stage-collect",
+      "name": "2 \u00b7 Collection",
+      "properties": {
+        "addedValue": "Obtain relevant evidence",
+        "exitCriteria": "Source, timestamp and permitted use captured",
+        "sequence": 2
+      },
+      "type": "ValueStream"
+    },
+    {
+      "description": "Make evidence comparable. Convert local times to UTC and distinguish reopening of the channel from reopening of the berths.",
+      "group": "strategy",
+      "id": "stage-process",
+      "name": "3 \u00b7 Processing",
+      "properties": {
+        "addedValue": "Make evidence comparable",
+        "exitCriteria": "Duplicate reports grouped and times aligned",
+        "sequence": 3
+      },
+      "type": "ValueStream"
+    },
+    {
+      "description": "Explain likely outcomes. Compare repair delays with partial reopening. Record assumptions, alternatives, gaps and confidence separately.",
+      "group": "strategy",
+      "id": "stage-analyze",
+      "name": "4 \u00b7 Analysis",
+      "properties": {
+        "addedValue": "Explain likely outcomes",
+        "exitCriteria": "Independent challenge complete and dissent preserved",
+        "sequence": 4
+      },
+      "type": "ValueStream"
+    },
+    {
+      "description": "Deliver usable advice. Communicate the assessment, limits and update triggers to the intended audience before route selection.",
+      "group": "strategy",
+      "id": "stage-disseminate",
+      "name": "5 \u00b7 Dissemination",
+      "properties": {
+        "addedValue": "Deliver usable advice",
+        "exitCriteria": "Audience and version checked, receipt recorded",
+        "sequence": 5
+      },
+      "type": "ValueStream"
+    },
+    {
+      "description": "Improve the next answer. Ask whether the brief resolved the choice. Feed the unanswered berth capacity question back into planning. Assess quality throughout the cycle.",
+      "group": "strategy",
+      "id": "stage-evaluate",
+      "name": "6 \u00b7 Evaluation",
+      "properties": {
+        "addedValue": "Improve the next answer",
+        "exitCriteria": "Follow-up owner and review date agreed",
+        "sequence": 6
+      },
+      "type": "ValueStream"
+    },
+    {
+      "description": "Ability to define the decision across missions.",
+      "group": "strategy",
+      "id": "cap-plan",
+      "name": "Requirements management",
+      "properties": {
+        "measure": "Questions with a named decision owner",
+        "qualityCheck": "Decision deadline, audience and alternatives recorded"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Ability to obtain relevant evidence across missions.",
+      "group": "strategy",
+      "id": "cap-collect",
+      "name": "Evidence acquisition",
+      "properties": {
+        "measure": "Share of reports with known origin",
+        "qualityCheck": "Source, timestamp and permitted use captured"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Ability to make evidence comparable across missions.",
+      "group": "strategy",
+      "id": "cap-process",
+      "name": "Information preparation",
+      "properties": {
+        "measure": "Unresolved timestamp conflicts",
+        "qualityCheck": "Duplicate reports grouped and times aligned"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Ability to explain likely outcomes across missions.",
+      "group": "strategy",
+      "id": "cap-analyze",
+      "name": "All-source assessment",
+      "properties": {
+        "measure": "Judgments with explicit confidence rationale",
+        "qualityCheck": "Independent challenge complete and dissent preserved"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Ability to deliver usable advice across missions.",
+      "group": "strategy",
+      "id": "cap-disseminate",
+      "name": "Product dissemination",
+      "properties": {
+        "measure": "Minutes between approval and receipt",
+        "qualityCheck": "Audience and version checked, receipt recorded"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Ability to improve the next answer across missions.",
+      "group": "strategy",
+      "id": "cap-evaluate",
+      "name": "Learning and evaluation",
+      "properties": {
+        "measure": "Open questions returned to planning",
+        "qualityCheck": "Follow-up owner and review date agreed"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Turn uncertainty about Port Azure into a decision on when to dispatch relief cargo.",
+      "group": "strategy",
+      "id": "mission",
+      "name": "Inform a relief decision",
+      "properties": {
+        "beneficiary": "Relief policy desk",
+        "horizonHours": 72
+      },
+      "type": "ValueStream"
+    },
+    {
+      "description": "Needs a timely assessment before reserving cargo capacity.",
+      "group": "motivation",
+      "id": "desk",
+      "name": "Relief policy desk",
+      "type": "Stakeholder"
+    },
+    {
+      "description": "Reports disagree about what reopening means for relief cargo.",
+      "group": "motivation",
+      "id": "uncertainty",
+      "name": "Storm disruption",
+      "type": "Driver"
+    },
+    {
+      "description": "Provide a defensible assessment before the fictional booking deadline.",
+      "group": "motivation",
+      "id": "decision",
+      "name": "Decide before dispatch",
+      "properties": {
+        "deadline": "16:00 UTC"
+      },
+      "type": "Goal"
+    },
+    {
+      "description": "The desk keeps a diversion option open while waiting for berth confirmation.",
+      "group": "motivation",
+      "id": "option",
+      "name": "Fallback capacity reserved",
+      "properties": {
+        "evidence": "Reservation receipt in the exercise log"
+      },
+      "type": "Outcome"
+    },
+    {
+      "description": "The decision maker can explain which evidence would change the routing choice.",
+      "group": "motivation",
+      "id": "trust",
+      "name": "Decision confidence",
+      "type": "Value"
+    },
+    {
+      "description": "Record evidence references and an alternative explanation for each key judgment.",
+      "group": "motivation",
+      "id": "trace",
+      "name": "Trace every judgment",
+      "properties": {
+        "acceptance": "Every key judgment links to at least one source family."
+      },
+      "type": "Requirement"
+    },
+    {
+      "description": "Separate observations, assumptions and judgments. Explain the confidence level.",
+      "group": "motivation",
+      "id": "standard",
+      "name": "Show uncertainty",
+      "type": "Principle"
+    },
+    {
+      "description": "Exclude real personal information and operational reporting.",
+      "group": "motivation",
+      "id": "privacy",
+      "name": "Use exercise data only",
+      "type": "Constraint"
+    },
+    {
+      "description": "Compare repair delays with partial reopening. Record assumptions, alternatives, gaps and confidence separately.",
+      "group": "business",
+      "id": "analyze",
+      "name": "Assess port readiness",
+      "properties": {
+        "completion": "Independent challenge complete and dissent preserved",
+        "output": "Analytic assessment"
+      },
+      "type": "BusinessProcess"
+    },
+    {
+      "description": "Accountable in this exercise for the following check. Decision deadline, audience and alternatives recorded.",
+      "group": "business",
+      "id": "role-plan",
+      "name": "Request manager",
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Will Port Azure accept a relief ship within 72 hours? Separate permission to enter from capacity to unload.",
+      "group": "business",
+      "id": "plan",
+      "name": "Scope the question",
+      "properties": {
+        "completion": "Decision deadline, audience and alternatives recorded",
+        "output": "Decision brief request"
+      },
+      "type": "BusinessProcess"
+    },
+    {
+      "description": "Accountable in this exercise for the following check. Source, timestamp and permitted use captured.",
+      "group": "business",
+      "id": "role-collect",
+      "name": "Report coordinator",
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Gather the fictional port bulletin, storm forecast and terminal status report. Record which reports quote the same bulletin.",
+      "group": "business",
+      "id": "collect",
+      "name": "Gather approved reports",
+      "properties": {
+        "completion": "Source, timestamp and permitted use captured",
+        "output": "Source register"
+      },
+      "type": "BusinessProcess"
+    },
+    {
+      "description": "Accountable in this exercise for the following check. Duplicate reports grouped and times aligned.",
+      "group": "business",
+      "id": "role-process",
+      "name": "Data steward",
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Convert local times to UTC and distinguish reopening of the channel from reopening of the berths.",
+      "group": "business",
+      "id": "process",
+      "name": "Normalize observations",
+      "properties": {
+        "completion": "Duplicate reports grouped and times aligned",
+        "output": "Evidence timeline"
+      },
+      "type": "BusinessProcess"
+    },
+    {
+      "description": "Accountable in this exercise for the following check. Independent challenge complete and dissent preserved.",
+      "group": "business",
+      "id": "role-analyze",
+      "name": "Lead analyst",
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Accountable in this exercise for the following check. Audience and version checked, receipt recorded.",
+      "group": "business",
+      "id": "role-disseminate",
+      "name": "Briefing officer",
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Communicate the assessment, limits and update triggers to the intended audience before route selection.",
+      "group": "business",
+      "id": "disseminate",
+      "name": "Brief the decision desk",
+      "properties": {
+        "completion": "Audience and version checked, receipt recorded",
+        "output": "Decision brief"
+      },
+      "type": "BusinessProcess"
+    },
+    {
+      "description": "Accountable in this exercise for the following check. Follow-up owner and review date agreed.",
+      "group": "business",
+      "id": "role-evaluate",
+      "name": "Evaluation lead",
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Ask whether the brief resolved the choice. Feed the unanswered berth capacity question back into planning. Assess quality throughout the cycle.",
+      "group": "business",
+      "id": "evaluate",
+      "name": "Review usefulness",
+      "properties": {
+        "completion": "Follow-up owner and review date agreed",
+        "output": "Feedback record"
+      },
+      "type": "BusinessProcess"
+    },
+    {
+      "description": "Office of the Director of National Intelligence. Coordinates intelligence across the community.",
+      "group": "business",
+      "id": "odni",
+      "metadata": {
+        "links": [
+          {
+            "title": "ODNI member directory",
+            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
+          }
+        ],
+        "tags": [
+          "public-mission"
+        ]
+      },
+      "name": "ODNI",
+      "properties": {
+        "fullName": "Office of the Director of National Intelligence"
+      },
+      "type": "BusinessActor"
+    },
+    {
+      "description": "Coordinates intelligence across the community.",
+      "group": "business",
+      "id": "odni-role",
+      "name": "Community integration",
+      "properties": {
+        "scope": "Selected public mission"
+      },
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Federal Bureau of Investigation. Combines intelligence and law enforcement responsibilities in the United States.",
+      "group": "business",
+      "id": "fbi",
+      "metadata": {
+        "links": [
+          {
+            "title": "ODNI member directory",
+            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
+          }
+        ],
+        "tags": [
+          "public-mission"
+        ]
+      },
+      "name": "FBI",
+      "properties": {
+        "fullName": "Federal Bureau of Investigation"
+      },
+      "type": "BusinessActor"
+    },
+    {
+      "description": "Combines intelligence and law enforcement responsibilities in the United States.",
+      "group": "business",
+      "id": "fbi-role",
+      "name": "Domestic security",
+      "properties": {
+        "scope": "Selected public mission"
+      },
+      "type": "BusinessRole"
+    },
+    {
+      "description": "National Security Agency. Provides foreign signals intelligence and cybersecurity expertise.",
+      "group": "business",
+      "id": "nsa",
+      "metadata": {
+        "links": [
+          {
+            "title": "ODNI member directory",
+            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
+          }
+        ],
+        "tags": [
+          "public-mission"
+        ]
+      },
+      "name": "NSA",
+      "properties": {
+        "fullName": "National Security Agency"
+      },
+      "type": "BusinessActor"
+    },
+    {
+      "description": "Provides foreign signals intelligence and cybersecurity expertise.",
+      "group": "business",
+      "id": "nsa-role",
+      "name": "Signals intelligence",
+      "properties": {
+        "scope": "Selected public mission"
+      },
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Central Intelligence Agency. Collects and analyzes foreign intelligence for national security customers.",
+      "group": "business",
+      "id": "cia",
+      "metadata": {
+        "links": [
+          {
+            "title": "ODNI member directory",
+            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
+          }
+        ],
+        "tags": [
+          "public-mission"
+        ]
+      },
+      "name": "CIA",
+      "properties": {
+        "fullName": "Central Intelligence Agency"
+      },
+      "type": "BusinessActor"
+    },
+    {
+      "description": "Collects and analyzes foreign intelligence for national security customers.",
+      "group": "business",
+      "id": "cia-role",
+      "name": "Foreign intelligence",
+      "properties": {
+        "scope": "Selected public mission"
+      },
+      "type": "BusinessRole"
+    },
+    {
+      "description": "National Geospatial-Intelligence Agency. Provides analysis of imagery and geographic information.",
+      "group": "business",
+      "id": "nga",
+      "metadata": {
+        "links": [
+          {
+            "title": "ODNI member directory",
+            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
+          }
+        ],
+        "tags": [
+          "public-mission"
+        ]
+      },
+      "name": "NGA",
+      "properties": {
+        "fullName": "National Geospatial-Intelligence Agency"
+      },
+      "type": "BusinessActor"
+    },
+    {
+      "description": "Provides analysis of imagery and geographic information.",
+      "group": "business",
+      "id": "nga-role",
+      "name": "Geospatial intelligence",
+      "properties": {
+        "scope": "Selected public mission"
+      },
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Defense Intelligence Agency. Produces military intelligence for defense decision makers.",
+      "group": "business",
+      "id": "dia",
+      "metadata": {
+        "links": [
+          {
+            "title": "ODNI member directory",
+            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
+          }
+        ],
+        "tags": [
+          "public-mission"
+        ]
+      },
+      "name": "DIA",
+      "properties": {
+        "fullName": "Defense Intelligence Agency"
+      },
+      "type": "BusinessActor"
+    },
+    {
+      "description": "Produces military intelligence for defense decision makers.",
+      "group": "business",
+      "id": "dia-role",
+      "name": "Defense intelligence",
+      "properties": {
+        "scope": "Selected public mission"
+      },
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Bureau of Intelligence and Research. Provides independent analysis for U.S. foreign policy.",
+      "group": "business",
+      "id": "inr",
+      "metadata": {
+        "links": [
+          {
+            "title": "ODNI member directory",
+            "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
+          }
+        ],
+        "tags": [
+          "public-mission"
+        ]
+      },
+      "name": "State / INR",
+      "properties": {
+        "fullName": "Bureau of Intelligence and Research"
+      },
+      "type": "BusinessActor"
+    },
+    {
+      "description": "Provides independent analysis for U.S. foreign policy.",
+      "group": "business",
+      "id": "inr-role",
+      "name": "Diplomatic analysis",
+      "properties": {
+        "scope": "Selected public mission"
+      },
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Illustrative subject area for community integration. Inclusion depends on relevance and authority.",
+      "group": "business",
+      "id": "odni-context",
+      "name": "Cross-agency priorities",
+      "properties": {
+        "requiredForExercise": false
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Illustrative subject area for domestic security. Inclusion depends on relevance and authority.",
+      "group": "business",
+      "id": "fbi-context",
+      "name": "Domestic threat context",
+      "properties": {
+        "requiredForExercise": false
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Illustrative subject area for signals intelligence. Inclusion depends on relevance and authority.",
+      "group": "business",
+      "id": "nsa-context",
+      "name": "Foreign signals context",
+      "properties": {
+        "requiredForExercise": false
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Illustrative subject area for foreign intelligence. Inclusion depends on relevance and authority.",
+      "group": "business",
+      "id": "cia-context",
+      "name": "Foreign developments",
+      "properties": {
+        "requiredForExercise": false
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Illustrative subject area for geospatial intelligence. Inclusion depends on relevance and authority.",
+      "group": "business",
+      "id": "nga-context",
+      "name": "Geographic context",
+      "properties": {
+        "requiredForExercise": false
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Illustrative subject area for defense intelligence. Inclusion depends on relevance and authority.",
+      "group": "business",
+      "id": "dia-context",
+      "name": "Defense implications",
+      "properties": {
+        "requiredForExercise": false
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Illustrative subject area for diplomatic analysis. Inclusion depends on relevance and authority.",
+      "group": "business",
+      "id": "inr-context",
+      "name": "Diplomatic implications",
+      "properties": {
+        "requiredForExercise": false
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Decide which perspectives could change the answer. Exclude unrelated reporting and document the reason.",
+      "group": "business",
+      "id": "relevance",
+      "name": "Screen for relevance",
+      "type": "BusinessProcess"
+    },
+    {
+      "description": "Decision due at 16:00 UTC. Compare direct delivery with an alternate port.",
+      "group": "business",
+      "id": "record-plan",
+      "name": "Decision brief request",
+      "properties": {
+        "exercise": true,
+        "qualityCheck": "Decision deadline, audience and alternatives recorded",
+        "version": 1
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Bulletin A and two reports repeating A count as one source family.",
+      "group": "business",
+      "id": "record-collect",
+      "name": "Source register",
+      "properties": {
+        "exercise": true,
+        "qualityCheck": "Source, timestamp and permitted use captured",
+        "version": 1
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Channel inspection ends at 12:00 UTC. Berth inspection time remains unknown.",
+      "group": "business",
+      "id": "record-process",
+      "name": "Evidence timeline",
+      "properties": {
+        "exercise": true,
+        "qualityCheck": "Duplicate reports grouped and times aligned",
+        "version": 1
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Limited entry is plausible. Full unloading capacity remains uncertain.",
+      "group": "business",
+      "id": "record-analyze",
+      "name": "Analytic assessment",
+      "properties": {
+        "exercise": true,
+        "qualityCheck": "Independent challenge complete and dissent preserved",
+        "version": 1
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Reserve alternate capacity pending confirmation of a usable berth.",
+      "group": "business",
+      "id": "record-disseminate",
+      "name": "Decision brief",
+      "properties": {
+        "exercise": true,
+        "qualityCheck": "Audience and version checked, receipt recorded",
+        "version": 1
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "What unloading rate can the relief ship expect at the surviving berth?",
+      "group": "business",
+      "id": "record-evaluate",
+      "name": "Feedback record",
+      "properties": {
+        "exercise": true,
+        "qualityCheck": "Follow-up owner and review date agreed",
+        "version": 1
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "The channel may reopen after inspection. The notice gives no berth capacity.",
+      "group": "business",
+      "id": "bulletin",
+      "name": "Port bulletin",
+      "properties": {
+        "origin": "Port Azure simulation",
+        "sourceFamily": "bulletin"
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "High winds could delay repair crews. The forecast does not confirm actual damage.",
+      "group": "business",
+      "id": "forecast",
+      "name": "Weather forecast",
+      "properties": {
+        "origin": "Port Azure simulation",
+        "sourceFamily": "forecast"
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "One berth awaits a load test. Its handling rate has not been measured.",
+      "group": "business",
+      "id": "terminal",
+      "name": "Terminal update",
+      "properties": {
+        "origin": "Port Azure simulation",
+        "sourceFamily": "terminal"
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Reprints the port bulletin without independent confirmation.",
+      "group": "business",
+      "id": "mirror",
+      "name": "Syndicated report",
+      "properties": {
+        "origin": "Port Azure simulation",
+        "sourceFamily": "bulletin"
+      },
+      "type": "BusinessObject"
+    },
+    {
+      "description": "Moderate confidence. The port notice supports entry after inspection, but unloading remains unconfirmed.",
+      "group": "motivation",
+      "id": "partial",
+      "name": "Limited access likely",
+      "properties": {
+        "assumption": "Channel inspection succeeds",
+        "wouldChange": "An adverse inspection result"
+      },
+      "type": "Assessment"
+    },
+    {
+      "description": "Lower confidence. High winds could delay inspection. No independent damage survey is available.",
+      "group": "motivation",
+      "id": "delay",
+      "name": "Extended closure possible",
+      "properties": {
+        "wouldChange": "A failed berth test or prolonged warning"
+      },
+      "type": "Assessment"
+    },
+    {
+      "description": "Tests whether a different interpretation of the same observations would change the decision.",
+      "group": "business",
+      "id": "reviewer",
+      "name": "Independent reviewer",
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Evaluates evidence, tests assumptions and communicates uncertainty.",
+      "group": "business",
+      "id": "analyst",
+      "name": "Analyst",
+      "type": "BusinessRole"
+    },
+    {
+      "description": "Check for circular reporting, compare competing explanations and retain unresolved disagreements.",
+      "group": "business",
+      "id": "challenge",
+      "name": "Challenge the assessment",
+      "type": "BusinessProcess"
+    },
+    {
+      "description": "Illustrative application for the request manager. Will Port Azure accept a relief ship within 72 hours? Separate permission to enter from capacity to unload.",
+      "group": "application",
+      "id": "app-plan",
+      "name": "Question register",
+      "properties": {
+        "scope": "training"
+      },
+      "type": "ApplicationComponent"
+    },
+    {
+      "description": "Maintain the decision brief request and its revision history.",
+      "group": "application",
+      "id": "function-plan",
+      "name": "Record deadlines",
+      "properties": {
+        "check": "Decision deadline, audience and alternatives recorded"
+      },
+      "type": "ApplicationFunction"
+    },
+    {
+      "description": "Illustrative application for the report coordinator. Gather the fictional port bulletin, storm forecast and terminal status report. Record which reports quote the same bulletin.",
+      "group": "application",
+      "id": "app-collect",
+      "name": "Source catalog",
+      "properties": {
+        "scope": "training"
+      },
+      "type": "ApplicationComponent"
+    },
+    {
+      "description": "Maintain the source register and its revision history.",
+      "group": "application",
+      "id": "function-collect",
+      "name": "Index reports",
+      "properties": {
+        "check": "Source, timestamp and permitted use captured"
+      },
+      "type": "ApplicationFunction"
+    },
+    {
+      "description": "Illustrative application for the data steward. Convert local times to UTC and distinguish reopening of the channel from reopening of the berths.",
+      "group": "application",
+      "id": "app-process",
+      "name": "Evidence workspace",
+      "properties": {
+        "scope": "training"
+      },
+      "type": "ApplicationComponent"
+    },
+    {
+      "description": "Maintain the evidence timeline and its revision history.",
+      "group": "application",
+      "id": "function-process",
+      "name": "Reconcile timestamps",
+      "properties": {
+        "check": "Duplicate reports grouped and times aligned"
+      },
+      "type": "ApplicationFunction"
+    },
+    {
+      "description": "Illustrative application for the lead analyst. Compare repair delays with partial reopening. Record assumptions, alternatives, gaps and confidence separately.",
+      "group": "application",
+      "id": "app-analyze",
+      "name": "Analysis workbench",
+      "properties": {
+        "scope": "training"
+      },
+      "type": "ApplicationComponent"
+    },
+    {
+      "description": "Maintain the analytic assessment and its revision history.",
+      "group": "application",
+      "id": "function-analyze",
+      "name": "Compare hypotheses",
+      "properties": {
+        "check": "Independent challenge complete and dissent preserved"
+      },
+      "type": "ApplicationFunction"
+    },
+    {
+      "description": "Illustrative application for the briefing officer. Communicate the assessment, limits and update triggers to the intended audience before route selection.",
+      "group": "application",
+      "id": "app-disseminate",
+      "name": "Briefing portal",
+      "properties": {
+        "scope": "training"
+      },
+      "type": "ApplicationComponent"
+    },
+    {
+      "description": "Maintain the decision brief and its revision history.",
+      "group": "application",
+      "id": "function-disseminate",
+      "name": "Publish reviewed brief",
+      "properties": {
+        "check": "Audience and version checked, receipt recorded"
+      },
+      "type": "ApplicationFunction"
+    },
+    {
+      "description": "Illustrative application for the evaluation lead. Ask whether the brief resolved the choice. Feed the unanswered berth capacity question back into planning. Assess quality throughout the cycle.",
+      "group": "application",
+      "id": "app-evaluate",
+      "name": "Review register",
+      "properties": {
+        "scope": "training"
+      },
+      "type": "ApplicationComponent"
+    },
+    {
+      "description": "Maintain the feedback record and its revision history.",
+      "group": "application",
+      "id": "function-evaluate",
+      "name": "Track open questions",
+      "properties": {
+        "check": "Follow-up owner and review date agreed"
+      },
+      "type": "ApplicationFunction"
+    },
+    {
+      "description": "Provides request intake to the request manager during planning.",
+      "group": "application",
+      "id": "request-service",
+      "metadata": {
+        "owner": "exercise-team",
+        "system": "port-azure",
+        "tags": [
+          "exercise",
+          "plan"
+        ]
+      },
+      "name": "Request intake",
+      "properties": {
+        "output": "Decision brief request"
+      },
+      "type": "ApplicationService"
+    },
+    {
+      "description": "Provides report discovery to the report coordinator during collection.",
+      "group": "application",
+      "id": "catalog-service",
+      "metadata": {
+        "owner": "exercise-team",
+        "system": "port-azure",
+        "tags": [
+          "exercise",
+          "collect"
+        ]
+      },
+      "name": "Report discovery",
+      "properties": {
+        "output": "Source register"
+      },
+      "type": "ApplicationService"
+    },
+    {
+      "description": "Provides timeline alignment to the data steward during processing.",
+      "group": "application",
+      "id": "timeline-service",
+      "metadata": {
+        "owner": "exercise-team",
+        "system": "port-azure",
+        "tags": [
+          "exercise",
+          "process"
+        ]
+      },
+      "name": "Timeline alignment",
+      "properties": {
+        "output": "Evidence timeline"
+      },
+      "type": "ApplicationService"
+    },
+    {
+      "description": "Provides evidence comparison to the lead analyst during analysis.",
+      "group": "application",
+      "id": "analysis-service",
+      "metadata": {
+        "owner": "exercise-team",
+        "system": "port-azure",
+        "tags": [
+          "exercise",
+          "analyze"
+        ]
+      },
+      "name": "Evidence comparison",
+      "properties": {
+        "output": "Analytic assessment"
+      },
+      "type": "ApplicationService"
+    },
+    {
+      "description": "Provides briefing delivery to the briefing officer during dissemination.",
+      "group": "application",
+      "id": "briefing-service",
+      "metadata": {
+        "owner": "exercise-team",
+        "system": "port-azure",
+        "tags": [
+          "exercise",
+          "disseminate"
+        ]
+      },
+      "name": "Briefing delivery",
+      "properties": {
+        "output": "Decision brief"
+      },
+      "type": "ApplicationService"
+    },
+    {
+      "description": "Provides feedback capture to the evaluation lead during evaluation.",
+      "group": "application",
+      "id": "feedback-service",
+      "metadata": {
+        "owner": "exercise-team",
+        "system": "port-azure",
+        "tags": [
+          "exercise",
+          "evaluate"
+        ]
+      },
+      "name": "Feedback capture",
+      "properties": {
+        "output": "Feedback record"
+      },
+      "type": "ApplicationService"
+    },
+    {
+      "description": "Structured form of the evidence timeline.",
+      "group": "application",
+      "id": "data-process",
+      "name": "Observation dataset",
+      "properties": {
+        "fields": [
+          "sourceFamily",
+          "observedAt",
+          "claim"
+        ]
+      },
+      "type": "DataObject"
+    },
+    {
+      "description": "Structured form of the analytic assessment.",
+      "group": "application",
+      "id": "data-analyze",
+      "name": "Judgment register",
+      "properties": {
+        "fields": [
+          "claim",
+          "confidence",
+          "alternative",
+          "evidenceIds"
+        ]
+      },
+      "type": "DataObject"
+    },
+    {
+      "description": "Structured form of the decision brief.",
+      "group": "application",
+      "id": "data-disseminate",
+      "name": "Brief edition",
+      "properties": {
+        "fields": [
+          "edition",
+          "audience",
+          "approvedAt",
+          "judgmentIds"
+        ]
+      },
+      "type": "DataObject"
+    },
+    {
+      "description": "Fictional site for the exercise environment.",
+      "group": "physical",
+      "id": "site",
+      "name": "Training center",
+      "type": "Facility"
+    },
+    {
+      "description": "Isolated training environment with synthetic information only.",
+      "group": "technology",
+      "id": "host",
+      "name": "Exercise runtime",
+      "type": "Node"
+    },
+    {
+      "description": "Versioned build of the exercise briefing portal.",
+      "group": "technology",
+      "id": "package",
+      "name": "Portal package",
+      "properties": {
+        "release": "1.0"
+      },
+      "type": "Artifact"
+    },
+    {
+      "description": "Start and stop the simulation applications for a workshop.",
+      "group": "technology",
+      "id": "runtime",
+      "name": "Run exercise workloads",
+      "type": "TechnologyFunction"
+    },
+    {
+      "description": "Run the exercise applications for the duration of a workshop.",
+      "group": "technology",
+      "id": "hosting",
+      "name": "Application hosting",
+      "type": "TechnologyService"
+    },
+    {
+      "description": "The exercise starts with separate notes and unversioned briefing copies.",
+      "group": "implementation_migration",
+      "id": "before",
+      "name": "Manual briefing",
+      "type": "Plateau"
+    },
+    {
+      "description": "A reviewer cannot tell which assessment a recipient saw.",
+      "group": "implementation_migration",
+      "id": "gap",
+      "name": "Missing revision history",
+      "type": "Gap"
+    },
+    {
+      "description": "Each published edition identifies its judgments, sources and recorded feedback.",
+      "group": "implementation_migration",
+      "id": "after",
+      "name": "Traceable briefing",
+      "type": "Plateau"
+    },
+    {
+      "description": "Run one tabletop exercise and replay it after changing the berth inspection result.",
+      "group": "implementation_migration",
+      "id": "pilot",
+      "name": "Pilot the briefing portal",
+      "properties": {
+        "acceptance": "A reviewer can reproduce both editions."
+      },
+      "type": "WorkPackage"
+    },
+    {
+      "description": "Portal, evidence links and acceptance record for the exercise.",
+      "group": "implementation_migration",
+      "id": "release",
+      "name": "Reviewed portal release",
+      "type": "Deliverable"
+    },
+    {
+      "description": "Check edition history and collect feedback from the exercise decision desk.",
+      "group": "implementation_migration",
+      "id": "test",
+      "name": "Evaluate the pilot",
+      "type": "WorkPackage"
+    },
+    {
+      "description": "Document traceability findings and unresolved questions.",
+      "group": "implementation_migration",
+      "id": "report",
+      "name": "Evaluation report",
+      "type": "Deliverable"
+    },
+    {
+      "description": "Exercise specialists who understand port operations and regional conditions.",
+      "group": "strategy",
+      "id": "pool",
+      "name": "Regional expertise",
+      "type": "Resource"
+    },
+    {
+      "description": "Seek an independent challenge before the decision deadline and capture what would change the judgment.",
+      "group": "strategy",
+      "id": "approach",
+      "name": "Test alternatives early",
+      "type": "CourseOfAction"
+    },
+    {
+      "description": "Align a shared question across contributors and identify unmet needs.",
+      "group": "strategy",
+      "id": "cap-odni",
+      "name": "Community coordination",
+      "properties": {
+        "illustrativeMeasure": "Unresolved responsibility gaps",
+        "scope": "Educational interpretation of public mission"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Assess threats to U.S. national security within the domestic mission.",
+      "group": "strategy",
+      "id": "cap-fbi",
+      "name": "Domestic threat assessment",
+      "properties": {
+        "illustrativeMeasure": "Assessments with a documented scope",
+        "scope": "Educational interpretation of public mission"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Interpret authorized foreign signals reporting in context.",
+      "group": "strategy",
+      "id": "cap-nsa",
+      "name": "Signals analysis",
+      "properties": {
+        "illustrativeMeasure": "Reports with stated interpretive limitations",
+        "scope": "Educational interpretation of public mission"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Integrate foreign reporting to explain developments abroad.",
+      "group": "strategy",
+      "id": "cap-cia",
+      "name": "Foreign affairs analysis",
+      "properties": {
+        "illustrativeMeasure": "Judgments tested against alternatives",
+        "scope": "Educational interpretation of public mission"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Explain geographic patterns and changes over time.",
+      "group": "strategy",
+      "id": "cap-nga",
+      "name": "Geospatial assessment",
+      "properties": {
+        "illustrativeMeasure": "Observations with location and time evidence",
+        "scope": "Educational interpretation of public mission"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Evaluate military developments for defense decision makers.",
+      "group": "strategy",
+      "id": "cap-dia",
+      "name": "Defense assessment",
+      "properties": {
+        "illustrativeMeasure": "Assessments with stated uncertainty",
+        "scope": "Educational interpretation of public mission"
+      },
+      "type": "Capability"
+    },
+    {
+      "description": "Explain the implications of international developments for diplomacy.",
+      "group": "strategy",
+      "id": "cap-inr",
+      "name": "Foreign policy assessment",
+      "properties": {
+        "illustrativeMeasure": "Policy questions addressed",
+        "scope": "Educational interpretation of public mission"
+      },
+      "type": "Capability"
+    }
+  ],
+  "format": "architecture/v1",
+  "model": {
+    "description": "Port Azure \u2022 A fictional relief-routing decision illustrates how intelligence informs policy. Public agency profiles are contextual. All operational details and products are invented.",
+    "id": "intelligence",
+    "metadata": {
+      "links": [
+        {
+          "title": "How the IC works",
+          "url": "https://www.intelligence.gov/how-the-ic-works"
+        },
+        {
+          "title": "IC members",
+          "url": "https://www.dni.gov/index.php/what-we-do/members-of-the-ic"
+        }
+      ]
+    },
+    "name": "U.S. intelligence cycle",
+    "properties": {
+      "deadline": "16:00 UTC",
+      "question": "Can Port Azure receive and unload a relief ship within 72 hours?",
+      "scenario": "Port Azure",
+      "scope": "Public education"
+    }
+  },
+  "relationships": [
+    {
+      "description": "A scoped decision question initiates the search for relevant reports.",
+      "id": "stage-plan-triggering-stage-collect",
+      "source": "stage-plan",
+      "target": "stage-collect",
+      "type": "Triggering"
+    },
+    {
+      "id": "cap-plan-serving-stage-plan",
+      "source": "cap-plan",
+      "target": "stage-plan",
+      "type": "Serving"
+    },
+    {
+      "id": "mission-composition-stage-plan",
+      "source": "mission",
+      "target": "stage-plan",
+      "type": "Composition"
+    },
+    {
+      "id": "role-plan-assignment-plan",
+      "source": "role-plan",
+      "target": "plan",
+      "type": "Assignment"
+    },
+    {
+      "id": "plan-flow-collect",
+      "label": "Question",
+      "source": "plan",
+      "target": "collect",
+      "type": "Flow"
+    },
+    {
+      "accessMode": "write",
+      "id": "plan-access-record-plan",
+      "source": "plan",
+      "target": "record-plan",
+      "type": "Access"
+    },
+    {
+      "accessMode": "read",
+      "id": "collect-access-record-plan",
+      "source": "collect",
+      "target": "record-plan",
+      "type": "Access"
+    },
+    {
+      "id": "plan-realization-cap-plan",
+      "source": "plan",
+      "target": "cap-plan",
+      "type": "Realization"
+    },
+    {
+      "id": "request-service-serving-plan",
+      "source": "request-service",
+      "target": "plan",
+      "type": "Serving"
+    },
+    {
+      "id": "app-plan-assignment-function-plan",
+      "source": "app-plan",
+      "target": "function-plan",
+      "type": "Assignment"
+    },
+    {
+      "id": "function-plan-realization-request-service",
+      "source": "function-plan",
+      "target": "request-service",
+      "type": "Realization"
+    },
+    {
+      "description": "Source, timestamp and permitted use captured.",
+      "id": "stage-collect-triggering-stage-process",
+      "source": "stage-collect",
+      "target": "stage-process",
+      "type": "Triggering"
+    },
+    {
+      "id": "cap-collect-serving-stage-collect",
+      "source": "cap-collect",
+      "target": "stage-collect",
+      "type": "Serving"
+    },
+    {
+      "id": "mission-composition-stage-collect",
+      "source": "mission",
+      "target": "stage-collect",
+      "type": "Composition"
+    },
+    {
+      "id": "role-collect-assignment-collect",
+      "source": "role-collect",
+      "target": "collect",
+      "type": "Assignment"
+    },
+    {
+      "id": "collect-flow-process",
+      "label": "Reports",
+      "source": "collect",
+      "target": "process",
+      "type": "Flow"
+    },
+    {
+      "accessMode": "write",
+      "id": "collect-access-record-collect",
+      "source": "collect",
+      "target": "record-collect",
+      "type": "Access"
+    },
+    {
+      "accessMode": "read",
+      "id": "process-access-record-collect",
+      "source": "process",
+      "target": "record-collect",
+      "type": "Access"
+    },
+    {
+      "id": "collect-realization-cap-collect",
+      "source": "collect",
+      "target": "cap-collect",
+      "type": "Realization"
+    },
+    {
+      "id": "catalog-service-serving-collect",
+      "source": "catalog-service",
+      "target": "collect",
+      "type": "Serving"
+    },
+    {
+      "id": "app-collect-assignment-function-collect",
+      "source": "app-collect",
+      "target": "function-collect",
+      "type": "Assignment"
+    },
+    {
+      "id": "function-collect-realization-catalog-service",
+      "source": "function-collect",
+      "target": "catalog-service",
+      "type": "Realization"
+    },
+    {
+      "description": "Duplicate reports grouped and times aligned.",
+      "id": "stage-process-triggering-stage-analyze",
+      "source": "stage-process",
+      "target": "stage-analyze",
+      "type": "Triggering"
+    },
+    {
+      "id": "cap-process-serving-stage-process",
+      "source": "cap-process",
+      "target": "stage-process",
+      "type": "Serving"
+    },
+    {
+      "id": "mission-composition-stage-process",
+      "source": "mission",
+      "target": "stage-process",
+      "type": "Composition"
+    },
+    {
+      "id": "role-process-assignment-process",
+      "source": "role-process",
+      "target": "process",
+      "type": "Assignment"
+    },
+    {
+      "id": "process-flow-analyze",
+      "label": "Timeline",
+      "source": "process",
+      "target": "analyze",
+      "type": "Flow"
+    },
+    {
+      "accessMode": "write",
+      "id": "process-access-record-process",
+      "source": "process",
+      "target": "record-process",
+      "type": "Access"
+    },
+    {
+      "accessMode": "read",
+      "id": "analyze-access-record-process",
+      "source": "analyze",
+      "target": "record-process",
+      "type": "Access"
+    },
+    {
+      "id": "process-realization-cap-process",
+      "source": "process",
+      "target": "cap-process",
+      "type": "Realization"
+    },
+    {
+      "id": "timeline-service-serving-process",
+      "source": "timeline-service",
+      "target": "process",
+      "type": "Serving"
+    },
+    {
+      "id": "app-process-assignment-function-process",
+      "source": "app-process",
+      "target": "function-process",
+      "type": "Assignment"
+    },
+    {
+      "id": "function-process-realization-timeline-service",
+      "source": "function-process",
+      "target": "timeline-service",
+      "type": "Realization"
+    },
+    {
+      "description": "Independent challenge complete and dissent preserved.",
+      "id": "stage-analyze-triggering-stage-disseminate",
+      "source": "stage-analyze",
+      "target": "stage-disseminate",
+      "type": "Triggering"
+    },
+    {
+      "id": "cap-analyze-serving-stage-analyze",
+      "source": "cap-analyze",
+      "target": "stage-analyze",
+      "type": "Serving"
+    },
+    {
+      "id": "mission-composition-stage-analyze",
+      "source": "mission",
+      "target": "stage-analyze",
+      "type": "Composition"
+    },
+    {
+      "id": "role-analyze-assignment-analyze",
+      "source": "role-analyze",
+      "target": "analyze",
+      "type": "Assignment"
+    },
+    {
+      "id": "analyze-flow-disseminate",
+      "label": "Judgments",
+      "source": "analyze",
+      "target": "disseminate",
+      "type": "Flow"
+    },
+    {
+      "accessMode": "write",
+      "id": "analyze-access-record-analyze",
+      "source": "analyze",
+      "target": "record-analyze",
+      "type": "Access"
+    },
+    {
+      "accessMode": "read",
+      "id": "disseminate-access-record-analyze",
+      "source": "disseminate",
+      "target": "record-analyze",
+      "type": "Access"
+    },
+    {
+      "id": "analyze-realization-cap-analyze",
+      "source": "analyze",
+      "target": "cap-analyze",
+      "type": "Realization"
+    },
+    {
+      "id": "analysis-service-serving-analyze",
+      "source": "analysis-service",
+      "target": "analyze",
+      "type": "Serving"
+    },
+    {
+      "id": "app-analyze-assignment-function-analyze",
+      "source": "app-analyze",
+      "target": "function-analyze",
+      "type": "Assignment"
+    },
+    {
+      "id": "function-analyze-realization-analysis-service",
+      "source": "function-analyze",
+      "target": "analysis-service",
+      "type": "Realization"
+    },
+    {
+      "description": "Audience and version checked, receipt recorded.",
+      "id": "stage-disseminate-triggering-stage-evaluate",
+      "source": "stage-disseminate",
+      "target": "stage-evaluate",
+      "type": "Triggering"
+    },
+    {
+      "id": "cap-disseminate-serving-stage-disseminate",
+      "source": "cap-disseminate",
+      "target": "stage-disseminate",
+      "type": "Serving"
+    },
+    {
+      "id": "mission-composition-stage-disseminate",
+      "source": "mission",
+      "target": "stage-disseminate",
+      "type": "Composition"
+    },
+    {
+      "id": "role-disseminate-assignment-disseminate",
+      "source": "role-disseminate",
+      "target": "disseminate",
+      "type": "Assignment"
+    },
+    {
+      "id": "disseminate-flow-evaluate",
+      "label": "Brief",
+      "source": "disseminate",
+      "target": "evaluate",
+      "type": "Flow"
+    },
+    {
+      "accessMode": "write",
+      "id": "disseminate-access-record-disseminate",
+      "source": "disseminate",
+      "target": "record-disseminate",
+      "type": "Access"
+    },
+    {
+      "accessMode": "read",
+      "id": "evaluate-access-record-disseminate",
+      "source": "evaluate",
+      "target": "record-disseminate",
+      "type": "Access"
+    },
+    {
+      "id": "disseminate-realization-cap-disseminate",
+      "source": "disseminate",
+      "target": "cap-disseminate",
+      "type": "Realization"
+    },
+    {
+      "id": "briefing-service-serving-disseminate",
+      "source": "briefing-service",
+      "target": "disseminate",
+      "type": "Serving"
+    },
+    {
+      "id": "app-disseminate-assignment-function-disseminate",
+      "source": "app-disseminate",
+      "target": "function-disseminate",
+      "type": "Assignment"
+    },
+    {
+      "id": "function-disseminate-realization-briefing-service",
+      "source": "function-disseminate",
+      "target": "briefing-service",
+      "type": "Realization"
+    },
+    {
+      "description": "Revisit the decision question with customer feedback.",
+      "id": "stage-evaluate-triggering-stage-plan",
+      "source": "stage-evaluate",
+      "target": "stage-plan",
+      "type": "Triggering"
+    },
+    {
+      "id": "cap-evaluate-serving-stage-evaluate",
+      "source": "cap-evaluate",
+      "target": "stage-evaluate",
+      "type": "Serving"
+    },
+    {
+      "id": "mission-composition-stage-evaluate",
+      "source": "mission",
+      "target": "stage-evaluate",
+      "type": "Composition"
+    },
+    {
+      "id": "role-evaluate-assignment-evaluate",
+      "source": "role-evaluate",
+      "target": "evaluate",
+      "type": "Assignment"
+    },
+    {
+      "id": "evaluate-flow-plan",
+      "label": "Feedback",
+      "source": "evaluate",
+      "target": "plan",
+      "type": "Flow"
+    },
+    {
+      "accessMode": "write",
+      "id": "evaluate-access-record-evaluate",
+      "source": "evaluate",
+      "target": "record-evaluate",
+      "type": "Access"
+    },
+    {
+      "accessMode": "read",
+      "id": "plan-access-record-evaluate",
+      "source": "plan",
+      "target": "record-evaluate",
+      "type": "Access"
+    },
+    {
+      "id": "evaluate-realization-cap-evaluate",
+      "source": "evaluate",
+      "target": "cap-evaluate",
+      "type": "Realization"
+    },
+    {
+      "id": "feedback-service-serving-evaluate",
+      "source": "feedback-service",
+      "target": "evaluate",
+      "type": "Serving"
+    },
+    {
+      "id": "app-evaluate-assignment-function-evaluate",
+      "source": "app-evaluate",
+      "target": "function-evaluate",
+      "type": "Assignment"
+    },
+    {
+      "id": "function-evaluate-realization-feedback-service",
+      "source": "function-evaluate",
+      "target": "feedback-service",
+      "type": "Realization"
+    },
+    {
+      "id": "desk-association-uncertainty",
+      "source": "desk",
+      "target": "uncertainty",
+      "type": "Association"
+    },
+    {
+      "id": "uncertainty-influence-decision",
+      "source": "uncertainty",
+      "strength": "++",
+      "target": "decision",
+      "type": "Influence"
+    },
+    {
+      "id": "option-realization-decision",
+      "source": "option",
+      "target": "decision",
+      "type": "Realization"
+    },
+    {
+      "id": "mission-realization-option",
+      "source": "mission",
+      "target": "option",
+      "type": "Realization"
+    },
+    {
+      "id": "mission-association-trust",
+      "source": "mission",
+      "target": "trust",
+      "type": "Association"
+    },
+    {
+      "id": "trace-realization-decision",
+      "source": "trace",
+      "target": "decision",
+      "type": "Realization"
+    },
+    {
+      "id": "standard-influence-decision",
+      "source": "standard",
+      "strength": "+",
+      "target": "decision",
+      "type": "Influence"
+    },
+    {
+      "id": "privacy-realization-decision",
+      "source": "privacy",
+      "target": "decision",
+      "type": "Realization"
+    },
+    {
+      "id": "analyze-realization-trace",
+      "source": "analyze",
+      "target": "trace",
+      "type": "Realization"
+    },
+    {
+      "id": "odni-assignment-odni-role",
+      "source": "odni",
+      "target": "odni-role",
+      "type": "Assignment"
+    },
+    {
+      "id": "odni-role-association-odni-context",
+      "source": "odni-role",
+      "target": "odni-context",
+      "type": "Association"
+    },
+    {
+      "id": "fbi-assignment-fbi-role",
+      "source": "fbi",
+      "target": "fbi-role",
+      "type": "Assignment"
+    },
+    {
+      "id": "fbi-role-association-fbi-context",
+      "source": "fbi-role",
+      "target": "fbi-context",
+      "type": "Association"
+    },
+    {
+      "id": "nsa-assignment-nsa-role",
+      "source": "nsa",
+      "target": "nsa-role",
+      "type": "Assignment"
+    },
+    {
+      "id": "nsa-role-association-nsa-context",
+      "source": "nsa-role",
+      "target": "nsa-context",
+      "type": "Association"
+    },
+    {
+      "id": "cia-assignment-cia-role",
+      "source": "cia",
+      "target": "cia-role",
+      "type": "Assignment"
+    },
+    {
+      "id": "cia-role-association-cia-context",
+      "source": "cia-role",
+      "target": "cia-context",
+      "type": "Association"
+    },
+    {
+      "id": "nga-assignment-nga-role",
+      "source": "nga",
+      "target": "nga-role",
+      "type": "Assignment"
+    },
+    {
+      "id": "nga-role-association-nga-context",
+      "source": "nga-role",
+      "target": "nga-context",
+      "type": "Association"
+    },
+    {
+      "id": "dia-assignment-dia-role",
+      "source": "dia",
+      "target": "dia-role",
+      "type": "Assignment"
+    },
+    {
+      "id": "dia-role-association-dia-context",
+      "source": "dia-role",
+      "target": "dia-context",
+      "type": "Association"
+    },
+    {
+      "id": "inr-assignment-inr-role",
+      "source": "inr",
+      "target": "inr-role",
+      "type": "Assignment"
+    },
+    {
+      "id": "inr-role-association-inr-context",
+      "source": "inr-role",
+      "target": "inr-context",
+      "type": "Association"
+    },
+    {
+      "accessMode": "read",
+      "id": "relevance-access-cia-context",
+      "source": "relevance",
+      "target": "cia-context",
+      "type": "Access"
+    },
+    {
+      "accessMode": "read",
+      "id": "relevance-access-nga-context",
+      "source": "relevance",
+      "target": "nga-context",
+      "type": "Access"
+    },
+    {
+      "accessMode": "read",
+      "id": "relevance-access-inr-context",
+      "source": "relevance",
+      "target": "inr-context",
+      "type": "Access"
+    },
+    {
+      "id": "relevance-triggering-collect",
+      "source": "relevance",
+      "target": "collect",
+      "type": "Triggering"
+    },
+    {
+      "id": "record-collect-aggregation-bulletin",
+      "source": "record-collect",
+      "target": "bulletin",
+      "type": "Aggregation"
+    },
+    {
+      "id": "record-collect-aggregation-forecast",
+      "source": "record-collect",
+      "target": "forecast",
+      "type": "Aggregation"
+    },
+    {
+      "id": "record-collect-aggregation-terminal",
+      "source": "record-collect",
+      "target": "terminal",
+      "type": "Aggregation"
+    },
+    {
+      "id": "record-collect-aggregation-mirror",
+      "source": "record-collect",
+      "target": "mirror",
+      "type": "Aggregation"
+    },
+    {
+      "directed": true,
+      "id": "mirror-association-bulletin",
+      "name": "Quotes",
+      "source": "mirror",
+      "target": "bulletin",
+      "type": "Association"
+    },
+    {
+      "id": "partial-association-record-analyze",
+      "source": "partial",
+      "target": "record-analyze",
+      "type": "Association"
+    },
+    {
+      "id": "delay-association-record-analyze",
+      "source": "delay",
+      "target": "record-analyze",
+      "type": "Association"
+    },
+    {
+      "id": "reviewer-specialization-analyst",
+      "source": "reviewer",
+      "target": "analyst",
+      "type": "Specialization"
+    },
+    {
+      "id": "role-analyze-specialization-analyst",
+      "source": "role-analyze",
+      "target": "analyst",
+      "type": "Specialization"
+    },
+    {
+      "id": "reviewer-assignment-challenge",
+      "source": "reviewer",
+      "target": "challenge",
+      "type": "Assignment"
+    },
+    {
+      "accessMode": "readWrite",
+      "id": "challenge-access-record-analyze",
+      "source": "challenge",
+      "target": "record-analyze",
+      "type": "Access"
+    },
+    {
+      "id": "challenge-realization-trace",
+      "source": "challenge",
+      "target": "trace",
+      "type": "Realization"
+    },
+    {
+      "id": "challenge-triggering-disseminate",
+      "source": "challenge",
+      "target": "disseminate",
+      "type": "Triggering"
+    },
+    {
+      "accessMode": "write",
+      "id": "function-process-access-data-process",
+      "source": "function-process",
+      "target": "data-process",
+      "type": "Access"
+    },
+    {
+      "id": "data-process-realization-record-process",
+      "source": "data-process",
+      "target": "record-process",
+      "type": "Realization"
+    },
+    {
+      "accessMode": "write",
+      "id": "function-analyze-access-data-analyze",
+      "source": "function-analyze",
+      "target": "data-analyze",
+      "type": "Access"
+    },
+    {
+      "id": "data-analyze-realization-record-analyze",
+      "source": "data-analyze",
+      "target": "record-analyze",
+      "type": "Realization"
+    },
+    {
+      "accessMode": "write",
+      "id": "function-disseminate-access-data-disseminate",
+      "source": "function-disseminate",
+      "target": "data-disseminate",
+      "type": "Access"
+    },
+    {
+      "id": "data-disseminate-realization-record-disseminate",
+      "source": "data-disseminate",
+      "target": "record-disseminate",
+      "type": "Realization"
+    },
+    {
+      "id": "package-realization-app-disseminate",
+      "source": "package",
+      "target": "app-disseminate",
+      "type": "Realization"
+    },
+    {
+      "id": "site-aggregation-host",
+      "source": "site",
+      "target": "host",
+      "type": "Aggregation"
+    },
+    {
+      "id": "host-assignment-package",
+      "source": "host",
+      "target": "package",
+      "type": "Assignment"
+    },
+    {
+      "id": "host-assignment-runtime",
+      "source": "host",
+      "target": "runtime",
+      "type": "Assignment"
+    },
+    {
+      "id": "runtime-realization-hosting",
+      "source": "runtime",
+      "target": "hosting",
+      "type": "Realization"
+    },
+    {
+      "id": "hosting-serving-app-disseminate",
+      "source": "hosting",
+      "target": "app-disseminate",
+      "type": "Serving"
+    },
+    {
+      "id": "before-association-gap",
+      "source": "before",
+      "target": "gap",
+      "type": "Association"
+    },
+    {
+      "id": "gap-association-after",
+      "source": "gap",
+      "target": "after",
+      "type": "Association"
+    },
+    {
+      "id": "before-triggering-pilot",
+      "source": "before",
+      "target": "pilot",
+      "type": "Triggering"
+    },
+    {
+      "id": "pilot-realization-release",
+      "source": "pilot",
+      "target": "release",
+      "type": "Realization"
+    },
+    {
+      "id": "release-realization-package",
+      "source": "release",
+      "target": "package",
+      "type": "Realization"
+    },
+    {
+      "id": "pilot-triggering-test",
+      "source": "pilot",
+      "target": "test",
+      "type": "Triggering"
+    },
+    {
+      "id": "test-realization-report",
+      "source": "test",
+      "target": "report",
+      "type": "Realization"
+    },
+    {
+      "id": "test-realization-after",
+      "source": "test",
+      "target": "after",
+      "type": "Realization"
+    },
+    {
+      "id": "after-aggregation-app-disseminate",
+      "source": "after",
+      "target": "app-disseminate",
+      "type": "Aggregation"
+    },
+    {
+      "id": "pool-assignment-cap-analyze",
+      "source": "pool",
+      "target": "cap-analyze",
+      "type": "Assignment"
+    },
+    {
+      "id": "approach-serving-cap-analyze",
+      "source": "approach",
+      "target": "cap-analyze",
+      "type": "Serving"
+    },
+    {
+      "id": "cap-analyze-realization-decision",
+      "source": "cap-analyze",
+      "target": "decision",
+      "type": "Realization"
+    },
+    {
+      "id": "stage-analyze-realization-option",
+      "source": "stage-analyze",
+      "target": "option",
+      "type": "Realization"
+    },
+    {
+      "id": "odni-role-realization-cap-odni",
+      "source": "odni-role",
+      "target": "cap-odni",
+      "type": "Realization"
+    },
+    {
+      "id": "fbi-role-realization-cap-fbi",
+      "source": "fbi-role",
+      "target": "cap-fbi",
+      "type": "Realization"
+    },
+    {
+      "id": "cap-odni-serving-cap-fbi",
+      "source": "cap-odni",
+      "target": "cap-fbi",
+      "type": "Serving"
+    },
+    {
+      "id": "nsa-role-realization-cap-nsa",
+      "source": "nsa-role",
+      "target": "cap-nsa",
+      "type": "Realization"
+    },
+    {
+      "id": "cap-odni-serving-cap-nsa",
+      "source": "cap-odni",
+      "target": "cap-nsa",
+      "type": "Serving"
+    },
+    {
+      "id": "cia-role-realization-cap-cia",
+      "source": "cia-role",
+      "target": "cap-cia",
+      "type": "Realization"
+    },
+    {
+      "id": "cap-odni-serving-cap-cia",
+      "source": "cap-odni",
+      "target": "cap-cia",
+      "type": "Serving"
+    },
+    {
+      "id": "nga-role-realization-cap-nga",
+      "source": "nga-role",
+      "target": "cap-nga",
+      "type": "Realization"
+    },
+    {
+      "id": "cap-odni-serving-cap-nga",
+      "source": "cap-odni",
+      "target": "cap-nga",
+      "type": "Serving"
+    },
+    {
+      "id": "dia-role-realization-cap-dia",
+      "source": "dia-role",
+      "target": "cap-dia",
+      "type": "Realization"
+    },
+    {
+      "id": "cap-odni-serving-cap-dia",
+      "source": "cap-odni",
+      "target": "cap-dia",
+      "type": "Serving"
+    },
+    {
+      "id": "inr-role-realization-cap-inr",
+      "source": "inr-role",
+      "target": "cap-inr",
+      "type": "Realization"
+    },
+    {
+      "id": "cap-odni-serving-cap-inr",
+      "source": "cap-odni",
+      "target": "cap-inr",
+      "type": "Serving"
+    }
+  ],
+  "views": [
+    {
+      "description": "Follow stages clockwise from planning. Each supporting capability describes a repeatable ability. Feedback reopens the question.",
+      "direction": "TB",
+      "edges": [
+        {
+          "ref": "stage-plan-triggering-stage-collect",
+          "style": {
+            "stroke": "#155b78"
+          }
+        },
+        {
+          "ref": "stage-collect-triggering-stage-process",
+          "style": {
+            "stroke": "#155b78"
+          }
+        },
+        {
+          "ref": "stage-process-triggering-stage-analyze",
+          "style": {
+            "stroke": "#155b78"
+          }
+        },
+        {
+          "ref": "stage-analyze-triggering-stage-disseminate",
+          "style": {
+            "stroke": "#155b78"
+          }
+        },
+        {
+          "ref": "stage-disseminate-triggering-stage-evaluate",
+          "style": {
+            "stroke": "#155b78"
+          }
+        },
+        {
+          "ref": "stage-evaluate-triggering-stage-plan",
+          "style": {
+            "stroke": "#155b78"
+          }
+        },
+        {
+          "ref": "cap-plan-serving-stage-plan"
+        },
+        {
+          "ref": "cap-collect-serving-stage-collect"
+        },
+        {
+          "ref": "cap-process-serving-stage-process"
+        },
+        {
+          "ref": "cap-analyze-serving-stage-analyze"
+        },
+        {
+          "ref": "cap-disseminate-serving-stage-disseminate"
+        },
+        {
+          "ref": "cap-evaluate-serving-stage-evaluate"
+        }
+      ],
+      "id": "overview",
+      "name": "01 \u00b7 Intelligence cycle",
+      "nodes": [
+        {
+          "bounds": {
+            "height": 88,
+            "width": 232,
+            "x": 0,
+            "y": 172
+          },
+          "ref": "stage-plan",
+          "style": {
+            "fill": "#ffce87",
+            "stroke": "#a85b10"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 232,
+            "x": 370,
+            "y": 172
+          },
+          "ref": "stage-collect",
+          "style": {
+            "fill": "#ffce87",
+            "stroke": "#a85b10"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 232,
+            "x": 740,
+            "y": 172
+          },
+          "ref": "stage-process",
+          "style": {
+            "fill": "#ffce87",
+            "stroke": "#a85b10"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 232,
+            "x": 740,
+            "y": 344
+          },
+          "ref": "stage-analyze",
+          "style": {
+            "fill": "#ffce87",
+            "stroke": "#a85b10"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 232,
+            "x": 370,
+            "y": 344
+          },
+          "ref": "stage-disseminate",
+          "style": {
+            "fill": "#ffce87",
+            "stroke": "#a85b10"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 232,
+            "x": 0,
+            "y": 344
+          },
+          "ref": "stage-evaluate",
+          "style": {
+            "fill": "#ffce87",
+            "stroke": "#a85b10"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 232,
+            "x": 0,
+            "y": 0
+          },
+          "ref": "cap-plan",
+          "style": {
+            "fill": "#ffefd2",
+            "stroke": "#b87828"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 232,
+            "x": 370,
+            "y": 0
+          },
+          "ref": "cap-collect",
+          "style": {
+            "fill": "#ffefd2",
+            "stroke": "#b87828"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 232,
+            "x": 740,
+            "y": 0
+          },
+          "ref": "cap-process",
+          "style": {
+            "fill": "#ffefd2",
+            "stroke": "#b87828"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 232,
+            "x": 740,
+            "y": 516
+          },
+          "ref": "cap-analyze",
+          "style": {
+            "fill": "#ffefd2",
+            "stroke": "#b87828"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 232,
+            "x": 370,
+            "y": 516
+          },
+          "ref": "cap-disseminate",
+          "style": {
+            "fill": "#ffefd2",
+            "stroke": "#b87828"
+          }
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 232,
+            "x": 0,
+            "y": 516
+          },
+          "ref": "cap-evaluate",
+          "style": {
+            "fill": "#ffefd2",
+            "stroke": "#b87828"
+          }
+        }
+      ],
+      "viewpoint": "Intelligence cycle"
+    },
+    {
+      "description": "What does each part of the end-to-end value stream add for the decision maker? Inspect exit criteria on each stage.",
+      "direction": "LR",
+      "edges": [
+        {
+          "ref": "mission-composition-stage-plan"
+        },
+        {
+          "ref": "mission-composition-stage-collect"
+        },
+        {
+          "ref": "mission-composition-stage-process"
+        },
+        {
+          "ref": "mission-composition-stage-analyze"
+        },
+        {
+          "ref": "mission-composition-stage-disseminate"
+        },
+        {
+          "ref": "mission-composition-stage-evaluate"
+        }
+      ],
+      "id": "value",
+      "name": "02 \u00b7 Value stages",
+      "nodes": [
+        {
+          "ref": "mission"
+        },
+        {
+          "ref": "stage-plan"
+        },
+        {
+          "ref": "stage-collect"
+        },
+        {
+          "ref": "stage-process"
+        },
+        {
+          "ref": "stage-analyze"
+        },
+        {
+          "ref": "stage-disseminate"
+        },
+        {
+          "ref": "stage-evaluate"
+        }
+      ],
+      "viewpoint": "Value stages"
+    },
+    {
+      "description": "Why is the assessment needed and what constrains it?",
+      "direction": "TB",
+      "edges": [
+        {
+          "ref": "desk-association-uncertainty"
+        },
+        {
+          "ref": "uncertainty-influence-decision"
+        },
+        {
+          "ref": "option-realization-decision"
+        },
+        {
+          "ref": "mission-realization-option"
+        },
+        {
+          "ref": "mission-association-trust"
+        },
+        {
+          "ref": "trace-realization-decision"
+        },
+        {
+          "ref": "standard-influence-decision"
+        },
+        {
+          "ref": "privacy-realization-decision"
+        },
+        {
+          "ref": "analyze-realization-trace"
+        }
+      ],
+      "id": "purpose",
+      "name": "03 \u00b7 Decision and safeguards",
+      "nodes": [
+        {
+          "ref": "desk"
+        },
+        {
+          "ref": "uncertainty"
+        },
+        {
+          "ref": "decision"
+        },
+        {
+          "ref": "option"
+        },
+        {
+          "ref": "mission"
+        },
+        {
+          "ref": "trust"
+        },
+        {
+          "ref": "trace"
+        },
+        {
+          "ref": "standard"
+        },
+        {
+          "ref": "privacy"
+        },
+        {
+          "ref": "analyze"
+        }
+      ],
+      "viewpoint": "Decision and safeguards"
+    },
+    {
+      "description": "Read across each row from the role performing the work to the ability it realizes and the stage it supports.",
+      "direction": "LR",
+      "edges": [
+        {
+          "ref": "role-plan-assignment-plan"
+        },
+        {
+          "ref": "role-collect-assignment-collect"
+        },
+        {
+          "ref": "role-process-assignment-process"
+        },
+        {
+          "ref": "role-analyze-assignment-analyze"
+        },
+        {
+          "ref": "role-disseminate-assignment-disseminate"
+        },
+        {
+          "ref": "role-evaluate-assignment-evaluate"
+        },
+        {
+          "ref": "plan-realization-cap-plan"
+        },
+        {
+          "ref": "collect-realization-cap-collect"
+        },
+        {
+          "ref": "process-realization-cap-process"
+        },
+        {
+          "ref": "analyze-realization-cap-analyze"
+        },
+        {
+          "ref": "disseminate-realization-cap-disseminate"
+        },
+        {
+          "ref": "evaluate-realization-cap-evaluate"
+        },
+        {
+          "ref": "cap-plan-serving-stage-plan"
+        },
+        {
+          "ref": "cap-collect-serving-stage-collect"
+        },
+        {
+          "ref": "cap-process-serving-stage-process"
+        },
+        {
+          "ref": "cap-analyze-serving-stage-analyze"
+        },
+        {
+          "ref": "cap-disseminate-serving-stage-disseminate"
+        },
+        {
+          "ref": "cap-evaluate-serving-stage-evaluate"
+        }
+      ],
+      "id": "capabilities",
+      "name": "04 \u00b7 Capability map",
+      "nodes": [
+        {
+          "ref": "role-plan"
+        },
+        {
+          "ref": "plan"
+        },
+        {
+          "ref": "role-collect"
+        },
+        {
+          "ref": "collect"
+        },
+        {
+          "ref": "role-process"
+        },
+        {
+          "ref": "process"
+        },
+        {
+          "ref": "role-analyze"
+        },
+        {
+          "ref": "analyze"
+        },
+        {
+          "ref": "role-disseminate"
+        },
+        {
+          "ref": "disseminate"
+        },
+        {
+          "ref": "role-evaluate"
+        },
+        {
+          "ref": "evaluate"
+        },
+        {
+          "ref": "cap-plan"
+        },
+        {
+          "ref": "cap-collect"
+        },
+        {
+          "ref": "cap-process"
+        },
+        {
+          "ref": "cap-analyze"
+        },
+        {
+          "ref": "cap-disseminate"
+        },
+        {
+          "ref": "cap-evaluate"
+        },
+        {
+          "ref": "stage-plan"
+        },
+        {
+          "ref": "stage-collect"
+        },
+        {
+          "ref": "stage-process"
+        },
+        {
+          "ref": "stage-analyze"
+        },
+        {
+          "ref": "stage-disseminate"
+        },
+        {
+          "ref": "stage-evaluate"
+        }
+      ],
+      "viewpoint": "Capability map"
+    },
+    {
+      "description": "Selected public missions and possible subject areas. These links do not assign agencies to the fictional relief exercise.",
+      "direction": "LR",
+      "edges": [
+        {
+          "ref": "odni-assignment-odni-role"
+        },
+        {
+          "ref": "fbi-assignment-fbi-role"
+        },
+        {
+          "ref": "nsa-assignment-nsa-role"
+        },
+        {
+          "ref": "cia-assignment-cia-role"
+        },
+        {
+          "ref": "nga-assignment-nga-role"
+        },
+        {
+          "ref": "dia-assignment-dia-role"
+        },
+        {
+          "ref": "inr-assignment-inr-role"
+        },
+        {
+          "ref": "odni-role-association-odni-context"
+        },
+        {
+          "ref": "fbi-role-association-fbi-context"
+        },
+        {
+          "ref": "nsa-role-association-nsa-context"
+        },
+        {
+          "ref": "cia-role-association-cia-context"
+        },
+        {
+          "ref": "nga-role-association-nga-context"
+        },
+        {
+          "ref": "dia-role-association-dia-context"
+        },
+        {
+          "ref": "inr-role-association-inr-context"
+        }
+      ],
+      "id": "agencies",
+      "name": "05 \u00b7 U.S. intelligence community",
+      "nodes": [
+        {
+          "ref": "odni"
+        },
+        {
+          "ref": "odni-role"
+        },
+        {
+          "ref": "fbi"
+        },
+        {
+          "ref": "fbi-role"
+        },
+        {
+          "ref": "nsa"
+        },
+        {
+          "ref": "nsa-role"
+        },
+        {
+          "ref": "cia"
+        },
+        {
+          "ref": "cia-role"
+        },
+        {
+          "ref": "nga"
+        },
+        {
+          "ref": "nga-role"
+        },
+        {
+          "ref": "dia"
+        },
+        {
+          "ref": "dia-role"
+        },
+        {
+          "ref": "inr"
+        },
+        {
+          "ref": "inr-role"
+        },
+        {
+          "ref": "odni-context"
+        },
+        {
+          "ref": "fbi-context"
+        },
+        {
+          "ref": "nsa-context"
+        },
+        {
+          "ref": "cia-context"
+        },
+        {
+          "ref": "nga-context"
+        },
+        {
+          "ref": "dia-context"
+        },
+        {
+          "ref": "inr-context"
+        }
+      ],
+      "viewpoint": "U.S. intelligence community"
+    },
+    {
+      "description": "Which perspectives help answer a port question? Compare geography, foreign developments and diplomatic reporting. No domestic or signals reporting is assumed.",
+      "direction": "TB",
+      "edges": [
+        {
+          "ref": "cia-assignment-cia-role"
+        },
+        {
+          "ref": "nga-assignment-nga-role"
+        },
+        {
+          "ref": "inr-assignment-inr-role"
+        },
+        {
+          "ref": "cia-role-association-cia-context"
+        },
+        {
+          "ref": "nga-role-association-nga-context"
+        },
+        {
+          "ref": "inr-role-association-inr-context"
+        },
+        {
+          "ref": "relevance-access-cia-context"
+        },
+        {
+          "ref": "relevance-access-nga-context"
+        },
+        {
+          "ref": "relevance-access-inr-context"
+        },
+        {
+          "ref": "relevance-triggering-collect"
+        }
+      ],
+      "id": "perspectives",
+      "name": "06 \u00b7 Relevant perspectives",
+      "nodes": [
+        {
+          "ref": "cia"
+        },
+        {
+          "ref": "cia-role"
+        },
+        {
+          "ref": "nga"
+        },
+        {
+          "ref": "nga-role"
+        },
+        {
+          "ref": "inr"
+        },
+        {
+          "ref": "inr-role"
+        },
+        {
+          "ref": "cia-context"
+        },
+        {
+          "ref": "nga-context"
+        },
+        {
+          "ref": "inr-context"
+        },
+        {
+          "ref": "relevance"
+        },
+        {
+          "ref": "collect"
+        }
+      ],
+      "viewpoint": "Relevant perspectives"
+    },
+    {
+      "description": "Read the arrow labels to see what moves between teams. Evaluation returns feedback to planning.",
+      "direction": "TB",
+      "edges": [
+        {
+          "ref": "plan-flow-collect"
+        },
+        {
+          "ref": "collect-flow-process"
+        },
+        {
+          "ref": "process-flow-analyze"
+        },
+        {
+          "ref": "analyze-flow-disseminate"
+        },
+        {
+          "ref": "disseminate-flow-evaluate"
+        },
+        {
+          "ref": "evaluate-flow-plan"
+        }
+      ],
+      "id": "handoffs",
+      "name": "07 \u00b7 Information handoffs",
+      "nodes": [
+        {
+          "bounds": {
+            "height": 88,
+            "width": 232,
+            "x": 0,
+            "y": 172
+          },
+          "ref": "plan"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 232,
+            "x": 370,
+            "y": 172
+          },
+          "ref": "collect"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 232,
+            "x": 740,
+            "y": 172
+          },
+          "ref": "process"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 232,
+            "x": 740,
+            "y": 344
+          },
+          "ref": "analyze"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 232,
+            "x": 370,
+            "y": 344
+          },
+          "ref": "disseminate"
+        },
+        {
+          "bounds": {
+            "height": 88,
+            "width": 232,
+            "x": 0,
+            "y": 344
+          },
+          "ref": "evaluate"
+        }
+      ],
+      "viewpoint": "Information handoffs"
+    },
+    {
+      "description": "Follow the products from writer to reader. A read arrow points from the record to the consuming process.",
+      "direction": "LR",
+      "edges": [
+        {
+          "ref": "plan-access-record-plan"
+        },
+        {
+          "ref": "collect-access-record-collect"
+        },
+        {
+          "ref": "process-access-record-process"
+        },
+        {
+          "ref": "collect-access-record-plan"
+        },
+        {
+          "ref": "process-access-record-collect"
+        },
+        {
+          "ref": "analyze-access-record-process"
+        },
+        {
+          "ref": "role-plan-assignment-plan"
+        },
+        {
+          "ref": "role-collect-assignment-collect"
+        },
+        {
+          "ref": "role-process-assignment-process"
+        }
+      ],
+      "id": "sources",
+      "name": "08 \u00b7 Request to evidence",
+      "nodes": [
+        {
+          "ref": "plan"
+        },
+        {
+          "ref": "record-plan"
+        },
+        {
+          "ref": "collect"
+        },
+        {
+          "ref": "record-collect"
+        },
+        {
+          "ref": "process"
+        },
+        {
+          "ref": "record-process"
+        },
+        {
+          "ref": "analyze"
+        },
+        {
+          "ref": "role-plan"
+        },
+        {
+          "ref": "role-collect"
+        },
+        {
+          "ref": "role-process"
+        }
+      ],
+      "viewpoint": "Request to evidence"
+    },
+    {
+      "description": "Follow the products from writer to reader. A read arrow points from the record to the consuming process.",
+      "direction": "LR",
+      "edges": [
+        {
+          "ref": "analyze-access-record-analyze"
+        },
+        {
+          "ref": "disseminate-access-record-disseminate"
+        },
+        {
+          "ref": "evaluate-access-record-evaluate"
+        },
+        {
+          "ref": "disseminate-access-record-analyze"
+        },
+        {
+          "ref": "evaluate-access-record-disseminate"
+        },
+        {
+          "ref": "plan-access-record-evaluate"
+        },
+        {
+          "ref": "role-analyze-assignment-analyze"
+        },
+        {
+          "ref": "role-disseminate-assignment-disseminate"
+        },
+        {
+          "ref": "role-evaluate-assignment-evaluate"
+        }
+      ],
+      "id": "products",
+      "name": "09 \u00b7 Assessment to feedback",
+      "nodes": [
+        {
+          "ref": "analyze"
+        },
+        {
+          "ref": "record-analyze"
+        },
+        {
+          "ref": "disseminate"
+        },
+        {
+          "ref": "record-disseminate"
+        },
+        {
+          "ref": "evaluate"
+        },
+        {
+          "ref": "record-evaluate"
+        },
+        {
+          "ref": "plan"
+        },
+        {
+          "ref": "role-analyze"
+        },
+        {
+          "ref": "role-disseminate"
+        },
+        {
+          "ref": "role-evaluate"
+        }
+      ],
+      "viewpoint": "Assessment to feedback"
+    },
+    {
+      "description": "Two publications share one origin. Count the bulletin once and retain the citation trail.",
+      "direction": "TB",
+      "edges": [
+        {
+          "ref": "record-collect-aggregation-bulletin"
+        },
+        {
+          "ref": "record-collect-aggregation-forecast"
+        },
+        {
+          "ref": "record-collect-aggregation-terminal"
+        },
+        {
+          "ref": "record-collect-aggregation-mirror"
+        },
+        {
+          "ref": "mirror-association-bulletin"
+        },
+        {
+          "ref": "process-access-record-collect"
+        },
+        {
+          "ref": "process-access-record-process"
+        },
+        {
+          "ref": "analyze-access-record-process"
+        },
+        {
+          "ref": "analyze-access-record-analyze"
+        }
+      ],
+      "id": "lineage",
+      "name": "10 \u00b7 Evidence provenance",
+      "nodes": [
+        {
+          "ref": "record-collect"
+        },
+        {
+          "ref": "bulletin"
+        },
+        {
+          "ref": "forecast"
+        },
+        {
+          "ref": "terminal"
+        },
+        {
+          "ref": "mirror"
+        },
+        {
+          "ref": "process"
+        },
+        {
+          "ref": "record-process"
+        },
+        {
+          "ref": "analyze"
+        },
+        {
+          "ref": "record-analyze"
+        }
+      ],
+      "viewpoint": "Evidence provenance"
+    },
+    {
+      "description": "Review the two explanations and their revision triggers before releasing a brief.",
+      "direction": "TB",
+      "edges": [
+        {
+          "ref": "partial-association-record-analyze"
+        },
+        {
+          "ref": "delay-association-record-analyze"
+        },
+        {
+          "ref": "reviewer-specialization-analyst"
+        },
+        {
+          "ref": "role-analyze-specialization-analyst"
+        },
+        {
+          "ref": "reviewer-assignment-challenge"
+        },
+        {
+          "ref": "challenge-access-record-analyze"
+        },
+        {
+          "ref": "challenge-realization-trace"
+        },
+        {
+          "ref": "challenge-triggering-disseminate"
+        },
+        {
+          "ref": "role-analyze-assignment-analyze"
+        },
+        {
+          "ref": "analyze-access-record-analyze"
+        }
+      ],
+      "id": "challenge-view",
+      "name": "11 \u00b7 Competing judgments",
+      "nodes": [
+        {
+          "ref": "partial"
+        },
+        {
+          "ref": "record-analyze"
+        },
+        {
+          "ref": "delay"
+        },
+        {
+          "ref": "reviewer"
+        },
+        {
+          "ref": "analyst"
+        },
+        {
+          "ref": "role-analyze"
+        },
+        {
+          "ref": "challenge"
+        },
+        {
+          "ref": "trace"
+        },
+        {
+          "ref": "disseminate"
+        },
+        {
+          "ref": "analyze"
+        }
+      ],
+      "viewpoint": "Competing judgments"
+    },
+    {
+      "description": "Each row traces the component through its function and exposed service to the business process.",
+      "direction": "LR",
+      "edges": [
+        {
+          "ref": "app-plan-assignment-function-plan"
+        },
+        {
+          "ref": "app-collect-assignment-function-collect"
+        },
+        {
+          "ref": "app-process-assignment-function-process"
+        },
+        {
+          "ref": "app-analyze-assignment-function-analyze"
+        },
+        {
+          "ref": "app-disseminate-assignment-function-disseminate"
+        },
+        {
+          "ref": "app-evaluate-assignment-function-evaluate"
+        },
+        {
+          "ref": "function-plan-realization-request-service"
+        },
+        {
+          "ref": "function-collect-realization-catalog-service"
+        },
+        {
+          "ref": "function-process-realization-timeline-service"
+        },
+        {
+          "ref": "function-analyze-realization-analysis-service"
+        },
+        {
+          "ref": "function-disseminate-realization-briefing-service"
+        },
+        {
+          "ref": "function-evaluate-realization-feedback-service"
+        },
+        {
+          "ref": "request-service-serving-plan"
+        },
+        {
+          "ref": "catalog-service-serving-collect"
+        },
+        {
+          "ref": "timeline-service-serving-process"
+        },
+        {
+          "ref": "analysis-service-serving-analyze"
+        },
+        {
+          "ref": "briefing-service-serving-disseminate"
+        },
+        {
+          "ref": "feedback-service-serving-evaluate"
+        }
+      ],
+      "id": "services",
+      "name": "12 \u00b7 Application support",
+      "nodes": [
+        {
+          "ref": "app-plan"
+        },
+        {
+          "ref": "function-plan"
+        },
+        {
+          "ref": "app-collect"
+        },
+        {
+          "ref": "function-collect"
+        },
+        {
+          "ref": "app-process"
+        },
+        {
+          "ref": "function-process"
+        },
+        {
+          "ref": "app-analyze"
+        },
+        {
+          "ref": "function-analyze"
+        },
+        {
+          "ref": "app-disseminate"
+        },
+        {
+          "ref": "function-disseminate"
+        },
+        {
+          "ref": "app-evaluate"
+        },
+        {
+          "ref": "function-evaluate"
+        },
+        {
+          "ref": "request-service"
+        },
+        {
+          "ref": "catalog-service"
+        },
+        {
+          "ref": "timeline-service"
+        },
+        {
+          "ref": "analysis-service"
+        },
+        {
+          "ref": "briefing-service"
+        },
+        {
+          "ref": "feedback-service"
+        },
+        {
+          "ref": "plan"
+        },
+        {
+          "ref": "collect"
+        },
+        {
+          "ref": "process"
+        },
+        {
+          "ref": "analyze"
+        },
+        {
+          "ref": "disseminate"
+        },
+        {
+          "ref": "evaluate"
+        }
+      ],
+      "viewpoint": "Application support"
+    },
+    {
+      "description": "Map structured data to its business meaning. Inspect the fields used to preserve provenance.",
+      "direction": "LR",
+      "edges": [
+        {
+          "ref": "app-process-assignment-function-process"
+        },
+        {
+          "ref": "function-process-access-data-process"
+        },
+        {
+          "ref": "data-process-realization-record-process"
+        },
+        {
+          "ref": "process-access-record-process"
+        },
+        {
+          "ref": "app-analyze-assignment-function-analyze"
+        },
+        {
+          "ref": "function-analyze-access-data-analyze"
+        },
+        {
+          "ref": "data-analyze-realization-record-analyze"
+        },
+        {
+          "ref": "analyze-access-record-analyze"
+        },
+        {
+          "ref": "app-disseminate-assignment-function-disseminate"
+        },
+        {
+          "ref": "function-disseminate-access-data-disseminate"
+        },
+        {
+          "ref": "data-disseminate-realization-record-disseminate"
+        },
+        {
+          "ref": "disseminate-access-record-disseminate"
+        }
+      ],
+      "id": "information",
+      "name": "13 \u00b7 Digital records",
+      "nodes": [
+        {
+          "ref": "app-process"
+        },
+        {
+          "ref": "function-process"
+        },
+        {
+          "ref": "data-process"
+        },
+        {
+          "ref": "record-process"
+        },
+        {
+          "ref": "process"
+        },
+        {
+          "ref": "app-analyze"
+        },
+        {
+          "ref": "function-analyze"
+        },
+        {
+          "ref": "data-analyze"
+        },
+        {
+          "ref": "record-analyze"
+        },
+        {
+          "ref": "analyze"
+        },
+        {
+          "ref": "app-disseminate"
+        },
+        {
+          "ref": "function-disseminate"
+        },
+        {
+          "ref": "data-disseminate"
+        },
+        {
+          "ref": "record-disseminate"
+        },
+        {
+          "ref": "disseminate"
+        }
+      ],
+      "viewpoint": "Digital records"
+    },
+    {
+      "description": "Follow the training deployment through to the decision desk. These systems are fictional.",
+      "direction": "TB",
+      "edges": [
+        {
+          "ref": "site-aggregation-host"
+        },
+        {
+          "ref": "host-assignment-package"
+        },
+        {
+          "ref": "package-realization-app-disseminate"
+        },
+        {
+          "ref": "host-assignment-runtime"
+        },
+        {
+          "ref": "runtime-realization-hosting"
+        },
+        {
+          "ref": "hosting-serving-app-disseminate"
+        },
+        {
+          "ref": "app-disseminate-assignment-function-disseminate"
+        },
+        {
+          "ref": "function-disseminate-realization-briefing-service"
+        },
+        {
+          "ref": "briefing-service-serving-disseminate"
+        },
+        {
+          "ref": "disseminate-access-record-disseminate"
+        }
+      ],
+      "id": "platform",
+      "name": "14 \u00b7 Briefing platform",
+      "nodes": [
+        {
+          "ref": "site"
+        },
+        {
+          "ref": "host"
+        },
+        {
+          "ref": "package"
+        },
+        {
+          "ref": "app-disseminate"
+        },
+        {
+          "ref": "runtime"
+        },
+        {
+          "ref": "hosting"
+        },
+        {
+          "ref": "function-disseminate"
+        },
+        {
+          "ref": "briefing-service"
+        },
+        {
+          "ref": "disseminate"
+        },
+        {
+          "ref": "record-disseminate"
+        }
+      ],
+      "viewpoint": "Briefing platform"
+    },
+    {
+      "description": "How can the exercise move from manual notes to reproducible assessments?",
+      "direction": "LR",
+      "edges": [
+        {
+          "ref": "before-association-gap"
+        },
+        {
+          "ref": "gap-association-after"
+        },
+        {
+          "ref": "before-triggering-pilot"
+        },
+        {
+          "ref": "pilot-realization-release"
+        },
+        {
+          "ref": "release-realization-package"
+        },
+        {
+          "ref": "package-realization-app-disseminate"
+        },
+        {
+          "ref": "pilot-triggering-test"
+        },
+        {
+          "ref": "test-realization-report"
+        },
+        {
+          "ref": "test-realization-after"
+        },
+        {
+          "ref": "after-aggregation-app-disseminate"
+        }
+      ],
+      "id": "migration",
+      "name": "15 \u00b7 Improvement roadmap",
+      "nodes": [
+        {
+          "ref": "before"
+        },
+        {
+          "ref": "gap"
+        },
+        {
+          "ref": "after"
+        },
+        {
+          "ref": "pilot"
+        },
+        {
+          "ref": "release"
+        },
+        {
+          "ref": "package"
+        },
+        {
+          "ref": "app-disseminate"
+        },
+        {
+          "ref": "test"
+        },
+        {
+          "ref": "report"
+        }
+      ],
+      "viewpoint": "Improvement roadmap"
+    },
+    {
+      "description": "Why invest in review capacity? Trace the resource and the chosen approach to the decision goal.",
+      "direction": "TB",
+      "edges": [
+        {
+          "ref": "pool-assignment-cap-analyze"
+        },
+        {
+          "ref": "approach-serving-cap-analyze"
+        },
+        {
+          "ref": "analyze-realization-cap-analyze"
+        },
+        {
+          "ref": "cap-analyze-serving-stage-analyze"
+        },
+        {
+          "ref": "cap-analyze-realization-decision"
+        },
+        {
+          "ref": "stage-analyze-realization-option"
+        },
+        {
+          "ref": "option-realization-decision"
+        }
+      ],
+      "id": "strategy",
+      "name": "16 \u00b7 Analytic strategy",
+      "nodes": [
+        {
+          "ref": "pool"
+        },
+        {
+          "ref": "cap-analyze"
+        },
+        {
+          "ref": "approach"
+        },
+        {
+          "ref": "analyze"
+        },
+        {
+          "ref": "stage-analyze"
+        },
+        {
+          "ref": "decision"
+        },
+        {
+          "ref": "option"
+        }
+      ],
+      "viewpoint": "Analytic strategy"
+    },
+    {
+      "description": "Read each row as one public mission interpreted as an organizational ability. Measures are suggestions for discussion.",
+      "direction": "LR",
+      "edges": [
+        {
+          "ref": "odni-assignment-odni-role"
+        },
+        {
+          "ref": "odni-role-realization-cap-odni"
+        },
+        {
+          "ref": "fbi-assignment-fbi-role"
+        },
+        {
+          "ref": "fbi-role-realization-cap-fbi"
+        },
+        {
+          "ref": "nsa-assignment-nsa-role"
+        },
+        {
+          "ref": "nsa-role-realization-cap-nsa"
+        },
+        {
+          "ref": "cia-assignment-cia-role"
+        },
+        {
+          "ref": "cia-role-realization-cap-cia"
+        },
+        {
+          "ref": "nga-assignment-nga-role"
+        },
+        {
+          "ref": "nga-role-realization-cap-nga"
+        },
+        {
+          "ref": "dia-assignment-dia-role"
+        },
+        {
+          "ref": "dia-role-realization-cap-dia"
+        },
+        {
+          "ref": "inr-assignment-inr-role"
+        },
+        {
+          "ref": "inr-role-realization-cap-inr"
+        }
+      ],
+      "id": "agency-capabilities",
+      "name": "17 \u00b7 Agency capabilities",
+      "nodes": [
+        {
+          "ref": "odni"
+        },
+        {
+          "ref": "odni-role"
+        },
+        {
+          "ref": "cap-odni"
+        },
+        {
+          "ref": "fbi"
+        },
+        {
+          "ref": "fbi-role"
+        },
+        {
+          "ref": "cap-fbi"
+        },
+        {
+          "ref": "nsa"
+        },
+        {
+          "ref": "nsa-role"
+        },
+        {
+          "ref": "cap-nsa"
+        },
+        {
+          "ref": "cia"
+        },
+        {
+          "ref": "cia-role"
+        },
+        {
+          "ref": "cap-cia"
+        },
+        {
+          "ref": "nga"
+        },
+        {
+          "ref": "nga-role"
+        },
+        {
+          "ref": "cap-nga"
+        },
+        {
+          "ref": "dia"
+        },
+        {
+          "ref": "dia-role"
+        },
+        {
+          "ref": "cap-dia"
+        },
+        {
+          "ref": "inr"
+        },
+        {
+          "ref": "inr-role"
+        },
+        {
+          "ref": "cap-inr"
+        }
+      ],
+      "viewpoint": "Capability map"
+    },
+    {
+      "description": "Coordination supports distinct analytic capabilities. The arrows do not represent command authority or reporting lines.",
+      "direction": "LR",
+      "edges": [
+        {
+          "ref": "cap-odni-serving-cap-fbi"
+        },
+        {
+          "ref": "cap-odni-serving-cap-nsa"
+        },
+        {
+          "ref": "cap-odni-serving-cap-cia"
+        },
+        {
+          "ref": "cap-odni-serving-cap-nga"
+        },
+        {
+          "ref": "cap-odni-serving-cap-dia"
+        },
+        {
+          "ref": "cap-odni-serving-cap-inr"
+        }
+      ],
+      "id": "coordination",
+      "name": "18 \u00b7 Community coordination",
+      "nodes": [
+        {
+          "ref": "cap-odni"
+        },
+        {
+          "ref": "cap-fbi"
+        },
+        {
+          "ref": "cap-nsa"
+        },
+        {
+          "ref": "cap-cia"
+        },
+        {
+          "ref": "cap-nga"
+        },
+        {
+          "ref": "cap-dia"
+        },
+        {
+          "ref": "cap-inr"
+        }
+      ],
+      "viewpoint": "Strategy"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+apiVersion: archyaml/v1
+kind: CourseOfAction
+metadata:
+  name: approach
+  title: Test alternatives early
+  description: Seek an independent challenge before the decision deadline and capture
+    what would change the judgment.
+spec:
+  group: strategy

@@ -1,0 +1,12 @@
+apiVersion: archyaml/v1
+kind: BusinessProcess
+metadata:
+  name: evaluate
+  title: Review usefulness
+  description: Ask whether the brief resolved the choice. Feed the unanswered berth
+    capacity question back into planning. Assess quality throughout the cycle.
+spec:
+  group: business
+  properties:
+    completion: Follow-up owner and review date agreed
+    output: Feedback record

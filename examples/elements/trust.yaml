@@ -1,0 +1,9 @@
+apiVersion: archyaml/v1
+kind: Value
+metadata:
+  name: trust
+  title: Decision confidence
+  description: The decision maker can explain which evidence would change the routing
+    choice.
+spec:
+  group: motivation

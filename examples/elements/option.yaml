@@ -1,0 +1,10 @@
+apiVersion: archyaml/v1
+kind: Outcome
+metadata:
+  name: option
+  title: Fallback capacity reserved
+  description: The desk keeps a diversion option open while waiting for berth confirmation.
+spec:
+  group: motivation
+  properties:
+    evidence: Reservation receipt in the exercise log

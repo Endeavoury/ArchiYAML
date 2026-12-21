@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-dia
+  title: Defense assessment
+  description: Evaluate military developments for defense decision makers.
+spec:
+  group: strategy
+  properties:
+    illustrativeMeasure: Assessments with stated uncertainty
+    scope: Educational interpretation of public mission

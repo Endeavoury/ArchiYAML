@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-disseminate
+  title: Product dissemination
+  description: Ability to deliver usable advice across missions.
+spec:
+  group: strategy
+  properties:
+    measure: Minutes between approval and receipt
+    qualityCheck: Audience and version checked, receipt recorded

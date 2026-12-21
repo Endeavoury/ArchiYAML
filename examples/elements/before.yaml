@@ -1,0 +1,8 @@
+apiVersion: archyaml/v1
+kind: Plateau
+metadata:
+  name: before
+  title: Manual briefing
+  description: The exercise starts with separate notes and unversioned briefing copies.
+spec:
+  group: implementation_migration

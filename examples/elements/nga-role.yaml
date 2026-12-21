@@ -1,0 +1,10 @@
+apiVersion: archyaml/v1
+kind: BusinessRole
+metadata:
+  name: nga-role
+  title: Geospatial intelligence
+  description: Provides analysis of imagery and geographic information.
+spec:
+  group: business
+  properties:
+    scope: Selected public mission

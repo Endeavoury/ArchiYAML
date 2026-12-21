@@ -1,0 +1,12 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: record-analyze
+  title: Analytic assessment
+  description: Limited entry is plausible. Full unloading capacity remains uncertain.
+spec:
+  group: business
+  properties:
+    exercise: true
+    qualityCheck: Independent challenge complete and dissent preserved
+    version: 1

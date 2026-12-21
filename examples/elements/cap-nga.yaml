@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: Capability
+metadata:
+  name: cap-nga
+  title: Geospatial assessment
+  description: Explain geographic patterns and changes over time.
+spec:
+  group: strategy
+  properties:
+    illustrativeMeasure: Observations with location and time evidence
+    scope: Educational interpretation of public mission

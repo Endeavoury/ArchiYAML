@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: BusinessObject
+metadata:
+  name: fbi-context
+  title: Domestic threat context
+  description: Illustrative subject area for domestic security. Inclusion depends
+    on relevance and authority.
+spec:
+  group: business
+  properties:
+    requiredForExercise: false

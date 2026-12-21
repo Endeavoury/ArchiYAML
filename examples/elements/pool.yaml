@@ -1,0 +1,8 @@
+apiVersion: archyaml/v1
+kind: Resource
+metadata:
+  name: pool
+  title: Regional expertise
+  description: Exercise specialists who understand port operations and regional conditions.
+spec:
+  group: strategy

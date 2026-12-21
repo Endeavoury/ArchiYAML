@@ -20,13 +20,14 @@ source "$work/release/bin/activate"
 python -m pytest -q
 cp -r examples README.md "$work"
 cd "$work"
-cp -r examples/orders-elements .
-cp -n examples/orders.yaml first.yaml
-archyaml validate first.yaml --strict
-archyaml view first.yaml overview --json > first.json
+mkdir copy
+cp -r examples/elements copy/
+cp -n examples/intelligence.yaml copy/first.yaml
+archyaml validate copy/first.yaml --strict
+archyaml view copy/first.yaml overview --json > first.json
 archyaml init my-model.yaml
-archyaml template BusinessProcess --name fulfill --title "Fulfill order" --output elements/fulfill.yaml
-archyaml template ApplicationService --name tracking --title "Order tracking" --owner order-platform --lifecycle pilot --output elements/tracking.yaml
+archyaml template BusinessProcess --name disseminate --title "Brief the decision desk" --output elements/disseminate.yaml
+archyaml template ApplicationService --name briefing-service --title "Briefing delivery" --owner exercise-team --lifecycle pilot --output elements/briefing-service.yaml
 archyaml types > types.json
 python - <<'PY'
 from pathlib import Path
@@ -37,13 +38,11 @@ PY
 archyaml validate my-model.yaml --strict
 archyaml export my-model.yaml --json > my-model.json
 archyaml view my-model.yaml services --json > services.json
-archyaml validate examples/orders.yaml
-archyaml validate examples/orders.yaml --strict
-archyaml export examples/orders.yaml --json > orders.json
-archyaml view examples/orders.yaml overview --json > overview.json
-archyaml validate examples/enterprise.yaml --strict
-archyaml validate examples/relationships.yaml --strict
-cmp orders.json examples/orders.json
+archyaml validate examples/intelligence.yaml
+archyaml validate examples/intelligence.yaml --strict
+archyaml export examples/intelligence.yaml --json > intelligence.json
+archyaml view examples/intelligence.yaml overview --json > overview.json
+cmp intelligence.json examples/intelligence.json
 cmp overview.json examples/overview.json
 cmp first.json overview.json
 ```

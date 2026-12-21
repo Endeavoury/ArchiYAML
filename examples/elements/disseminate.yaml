@@ -1,0 +1,12 @@
+apiVersion: archyaml/v1
+kind: BusinessProcess
+metadata:
+  name: disseminate
+  title: Brief the decision desk
+  description: Communicate the assessment, limits and update triggers to the intended
+    audience before route selection.
+spec:
+  group: business
+  properties:
+    completion: Audience and version checked, receipt recorded
+    output: Decision brief

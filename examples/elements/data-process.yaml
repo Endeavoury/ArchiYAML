@@ -1,0 +1,13 @@
+apiVersion: archyaml/v1
+kind: DataObject
+metadata:
+  name: data-process
+  title: Observation dataset
+  description: Structured form of the evidence timeline.
+spec:
+  group: application
+  properties:
+    fields:
+    - sourceFamily
+    - observedAt
+    - claim

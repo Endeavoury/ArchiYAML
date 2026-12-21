@@ -1,0 +1,10 @@
+apiVersion: archyaml/v1
+kind: ApplicationFunction
+metadata:
+  name: function-collect
+  title: Index reports
+  description: Maintain the source register and its revision history.
+spec:
+  group: application
+  properties:
+    check: Source, timestamp and permitted use captured

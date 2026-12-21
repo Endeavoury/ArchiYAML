@@ -9,7 +9,7 @@ from archyaml.io import load as read_yaml
 
 
 def test_resource_round_trip():
-    data = api.load("examples/enterprise.yaml")
+    data = api.load("tests/fixtures/enterprise.yaml")
     assert not api.validate(data, strict=True)["errors"]
     view = api.resolve_view(json.loads(api.export_json(data)), "outcomes")
     assert view["model"]["metadata"]["labels"]["domain"] == "logistics"

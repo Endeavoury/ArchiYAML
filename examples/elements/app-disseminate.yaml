@@ -1,0 +1,11 @@
+apiVersion: archyaml/v1
+kind: ApplicationComponent
+metadata:
+  name: app-disseminate
+  title: Briefing portal
+  description: Illustrative application for the briefing officer. Communicate the
+    assessment, limits and update triggers to the intended audience before route selection.
+spec:
+  group: application
+  properties:
+    scope: training
