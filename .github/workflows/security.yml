@@ -1,0 +1,31 @@
+name: Dependency security
+on:
+  workflow_call:
+  workflow_dispatch:
+  schedule:
+    - cron: '24 5 * * *'
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Audit locked frontend packages including development tools
+        run: npm audit --prefix src/frontend --include=dev --audit-level=low
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit resolved Python dependencies including API and tests
+        run: |
+          python -m venv "$RUNNER_TEMP/model-env"
+          "$RUNNER_TEMP/model-env/bin/python" -m pip install '.[api,test]'
+          "$RUNNER_TEMP/model-env/bin/python" -m pip list --format=freeze --exclude archyaml > "$RUNNER_TEMP/dependencies.txt"
+          python -m pip install pip-audit
+          pip-audit --strict --disable-pip --no-deps -r "$RUNNER_TEMP/dependencies.txt"

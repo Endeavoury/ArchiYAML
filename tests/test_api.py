@@ -106,3 +106,21 @@ def test_api_errors(client):
     ]:
         assert result.status_code == status
         assert result.is_json and result.json["error"]
+
+
+def test_upload_stays_in_memory(client, monkeypatch):
+    def unexpected_write(*args, **kwargs):
+        pytest.fail("uploads must not create files or directories")
+
+    monkeypatch.setattr(Path, "mkdir", unexpected_write)
+    monkeypatch.setattr(Path, "write_text", unexpected_write)
+    files = {"orders.yaml": Path("tests/fixtures/orders.yaml").read_text()}
+    response = client.post("/api/open", json={"name": "orders.yaml", "files": files})
+    # Missing elements must never fall back to the mounted workspace.
+    assert response.status_code == 422
+    assert "missing uploaded file" in response.json["error"]
+    for key in ["../bad.yaml", "dir\\bad.yaml", "./bad.yaml", "dir/../bad.yaml"]:
+        response = client.post(
+            "/api/open", json={"name": "orders.yaml", "files": {**files, key: ""}}
+        )
+        assert response.status_code == 400

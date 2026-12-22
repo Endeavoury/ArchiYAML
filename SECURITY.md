@@ -1,21 +1,18 @@
-# Security Policy
+# Security policy
 
-## Supported Versions
+## Reporting a vulnerability
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Use [GitHub private vulnerability reporting](https://github.com/Endeavoury/ArchiYAML/security/advisories/new) when available. Otherwise, contact a repository maintainer privately. Include the affected version, impact and a minimal example with sensitive data removed. Keep vulnerability details out of public issues.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+## Dependency and code checks
 
-## Reporting a Vulnerability
+- GitHub CodeQL scans Python, JavaScript, TypeScript and Actions workflows through the repository's default setup.
+- [Dependabot](.github/dependabot.yml) checks Python and npm packages daily and Docker base images and GitHub Actions weekly. Review compatibility and CI results before merging updates.
+- Pull requests run GitHub Dependency Review for newly introduced vulnerable packages.
+- The [dependency audit](.github/workflows/security.yml) runs daily, on demand and through CI. Release publication requires a successful npm audit of the frontend lockfile and pip-audit of the resolved Python API and test environment. Investigate failures and update affected dependencies before publishing.
 
-Use this section to tell people how to report a vulnerability.
+A passing audit covers known advisories for the versions checked at that time. Other platforms and later installations can resolve different Python versions. Use the latest patched release and review [security advisories](https://github.com/Endeavoury/ArchiYAML/security/advisories).
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+## Deployment
+
+Restrict API access to trusted clients. The API has no built-in authentication. Mount models read-only. Uploaded YAML stays in request memory and is separate from the mounted workspace.

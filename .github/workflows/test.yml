@@ -95,8 +95,20 @@ jobs:
       - if: always()
         run: docker compose down
 
+  security:
+    uses: ./.github/workflows/security.yml
+
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: low
+
   publish:
-    needs: [test, viewer, package]
+    needs: [test, viewer, package, security]
     if: github.event_name == 'push' && github.ref_type == 'tag'
     runs-on: ubuntu-latest
     concurrency: release-${{ github.ref }}

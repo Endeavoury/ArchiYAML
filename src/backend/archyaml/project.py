@@ -25,8 +25,6 @@ def check_document(name, path, data):
 
 def _element(directory, filename, reader):
     path = directory / filename
-    if path.is_symlink() or not path.is_file():
-        raise ValueError(f"{path}: provide a regular element file without symlinks")
     item = reader(path)
     check_document("element", path, item)
     field = "metadata.name" if "apiVersion" in item else "id"
@@ -41,7 +39,26 @@ def _element(directory, filename, reader):
 def load(path, *, view=None, reader=read_yaml):
     """Load a full project, a selected view's dependencies, or legacy YAML."""
     path = Path(path)
-    data = reader(path)
+
+    def read_element(child):
+        if child.is_symlink() or not child.is_file():
+            raise ValueError(
+                f"{child}: provide a regular element file without symlinks"
+            )
+        return reader(child)
+
+    def children(directory):
+        if directory.is_symlink() or (directory.exists() and not directory.is_dir()):
+            raise ValueError(
+                f"{directory}: use a local element directory without symlinks"
+            )
+        return directory.glob("*.yaml")
+
+    return expand_project(path, reader(path), read_element, children, view)
+
+
+def expand_project(path, data, reader, children, view=None):
+    """Expand parsed YAML using the caller's file lookup and directory listing."""
     if (
         isinstance(data, list)
         and data
@@ -62,8 +79,7 @@ def load(path, *, view=None, reader=read_yaml):
     for section in ("relationships", "views"):
         data[section] = [unpack(item) for item in data[section]]
     directory = path.parent / data["elements"]
-    if directory.is_symlink() or (directory.exists() and not directory.is_dir()):
-        raise ValueError(f"{directory}: use a local element directory without symlinks")
+    entries = children(directory)
 
     if view is not None:
         selected = [v for v in data["views"] if v["id"] == view]
@@ -85,7 +101,7 @@ def load(path, *, view=None, reader=read_yaml):
             current["nodes"][j] = node
 
     if view is None:
-        for child in sorted(directory.glob("*.yaml")):
+        for child in sorted(entries):
             files.setdefault(child.name, "$.elements")
     data["elements"] = []
     for filename, origin in files.items():

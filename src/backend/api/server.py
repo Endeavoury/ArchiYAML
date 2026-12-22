@@ -2,7 +2,6 @@
 
 import os
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 from flask import Flask, abort, jsonify, request
 from werkzeug.exceptions import HTTPException
@@ -17,7 +16,7 @@ from archyaml import (
     with_kind_context,
 )
 
-from .workspace import filenames, validated_project
+from .workspace import filenames, uploaded_project, validated_project
 
 app = Flask(__name__, static_folder=None)
 app.config.update(
@@ -163,23 +162,16 @@ def open_project():
         or len(files) > 1000
     ):
         return jsonify(error="Choose up to 1,000 YAML files."), 400
-    with TemporaryDirectory() as directory:
-        root = Path(directory)
-        for name, content in files.items():
-            parts = name.split("/")
-            if (
-                len(parts) > 2
-                or any(p in {"", ".", ".."} for p in parts)
-                or "\\" in name
-                or "\x00" in name
-                or not name.endswith((".yaml", ".yml"))
-                or not isinstance(content, str)
-            ):
-                return jsonify(error="Invalid YAML path or contents."), 400
-            target = root / name
-            try:
-                target.parent.mkdir(exist_ok=True)
-                target.write_text(content, encoding="utf-8")
-            except (OSError, ValueError):
-                return jsonify(error="Unable to read the selected files."), 400
-        return snapshot(payload.get("name"), root)
+    for name, content in files.items():
+        parts = name.split("/")
+        if (
+            len(parts) > 2
+            or any(p in {"", ".", ".."} for p in parts)
+            or "\\" in name
+            or "\x00" in name
+            or not name.endswith((".yaml", ".yml"))
+            or not isinstance(content, str)
+        ):
+            return jsonify(error="Invalid YAML path or contents."), 400
+    model, warnings = uploaded_project(files, payload.get("name"))
+    return jsonify(**with_kind_context(model), warnings=warnings)

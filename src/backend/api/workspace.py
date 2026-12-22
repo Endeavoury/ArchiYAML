@@ -2,11 +2,13 @@
 
 import os
 import stat
+from pathlib import PurePosixPath
 
 from werkzeug.exceptions import NotFound, ServiceUnavailable, UnprocessableEntity
 
 from archyaml import load, validate
 from archyaml.io import Loader, parse_yaml
+from archyaml.project import expand_project
 
 
 class WorkspaceLoader(Loader):
@@ -90,6 +92,36 @@ def inspect_project(root, name, strict=False):
 
 def validated_project(root, name):
     model, report = inspect_project(root, name)
+    return checked_model(model, report)
+
+
+def uploaded_project(files, name):
+    """Resolve uploaded names only against this request's in-memory YAML files."""
+    if not isinstance(name, str) or "/" in name or name not in files:
+        raise NotFound("Select a top-level YAML project from the uploaded files.")
+
+    def read(path):
+        if str(path) not in files:
+            raise ValueError(f"{path}: missing uploaded file")
+        return parse_yaml(files[str(path)].encode("utf-8"), path, WorkspaceLoader)
+
+    def children(directory):
+        return (
+            child
+            for child in map(PurePosixPath, files)
+            if child.parent == directory and child.suffix == ".yaml"
+        )
+
+    try:
+        path = PurePosixPath(name)
+        model = expand_project(path, read(path), read, children)
+        report = validate(model, file=name)
+    except (ValueError, RecursionError) as exc:
+        raise UnprocessableEntity(str(exc)) from None
+    return checked_model(model, report)
+
+
+def checked_model(model, report):
     if report["errors"]:
         raise UnprocessableEntity("\n".join(report["errors"][:8]))
     return model, report["warnings"]
