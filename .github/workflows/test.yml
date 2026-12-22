@@ -30,7 +30,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - uses: azure/setup-helm@v4
+      - uses: azure/setup-helm@v5
         with:
           version: v3.19.0
       - run: python -m pip install build PyYAML pytest
@@ -118,7 +118,7 @@ jobs:
     env:
       VERSION: ${{ needs.package.outputs.version }}
     steps:
-      - uses: azure/setup-helm@v4
+      - uses: azure/setup-helm@v5
         with:
           version: v3.19.0
       - uses: actions/download-artifact@v8
