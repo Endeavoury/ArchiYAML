@@ -110,6 +110,11 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Report the configured Pages source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{build_type, source, status}' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/deploy-pages@v5
         id: deployment
       - name: Verify the deployed commit
@@ -117,12 +122,16 @@ jobs:
           SITE: ${{ steps.deployment.outputs.page_url }}
           REVISION: ${{ needs.package.outputs.revision }}
         run: |
+          check_site() {
+            local page
+            [[ "$(curl -fsSL --max-time 10 "${SITE%/}/revision.txt?run=$GITHUB_RUN_ID-$attempt")" == "$REVISION" ]] || return 1
+            for page in index.html intelligence/index.html; do
+              curl -fsSL --max-time 15 "${SITE%/}/$page?revision=$REVISION" -o "$RUNNER_TEMP/demo.html" || return 1
+              grep -q 'data-project=' "$RUNNER_TEMP/demo.html" || return 1
+            done
+          }
           for attempt in {1..30}; do
-            if [[ "$(curl -fsSL --max-time 10 "${SITE%/}/revision.txt?run=$GITHUB_RUN_ID-$attempt")" == "$REVISION" ]]; then
-              for page in index.html intelligence/index.html; do
-                curl -fsSL --max-time 15 --retry 2 "${SITE%/}/$page?revision=$REVISION" -o "$RUNNER_TEMP/demo.html"
-                grep -q 'data-project=' "$RUNNER_TEMP/demo.html"
-              done
+            if check_site; then
               echo "Published $REVISION at $SITE"
               exit 0
             fi
