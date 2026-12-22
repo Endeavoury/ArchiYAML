@@ -70,6 +70,9 @@
     </button>
   }
   <div class="spacer"></div>
+  @if (snapshot()?.chat && current()) {
+    <button brnButton class="bordered" (click)="startChat()">Ask AI</button>
+  }
   @if (staticProject) {
     @if (source) {
       <a brnButton class="bordered" [href]="source">View YAML</a>
@@ -403,6 +406,44 @@
           }
           <h3>{{ displayName(item) }}</h3>
           @if (!staticProject && !uploaded()) {
+            @if (snapshot()?.editable && info.visible && item.group) {
+              <details class="analysis">
+                <summary>
+                  Edit layout · revision {{ snapshot()?.revision }}
+                </summary>
+                <label
+                  >Edit token
+                  <input
+                    type="password"
+                    #token
+                    autocomplete="off"
+                    [value]="editToken()"
+                    (input)="editToken.set(token.value)"
+                /></label>
+                <p>
+                  Move this node by 24 units. Each move saves the current layout
+                  to the shared workspace.
+                </p>
+                @for (
+                  step of [
+                    [-24, 0],
+                    [0, -24],
+                    [0, 24],
+                    [24, 0],
+                  ];
+                  track $index
+                ) {
+                  <button
+                    brnButton
+                    class="bordered"
+                    [disabled]="!editToken()"
+                    (click)="move(item.id, step[0], step[1])"
+                  >
+                    {{ ["Left", "Up", "Down", "Right"][$index] }}
+                  </button>
+                }
+              </details>
+            }
             <details class="analysis">
               <summary>Impact analysis</summary>
               <label
@@ -568,6 +609,36 @@
         readonly
         (focus)="$any($event.target).select()"
       />
+    }
+    @if (modal().kind === "chat") {
+      <p>
+        Ask a local AI model about this view. Verify the answer using the linked
+        records.
+      </p>
+      <input
+        brnInput
+        type="text"
+        #prompt
+        maxlength="2000"
+        aria-label="Question"
+        [value]="question()"
+        (input)="question.set(prompt.value)"
+        (keydown.enter)="ask()"
+      />
+      <button
+        brnButton
+        class="bordered"
+        [disabled]="asking() || !question().trim()"
+        (click)="ask()"
+      >
+        {{ asking() ? "Asking…" : "Ask" }}
+      </button>
+      <p>{{ response() }}</p>
+      @for (id of citations(); track id) {
+        <button brnButton class="bordered" (click)="locate(id)">
+          {{ id }}
+        </button>
+      }
     }
     @if (modal().kind === "quality") {
       @for (metric of metrics(); track $index) {

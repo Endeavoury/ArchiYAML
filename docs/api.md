@@ -75,3 +75,9 @@ The response has the same structure as a full project request. The API resolves 
 Both ports bind to loopback by default. There is no authentication. Mount a dedicated directory containing only models intended for readers. Do not expose either service publicly without access controls.
 
 Errors use a JSON object with an `error` message. Check the HTTP status before reading `data`. Invalid uploads return 400, missing resources 404, oversized requests 413, unsupported content types 415 and invalid models 422. An unavailable model directory returns 503. Unchecked relationship triples produce warnings in successful responses. Use the CLI's strict mode for release checks.
+
+## Workspace extensions
+
+The [workspace guide](workspace.md) covers optional database and AI settings. A database snapshot adds integer `revision` and boolean `editable` and `chat` fields. `GET /api/workspace/revision` returns the latest revision. `POST /api/workspace/layout` accepts a bearer token and JSON containing `revision`, `view` and `bounds` keyed by visible node ID. Success returns a new revision. Unauthorized and stale edits return 403 and 409 respectively.
+
+`POST /api/projects/<name>/chat` accepts `question` and `view` and returns `answer`, `ids` and `warnings` when enabled. See also [impact analysis](mcp.md#cross-layer-analysis) and the [quality report](governance.md#apply-a-policy).

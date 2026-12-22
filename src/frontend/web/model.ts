@@ -23,6 +23,9 @@ export interface View extends RecordInfo {
   viewpoint?: string;
 }
 export interface Snapshot {
+  revision?: number;
+  editable?: boolean;
+  chat?: boolean;
   data: {
     model: RecordInfo;
     elements: Concept[];

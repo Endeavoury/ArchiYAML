@@ -1,0 +1,617 @@
+{
+  "cli": {
+    "db-export": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "database"
+      ],
+      [
+        "output"
+      ],
+      [
+        "--revision"
+      ]
+    ],
+    "db-history": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "database"
+      ]
+    ],
+    "db-init": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "database"
+      ],
+      [
+        "file"
+      ]
+    ],
+    "db-restore": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "database"
+      ],
+      [
+        "revision"
+      ],
+      [
+        "--expected"
+      ]
+    ],
+    "describe": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "kind"
+      ]
+    ],
+    "diff": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "file"
+      ],
+      [
+        "after"
+      ],
+      [
+        "--json"
+      ]
+    ],
+    "discover-aws": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "file"
+      ],
+      [
+        "--inventory"
+      ],
+      [
+        "--output"
+      ]
+    ],
+    "editor": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "database"
+      ]
+    ],
+    "export": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "file"
+      ],
+      [
+        "--strict"
+      ],
+      [
+        "--with-context"
+      ],
+      [
+        "--json"
+      ]
+    ],
+    "export-xml": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "file"
+      ],
+      [
+        "output"
+      ]
+    ],
+    "impact": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "file"
+      ],
+      [
+        "start"
+      ],
+      [
+        "--target"
+      ],
+      [
+        "--kind"
+      ],
+      [
+        "--depth"
+      ],
+      [
+        "--limit"
+      ],
+      [
+        "--direction"
+      ]
+    ],
+    "import-xml": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "file"
+      ],
+      [
+        "output"
+      ]
+    ],
+    "init": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "file"
+      ]
+    ],
+    "scaffold": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "starter"
+      ],
+      [
+        "output"
+      ]
+    ],
+    "template": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "kind"
+      ],
+      [
+        "--name"
+      ],
+      [
+        "--title"
+      ],
+      [
+        "--owner"
+      ],
+      [
+        "--system"
+      ],
+      [
+        "--lifecycle"
+      ],
+      [
+        "--source"
+      ],
+      [
+        "--target"
+      ],
+      [
+        "--output"
+      ]
+    ],
+    "types": [
+      [
+        "-h",
+        "--help"
+      ]
+    ],
+    "validate": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "file"
+      ],
+      [
+        "--strict"
+      ],
+      [
+        "--policy"
+      ],
+      [
+        "--json"
+      ]
+    ],
+    "view": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "file"
+      ],
+      [
+        "--strict"
+      ],
+      [
+        "id"
+      ],
+      [
+        "--with-context"
+      ],
+      [
+        "--json"
+      ]
+    ]
+  },
+  "mcp": {
+    "analyze_impact": {
+      "properties": {
+        "depth": {
+          "default": 5,
+          "type": "integer"
+        },
+        "direction": {
+          "default": "downstream",
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "limit": {
+          "default": 100,
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "id"
+      ],
+      "type": "object"
+    },
+    "compare_models": {
+      "properties": {
+        "after": {
+          "type": "string"
+        },
+        "limit": {
+          "default": 25,
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "offset": {
+          "default": 0,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "after"
+      ],
+      "type": "object"
+    },
+    "describe_kind": {
+      "properties": {
+        "kind": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    "export_json": {
+      "properties": {
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "type": "object"
+    },
+    "find_orphans": {
+      "properties": {
+        "limit": {
+          "default": 25,
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "offset": {
+          "default": 0,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "type": "object"
+    },
+    "find_path": {
+      "properties": {
+        "depth": {
+          "default": 10,
+          "type": "integer"
+        },
+        "direction": {
+          "default": "downstream",
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "id",
+        "target"
+      ],
+      "type": "object"
+    },
+    "get_architecture_summary": {
+      "properties": {
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "type": "object"
+    },
+    "get_element": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "id"
+      ],
+      "type": "object"
+    },
+    "get_neighbors": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "limit": {
+          "default": 25,
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "offset": {
+          "default": 0,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "id"
+      ],
+      "type": "object"
+    },
+    "get_quality_report": {
+      "properties": {
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "type": "object"
+    },
+    "get_relationship": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "id"
+      ],
+      "type": "object"
+    },
+    "list_projects": {
+      "properties": {},
+      "type": "object"
+    },
+    "list_types": {
+      "properties": {},
+      "type": "object"
+    },
+    "list_views": {
+      "properties": {
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "type": "object"
+    },
+    "resolve_view": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "id"
+      ],
+      "type": "object"
+    },
+    "search_elements": {
+      "properties": {
+        "kind": {
+          "default": "",
+          "type": "string"
+        },
+        "limit": {
+          "default": 25,
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "offset": {
+          "default": 0,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "owner": {
+          "default": "",
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "query": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "type": "object"
+    },
+    "trace_layers": {
+      "properties": {
+        "depth": {
+          "default": 5,
+          "type": "integer"
+        },
+        "direction": {
+          "default": "both",
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "id"
+      ],
+      "type": "object"
+    },
+    "validate": {
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "strict": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "type": "object"
+    }
+  },
+  "rest": [
+    "GET /",
+    "GET /api",
+    "GET /api/health",
+    "GET /api/kinds/<kind>",
+    "GET /api/model",
+    "GET /api/projects",
+    "GET /api/projects/<name>",
+    "GET /api/projects/<name>/elements",
+    "GET /api/projects/<name>/elements/<ident>",
+    "GET /api/projects/<name>/impact/<ident>",
+    "GET /api/projects/<name>/neighbors/<ident>",
+    "GET /api/projects/<name>/quality",
+    "GET /api/projects/<name>/relationships",
+    "GET /api/projects/<name>/relationships/<ident>",
+    "GET /api/projects/<name>/views",
+    "GET /api/projects/<name>/views/<ident>",
+    "GET /api/types",
+    "GET /api/workspace/revision",
+    "POST /api/open",
+    "POST /api/projects/<name>/chat",
+    "POST /api/workspace/layout"
+  ]
+}

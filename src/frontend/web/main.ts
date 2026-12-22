@@ -124,7 +124,7 @@ const fields = (values?: Fields) =>
 type Modal = {
   title: string;
   message?: string;
-  kind?: "legend" | "upload" | "quality";
+  kind?: "legend" | "upload" | "quality" | "chat";
   url?: string;
   picker?: Awaited<ReturnType<typeof readFiles>>;
 };
@@ -142,6 +142,89 @@ type Modal = {
   templateUrl: "./viewer.html",
 })
 class Viewer {
+  private refresh?: number;
+  private editing = false;
+  readonly editToken = signal("");
+  readonly question = signal("");
+  readonly response = signal("");
+  readonly citations = signal<string[]>([]);
+  readonly asking = signal(false);
+  startChat() {
+    this.question.set("");
+    this.response.set("");
+    this.citations.set([]);
+    this.show({ kind: "chat", title: "Ask about " + this.current()!.name });
+  }
+  async ask() {
+    if (this.asking()) return;
+    this.asking.set(true);
+    const view = this.current();
+    const sequence = this.requestId;
+    this.response.set("");
+    this.citations.set([]);
+    try {
+      const answer = await request<{
+        answer: string;
+        ids: string[];
+        warnings: string[];
+      }>("/api/projects/" + encodeURIComponent(this.project()) + "/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ view: view!.id, question: this.question() }),
+      });
+      if (sequence !== this.requestId || this.current() !== view) return;
+      this.response.set([answer.answer, ...answer.warnings].join("\n"));
+      this.citations.set(answer.ids);
+    } catch (error) {
+      this.response.set(String(error));
+    } finally {
+      this.asking.set(false);
+    }
+  }
+  async move(id: string, dx: number, dy: number) {
+    const revision = this.snapshot()?.revision;
+    if (!revision || !this.editToken() || this.editing) return;
+    const bounds = this.graph.positions();
+    if (!bounds[id]) return;
+    bounds[id].x += dx;
+    bounds[id].y += dy;
+    const sequence = this.requestId;
+    this.editing = true;
+    try {
+      await request("/api/workspace/layout", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + this.editToken(),
+        },
+        body: JSON.stringify({ revision, view: this.current()!.id, bounds }),
+      });
+      if (sequence === this.requestId) await this.open(this.project());
+    } catch (error) {
+      this.fail(error);
+    } finally {
+      this.editing = false;
+    }
+  }
+  async sync() {
+    if (this.editing || document.hidden || this.dialog().nativeElement.open)
+      return;
+    const revision = this.snapshot()?.revision;
+    if (!revision) return;
+    try {
+      const latest = await request<{ revision: number }>(
+        "/api/workspace/revision",
+      );
+      if (
+        this.snapshot()?.revision === revision &&
+        latest.revision > revision &&
+        !this.editing
+      )
+        await this.open(this.project());
+    } catch (error) {
+      this.fail(error);
+    }
+  }
   readonly metrics = signal<{ label: string; ids: string[] }[]>([]);
   async quality() {
     try {
@@ -357,6 +440,7 @@ class Viewer {
     }
   }
   ngOnDestroy() {
+    window.clearInterval(this.refresh);
     this.graph?.destroy();
   }
   async open(name: string, files?: Record<string, string>) {
@@ -375,6 +459,10 @@ class Viewer {
             );
       if (sequence !== this.requestId) return;
       const restore = !files && (!this.project() || name === this.project());
+      window.clearInterval(this.refresh);
+      if (result.revision)
+        this.refresh = window.setInterval(() => this.sync(), 2000);
+      else this.editToken.set("");
       this.snapshot.set(result);
       this.project.set(name);
       this.uploaded.set(!!files);

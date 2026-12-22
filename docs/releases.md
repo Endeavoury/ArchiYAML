@@ -100,3 +100,7 @@ After a successful release, the [Release demo workflow](../.github/workflows/pag
 Keep GitHub Pages configured to deploy from the root of `gh-pages`. The demo job needs `contents: write` to update that branch and `pages: write` to [request a Pages build](https://docs.github.com/en/rest/pages/pages#request-a-github-pages-build). GitHub [does not start branch builds on pushes made by the workflow token](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). The job preserves `CNAME` and replaces the generated files.
 
 To retry a failed deployment without republishing packages, run **Actions → Release demo → Run workflow** on `master`. Check [the deployed version](https://endeavoury.github.io/ArchiYAML/version.txt) against the release tag.
+
+## Release candidates
+
+A matching `vMAJOR.MINOR.PATCH-rc.N` tag publishes a GitHub prerelease with its own image tags and chart version. The wheel uses Python version spelling such as `1.0.0rc1`. Candidates skip the public Pages deployment. Verify candidate assets before creating a separate stable version commit and tag.

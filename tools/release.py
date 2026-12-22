@@ -12,8 +12,10 @@ import yaml
 
 def release_version(tag=None):
     version = tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]
-    if not re.fullmatch(r"(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*)){2}", version):
-        raise ValueError("Expected a stable MAJOR.MINOR.PATCH version")
+    if not re.fullmatch(
+        r"(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*)){2}(?:-rc\.[1-9]\d*)?", version
+    ):
+        raise ValueError("Expected MAJOR.MINOR.PATCH with optional -rc.N suffix")
     if tag is not None and tag != f"v{version}":
         raise ValueError(f"Expected tag v{version}, got {tag}")
     chart = yaml.safe_load(Path("charts/archyaml/Chart.yaml").read_text())

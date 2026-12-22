@@ -24,3 +24,11 @@ Use `npm ci` with the lockfile. When upgrading Angular, check the TypeScript pee
 | `architecture/v1` | Self-contained model with ID references | [Google export](../example/google/exports/google.json) |
 
 The package version, file format and ArchiMate language version are separate. See [modeling guidelines](modeling-guidelines.md) and [ArchiMate coverage](archimate-compliance.md).
+
+## 1.x compatibility contract
+
+The [interface snapshot](contracts.json) lists CLI arguments, REST routes and read-only HTTP MCP input schemas. See the [API response guide](api.md), [MCP tools](mcp.md), [resource mapping](resources.md) and [normalized JSON schema](../src/contract/model.schema.json). The CLI returns 0 on success, 1 for failed operations or validation errors and 2 for invalid argument syntax. JSON consumers should ignore unrecognized fields.
+
+Within 1.x, existing documented fields, tool names, CLI options and routes retain their meaning. New optional fields and commands may appear. Deprecations are announced in the changelog with migration instructions before removal in a major release. Verified relationship checks may expand. Review validation changes before upgrading CI. Experimental workspace features, AI provider responses and visual layout coordinates can evolve independently.
+
+Maintainers regenerate the snapshot with `PYTHONPATH=src:src/backend python tools/contracts.py` after reviewing intentional changes. Run `python -m pytest -q tests/test_workspace.py` to check the snapshot and all three input formats.

@@ -88,7 +88,7 @@ test("bounds, bends, styles, safe text and associations to relationships", () =>
   );
 });
 
-async function mount(t, data, published = false) {
+async function mount(t, data, published = false, options = {}) {
   const { window } = new JSDOM(
     readFileSync("dist/build/browser/index.html", "utf8"),
     {
@@ -121,7 +121,7 @@ async function mount(t, data, published = false) {
       json: async () =>
         path === "/api/projects"
           ? ["orders.yaml"]
-          : { data, kinds, warnings: [] },
+          : { data, kinds, warnings: [], ...options },
     };
   };
   Object.defineProperties(window.SVGElement.prototype, {
@@ -220,7 +220,10 @@ test("the published example picker selects the current model and follows the oth
     { name: "Google", file: "google.yaml", href: "#enterprise" },
     { name: "US Intelligence", file: "intelligence.yaml", href: "#domain" },
   ];
-  for (const [current, other] of [[0, 1], [1, 0]]) {
+  for (const [current, other] of [
+    [0, 1],
+    [1, 0],
+  ]) {
     const { window, $ } = await mount(t, layeredModel(), {
       project: examples[current].file,
       examples,
@@ -412,4 +415,40 @@ test("search finds views by ArchiMate viewpoint", async (t) => {
   await settle();
   assert.equal($("#viewCount").textContent, "1");
   assert.match($("#views .view-link").textContent, /Business support/);
+});
+
+test("shared workspace saves the current layout with a revision and token", async (t) => {
+  const { window, document, $, settle } = await mount(t, orders, false, {
+    revision: 1,
+    editable: true,
+    chat: true,
+  });
+  assert.match(document.body.textContent, /Ask AI/);
+  $('.item[data-id="tracking"]').dispatchEvent(
+    new window.MouseEvent("click", { bubbles: true }),
+  );
+  await settle();
+  const token = $('input[type="password"]');
+  token.value = "demo";
+  token.dispatchEvent(new window.Event("input"));
+  await settle();
+  const requests = [];
+  const fetch = window.fetch;
+  window.fetch = async (path, options) => {
+    if (path === "/api/workspace/layout") {
+      requests.push(options);
+      return { ok: true, json: async () => ({ revision: 2 }) };
+    }
+    return fetch(path, options);
+  };
+  [...document.querySelectorAll("details button")]
+    .find((b) => b.textContent.trim() === "Right")
+    .click();
+  await settle();
+  assert.equal(requests[0].headers.Authorization, "Bearer demo");
+  const payload = JSON.parse(requests[0].body);
+  assert.equal(payload.revision, 1);
+  assert.equal(payload.view, "overview");
+  assert.equal(payload.bounds.tracking.width, 218);
+  assert.ok(Number.isFinite(payload.bounds.tracking.x));
 });

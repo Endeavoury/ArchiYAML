@@ -49,6 +49,7 @@ export function canvas(
   observer.observe(map);
   return {
     fit,
+    positions: () => structuredClone(diagram?.positions ?? {}),
     scale: (k: number) => svg.call(zoomer.scaleBy, k),
     destroy() {
       observer.disconnect();

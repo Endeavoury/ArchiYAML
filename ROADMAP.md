@@ -44,7 +44,7 @@ Start exchange mapping and fixture selection in 0.6.0. Start prototyping export 
 
 ## 1.0.0-rc.1 — Freeze public contracts
 
-- [ ] **Stable schema and API contracts.** Publish the supported YAML schemas, normalized JSON, CLI options and exit codes, REST responses and MCP tool schemas. Define compatibility, deprecation and migration rules for 1.x. Run contract tests against all three [existing model formats](docs/compatibility.md), including projects created with 0.5.0. Document intentional changes and rollback steps in the [migration guide](docs/migration.md).
+- [x] **Stable schema and API contracts.** Publish the supported YAML schemas, normalized JSON, CLI options and exit codes, REST responses and MCP tool schemas. Define compatibility, deprecation and migration rules for 1.x. Run contract tests against all three [existing model formats](docs/compatibility.md), including projects created with 0.5.0. Document intentional changes and rollback steps in the [migration guide](docs/migration.md).
 
 Run the full workflow from a clean installation. Generate YAML in each assistant, validate it, inspect the same dependency through MCP and the viewer, compare a change, apply a policy and export the result. Record the tested versions and any limitations.
 

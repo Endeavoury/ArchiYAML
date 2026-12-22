@@ -4,6 +4,10 @@ This history follows published tags. See [security status by release](SECURITY.m
 
 ## Unreleased
 
+## [1.0.0-rc.1](https://github.com/Endeavoury/ArchiYAML/releases/tag/v1.0.0-rc.1)
+
+- Preview SQLite collaboration, local MCP editing, AI chat and AWS inventory reconciliation.
+
 ## [0.9.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.9.0)
 
 - Add policy checks, quality reports, diagram downloads and ArchiMate XML exchange.

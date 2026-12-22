@@ -13,15 +13,18 @@ from archyaml import (
     list_types,
     list_views,
     resolve_view,
+    store,
     with_kind_context,
 )
 from archyaml.analysis import impact
 from archyaml.diagnostics import diagnostics
 
+from .collaboration import features, shared_snapshot
 from .reports import report
 from .workspace import filenames, uploaded_project, validated_project
 
 app = Flask(__name__, static_folder=None)
+app.register_blueprint(features)
 app.config.update(
     MODELS=Path(os.environ.get("ARCHYAML_MODELS", "/models")),
     MAX_CONTENT_LENGTH=8 * 1024 * 1024,
@@ -84,8 +87,11 @@ def read_project(name, root=None):
 
 
 def snapshot(name, root=None):
+    if name == store.NAME and os.getenv("ARCHYAML_DB"):
+        return shared_snapshot()
     model, warnings = read_project(name, root)
-    return jsonify(**with_kind_context(model), warnings=warnings)
+    options = {"chat": True} if os.getenv("ARCHYAML_OLLAMA_MODEL") else {}
+    return jsonify(**with_kind_context(model), warnings=warnings, **options)
 
 
 @app.get("/api/model")

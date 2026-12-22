@@ -1,12 +1,13 @@
 """One project lookup and validation policy for REST and MCP."""
 
 import os
+import sqlite3
 import stat
 from pathlib import PurePosixPath
 
 from werkzeug.exceptions import NotFound, ServiceUnavailable, UnprocessableEntity
 
-from archyaml import load, validate
+from archyaml import load, store, validate
 from archyaml.io import Loader, parse_yaml
 from archyaml.project import expand_project
 
@@ -67,7 +68,7 @@ class WorkspaceReader:
 
 def filenames(root):
     try:
-        return sorted(
+        names = sorted(
             p.name
             for p in root.iterdir()
             if p.suffix in {".yaml", ".yml"}
@@ -75,6 +76,13 @@ def filenames(root):
             and p.is_file()
             and "\\" not in p.name
         )
+        if os.getenv("ARCHYAML_DB"):
+            if store.NAME in names:
+                raise ServiceUnavailable(
+                    "Rename the mounted workspace.yaml to enable database storage."
+                )
+            names.append(store.NAME)
+        return names
     except OSError:
         raise ServiceUnavailable("The model directory is unavailable.") from None
 
@@ -83,7 +91,15 @@ def inspect_project(root, name, strict=False):
     if name not in filenames(root):
         raise NotFound("Select a top-level YAML project from list_projects.")
     try:
-        model = load(root / name, reader=WorkspaceReader(root))
+        if name == store.NAME and os.getenv("ARCHYAML_DB"):
+            try:
+                _, model = store.read(os.environ["ARCHYAML_DB"])
+            except sqlite3.Error:
+                raise ServiceUnavailable(
+                    "Check the configured workspace database."
+                ) from None
+        else:
+            model = load(root / name, reader=WorkspaceReader(root))
         report = validate(model, file=name, strict=strict)
     except (ValueError, OSError, RecursionError) as exc:
         return None, {"errors": [str(exc).replace(f"{root}/", "")], "warnings": []}

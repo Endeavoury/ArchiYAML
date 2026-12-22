@@ -173,10 +173,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           (cd release && sha256sum -- * > SHA256SUMS)
-          gh release create "$GITHUB_REF_NAME" release/* --repo "$GITHUB_REPOSITORY" \
+          options=()
+          if [[ "$VERSION" == *-rc.* ]]; then options+=(--prerelease); fi
+          gh release create "${options[@]}" "$GITHUB_REF_NAME" release/* --repo "$GITHUB_REPOSITORY" \
             --verify-tag --title "ArchiYAML $VERSION" --generate-notes --notes-file notes.md
 
   pages:
+    if: "!contains(github.ref_name, '-rc.')"
     needs: publish
     permissions:
       contents: write

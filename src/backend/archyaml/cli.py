@@ -1,13 +1,16 @@
 import argparse
 import json
+import sqlite3
+import subprocess
 import sys
 from pathlib import Path
 
 import yaml
 
-from . import export_json, list_types, load, resolve_view, validate
+from . import export_json, list_types, load, resolve_view, store, validate
 from .analysis import impact
 from .diagnostics import diagnostics as issues
+from .discovery import inventory, reconcile
 from .exchange import export_xml, import_xml
 from .io import DATA
 from .io import load as read_yaml
@@ -47,7 +50,7 @@ def create_template(args):
         yaml.safe_dump(document, stream, sort_keys=False, allow_unicode=True)
 
 
-def main():
+def command_parser():
     parser = argparse.ArgumentParser(prog="archyaml")
     commands = parser.add_subparsers(dest="command", required=True)
     starter = commands.add_parser("scaffold")
@@ -103,8 +106,69 @@ def main():
         exchange = commands.add_parser(operation)
         exchange.add_argument("file", type=Path)
         exchange.add_argument("output", type=Path)
-    args = parser.parse_args()
+    for operation in ("db-init", "db-export", "db-history", "db-restore", "editor"):
+        db = commands.add_parser(operation)
+        db.add_argument("database", type=Path)
+        if operation == "db-init":
+            db.add_argument("file", type=Path)
+        if operation == "db-export":
+            db.add_argument("output", type=Path)
+            db.add_argument("--revision", type=int)
+        if operation == "db-restore":
+            db.add_argument("revision", type=int)
+            db.add_argument("--expected", type=int, required=True)
+    cloud = commands.add_parser("discover-aws")
+    cloud.add_argument("file", type=Path)
+    cloud.add_argument("--inventory", type=Path)
+    cloud.add_argument("--output", type=Path)
+    return parser
+
+
+def main():
+    args = command_parser().parse_args()
     try:
+        if args.command == "db-init":
+            store.initialize(args.database, load(args.file))
+            return 0
+        if args.command == "db-export":
+            print(
+                create(store.read(args.database, args.revision)[1], args.output, False)
+            )
+            return 0
+        if args.command == "db-history":
+            print(export_json(store.history(args.database)))
+            return 0
+        if args.command == "db-restore":
+            print(
+                store.save(
+                    args.database,
+                    args.expected,
+                    store.read(args.database, args.revision)[1],
+                    f"restore {args.revision}",
+                )
+            )
+            return 0
+        if args.command == "editor":
+            try:
+                from .editor import editor
+            except ImportError as exc:
+                raise ValueError(
+                    "Install archyaml[api] to run the stdio editor"
+                ) from exc
+            store.read(args.database)
+            editor(args.database).run()
+            return 0
+        if args.command == "discover-aws":
+            original = load(args.file)
+            store.encode(original)
+            try:
+                updated, changes = reconcile(original, inventory(args.inventory))
+            except (TypeError, AttributeError, KeyError) as exc:
+                raise ValueError("Expected EC2 describe-instances JSON") from exc
+            if args.output:
+                create(updated, args.output, False)
+            print(export_json(changes))
+            return 0
         if args.command == "import-xml":
             print(create(import_xml(args.file.read_bytes()), args.output, False))
             return 0
@@ -190,7 +254,13 @@ def main():
                 result = with_kind_context(result)
         sys.stdout.write(export_json(result))
         return 0
-    except (OSError, ValueError, KeyError) as exc:
+    except (
+        OSError,
+        ValueError,
+        KeyError,
+        sqlite3.Error,
+        subprocess.SubprocessError,
+    ) as exc:
         if args.command == "validate" and args.json:
             print(
                 export_json(issues({"errors": [str(exc)], "warnings": []}, args.file)),

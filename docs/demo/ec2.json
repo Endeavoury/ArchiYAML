@@ -1,0 +1,10 @@
+{
+  "Reservations": [{
+    "Instances": [{
+      "InstanceId": "i-0123456789abcdef0",
+      "InstanceType": "t3.small",
+      "Tags": [{"Key": "Name", "Value": "Parcel worker"}],
+      "State": {"Name": "running"}
+    }]
+  }]
+}

@@ -53,7 +53,7 @@ Open [Google](http://127.0.0.1:8080/?project=google.yaml#view/overview) or [US I
 | Create a model | [Modeling guidelines](docs/modeling-guidelines.md) · [YAML resources](docs/resources.md) · [73 templates](docs/reference.md) |
 | Check a model | [ArchiMate coverage](docs/archimate-compliance.md) · [Validation evidence](docs/sources.md) · [Troubleshooting](docs/troubleshooting.md) |
 | Explore diagrams | [Viewer](docs/viewer.md) · [Policies, quality and export](docs/governance.md) · [Compare examples](docs/examples.md) · [Example disclaimer](DISCLAIMER.md) |
-| Build integrations | [Python library](docs/interfaces.md) · [REST API](docs/api.md) · [MCP](docs/mcp.md) · [Claude Code, Codex and live MCP demo](docs/demo/README.md) · [AI integration](docs/ai-integration.md) · [Prompt walkthrough](docs/getting-started.md#create-diagrams-from-a-prompt) |
+| Build integrations | [Python library](docs/interfaces.md) · [REST API](docs/api.md) · [MCP](docs/mcp.md) · [Claude Code, Codex and live MCP demo](docs/demo/README.md) · [Shared workspace, AI chat and AWS](docs/workspace.md) · [AI integration](docs/ai-integration.md) · [Prompt walkthrough](docs/getting-started.md#create-diagrams-from-a-prompt) |
 | Understand the system | [Architecture diagrams](ARCHITECTURE.md) · [Decision records](docs/architecture-decisions.md) · [Security architecture](docs/security-architecture.md) |
 | Deploy | [Configuration](docs/configuration.md) · [Docker and Helm](docs/releases.md) · [GitHub Pages](docs/viewer.md#github-pages) |
 | Upgrade | [Changelog](CHANGELOG.md) · [Compatibility](docs/compatibility.md) · [Migration](docs/migration.md) · [Security status](SECURITY.md#security-status-by-release) |

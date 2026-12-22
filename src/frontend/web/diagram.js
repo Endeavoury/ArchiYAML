@@ -339,9 +339,16 @@ export function render(
     group.append("title").text(label);
     return group;
   }
+  const positions = Object.create(null);
   for (const id of graph.nodes()) {
     const n = graph.node(id);
     extent(n, n.width, n.height);
+    positions[id] = {
+      x: n.x - n.width / 2,
+      y: n.y - n.height / 2,
+      width: n.width,
+      height: n.height,
+    };
     drawNode(interactive(nodes, n.el), n);
   }
   let pending = [...view.edges];
@@ -427,11 +434,12 @@ export function render(
       throw Error("Circular edge references cannot be drawn.");
     pending = next;
   }
-  if (!extents.length) return { stage, box: [0, 0, 1, 1] };
+  if (!extents.length) return { stage, positions, box: [0, 0, 1, 1] };
   const minX = Math.min(...extents.map((p) => p[0])),
     minY = Math.min(...extents.map((p) => p[1]));
   return {
     stage,
+    positions,
     box: [
       minX,
       minY,

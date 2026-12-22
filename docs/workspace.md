@@ -1,0 +1,64 @@
+# Optional workspace features
+
+The default configuration reads YAML files. For a live editing demo, import an independent copy into SQLite. A database holds one model and its revision history. The original YAML stays unchanged.
+
+## Run locally
+
+Use a source checkout with Python 3.11+, Node 22.22.3+ on a [supported line](compatibility.md) and Bash. From the repository root, run the following in a fresh environment.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install '.[api]'
+npm ci --prefix src/frontend
+npm run build --prefix src/frontend
+mkdir -p models/live
+archyaml db-init models/live/team.db docs/demo/orders.yaml
+export ARCHYAML_DB="$PWD/models/live/team.db"
+export ARCHYAML_MODELS="$PWD/models/live"
+read -rs -p "Choose a private edit token: " ARCHYAML_EDIT_TOKEN
+export ARCHYAML_EDIT_TOKEN
+python -m uvicorn --app-dir src/backend api.local:app --host 127.0.0.1 --port 8000
+```
+
+Open [the viewer](http://127.0.0.1:8000/viewer/) in two windows and select `workspace.yaml`. Choose an element, expand **Edit layout**, enter the token and move the element. The viewer pins the displayed positions and saves the layout. Visible clients check for newer revisions every two seconds, except during an edit or dialog. A stale write returns HTTP 409. Reload before reapplying your move.
+
+The virtual project reserves the filename `workspace.yaml`. All connected readers can see it, including HTTP MCP clients. Only the layout endpoint requires the edit token. Keep the service on loopback or use authenticated private infrastructure with TLS. Leave the token unset to disable browser writes. Keep the database on local storage and back it up. Each revision stores a full snapshot of up to 8 MiB.
+
+## Review and undo
+
+From another terminal with the environment activated, inspect the history and export to a fresh folder.
+
+```bash
+archyaml db-history models/live/team.db
+archyaml db-export models/live/team.db models/review
+archyaml diff docs/demo/orders.yaml models/review/architecture.yaml
+```
+
+If the current revision is 2, run `archyaml db-restore models/live/team.db 1 --expected 2` to append revision 3 with the initial model. Use `db-export` with `--revision 1` to export the initial snapshot. YAML formatting and comments are outside the stored model.
+
+## Edit through MCP
+
+The HTTP endpoint remains read-only. For a trusted local client with filesystem access, register a separate stdio process. Use absolute paths and configure your client to require approval for `apply_rename`.
+
+```bash
+codex mcp add archyaml-editor -- "$PWD/.venv/bin/archyaml" editor "$PWD/models/live/team.db"
+claude mcp add --transport stdio archyaml-editor -- "$PWD/.venv/bin/archyaml" editor "$PWD/models/live/team.db"
+```
+
+Ask the editor to call `revisions`, then `preview_rename` for element `tracking` with title `Parcel tracking` and the current revision. Review the change before allowing `apply_rename` with identical arguments and `confirm: true`. The process accepts only its most recent preview. The confirmation field checks intent supplied by the client. Human approval depends on client settings. Check the history and use `db-restore` to undo.
+
+## Ask about a view
+
+To enable **Ask AI**, run Ollama locally with a model that supports JSON output and set `ARCHYAML_OLLAMA_MODEL` to its installed name before starting the API. Open a named view and ask which process uses Order tracking. Each question sends the current view's IDs, names, types and relationship endpoints to `http://127.0.0.1:11434/api/chat` on the API host. The server limits context to 32,000 serialized characters and links only citations found in that view. Verify generated answers against the model. Questions are independent and the app keeps no chat history.
+
+## Discover AWS EC2 instances
+
+Use an existing inventory or omit `--inventory` to invoke the AWS CLI with the current profile and region. Live discovery requires permission to describe EC2 instances. Only run it in an account you are authorized to inspect.
+
+```bash
+archyaml discover-aws docs/demo/orders.yaml --inventory docs/demo/ec2.json
+archyaml discover-aws docs/demo/orders.yaml --inventory docs/demo/ec2.json --output models/discovered
+```
+
+The first command previews changes. The second writes a new project with technology nodes. The importer matches `properties.aws.instanceId`, preserves existing names and updates state and instance type. It never deletes missing instances or modifies cloud resources. Review new nodes before adding them to views.
