@@ -27,7 +27,7 @@ jobs:
           tag=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
           [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: refs/tags/${{ steps.release.outputs.tag }}
           persist-credentials: false
@@ -45,7 +45,7 @@ jobs:
           npm ci --prefix src/frontend
           npm run pages --prefix src/frontend -- --examples "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$TAG/example"
           echo "$TAG" > src/frontend/dist/pages/version.txt
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: gh-pages
           path: published
