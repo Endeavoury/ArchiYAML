@@ -1,6 +1,6 @@
 # ArchiYAML
 
-[![CI and release](https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml/badge.svg?branch=master)](https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml)
+[![CI/CD](https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml/badge.svg?branch=master)](https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml)
 [![Latest release](https://img.shields.io/github/v/release/Endeavoury/ArchiYAML)](https://github.com/Endeavoury/ArchiYAML/releases/latest)
 [![CodeQL](https://github.com/Endeavoury/ArchiYAML/actions/workflows/github-code-scanning/codeql/badge.svg?branch=master)](https://github.com/Endeavoury/ArchiYAML/actions/workflows/github-code-scanning/codeql)
 [![Security](https://img.shields.io/github/check-runs/Endeavoury/ArchiYAML/master?nameFilter=security%20%2F%20audit&label=Security)](SECURITY.md#github-security-checks)
