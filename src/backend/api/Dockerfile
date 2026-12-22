@@ -5,7 +5,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 COPY pyproject.toml LICENSE ./
 COPY src/contract/ src/contract/
 COPY src/backend/archyaml/ src/backend/archyaml/
-RUN pip install --no-cache-dir ".[api]"
+RUN python -m pip install --no-cache-dir --upgrade pip && \
+    python -m pip install --no-cache-dir ".[api]"
 RUN mkdir /models
 COPY src/backend/api/*.py api/
 USER 65534:65534
