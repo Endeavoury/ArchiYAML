@@ -54,7 +54,10 @@ jobs:
           TAG: ${{ steps.release.outputs.tag }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          rsync -a --delete --exclude=/.git --exclude=/CNAME src/frontend/dist/pages/ published/
+          rsync -a --checksum --delete --exclude=/.git --exclude=/CNAME src/frontend/dist/pages/ published/
+          for file in version.txt index.html intelligence/index.html; do
+            cmp "src/frontend/dist/pages/$file" "published/$file"
+          done
           cd published
           git add -A
           if ! git diff --cached --quiet; then
