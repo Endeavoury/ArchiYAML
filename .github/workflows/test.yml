@@ -154,7 +154,14 @@ jobs:
       - name: Publish Helm chart
         run: |
           registry="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}"
-          helm push "release/archyaml-$VERSION.tgz" "oci://$registry/charts"
+          chart="archyaml-$VERSION.tgz"
+          for attempt in 1 2 3; do
+            if helm push "release/$chart" "oci://$registry/charts"; then break; fi
+            sleep $((attempt * 5))
+          done
+          # A failed upload can still leave a complete chart in the registry.
+          helm pull "oci://$registry/charts/archyaml" --version "$VERSION"
+          cmp "release/$chart" "$chart"
           {
             echo "This release uses the [ArchiYAML Source-Available License 1.0](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/LICENSE.md). Internal use and contributions are permitted. Separate products and third-party hosting require prior written permission."
             echo
