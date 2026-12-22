@@ -1,0 +1,4 @@
+# Keep generated site files byte-identical to the release build.
+gh-pages/** -text linguist-generated=true
+gh-pages/**/3rdpartylicenses.txt -whitespace
+gh-pages/**/main.js -whitespace

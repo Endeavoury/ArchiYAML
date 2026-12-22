@@ -97,9 +97,11 @@ The publishing job has write access to contents and packages. It uses GitHub's b
 
 After a successful release, the [Release demo workflow](../.github/workflows/pages.yml) builds both examples from the latest stable tag and checks them against the exported models. It publishes [Google](https://endeavoury.github.io/ArchiYAML/) at the site root and [US Intelligence](https://endeavoury.github.io/ArchiYAML/intelligence/) under `intelligence/`. Each **View YAML** link points to that release tag.
 
-Keep GitHub Pages configured to deploy from the root of `gh-pages`. The demo job needs `contents: write` to update that branch and `pages: write` to [request a Pages build](https://docs.github.com/en/rest/pages/pages#request-a-github-pages-build). GitHub [does not start branch builds on pushes made by the workflow token](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). The job preserves `CNAME` and replaces the generated files.
+In **Settings → Pages**, choose **GitHub Actions** as the source. The workflow stores generated files in [`gh-pages/`](../gh-pages/) on `master`. A stable release refreshes that directory and preserves `CNAME`. Edit the viewer or example sources because the next build replaces generated files. Pushes to the site directory on `master` deploy the committed snapshot directly.
 
-To retry a failed deployment without republishing packages, run **Actions → Release demo → Run workflow** on `master`. Check [the deployed version](https://endeavoury.github.io/ArchiYAML/version.txt) against the release tag.
+Only `gh-pages/` is uploaded as a [Pages artifact](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages). The refresh job needs `contents: write`. Deployment needs `pages: write` and `id-token: write`. If deployment rules are enabled for the `github-pages` environment, allow `master` and stable release tags.
+
+To rebuild and deploy without republishing packages, run **Actions → Release demo → Run workflow** on `master`. Check [the deployed version](https://endeavoury.github.io/ArchiYAML/version.txt) against the release tag and [the site revision](https://endeavoury.github.io/ArchiYAML/revision.txt) against the commit that supplied the files.
 
 ## Release candidates
 
