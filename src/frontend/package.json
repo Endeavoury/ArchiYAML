@@ -32,6 +32,6 @@
     "@types/d3-selection": "3.0.14",
     "@types/d3-zoom": "3.0.9",
     "jsdom": "31.3.0",
-    "typescript": "6.0.3"
+    "typescript": "~6.0.3"
   }
 }
