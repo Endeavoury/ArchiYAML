@@ -19,7 +19,7 @@ jobs:
           node-version: '22'
       - name: Audit locked frontend packages including development tools
         run: npm audit --prefix src/frontend --include=dev --audit-level=low
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Audit resolved Python dependencies including API and tests
