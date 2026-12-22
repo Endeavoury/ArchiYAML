@@ -5,7 +5,7 @@ RUN npm ci --no-audit --no-fund --ignore-scripts
 COPY src/frontend/web/ web/
 RUN npm run build
 
-FROM caddy:2.10-alpine
+FROM caddy:2.11-alpine
 LABEL org.opencontainers.image.source="https://github.com/Endeavoury/ArchiYAML"
 ENV XDG_DATA_HOME=/tmp/data XDG_CONFIG_HOME=/tmp/config
 RUN setcap -r /usr/bin/caddy
