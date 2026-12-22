@@ -16,7 +16,7 @@ function publish(project, directory, yamlUrl, examples) {
     { maxBuffer: 32 * 1024 * 1024 },
   );
   cpSync("dist/build/browser", directory, { recursive: true });
-  cpSync("../../LICENSE", directory + "/LICENSE");
+  cpSync("../../LICENSE.md", directory + "/LICENSE");
   const page = new JSDOM(readFileSync(directory + "/index.html", "utf8"));
   const { document } = page.window;
   document.body.dataset.project = basename(project);

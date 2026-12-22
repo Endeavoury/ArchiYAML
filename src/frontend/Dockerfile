@@ -10,7 +10,7 @@ LABEL org.opencontainers.image.source="https://github.com/Endeavoury/ArchiYAML"
 ENV XDG_DATA_HOME=/tmp/data XDG_CONFIG_HOME=/tmp/config
 RUN setcap -r /usr/bin/caddy
 COPY src/frontend/Caddyfile /etc/caddy/Caddyfile
-COPY LICENSE /srv/LICENSE
+COPY LICENSE.md /srv/LICENSE
 COPY --from=assets /ui/dist/build/browser/ /srv/
 USER 65534:65534
 EXPOSE 8080

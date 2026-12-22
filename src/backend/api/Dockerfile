@@ -2,7 +2,7 @@ FROM python:3.12-slim
 LABEL org.opencontainers.image.source="https://github.com/Endeavoury/ArchiYAML"
 WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
-COPY pyproject.toml LICENSE ./
+COPY pyproject.toml LICENSE.md ./
 COPY src/contract/ src/contract/
 COPY src/backend/archyaml/ src/backend/archyaml/
 RUN python -m pip install --no-cache-dir --upgrade pip && \

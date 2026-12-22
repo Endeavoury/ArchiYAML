@@ -64,7 +64,7 @@ See the [repository layout](docs/CONTRIBUTING.md#repository-layout) and [develop
 
 ## License
 
-ArchiYAML is **source-available** under the [ArchiYAML Source-Available License 1.0](LICENSE). You can run and modify it internally, contribute changes and share your own models, reports and diagrams.
+ArchiYAML is **source-available** under the [ArchiYAML Source-Available License 1.0](LICENSE.md). You can run and modify it internally, contribute changes and share your own models, reports and diagrams.
 
 Separate products, redistribution outside the license and hosted services for third parties require **prior written permission**. [Request permission](https://github.com/Endeavoury/ArchiYAML/issues/new?title=Licensing%20request) before proceeding.
 

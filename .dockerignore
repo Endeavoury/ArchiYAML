@@ -1,6 +1,6 @@
 **
 !pyproject.toml
-!LICENSE
+!LICENSE.md
 !src/contract/*.schema.json
 !src/contract/*.yaml
 !src/backend/archyaml/*.py

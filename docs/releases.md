@@ -4,7 +4,7 @@ The [CI and release workflow](../.github/workflows/test.yml) publishes stable ve
 
 ## Licensing
 
-Review the [source-available license](../LICENSE) for this revision before deploying. Internal hosting is permitted. Obtain written permission before offering a hosted service to third parties. Check the terms shipped with the specific version you use.
+Review the [source-available license](../LICENSE.md) for this revision before deploying. Internal hosting is permitted. Obtain written permission before offering a hosted service to third parties. Check the terms shipped with the specific version you use.
 
 ## Download a version
 

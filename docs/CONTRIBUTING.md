@@ -48,7 +48,7 @@ python -m pytest -q
 
 ## Contribution terms
 
-Read the [project license](../LICENSE) before submitting code, documentation or examples. You retain your copyright and grant the rights described under **Permitted uses**. Submit only material you are authorized to contribute. Reference The Open Group’s publications by link or page number and keep restricted copies out of the repository.
+Read the [project license](../LICENSE.md) before submitting code, documentation or examples. You retain your copyright and grant the rights described under **Permitted uses**. Submit only material you are authorized to contribute. Reference The Open Group’s publications by link or page number and keep restricted copies out of the repository.
 
 ## Open a pull request
 
