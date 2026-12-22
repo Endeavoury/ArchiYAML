@@ -20,6 +20,10 @@ docker compose logs web api
 docker compose down
 ```
 
+## Explore a running project
+
+Select a record and expand **Impact analysis** to follow a path or open **Quality** for project-wide findings. The API reads the latest saved data. Reload the diagram if a model has changed. See [exports and policy checks](governance.md) and [optional collaboration and chat](workspace.md). Static demos and uploaded snapshots use local navigation and exports only.
+
 ## Independent images
 
 The Compose services use separate build contexts. Only the API has access to YAML files. Start either the API alone or both services.

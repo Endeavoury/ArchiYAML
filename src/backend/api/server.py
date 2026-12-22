@@ -1,4 +1,4 @@
-"""Read-only JSON API. Each request loads a fresh ArchiYAML snapshot."""
+"""Snapshot API with optional shared workspace endpoints."""
 
 import os
 from pathlib import Path

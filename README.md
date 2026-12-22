@@ -15,6 +15,15 @@ Each element lives in its own YAML file. Relationships use stable IDs and views 
 
 The Python library and CLI validate models and export JSON. The web viewer renders interactive diagrams. Applications can query the REST API, and AI agents can explore the same model through read-only MCP tools.
 
+## Explore 1.0
+
+| Goal | Start here |
+| --- | --- |
+| Generate YAML and trace business impact | [Claude Code and Codex walkthrough](docs/demo/README.md) · [Cross-layer queries](docs/mcp.md#cross-layer-analysis) |
+| Review changes in Git | [Semantic diff and pull request example](docs/mcp.md#review-two-revisions) · [Decision template](docs/decision-template.md) |
+| Check standards and exchange diagrams | [Policy, quality dashboard, PNG, PDF and XML](docs/governance.md) |
+| Collaborate on a shared model | [SQLite workspace, layout edits, local MCP writer, AI chat and EC2 inventory](docs/workspace.md) |
+
 ## Quick start
 
 Docker Compose opens the [Google example](example/google/README.md) by default. From the repository root, start the viewer.
@@ -31,6 +40,7 @@ To work from the command line, use Python 3.11+ in a virtual environment.
 python -m pip install .
 archyaml validate example/google/google.yaml --strict
 archyaml view example/google/google.yaml overview --json
+archyaml impact docs/demo/orders.yaml runtime --target reliable
 ```
 
 ## Explore both examples

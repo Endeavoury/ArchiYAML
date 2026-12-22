@@ -15,7 +15,8 @@ ruff format --check src tools tests
 python -m pytest -q
 python -m build --wheel --outdir "$work/dist"
 uv venv --python 3.11 "$work/release"
-uv pip install --python "$work/release/bin/python" "$work/dist/archyaml-$(python tools/release.py)-py3-none-any.whl[test]"
+wheel=("$work"/dist/archyaml-*.whl)
+uv pip install --python "$work/release/bin/python" "${wheel[0]}[test]"
 source "$work/release/bin/activate"
 python -m pytest -q
 mkdir "$work/tests"
@@ -50,3 +51,18 @@ cmp first.json overview.json
 ```
 
 The two test runs include a check for generated file drift. To detect stale files in a checkout before regenerating, run pytest immediately after installation as well.
+
+## 1.0 release evidence
+
+The 1.0.0 candidate passed the [tag workflow](https://github.com/Endeavoury/ArchiYAML/actions/runs/51149557958). A local upgrade rehearsal used the checksum-verified 0.5.0 wheel to create a multi-file project. The 1.0 candidate validated it and exported the same JSON. After a SQLite round trip, 0.5.0 read the exported YAML and reproduced the original JSON.
+
+Both large examples and the order, enterprise and relationships fixtures passed XML schema validation against the 3.1 diagram XSD and preserved the normalized model on reimport. The following measurements are local observations on Python 3.14 and Node 26. They are useful for regression checks on the same host.
+
+| Example | Elements | Links | Views | Strict validation | Traversal | Viewer test load |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Google | 265 | 465 | 84 | 223 ms | 0.63 ms | 372 ms |
+| Intelligence | 204 | 333 | 70 | 180 ms | 0.65 ms | 177 ms |
+
+Validation and traversal are medians of three calls on a loaded model. Traversal used the first element, both directions, five hops and the default result limit. Viewer time measures one jsdom mount of the compiled viewer with the exported model and a simulated fetch. It excludes network latency and browser painting.
+
+The viewer tests exercise layout saves, quality navigation, AI citations and export handling. Image decoding and canvas drawing use test doubles. Chat uses a simulated Ollama response, discovery uses an EC2 inventory fixture, and assistant tests use the shared skill scripts. Live provider and visual checks remain separate.

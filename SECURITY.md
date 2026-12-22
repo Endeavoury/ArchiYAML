@@ -16,11 +16,12 @@ The audit column records the npm and Python checks at release time. A pass means
 
 | Release | Dependency audits | Browser uploads | Recommendation |
 | --- | --- | --- | --- |
-| [1.0.0-rc.1](https://github.com/Endeavoury/ArchiYAML/releases/tag/v1.0.0-rc.1) | [Check tag audit](https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av1.0.0-rc.1) | In memory | Preview SQLite collaboration, local MCP editing, AI chat and AWS inventory reconciliation. |
-| [0.9.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.9.0) | [Check tag audit](https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av0.9.0) | In memory | Add policy checks, quality reports, diagram downloads and ArchiMate XML exchange. |
-| [0.8.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.8.0) | [Check tag audit](https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av0.8.0) | In memory | Compare models by stable ID and link architectural decisions to records. |
-| [0.7.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.7.0) | [Check tag audit](https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av0.7.0) | In memory | Trace bounded dependency paths across layers with the CLI, API, viewer and five new MCP tools. |
-| [0.6.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.6.0) | [Check tag audit](https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av0.6.0) | In memory | Add project starters, structured diagnostics and verified relationship checks. |
+| [1.0.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v1.0.0) | [Check tag audit](https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av1.0.0) | In memory | Stabilize CLI, REST and MCP contracts and improve workspace, policy and exchange checks. |
+| [1.0.0-rc.1](https://github.com/Endeavoury/ArchiYAML/releases/tag/v1.0.0-rc.1) | [Passed](https://github.com/Endeavoury/ArchiYAML/actions/runs/51149557958) | In memory | Preview SQLite collaboration, local MCP editing, AI chat and AWS inventory reconciliation. |
+| [0.9.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.9.0) | [Passed](https://github.com/Endeavoury/ArchiYAML/actions/runs/51148261463) | In memory | Add policy checks, quality reports, diagram downloads and ArchiMate XML exchange. |
+| [0.8.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.8.0) | [Passed](https://github.com/Endeavoury/ArchiYAML/actions/runs/51147521984) | In memory | Compare models by stable ID and link architectural decisions to records. |
+| [0.7.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.7.0) | [Passed](https://github.com/Endeavoury/ArchiYAML/actions/runs/51147132990) | In memory | Trace bounded dependency paths across layers with the CLI, API, viewer and five new MCP tools. |
+| [0.6.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.6.0) | [Passed](https://github.com/Endeavoury/ArchiYAML/actions/runs/51146743337) | In memory | Add project starters, structured diagnostics and verified relationship checks. |
 | [0.5.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.5.0) | [Passed](https://github.com/Endeavoury/ArchiYAML/actions/runs/50941481485/job/157258389163) | In memory | Use this release for the updated Python dependencies and container images. |
 | [0.4.1](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.4.1) | [Passed](https://github.com/Endeavoury/ArchiYAML/actions/runs/50937424817/job/157244737532) | In memory | Upgrade for the dependency updates in 0.5.0. |
 | [0.4.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.4.0) | No release audit recorded | Temporary files | Upgrade before accepting uploads. |
@@ -32,7 +33,7 @@ Starting with 0.4.1, the API resolves uploaded filenames in memory. Earlier rele
 
 ## Protect architecture data
 
-- **API and MCP** — Neither service has built-in authentication. Keep both on a trusted network and mount only the projects you intend to share, read-only. Anyone who can reach the services can read mounted models and their properties. See the [MCP guide](docs/mcp.md).
+- **API and MCP** — Read access is unauthenticated. Optional layout writes require a bearer token. Keep both on a trusted network and mount only the projects you intend to share, read-only. Anyone who can reach the services can read mounted models and their properties. See the [MCP guide](docs/mcp.md).
 - **Browser uploads** — The API limits each upload request to 8 MiB and 1,000 YAML files. It resolves references only within that request. Uploaded projects are unavailable through MCP.
 - **Static sites** — Review the full exported model before publishing. Visitors can download the JSON, including properties that a diagram may omit. See the [static viewer guide](docs/viewer.md#github-pages).
 

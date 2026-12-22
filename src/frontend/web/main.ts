@@ -18,6 +18,7 @@ import { BrnToggle } from "@spartan-ng/brain/toggle";
 import { select } from "d3-selection";
 import {
   createElement,
+  MessageCircle,
   FolderOpen,
   Link2,
   PanelLeft,
@@ -57,6 +58,7 @@ import {
 } from "./model";
 
 const icons = {
+  MessageCircle,
   FolderOpen,
   Link2,
   PanelLeft,

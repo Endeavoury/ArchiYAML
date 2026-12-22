@@ -2,9 +2,9 @@
 
 The goal for 1.0.0 is to let a team author a model in YAML, trace a business dependency, review a proposed change in Git and share the result with colleagues and AI assistants.
 
-All 18 features below are required for 1.0.0, including decision records and ArchiMate exchange. Versions are targets without assigned dates. An unchecked box means the acceptance criteria are still open. See the [changelog](CHANGELOG.md) for shipped functionality.
+This roadmap tracks the 18 features delivered through 1.0.0. See the [changelog](CHANGELOG.md), [verification notes](docs/verification.md#10-release-evidence) and [migration guide](docs/migration.md).
 
-| Target | What users can do | Required features |
+| Release | What users can do | Required features |
 | --- | --- | --- |
 | 0.6.0 | Start a project and correct modeling errors | Project scaffolding, relationship validation, actionable diagnostics |
 | 0.7.0 | Investigate dependencies across views | Impact analysis, multi-hop MCP queries |
@@ -40,7 +40,7 @@ Review two changes to the demo. Renaming Order tracking to Parcel tracking must 
 - [x] **Diagram export.** Extend [existing SVG export](docs/viewer.md) with PNG and PDF. Verify that all three formats include off-screen content, readable labels, relationship markers and explicit positions on the same reference view.
 - [x] **ArchiMate exchange.** Import and export The Open Group ArchiMate Model Exchange File Format. Publish a mapping of supported concepts, properties, relationships and views. Validate exported XML against the target schema and round-trip an independently produced fixture. Preserve identity and endpoints, report unsupported data and prevent silent loss.
 
-Start exchange mapping and fixture selection in 0.6.0. Start prototyping export against a large diagram in 0.7.0. Resolve format changes before the release candidate.
+See the [exchange mapping and limitations](docs/governance.md#exchange-xml).
 
 ## 1.0.0-rc.1 — Freeze public contracts
 
@@ -48,17 +48,20 @@ Start exchange mapping and fixture selection in 0.6.0. Start prototyping export 
 
 Run the full workflow from a clean installation. Generate YAML in each assistant, validate it, inspect the same dependency through MCP and the viewer, compare a change, apply a policy and export the result. Record the tested versions and any limitations.
 
-## 1.0.0 — Release checks
+## 1.0.0 — Release verification
 
-- [ ] Link each completed feature above to its tests, documentation and release notes. Resolve any open acceptance failures before tagging.
-- [ ] Run [backend, viewer and example tests](docs/testing.md), [release verification](docs/verification.md) and dependency audits. Verify the wheel, container images, Helm chart and both client skill archives from the release candidate.
-- [ ] Record model size, validation time, traversal time and viewer load time for both bundled examples. Investigate regressions against the candidate baseline.
-- [ ] Rehearse upgrade and rollback with a multi-file project. Verify that stable IDs, saved view links and MCP queries survive the upgrade.
-- [ ] Publish the [release notes and installation instructions](docs/releases.md), compatibility guarantees, known limitations and updated public demos.
+| Check | Evidence |
+| --- | --- |
+| Starter projects, diagnostics and validation | [Getting started](docs/getting-started.md) · [CLI tests](tests/test_cli.py) · [Model tests](tests/test_models.py) |
+| Impact paths, layers and MCP | [Live demo](docs/demo/README.md) · [Traversal tests](tests/test_demo.py) · [MCP tests](tests/test_mcp.py) |
+| Model comparison and decisions | [Git review](docs/mcp.md#review-two-revisions) · [Review tests](tests/test_review.py) |
+| Policies, quality and exchange | [Governance guide](docs/governance.md) · [Governance tests](tests/test_governance.py) · [Viewer tests](src/frontend/test/diagram.test.js) |
+| Contracts, collaboration and discovery | [Compatibility](docs/compatibility.md) · [Workspace tests](tests/test_workspace.py) |
+| Build, upgrade, performance and publication | [Verification](docs/verification.md) · [Release tests](tests/test_release.py) · [Tag workflow](https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av1.0.0) |
 
 ## Additional 1.0.0 requirements
 
-These six features must be available before the final release. Keep collaboration, database storage, writes and external connections opt-in.
+The [workspace guide](docs/workspace.md) explains how to enable these six capabilities. Mounted YAML stays read-only.
 
 | Feature | Acceptance criterion |
 | --- | --- |

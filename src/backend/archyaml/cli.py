@@ -188,7 +188,8 @@ def main():
             changes = compare(*snapshots)
             if args.json:
                 sys.stdout.write(export_json(changes))
-            for change in [] if args.json else changes:
+                return 0
+            for change in changes:
                 detail = (
                     json.dumps(change["record"], ensure_ascii=False)
                     if "record" in change

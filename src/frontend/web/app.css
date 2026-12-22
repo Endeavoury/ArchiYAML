@@ -767,3 +767,44 @@ header a.bordered {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+.export-group {
+  display: flex;
+  align-items: stretch;
+}
+.export-group #export {
+  border-radius: 7px 0 0 7px;
+}
+.export-group label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: white;
+  border-left: 1px solid #ffffff55;
+  border-radius: 0 7px 7px 0;
+  width: 30px;
+}
+.export-group label:focus-within {
+  outline: 2px solid #8277ee;
+  outline-offset: 1px;
+}
+.export-group select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.export-group svg {
+  height: 16px;
+  width: 16px;
+}
+@media (max-width: 1030px) {
+  header button span {
+    display: none;
+  }
+  header button.bordered,
+  header button.primary {
+    padding: 0 8px;
+  }
+}

@@ -202,3 +202,27 @@ def test_starters_and_diagnostics(tmp_path):
         error = json.loads(cli("validate", project, "--json").stdout)[0]
         assert error["code"] == "invalid_view" and error["id"] == "services"
         assert "tracking.yaml" in error["message"]
+
+
+def test_policy_diagnostics_and_xml(tmp_path):
+    source = "docs/demo/orders.yaml"
+    policy = tmp_path / "policy.yaml"
+    policy.write_text("apiVersion: archyaml/v1\nkind: Policy\nspec: {rules: []}\n")
+    bad = cli("validate", source, "--policy", policy, "--json")
+    assert bad.returncode == 1 and json.loads(bad.stdout)[0]["code"] == "invalid_policy"
+    policy.write_text(
+        "apiVersion: archyaml/v1\nkind: Policy\nspec:\n  rules:\n    - {id: owner, appliesTo: ApplicationService, required: [owner], severity: warning}\n"
+    )
+    warning = cli("validate", source, "--policy", policy, "--json")
+    assert warning.returncode == 0
+    assert json.loads(warning.stdout)[0]["id"] == "tracking"
+    xml = tmp_path / "orders.xml"
+    assert cli("export-xml", source, xml).returncode == 0
+    assert cli("export-xml", source, xml).returncode == 1
+    assert cli("import-xml", xml, tmp_path / "copy").returncode == 0
+    assert (
+        json.loads(
+            cli("diff", source, tmp_path / "copy/architecture.yaml", "--json").stdout
+        )
+        == []
+    )

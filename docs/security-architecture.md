@@ -40,3 +40,9 @@ flowchart LR
 Check the effective mounts and host ports with `docker compose config`. Confirm that `/api/projects` lists only intended files. Open a synthetic project in the browser, then check the listing again. The upload should appear only in the requesting viewer. The [API tests](../tests/test_api.py) exercise isolation and malformed inputs.
 
 If sensitive data becomes public, restrict access, review copies and exports, and use the [private reporting channel](../SECURITY.md#report-a-vulnerability) for software defects.
+
+## Optional workspace boundaries
+
+The database is an additional readable project when `ARCHYAML_DB` is configured. Keep it outside public web directories. Only enable layout writes with a private `ARCHYAML_EDIT_TOKEN` on a trusted network. Shared tokens do not authenticate individual authors. Restrict filesystem access to the database and backups. The separate stdio editor inherits local filesystem privileges and should run only for trusted clients with per-write approval.
+
+Chat is disabled by default. Enabling it allows connected readers to submit questions and a limited view context to the configured model on the API host. Verify model provenance, retention and resource limits before use. AI output is untrusted text. The AWS CLI integration uses the operator's active profile and region. Prefer an offline inventory when testing.

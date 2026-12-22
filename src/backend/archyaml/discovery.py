@@ -26,9 +26,14 @@ def reconcile(model, data):
         for section in ("elements", "relationships", "views")
         for item in model[section]
     }
-    known = {
-        e.get("properties", {}).get("aws.instanceId"): e for e in result["elements"]
-    }
+    known = {}
+    for element in result["elements"]:
+        key = element.get("properties", {}).get("aws.instanceId")
+        if key is None:
+            continue
+        if not isinstance(key, str) or key in known:
+            raise ValueError("Use one unique aws.instanceId string per mapped element")
+        known[key] = element
     changes = []
     for group in data["Reservations"]:
         for instance in group["Instances"]:

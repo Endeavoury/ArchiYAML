@@ -452,3 +452,109 @@ test("shared workspace saves the current layout with a revision and token", asyn
   assert.equal(payload.bounds.tracking.width, 218);
   assert.ok(Number.isFinite(payload.bounds.tracking.x));
 });
+
+test("quality report opens affected elements and chat cites the current view", async (t) => {
+  const { window, $, settle } = await mount(t, orders, false, { chat: true });
+  window.HTMLDialogElement.prototype.close = function () {
+    this.open = false;
+  };
+  window.fetch = async (path, options) => {
+    if (path.endsWith("/quality"))
+      return {
+        ok: true,
+        json: async () => ({
+          counts: { elements: 2, relationships: 1, views: 1 },
+          missingOwner: ["tracking"],
+          missingDescription: [],
+          orphans: [],
+          unchecked: [],
+          violations: [],
+        }),
+      };
+    assert.ok(path.endsWith("/chat"));
+    assert.deepEqual(JSON.parse(options.body), {
+      view: "overview",
+      question: "Which process?",
+    });
+    return {
+      ok: true,
+      json: async () => ({
+        answer: "Fulfill order",
+        ids: ["fulfill"],
+        warnings: [],
+      }),
+    };
+  };
+  $('button[aria-label="Quality"]').click();
+  await settle();
+  assert.match($("dialog").textContent, /Ownership 50%/);
+  $("dialog details button").click();
+  await settle();
+  assert.equal($(".item.selected").dataset.id, "tracking");
+  $('button[aria-label="Ask AI"]').click();
+  await settle();
+  const field = $('input[aria-label="Question"]');
+  field.value = "Which process?";
+  field.dispatchEvent(new window.Event("input"));
+  await settle();
+  $("#dialogBody button").click();
+  await settle();
+  assert.match($("dialog").textContent, /Fulfill order/);
+  $("#dialogBody button:last-child").click();
+  await settle();
+  assert.equal($(".item.selected").dataset.id, "fulfill");
+});
+
+test("the full SVG survives zoom and the PNG and PDF downloads use its bounds", async (t) => {
+  const data = structuredClone(orders);
+  data.views[0].nodes[0].bounds = { x: 1700, y: 20, width: 220, height: 80 };
+  data.views[0].nodes[1].bounds = { x: 30, y: 20, width: 220, height: 80 };
+  const { window, $, settle } = await mount(t, data);
+  const files = [];
+  window.Blob = Blob;
+  window.URL.createObjectURL = (blob) => {
+    files.push(blob);
+    return "blob:mock";
+  };
+  window.URL.revokeObjectURL = () => {};
+  window.HTMLAnchorElement.prototype.click = () => {};
+  window.HTMLImageElement.prototype.decode = async () => {};
+  const sizes = [];
+  window.HTMLCanvasElement.prototype.getContext = () => ({
+    fillRect() {},
+    drawImage() {},
+  });
+  window.HTMLCanvasElement.prototype.toBlob = function (callback) {
+    sizes.push(this.width);
+    callback(
+      new Blob(
+        [
+          Buffer.from(
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+            "base64",
+          ),
+        ],
+        { type: "image/png" },
+      ),
+    );
+  };
+  $("#export").click();
+  const svg = await files[0].text();
+  assert.match(svg, /Order tracking/);
+  assert.match(svg, /Fulfill order/);
+  assert.match(svg, /marker-end/);
+  assert.ok(Number(svg.match(/width="([\d.]+)"/)[1]) > 1700);
+  for (const format of ["png", "pdf"]) {
+    const select = $('select[aria-label="More formats"]');
+    select.value = format;
+    select.dispatchEvent(new window.Event("change"));
+    await settle();
+    assert.equal(
+      files.at(-1).type,
+      format === "png" ? "image/png" : "application/pdf",
+      $("dialog").textContent,
+    );
+  }
+  assert.ok(sizes[0] > 3400 && sizes[0] === sizes[1]);
+  assert.equal((await files.at(-1).text()).slice(0, 4), "%PDF");
+});

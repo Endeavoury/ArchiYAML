@@ -4,6 +4,13 @@ This history follows published tags. See [security status by release](SECURITY.m
 
 ## Unreleased
 
+## [1.0.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v1.0.0)
+
+- Publish [1.x compatibility guarantees](docs/compatibility.md#1x-compatibility-contract) and the CLI, REST and MCP interface snapshot.
+- Add a [shared workspace](docs/workspace.md) with revision checks, layout editing, history, rollback and an opt-in local MCP editor.
+- Enable view-scoped AI questions with a local Ollama model and EC2 discovery from the AWS CLI or saved inventory.
+- Improve narrow-screen controls, PDF handling, policy diagnostics and XML import checks. See [migration notes](docs/migration.md) before upgrading.
+
 ## [1.0.0-rc.1](https://github.com/Endeavoury/ArchiYAML/releases/tag/v1.0.0-rc.1)
 
 - Preview SQLite collaboration, local MCP editing, AI chat and AWS inventory reconciliation.

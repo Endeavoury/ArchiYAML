@@ -1,6 +1,7 @@
 """Flat diagram subset of the ArchiMate Model Exchange File Format 3.1."""
 
 import json
+import warnings
 import xml.etree.ElementTree as ET
 
 from . import list_types, validate
@@ -148,12 +149,39 @@ def import_xml(raw):
         "propertyDefinitions",
         "propertyDefinition",
     }
+    skipped = set()
+    attributes = {
+        "identifier",
+        TYPE,
+        "source",
+        "target",
+        "propertyDefinitionRef",
+        "accessType",
+        "isDirected",
+        "modifier",
+        "viewpoint",
+        "x",
+        "y",
+        "w",
+        "h",
+        "elementRef",
+        "relationshipRef",
+        "type",
+    }
     for node in root.iter():
+        skipped.update(set(node.attrib) - attributes)
+        if node.tag.endswith("}propertyDefinition") and node.get("type") != "string":
+            skipped.add("non-string property type")
+
         node.tag = node.tag.removeprefix("{" + NS + "}")
         if node.tag not in supported or (
             node.tag == "node" and any(n.tag.endswith("}node") for n in node)
         ):
             raise ValueError(f"Unsupported exchange content: {node.tag}")
+    if skipped:
+        warnings.warn(
+            "Exchange metadata omitted: " + ", ".join(sorted(skipped)), stacklevel=2
+        )
     definitions = {
         p.attrib["identifier"]: p.findtext("name")
         for p in root.findall("propertyDefinitions/propertyDefinition")
@@ -182,10 +210,12 @@ def import_xml(raw):
                     "target",
                 }:
                     raise ValueError("Invalid ArchiYAML extension")
+                if item.keys() & extra.keys():
+                    raise ValueError("Duplicate field in ArchiYAML extension")
                 item.update(extra)
             else:
                 props = item.setdefault("properties", {})
-                if name in props:
+                if not isinstance(props, dict) or not name or name in props:
                     raise ValueError("Duplicate property")
                 props[name] = value
         return item
@@ -217,10 +247,14 @@ def import_xml(raw):
         }
         if "accessType" in link.attrib:
             mode = link.attrib["accessType"]
+            if mode not in {"Read", "Write", "ReadWrite", "Access"}:
+                raise ValueError("Unsupported access type")
             rel["accessMode"] = (
                 "unspecified" if mode == "Access" else mode[:1].lower() + mode[1:]
             )
         if "isDirected" in link.attrib:
+            if link.attrib["isDirected"] not in ("true", "false", "0", "1"):
+                raise ValueError("Expected boolean isDirected")
             rel["directed"] = link.attrib["isDirected"] in ("true", "1")
         if "modifier" in link.attrib:
             rel["strength"] = link.attrib["modifier"]

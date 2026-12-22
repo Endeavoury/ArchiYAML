@@ -118,7 +118,9 @@ export function canvas(
           );
           if (filename.endsWith(".pdf")) {
             const pdf = await PDFDocument.create();
-            const bitmap = await pdf.embedPng(await file.arrayBuffer());
+            const bitmap = await pdf.embedPng(
+              new Uint8Array(await file.arrayBuffer()),
+            );
             const page = pdf.addPage([canvas.width, canvas.height]);
             page.drawImage(bitmap, {
               x: 0,

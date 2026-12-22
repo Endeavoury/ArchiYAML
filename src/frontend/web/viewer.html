@@ -71,7 +71,15 @@
   }
   <div class="spacer"></div>
   @if (snapshot()?.chat && current()) {
-    <button brnButton class="bordered" (click)="startChat()">Ask AI</button>
+    <button
+      brnButton
+      class="bordered"
+      title="Ask AI"
+      aria-label="Ask AI"
+      (click)="startChat()"
+    >
+      <i icon="MessageCircle"></i><span>Ask AI</span>
+    </button>
   }
   @if (staticProject) {
     @if (source) {
@@ -97,29 +105,42 @@
     </button>
   }
   @if (!staticProject && !uploaded() && data()) {
-    <button brnButton class="bordered" (click)="quality()">Quality</button>
+    <button
+      brnButton
+      class="bordered"
+      title="Quality"
+      aria-label="Quality"
+      (click)="quality()"
+    >
+      <i icon="CircleCheck"></i><span>Quality</span>
+    </button>
   }
-  <select
-    aria-label="Export another format"
-    [disabled]="!current()?.nodes?.length || error()"
-    #format
-    (change)="exportDiagram(format.value); format.value = ''"
-  >
-    <option value="" disabled selected>More formats</option>
-    <option value="png">PNG</option>
-    <option value="pdf">PDF</option>
-  </select>
-  <button
-    brnButton
-    class="primary"
-    id="export"
-    title="Export diagram as SVG"
-    aria-label="Export SVG"
-    [disabled]="!current()?.nodes?.length || error()"
-    (click)="graph.download(data()!.model.id + '-' + current()!.id + '.svg')"
-  >
-    <i icon="Download"></i><span>Export SVG</span>
-  </button>
+  <div class="export-group">
+    <button
+      brnButton
+      class="primary"
+      id="export"
+      title="Export diagram as SVG"
+      aria-label="Export SVG"
+      [disabled]="!current()?.nodes?.length || error()"
+      (click)="exportDiagram('svg')"
+    >
+      <i icon="Download"></i><span>Export SVG</span>
+    </button>
+    <label title="More formats">
+      <i icon="ChevronDown"></i>
+      <select
+        aria-label="More formats"
+        [disabled]="!current()?.nodes?.length || error()"
+        #format
+        (change)="exportDiagram(format.value); format.value = ''"
+      >
+        <option value="" disabled selected>More formats</option>
+        <option value="png">PNG</option>
+        <option value="pdf">PDF</option>
+      </select>
+    </label>
+  </div>
 </header>
 <div id="workspace">
   <aside id="nav">

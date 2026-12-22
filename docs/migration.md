@@ -25,6 +25,14 @@ Compare model IDs, relationship endpoints, view membership and warnings. Repeat 
 | Through 0.4.1 | Exercise browser uploads separately from mounted projects. Check the in-memory file and request limits. |
 | 0.4.1 to 0.5.0 | Reinstall Python dependencies or use the matching release images. Run `npm ci --prefix src/frontend` for frontend development. No YAML rewrite is required for this dependency update. |
 
+## Upgrade from 0.5.0 through 1.0.0
+
+Existing YAML projects need no bulk conversion. Run strict validation before and after the upgrade. The relationship table expanded from 67 to 260 verified combinations in 0.6.0. Previously unchecked links can become verified denials or allowances. The optional key `model.properties.archyaml.decisions` is now reserved for [linked decisions](decision-template.md). Review existing uses of that key.
+
+Install the matching CLI and client skill archives together. The authoring helper uses the CLI package's project writer. Clients that restrict MCP tools by name can opt into [analysis](mcp.md#cross-layer-analysis), `compare_models` and `get_quality_report`. No changes to the HTTP endpoint are needed.
+
+For SQLite users, export to a fresh folder and commit the reviewed YAML before switching versions. Retain the database separately. Older releases can consume the YAML format but cannot open the workspace database. To revert an edit within 1.0 use [revision history](workspace.md#review-and-undo).
+
 ## Verify and roll back
 
 Install the [matching packages](releases.md), keeping the API and viewer on the same release. Compare the project listing, open the selected view and follow the relationship in both directions. Check MCP access separately if enabled.

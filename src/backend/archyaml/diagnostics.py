@@ -16,6 +16,12 @@ def diagnostics(report, fallback="<memory>"):
             code = "invalid_model"
             if message.startswith(("unchecked ", "forbidden ")):
                 code = message.split()[0] + "_relationship"
+            elif (
+                "policy rule" in message
+                or "archyaml/v1 Policy" in message
+                or "spec.rules array" in message
+            ):
+                code = "invalid_policy"
             elif location == "$.policy":
                 code = "policy_violation"
             elif ".views[" in location:
