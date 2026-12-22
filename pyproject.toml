@@ -11,7 +11,7 @@ requires-python = ">=3.11"
 dependencies = ["PyYAML>=6.0.2,<7", "jsonschema>=4.26.0,<5"]
 
 [project.optional-dependencies]
-test = ["pytest>=8", "ruff>=0.11", "Flask>=3.1,<4", "mcp>=2.4,<3", "a2wsgi>=1.10,<2"]
+test = ["pytest>=8", "ruff>=0.17.8", "Flask>=3.1,<4", "mcp>=2.4,<3", "a2wsgi>=1.10,<2"]
 api = ["Flask>=3.1,<4", "mcp>=2.4,<3", "a2wsgi>=1.10,<2", "uvicorn>=0.35,<1"]
 
 [project.scripts]
