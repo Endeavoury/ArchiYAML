@@ -119,6 +119,10 @@ jobs:
         run: |
           for attempt in {1..30}; do
             if [[ "$(curl -fsSL --max-time 10 "${SITE%/}/revision.txt?run=$GITHUB_RUN_ID-$attempt")" == "$REVISION" ]]; then
+              for page in index.html intelligence/index.html; do
+                curl -fsSL --max-time 15 --retry 2 "${SITE%/}/$page?revision=$REVISION" -o "$RUNNER_TEMP/demo.html"
+                grep -q 'data-project=' "$RUNNER_TEMP/demo.html"
+              done
               echo "Published $REVISION at $SITE"
               exit 0
             fi
