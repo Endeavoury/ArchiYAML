@@ -1,0 +1,35 @@
+format: architecture/v1
+archimate: '3.2'
+model: {id: order-demo, name: Order tracking}
+elements:
+  - {id: reliable, group: motivation, type: Goal, name: Reliable deliveries}
+  - {id: delivery, group: strategy, type: Capability, name: Delivery management}
+  - {id: fulfill, group: business, type: BusinessProcess, name: Fulfill order}
+  - {id: tracking, group: application, type: ApplicationService, name: Order tracking}
+  - {id: runtime, group: technology, type: Node, name: Tracking runtime}
+relationships:
+  - {id: achieves, type: Realization, source: delivery, target: reliable}
+  - {id: implements, type: Realization, source: fulfill, target: delivery}
+  - {id: supports, type: Serving, source: tracking, target: fulfill}
+  - {id: hosts, type: Realization, source: runtime, target: tracking}
+views:
+  - id: outcomes
+    name: Delivery goal
+    metadata: {labels: {architecture: enterprise}}
+    nodes: [{ref: delivery}, {ref: reliable}]
+    edges: [{ref: achieves}]
+  - id: operations
+    name: Delivery management
+    metadata: {labels: {architecture: domain}}
+    nodes: [{ref: fulfill}, {ref: delivery}]
+    edges: [{ref: implements}]
+  - id: services
+    name: Fulfillment support
+    metadata: {labels: {architecture: solution}}
+    nodes: [{ref: tracking}, {ref: fulfill}]
+    edges: [{ref: supports}]
+  - id: deployment
+    name: Tracking runtime
+    metadata: {labels: {architecture: system}}
+    nodes: [{ref: runtime}, {ref: tracking}]
+    edges: [{ref: hosts}]

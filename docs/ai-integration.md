@@ -1,5 +1,7 @@
 # Using ArchiYAML with AI assistants
 
+Follow the [live order tracking demo](demo/README.md) to generate YAML and trace a runtime dependency across four architecture views.
+
 Choose the authoring skill when a client should create or edit YAML in a workspace. Choose the context skill when a client should answer questions about mounted models through MCP.
 
 | Task | Codex | Claude Code | Access needed |
