@@ -185,6 +185,15 @@ class Viewer {
     return {
       item,
       links,
+      decisions: (
+        (this.data()?.model.properties?.["archyaml.decisions"] ?? []) as {
+          refs: string[];
+          id: string;
+          title: string;
+          status: string;
+          url: string;
+        }[]
+      ).filter((d) => d.refs.includes(item.id)),
       connections: this.connections(item),
       kind: this.snapshot()?.kinds[item.type],
       fields: [

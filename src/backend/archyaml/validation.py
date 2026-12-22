@@ -3,6 +3,7 @@ from functools import cache
 from jsonschema import Draft202012Validator
 
 from .io import DATA, check_json, load
+from .review import check_decisions
 
 
 @cache
@@ -87,6 +88,8 @@ def validate(data, strict=False, file="<memory>", *, partial=False):
     if result["errors"]:
         return result
 
+    if not partial:
+        check_decisions(data, report)
     nodes = {n["id"]: n for n in data["elements"]}
     links = {r["id"]: r for r in data["relationships"]}
     junctions = {k: {} for k, n in nodes.items() if n["group"] == "connector"}

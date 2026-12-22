@@ -28,8 +28,8 @@ Use the order-tracking demo as a regression case. Starting at `runtime`, the res
 
 ## 0.8.0 — Review changes in Git
 
-- [ ] **Semantic diff.** Compare two projects or exports by stable ID. Report additions, removals, renames, property edits, changed endpoints and view changes separately. Ignore YAML key ordering and distinguish layout edits from dependency changes. Provide CLI text and JSON, a GitHub Actions example that summarizes a pull request and the read-only MCP tool `compare_models` for mounted snapshots.
-- [ ] **Linked architecture decision records.** Provide a Markdown template with decision ID, status, context, decision and consequences. Link decisions to element and relationship IDs, expose the links in the viewer and MCP context, and report broken references. A display rename must preserve the link.
+- [x] **Semantic diff.** Compare two projects or exports by stable ID. Report additions, removals, renames, property edits, changed endpoints and view changes separately. Ignore YAML key ordering and distinguish layout edits from dependency changes. Provide CLI text and JSON, a GitHub Actions example that summarizes a pull request and the read-only MCP tool `compare_models` for mounted snapshots.
+- [x] **Linked architecture decision records.** Provide a Markdown template with decision ID, status, context, decision and consequences. Link decisions to element and relationship IDs, expose the links in the viewer and MCP context, and report broken references. A display rename must preserve the link.
 
 Review two changes to the demo. Renaming Order tracking to Parcel tracking must preserve identity. Removing `supports` and its view reference must produce a dependency removal and a view change. The pull request summary must make the difference clear.
 

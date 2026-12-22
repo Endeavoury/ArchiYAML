@@ -16,3 +16,5 @@ Use the read-only `archyaml` MCP connection. If unavailable, explain that the AP
 For “What breaks if order tracking stops?”, identify the service, trace its consumers and distinguish a modeled dependency from evidence of an actual outage.
 
 For multi-hop questions use analyze_impact, find_path or trace_layers. Check truncated results, warnings, IDs and relationship semantics. Use find_orphans and get_architecture_summary to scope the review.
+
+When reviewing changes, use compare_models with both mounted filenames. Inspect decisions on affected records.

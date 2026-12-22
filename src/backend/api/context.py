@@ -11,6 +11,7 @@ from werkzeug.exceptions import HTTPException, NotFound
 
 import archyaml
 from archyaml.analysis import impact, orphans, overview
+from archyaml.review import compare, decisions
 
 from .workspace import filenames, inspect_project, validated_project
 
@@ -80,6 +81,20 @@ def create_server(root):
     def query(path, fn, *args):
         model, warnings = validated_project(root, path)
         return {"path": path, "warnings": warnings, **fn(model, *args)}
+
+    @tool
+    def compare_models(
+        path: str, after: str, offset: Offset = 0, limit: Limit = 25
+    ) -> Result:
+        """Compare two mounted snapshots by stable ID."""
+        a, left = validated_project(root, path)
+        b, right = validated_project(root, after)
+        return {
+            "path": path,
+            "after": after,
+            "warnings": left + right,
+            **page(compare(a, b), offset, limit),
+        }
 
     @tool
     def analyze_impact(
@@ -187,6 +202,7 @@ def create_server(root):
             "element": item,
             "kind": archyaml.describe_kind(item["type"]),
             "views": views,
+            "decisions": decisions(data, id),
             "warnings": warnings,
         }
 
@@ -232,6 +248,7 @@ def create_server(root):
             raise NotFound(f"Unknown relationship {id}")
         return {
             "relationship": rel,
+            "decisions": decisions(data, id),
             "source": summary(records[rel["source"]]),
             "target": summary(records[rel["target"]]),
             "kind": archyaml.describe_kind(rel["type"]),

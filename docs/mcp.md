@@ -100,3 +100,18 @@ Run `archyaml impact docs/demo/orders.yaml runtime --target reliable` locally. O
 | `get_architecture_summary` | None | Counts by kind, views and orphan count |
 
 Downstream follows stored source to target, upstream reverses traversal and both explores either direction. Undirected associations work both ways. Use depths 1–20. Inspect `truncated` before concluding that a path is absent. Results describe graph reachability. Verify each link's semantics before drawing operational conclusions.
+
+## Review two revisions
+
+Call `compare_models` with mounted filenames `path` and `after` and optional `offset` and `limit`. Locally run `archyaml diff before/architecture.yaml after/architecture.yaml --json` on two checkouts. Omit `--json` for text. Use stable IDs to distinguish a rename from removal and addition. See the [decision template](decision-template.md).
+
+For a GitHub Actions pull request job, check out the base and head SHAs under `before` and `after`, install a trusted ArchiYAML wheel, then add this step. Escape user-controlled model text before writing Markdown.
+
+```yaml
+- name: Review architecture changes
+  shell: bash
+  run: |
+    set -o pipefail
+    archyaml diff before/architecture.yaml after/architecture.yaml |
+      python -c 'import html,sys; print("<pre>"+html.escape(sys.stdin.read())+"</pre>")' >> "$GITHUB_STEP_SUMMARY"
+```

@@ -1,4 +1,5 @@
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -11,6 +12,7 @@ from .io import DATA
 from .kinds import describe_kind, with_kind_context
 from .project import check_document
 from .resources import template
+from .review import compare
 from .scaffold import scaffold as starter_project
 
 
@@ -88,8 +90,31 @@ def main():
     trace.add_argument("--limit", type=int, default=100)
     trace.add_argument("--direction", default="downstream")
     trace.set_defaults(with_context=False, strict=False)
+    diff = commands.add_parser("diff")
+    diff.add_argument("file", type=Path)
+    diff.add_argument("after", type=Path)
+    diff.add_argument("--json", action="store_true")
     args = parser.parse_args()
     try:
+        if args.command == "diff":
+            snapshots = []
+            for path in (args.file, args.after):
+                model = load(path)
+                report = validate(model, file=path)
+                if report["errors"]:
+                    raise ValueError("\n".join(report["errors"]))
+                snapshots.append(model)
+            changes = compare(*snapshots)
+            if args.json:
+                sys.stdout.write(export_json(changes))
+            for change in [] if args.json else changes:
+                detail = (
+                    json.dumps(change["record"], ensure_ascii=False)
+                    if "record" in change
+                    else f"{change['field']} {json.dumps(change['before'], ensure_ascii=False)} → {json.dumps(change['after'], ensure_ascii=False)}"
+                )
+                print(change["change"], change["section"], change["id"], detail)
+            return 0
         if args.command == "scaffold":
             starter_project(args.output, args.starter)
             print(args.output / "architecture.yaml")
