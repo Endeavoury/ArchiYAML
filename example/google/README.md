@@ -91,4 +91,4 @@ npm run preview --prefix src/frontend -- "$demo/google.yaml" overview "$demo/goo
 npm run preview --prefix src/frontend -- "$demo/google.yaml" retry "$demo/retry.svg"
 ```
 
-The [static viewer build](../../docs/viewer.md#github-pages) uses this project by default. Run `npm run pages --prefix src/frontend` from the repository root. It builds one project at a time.
+The [static viewer build](../../docs/viewer.md#github-pages) uses this project by default. Run `npm run pages --prefix src/frontend` from the repository root. Select the project name in the header to switch between Google and US Intelligence.

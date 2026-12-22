@@ -101,7 +101,11 @@ async function mount(t, data, published = false) {
   );
   t.after(() => window.close());
   const { document } = window;
-  if (published) document.body.dataset.project = "orders.yaml";
+  if (published) {
+    document.body.dataset.project = published.project ?? "orders.yaml";
+    if (published.examples)
+      document.body.dataset.examples = JSON.stringify(published.examples);
+  }
   window.HTMLDialogElement.prototype.showModal = function () {
     this.open = true;
   };
@@ -210,9 +214,35 @@ test("every supplied view renders its selected nodes and links", () => {
   }
 });
 
+test("the published example picker selects the current model and follows the other link", async (t) => {
+  // Fragment links let JSDOM observe navigation without loading a new document.
+  const examples = [
+    { name: "Google", file: "google.yaml", href: "#enterprise" },
+    { name: "US Intelligence", file: "intelligence.yaml", href: "#domain" },
+  ];
+  for (const [current, other] of [[0, 1], [1, 0]]) {
+    const { window, $ } = await mount(t, layeredModel(), {
+      project: examples[current].file,
+      examples,
+    });
+    const picker = $('#projects[aria-label="Switch example"]');
+    assert.equal(picker.value, examples[current].file);
+    assert.deepEqual(
+      [...picker.options].map((option) => option.textContent.trim()),
+      ["Google", "US Intelligence"],
+    );
+    window.location.hash = examples[current].href;
+    picker.value = examples[other].file;
+    picker.dispatchEvent(new window.Event("change"));
+    assert.equal(window.location.hash, examples[other].href);
+    assert.equal(picker.value, examples[current].file);
+  }
+});
+
 test("published views navigate between architecture levels without an API", async (t) => {
   const data = layeredModel();
   const { window, document, $, settle } = await mount(t, data, true);
+  assert.equal($("#projects"), null);
   assert.deepEqual(
     [...document.querySelectorAll("#views .summary span")].map(
       (e) => e.textContent,
