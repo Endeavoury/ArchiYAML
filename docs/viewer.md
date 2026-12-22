@@ -10,7 +10,7 @@ Open [http://127.0.0.1:8080](http://127.0.0.1:8080). The web service serves stat
 
 ## Open your project
 
-**Open YAML** accepts a self-contained model file or a folder. For a multi-file project, select the folder containing the project YAML and its element directory. Choose the top-level project if several files appear. The viewer sends YAML files at the root and one level below to its server, up to 1,000 files and 8 MiB per JSON request. Select a dedicated folder without secrets. The server deletes the temporary files when it finishes loading. Reopen the folder to read edits.
+**Open YAML** accepts a self-contained model file or a folder. For a multi-file project, select the folder containing the project YAML and its element directory. Choose the top-level project if several files appear. The viewer sends YAML files at the root and one level below to its server, up to 1,000 files and 8 MiB per JSON request. Select a dedicated folder without secrets. The server processes the files in memory for that request. Reopen the folder to read edits.
 
 For regular use, mount a dedicated project directory instead. The directory must be readable by the non-root container user. Use the reload button next to the project name to see saved changes.
 

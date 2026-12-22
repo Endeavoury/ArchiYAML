@@ -1,6 +1,6 @@
 # Contributing to ArchiYAML
 
-Use [GitHub issues](https://github.com/Endeavoury/ArchiYAML/issues) to report bugs or propose changes. For a bug, include the smallest YAML project that reproduces it, the version, the command you ran and what you expected. Remove sensitive model data.
+Choose a [bug report](../.github/ISSUE_TEMPLATE/bug_report.md), [feature request](../.github/ISSUE_TEMPLATE/feature_request.md) or [documentation improvement](../.github/ISSUE_TEMPLATE/documentation.md) through [GitHub issues](https://github.com/Endeavoury/ArchiYAML/issues/new/choose). For a bug, include the smallest YAML project that reproduces it, the version, the command you ran and what you expected. Remove sensitive model data.
 
 ## Repository layout
 
@@ -52,4 +52,4 @@ Read the [project license](../LICENSE.md) before submitting code, documentation 
 
 ## Open a pull request
 
-Use a short imperative commit subject. Describe the problem, explain the change, link any related issue and list the checks you ran. Document any changes to file formats, CLI behavior or API responses. Keep unrelated changes out of the pull request.
+Complete the [pull request template](../.github/PULL_REQUEST_TEMPLATE.md). Use a short imperative commit subject. Describe the problem, explain the change, link any related issue and list the checks you ran. Document any changes to file formats, CLI behavior or API responses. Keep unrelated changes out of the pull request.

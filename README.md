@@ -49,20 +49,26 @@ Open [Google](http://127.0.0.1:8080/?project=google.yaml#view/overview) or [US I
 
 | Task | Guides |
 | --- | --- |
-| Create a model | [First diagram](docs/getting-started.md) · [YAML resources](docs/resources.md) · [73 templates](docs/reference.md) |
-| Check a model | [Validation coverage](docs/sources.md) · [Troubleshooting](docs/getting-started.md#troubleshooting) |
-| Explore diagrams | [Viewer and SVG export](docs/viewer.md) · [Google walkthrough](example/google/README.md) · [Intelligence Cycle walkthrough](example/intelligence/README.md) |
-| Build integrations | [Python library](docs/interfaces.md) · [REST API](docs/api.md) · [MCP](docs/mcp.md) |
-| Work with agents | [Codex and Claude Code skills](docs/getting-started.md#create-diagrams-from-a-prompt) |
-| Deploy | [Docker, Helm and release packages](docs/releases.md) · [GitHub Pages](docs/viewer.md#github-pages) |
+| Get started | [Installation](docs/installation.md) · [First diagram](docs/getting-started.md) · [FAQ](FAQ.md) · [Glossary](docs/glossary.md) |
+| Create a model | [Modeling guidelines](docs/modeling-guidelines.md) · [YAML resources](docs/resources.md) · [73 templates](docs/reference.md) |
+| Check a model | [ArchiMate coverage](docs/archimate-compliance.md) · [Validation evidence](docs/sources.md) · [Troubleshooting](docs/troubleshooting.md) |
+| Explore diagrams | [Viewer and SVG export](docs/viewer.md) · [Compare examples](docs/examples.md) · [Example disclaimer](DISCLAIMER.md) |
+| Build integrations | [Python library](docs/interfaces.md) · [REST API](docs/api.md) · [MCP](docs/mcp.md) · [AI integration](docs/ai-integration.md) · [Prompt walkthrough](docs/getting-started.md#create-diagrams-from-a-prompt) |
+| Understand the system | [Architecture diagrams](ARCHITECTURE.md) · [Decision records](docs/architecture-decisions.md) · [Security architecture](docs/security-architecture.md) |
+| Deploy | [Configuration](docs/configuration.md) · [Docker and Helm](docs/releases.md) · [GitHub Pages](docs/viewer.md#github-pages) |
+| Upgrade | [Changelog](CHANGELOG.md) · [Compatibility](docs/compatibility.md) · [Migration](docs/migration.md) · [Security status](SECURITY.md#security-status-by-release) |
 
 ## Development
 
 See the [repository layout](docs/CONTRIBUTING.md#repository-layout) and [development setup](docs/CONTRIBUTING.md#development-setup) for the backend, frontend, YAML contract and agent skills.
 
+Use the [testing guide](docs/testing.md) to choose a suite and the [release checklist](docs/verification.md) to verify packages.
+
 ## Contribute
 
-[Report an issue](https://github.com/Endeavoury/ArchiYAML/issues) or [open a pull request](https://github.com/Endeavoury/ArchiYAML/compare). The [contributing guide](docs/CONTRIBUTING.md) explains how to run tests, regenerate schemas and verify changes.
+[Get support](SUPPORT.md) · [Browse proposals](ROADMAP.md) · [Contributing guide](docs/CONTRIBUTING.md) · [Open a pull request](https://github.com/Endeavoury/ArchiYAML/compare)
+
+[Governance](GOVERNANCE.md) · [Maintainers](MAINTAINERS.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Acknowledgements](ACKNOWLEDGEMENTS.md)
 
 ## License
 

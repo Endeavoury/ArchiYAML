@@ -1,0 +1,37 @@
+# ArchiYAML changelog
+
+This history follows published tags. See [security status by release](SECURITY.md#security-status-by-release) for audit results and the [migration guide](docs/migration.md) before upgrading.
+
+## Unreleased
+
+- The release workflow retries Helm uploads and compares the registry download with the tested package.
+- The README displays CI, release, CodeQL and dependency audit badges.
+- Contributor templates, architecture diagrams and operating guides are available from the [documentation index](README.md#documentation).
+
+## [0.5.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.5.0)
+
+- Raised minimum versions for Python dependencies including PyYAML, jsonschema, Flask and Uvicorn. Reinstall dependencies when upgrading a source checkout.
+- Updated the viewer build to Node 26 and the web server to Caddy 2.11. The Angular build remains on TypeScript 6.0.x.
+- Updated GitHub Actions, added release security records and improved detection of changed Pages files.
+
+## [0.4.1](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.4.1)
+
+- Moved browser uploads into request memory and introduced dependency audits before publication.
+- Added a project picker to the public demos. Stable releases publish both examples to GitHub Pages.
+
+## [0.4.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.4.0)
+
+- Added the Google example alongside the Intelligence Cycle and made Google the default project.
+- Adopted the [source-available license](LICENSE.md). Review the terms shipped with each version.
+
+## [0.2.1](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.2.1)
+
+- Grouped implementation files under `src/` and reorganized the documentation. Check paths in local scripts.
+
+## [0.2.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.2.0)
+
+- Introduced the Angular viewer and expanded the system-level modeling example.
+
+## [0.1.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.1.0)
+
+- First tagged distribution of the CLI, Docker images, Helm chart and client skills.

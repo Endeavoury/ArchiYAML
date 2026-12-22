@@ -68,7 +68,7 @@ print(json.load(urlopen(request))["data"]["model"])
 PY
 ```
 
-The response has the same structure as a full project request. The API deletes temporary files after the request. Uploaded projects are never added to the mounted catalog.
+The response has the same structure as a full project request. The API resolves uploaded files in memory for that request. Uploaded projects are never added to the mounted catalog.
 
 ## Access and errors
 
