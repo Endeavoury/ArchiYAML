@@ -12,6 +12,14 @@ import yaml
 from tools.release import package_skills, release_version
 
 
+def test_release_has_security_status():
+    version = release_version()
+    policy = Path("SECURITY.md").read_text()
+    table = policy.split("## Security status by release", 1)[1].split("\n## ", 1)[0]
+    link = f"[{version}](https://github.com/Endeavoury/ArchiYAML/releases/tag/v{version})"
+    assert any(line.startswith(f"| {link} |") for line in table.splitlines())
+
+
 def test_tag_must_match_package_and_chart(tmp_path, monkeypatch):
     version = release_version()
     assert release_version("v" + version) == version

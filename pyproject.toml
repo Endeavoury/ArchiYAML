@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 name = "archyaml"
 license = "LicenseRef-ArchiYAML-Source-Available-1.0"
 license-files = ["LICENSE.md"]
-version = "0.4.1"
+version = "0.5.0"
 requires-python = ">=3.11"
 dependencies = ["PyYAML>=6.0.5,<7", "jsonschema>=4.26.0,<5"]
 

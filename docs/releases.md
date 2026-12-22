@@ -8,10 +8,10 @@ Review the [source-available license](../LICENSE.md) for this revision before de
 
 ## Download a version
 
-Choose a tag from [GitHub Releases](https://github.com/Endeavoury/ArchiYAML/releases). For version 0.4.1, download all assets into an empty directory with the GitHub CLI.
+Choose a tag from [GitHub Releases](https://github.com/Endeavoury/ArchiYAML/releases). For version 0.5.0, download all assets into an empty directory with the GitHub CLI.
 
 ```sh
-version=0.4.1
+version=0.5.0
 gh release download "v$version" --repo Endeavoury/ArchiYAML
 sha256sum -c SHA256SUMS
 ```
@@ -78,9 +78,9 @@ Try “Which processes depend on Order tracking? Cite the relationship IDs and v
 
 ## Publish a release
 
-1. Set the same stable version in [pyproject.toml](../pyproject.toml) and both `version` and `appVersion` in [Chart.yaml](../charts/archyaml/Chart.yaml). Commit the change. Wait for branch CI to pass.
+1. Set the same stable version in [pyproject.toml](../pyproject.toml) and both `version` and `appVersion` in [Chart.yaml](../charts/archyaml/Chart.yaml). Add a row to the [security status table](../SECURITY.md#security-status-by-release) with the audit result and any upgrade guidance. Commit the changes and wait for branch CI to pass.
 2. Run the preflight below from the repository root with PyYAML and Helm installed. Use **Actions → CI and release → Run workflow** to test packaging without publication.
-3. Tag the tested commit and push that tag to publish.
+3. Tag the tested commit and push that tag to publish. Verify the dependency audit on the tag and link its workflow run from the security status table.
 
 ```sh
 version=$(python tools/release.py)

@@ -10,7 +10,20 @@ Include the affected version or commit, the component and deployment method, the
 
 Use the [latest stable release](https://github.com/Endeavoury/ArchiYAML/releases/latest) and check [published security advisories](https://github.com/Endeavoury/ArchiYAML/security/advisories) for affected versions and fixes. Follow the [release guide](docs/releases.md) to verify downloaded files against `SHA256SUMS`.
 
-If your deployment accepts browser uploads, upgrade to **0.4.1 or later**. Starting with 0.4.1, the API processes uploaded YAML in memory. It no longer creates directories or writes files using names supplied by the uploader.
+## Security status by release
+
+The audit column records the npm and Python checks at release time. A pass means neither tool reported known vulnerabilities in the dependencies it checked. It does not cover operating system packages in container images or advisories published later.
+
+| Release | Dependency audits | Browser uploads | Recommendation |
+| --- | --- | --- | --- |
+| [0.5.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.5.0) | [Passed](https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av0.5.0) | In memory | Use this release for the updated Python dependencies and container images. |
+| [0.4.1](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.4.1) | [Passed](https://github.com/Endeavoury/ArchiYAML/actions/runs/50937424817) | In memory | Upgrade for the dependency updates in 0.5.0. |
+| [0.4.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.4.0) | No release audit recorded | Temporary files | Upgrade before accepting uploads. |
+| [0.2.1](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.2.1) | No release audit recorded | Temporary files | Upgrade before accepting uploads. |
+| [0.2.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.2.0) | No release audit recorded | Temporary files | Upgrade before accepting uploads. |
+| [0.1.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.1.0) | No release audit recorded | Temporary files | Upgrade before accepting uploads. |
+
+Starting with 0.4.1, the API resolves uploaded filenames in memory. Earlier releases used uploader-supplied names to create directories and write files in a temporary directory.
 
 ## Protect architecture data
 
