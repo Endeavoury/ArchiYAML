@@ -124,7 +124,7 @@ const fields = (values?: Fields) =>
 type Modal = {
   title: string;
   message?: string;
-  kind?: "legend" | "upload";
+  kind?: "legend" | "upload" | "quality";
   url?: string;
   picker?: Awaited<ReturnType<typeof readFiles>>;
 };
@@ -142,6 +142,75 @@ type Modal = {
   templateUrl: "./viewer.html",
 })
 class Viewer {
+  readonly metrics = signal<{ label: string; ids: string[] }[]>([]);
+  async quality() {
+    try {
+      const q = await request<{
+        counts: { elements: number; relationships: number; views: number };
+        missingOwner: string[];
+        missingDescription: string[];
+        orphans: string[];
+        unchecked: string[];
+        violations: {
+          rule: string;
+          field: string;
+          id: string;
+          severity: string;
+        }[];
+      }>("/api/projects/" + encodeURIComponent(this.project()) + "/quality");
+      const n = q.counts.elements;
+      const coverage = (ids: string[]) =>
+        n ? Math.round(((n - ids.length) * 100) / n) + "%" : "N/A";
+      this.metrics.set([
+        {
+          label: "Ownership " + coverage(q.missingOwner) + " · missing",
+          ids: q.missingOwner,
+        },
+        {
+          label:
+            "Descriptions " + coverage(q.missingDescription) + " · missing",
+          ids: q.missingDescription,
+        },
+        { label: "Isolated elements", ids: q.orphans },
+        { label: "Unchecked links", ids: q.unchecked },
+        ...groupBy(
+          q.violations,
+          (v) => v.severity + " · " + v.rule + " · " + v.field,
+        ).map((g) => ({ label: g.name, ids: g.rows.map((v) => v.id) })),
+      ]);
+      this.show({
+        kind: "quality",
+        title: "Architecture quality",
+        message:
+          n +
+          " elements · " +
+          q.counts.relationships +
+          " relationships · " +
+          q.counts.views +
+          " views · " +
+          q.violations.length +
+          " policy findings",
+      });
+    } catch (error) {
+      this.fail(error);
+    }
+  }
+  locate(id: string) {
+    const data = this.data()!;
+    const record = [...data.elements, ...data.relationships].find(
+      (e) => e.id === id,
+    );
+    const view = this.views().find((v) =>
+      [...v.nodes, ...v.edges].some((r) => r.ref === id),
+    );
+    this.dialog().nativeElement.close();
+    if (record) this.choose(view ?? this.current()!, record);
+  }
+  exportDiagram(format: string) {
+    this.graph
+      .download(this.data()!.model.id + "-" + this.current()!.id + "." + format)
+      .catch((e) => this.fail(e));
+  }
   readonly staticProject = document.body.dataset.project;
   readonly source = document.body.dataset.source;
   readonly examples: { name: string; file: string; href: string }[] =

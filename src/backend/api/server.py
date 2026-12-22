@@ -18,6 +18,7 @@ from archyaml import (
 from archyaml.analysis import impact
 from archyaml.diagnostics import diagnostics
 
+from .reports import report
 from .workspace import filenames, uploaded_project, validated_project
 
 app = Flask(__name__, static_folder=None)
@@ -209,3 +210,8 @@ def trace(name, ident):
     except KeyError as exc:
         abort(404, str(exc))
     return jsonify(data=data, warnings=warnings)
+
+
+@app.get("/api/projects/<name>/quality")
+def quality_report(name):
+    return jsonify(report(*read_project(name)))

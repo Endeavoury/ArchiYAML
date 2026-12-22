@@ -35,10 +35,10 @@ Review two changes to the demo. Renaming Order tracking to Parcel tracking must 
 
 ## 0.9.0 — Govern and share models
 
-- [ ] **Policy as code.** Define versioned YAML policies for required fields by kind, with rule IDs and warning or error severity. Support a CLI policy file and CI exit codes. A missing owner can fail a team policy while the same model still passes structural validation. Report malformed policies separately.
-- [ ] **Quality dashboard.** Show element, relationship and view counts, owner and description coverage, isolated elements, unchecked relationships and policy violations. Define the denominator for each percentage. Link findings to affected records and return matching results through `get_quality_report`.
-- [ ] **Diagram export.** Extend [existing SVG export](docs/viewer.md) with PNG and PDF. Verify that all three formats include off-screen content, readable labels, relationship markers and explicit positions on the same reference view.
-- [ ] **ArchiMate exchange.** Import and export The Open Group ArchiMate Model Exchange File Format. Publish a mapping of supported concepts, properties, relationships and views. Validate exported XML against the target schema and round-trip an independently produced fixture. Preserve identity and endpoints, report unsupported data and prevent silent loss.
+- [x] **Policy as code.** Define versioned YAML policies for required fields by kind, with rule IDs and warning or error severity. Support a CLI policy file and CI exit codes. A missing owner can fail a team policy while the same model still passes structural validation. Report malformed policies separately.
+- [x] **Quality dashboard.** Show element, relationship and view counts, owner and description coverage, isolated elements, unchecked relationships and policy violations. Define the denominator for each percentage. Link findings to affected records and return matching results through `get_quality_report`.
+- [x] **Diagram export.** Extend [existing SVG export](docs/viewer.md) with PNG and PDF. Verify that all three formats include off-screen content, readable labels, relationship markers and explicit positions on the same reference view.
+- [x] **ArchiMate exchange.** Import and export The Open Group ArchiMate Model Exchange File Format. Publish a mapping of supported concepts, properties, relationships and views. Validate exported XML against the target schema and round-trip an independently produced fixture. Preserve identity and endpoints, report unsupported data and prevent silent loss.
 
 Start exchange mapping and fixture selection in 0.6.0. Start prototyping export against a large diagram in 0.7.0. Resolve format changes before the release candidate.
 

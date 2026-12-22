@@ -8,11 +8,15 @@ import yaml
 from . import export_json, list_types, load, resolve_view, validate
 from .analysis import impact
 from .diagnostics import diagnostics as issues
+from .exchange import export_xml, import_xml
 from .io import DATA
+from .io import load as read_yaml
 from .kinds import describe_kind, with_kind_context
 from .project import check_document
+from .quality import check_policy
 from .resources import template
 from .review import compare
+from .scaffold import create
 from .scaffold import scaffold as starter_project
 
 
@@ -73,6 +77,7 @@ def main():
         if name == "view":
             cmd.add_argument("id")
         if name == "validate":
+            cmd.add_argument("--policy", type=Path)
             cmd.add_argument("--json", action="store_true")
         else:
             cmd.add_argument(
@@ -94,8 +99,20 @@ def main():
     diff.add_argument("file", type=Path)
     diff.add_argument("after", type=Path)
     diff.add_argument("--json", action="store_true")
+    for operation in ("import-xml", "export-xml"):
+        exchange = commands.add_parser(operation)
+        exchange.add_argument("file", type=Path)
+        exchange.add_argument("output", type=Path)
     args = parser.parse_args()
     try:
+        if args.command == "import-xml":
+            print(create(import_xml(args.file.read_bytes()), args.output, False))
+            return 0
+        if args.command == "export-xml":
+            payload = export_xml(load(args.file))
+            with args.output.open("xb") as stream:
+                stream.write(payload)
+            return 0
         if args.command == "diff":
             snapshots = []
             for path in (args.file, args.after):
@@ -141,6 +158,11 @@ def main():
             diagnostics = validate(
                 result, args.strict, args.file, partial=selected is not None
             )
+            if args.command == "validate" and args.policy and not diagnostics["errors"]:
+                for finding in check_policy(result, read_yaml(args.policy)):
+                    diagnostics[finding["severity"] + "s"].append(
+                        f"{args.file}: $.policy (id={finding['id']}): policy {finding['rule']} requires {finding['field']}"
+                    )
             if args.command == "validate" and args.json:
                 print(export_json(issues(diagnostics, args.file)), end="")
                 return int(bool(diagnostics["errors"]))

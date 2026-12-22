@@ -4,6 +4,10 @@ This history follows published tags. See [security status by release](SECURITY.m
 
 ## Unreleased
 
+## [0.9.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.9.0)
+
+- Add policy checks, quality reports, diagram downloads and ArchiMate XML exchange.
+
 ## [0.8.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.8.0)
 
 - Compare models by stable ID and link architectural decisions to records.

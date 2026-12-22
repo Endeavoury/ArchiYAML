@@ -13,6 +13,7 @@ import archyaml
 from archyaml.analysis import impact, orphans, overview
 from archyaml.review import compare, decisions
 
+from .reports import report
 from .workspace import filenames, inspect_project, validated_project
 
 READ_ONLY = ToolAnnotations(
@@ -81,6 +82,12 @@ def create_server(root):
     def query(path, fn, *args):
         model, warnings = validated_project(root, path)
         return {"path": path, "warnings": warnings, **fn(model, *args)}
+
+    @tool
+    def get_quality_report(path: str) -> Result:
+        """List coverage gaps, isolated IDs, unchecked links and configured policy findings."""
+        model, warnings = validated_project(root, path)
+        return {"path": path, **report(model, warnings)}
 
     @tool
     def compare_models(

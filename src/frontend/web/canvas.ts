@@ -1,3 +1,4 @@
+import { PDFDocument } from "pdf-lib";
 import { select } from "d3-selection";
 import { zoom, zoomIdentity } from "d3-zoom";
 import "d3-transition";
@@ -73,7 +74,7 @@ export function canvas(
           return this.dataset.id === item?.id;
         });
     },
-    download(filename: string) {
+    async download(filename: string) {
       if (!diagram) return;
       const [x, y, w, h] = diagram.box;
       const clone = map.cloneNode(true) as SVGSVGElement;
@@ -87,13 +88,54 @@ export function canvas(
         e.removeAttribute("tabindex");
         e.removeAttribute("role");
       });
+      let file = new Blob([new XMLSerializer().serializeToString(clone)], {
+        type: "image/svg+xml",
+      });
+      if (!filename.endsWith(".svg")) {
+        const image = new Image();
+        const url = URL.createObjectURL(file);
+        try {
+          image.src = url;
+          await image.decode();
+          const canvas = document.createElement("canvas");
+          const scale = Math.min(
+            2,
+            8192 / (w + 56),
+            8192 / (h + 56),
+            Math.sqrt(24000000 / ((w + 56) * (h + 56))),
+          );
+          canvas.width = Math.ceil((w + 56) * scale);
+          canvas.height = Math.ceil((h + 56) * scale);
+          const context = canvas.getContext("2d")!;
+          context.fillStyle = "white";
+          context.fillRect(0, 0, canvas.width, canvas.height);
+          context.drawImage(image, 0, 0, canvas.width, canvas.height);
+          file = await new Promise<Blob>((resolve, reject) =>
+            canvas.toBlob((b) =>
+              b ? resolve(b) : reject(Error("Image is too large")),
+            ),
+          );
+          if (filename.endsWith(".pdf")) {
+            const pdf = await PDFDocument.create();
+            const bitmap = await pdf.embedPng(await file.arrayBuffer());
+            const page = pdf.addPage([canvas.width, canvas.height]);
+            page.drawImage(bitmap, {
+              x: 0,
+              y: 0,
+              width: canvas.width,
+              height: canvas.height,
+            });
+            file = new Blob([new Uint8Array(await pdf.save())], {
+              type: "application/pdf",
+            });
+          }
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+      }
       const a = document.createElement("a");
       a.download = filename;
-      a.href = URL.createObjectURL(
-        new Blob([new XMLSerializer().serializeToString(clone)], {
-          type: "image/svg+xml",
-        }),
-      );
+      a.href = URL.createObjectURL(file);
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     },

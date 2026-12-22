@@ -10,7 +10,7 @@ ArchiYAML models concepts from ArchiMate® 3.2. It is an independent implementat
 | Document structure | JSON schemas and Python checks cover fields, identifiers, element filenames and references. |
 | Relationships | The [rule table](../src/contract/rules.yaml) records 260 source-type, relationship-type and target-type combinations. It allows 250 and denies 10. |
 | Views | Checks include referenced nodes and visible edge endpoints. Viewpoint labels describe intent. They do not enforce complete viewpoint rules. |
-| Exchange | YAML resources and exported JSON use ArchiYAML's formats. They are independent of The Open Group exchange format. |
+| Exchange | YAML resources and exported JSON use ArchiYAML's formats. A [flat XML subset](governance.md#exchange-xml) supports interchange. |
 
 ## Reading a validation result
 

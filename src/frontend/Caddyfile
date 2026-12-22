@@ -7,7 +7,7 @@
 :8080 {
 	header {
 		X-Content-Type-Options nosniff
-		Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'"
+		Content-Security-Policy "default-src 'self'; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'"
 	}
 	encode gzip
 	@api path /api /api/*

@@ -93,6 +93,19 @@
       <i icon="FolderOpen"></i><span>Open YAML</span>
     </button>
   }
+  @if (!staticProject && !uploaded() && data()) {
+    <button brnButton class="bordered" (click)="quality()">Quality</button>
+  }
+  <select
+    aria-label="Export another format"
+    [disabled]="!current()?.nodes?.length || error()"
+    #format
+    (change)="exportDiagram(format.value); format.value = ''"
+  >
+    <option value="" disabled selected>More formats</option>
+    <option value="png">PNG</option>
+    <option value="pdf">PDF</option>
+  </select>
   <button
     brnButton
     class="primary"
@@ -555,6 +568,18 @@
         readonly
         (focus)="$any($event.target).select()"
       />
+    }
+    @if (modal().kind === "quality") {
+      @for (metric of metrics(); track $index) {
+        <details class="analysis">
+          <summary>{{ metric.label }} ({{ metric.ids.length }})</summary>
+          @for (id of metric.ids; track $index) {
+            <button brnButton class="bordered" (click)="locate(id)">
+              {{ id }}
+            </button>
+          }
+        </details>
+      }
     }
     @if (modal().kind === "upload") {
       <button brnButton class="bordered" (click)="folder.click()">
