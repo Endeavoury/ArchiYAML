@@ -1,18 +1,30 @@
-# Security policy
+# ArchiYAML security policy
 
-## Reporting a vulnerability
+## Report a vulnerability
 
-Use [GitHub private vulnerability reporting](https://github.com/Endeavoury/ArchiYAML/security/advisories/new) when available. Otherwise, contact a repository maintainer privately. Include the affected version, impact and a minimal example with sensitive data removed. Keep vulnerability details out of public issues.
+[Report a vulnerability privately on GitHub](https://github.com/Endeavoury/ArchiYAML/security/advisories/new). Sign in to submit a report. Keep vulnerability details out of public issues, discussions and pull requests.
 
-## Dependency and code checks
+Include the affected version or commit, the component and deployment method, the impact, and steps to reproduce the problem. Use a minimal example with synthetic data. Remove credentials, private model data and identifying details from logs and screenshots.
 
-- GitHub CodeQL scans Python, JavaScript, TypeScript and Actions workflows through the repository's default setup.
-- [Dependabot](.github/dependabot.yml) checks Python and npm packages daily and Docker base images and GitHub Actions weekly. Review compatibility and CI results before merging updates.
-- Pull requests run GitHub Dependency Review for newly introduced vulnerable packages.
-- The [dependency audit](.github/workflows/security.yml) runs daily, on demand and through CI. Release publication requires a successful npm audit of the frontend lockfile and pip-audit of the resolved Python API and test environment. Investigate failures and update affected dependencies before publishing.
+## Choose a release
 
-A passing audit covers known advisories for the versions checked at that time. Other platforms and later installations can resolve different Python versions. Use the latest patched release and review [security advisories](https://github.com/Endeavoury/ArchiYAML/security/advisories).
+Use the [latest stable release](https://github.com/Endeavoury/ArchiYAML/releases/latest) and check [published security advisories](https://github.com/Endeavoury/ArchiYAML/security/advisories) for affected versions and fixes. Follow the [release guide](docs/releases.md) to verify downloaded files against `SHA256SUMS`.
 
-## Deployment
+If your deployment accepts browser uploads, upgrade to **0.4.1 or later**. Starting with 0.4.1, the API processes uploaded YAML in memory. It no longer creates directories or writes files using names supplied by the uploader.
 
-Restrict API access to trusted clients. The API has no built-in authentication. Mount models read-only. Uploaded YAML stays in request memory and is separate from the mounted workspace.
+## Protect architecture data
+
+- **API and MCP** — Neither service has built-in authentication. Keep both on a trusted network and mount only the projects you intend to share, read-only. Anyone who can reach the services can read mounted models and their properties. See the [MCP guide](docs/mcp.md).
+- **Browser uploads** — The API limits each upload request to 8 MiB and 1,000 YAML files. It resolves references only within that request. Uploaded projects are unavailable through MCP.
+- **Static sites** — Review the full exported model before publishing. Visitors can download the JSON, including properties that a diagram may omit. See the [static viewer guide](docs/viewer.md#github-pages).
+
+## GitHub security checks
+
+| Check | Coverage | When it runs |
+| --- | --- | --- |
+| CodeQL | Python, JavaScript, TypeScript and GitHub Actions workflows | GitHub default code scanning |
+| [Dependency Review](.github/workflows/test.yml) | Fails the check for newly introduced vulnerabilities rated low or higher | Pull requests |
+| [Dependency audit](.github/workflows/security.yml) | Checks the npm lockfile including development dependencies, and the Python 3.12 environment including API and test dependencies | Daily, on demand and during CI |
+| [Dependabot](.github/dependabot.yml) | Proposes updates for Python and npm packages, Docker base images and GitHub Actions | Daily for Python and npm, weekly for Docker and Actions |
+
+The [release workflow](.github/workflows/test.yml) blocks publication if the dependency audit fails. A passing audit covers known advisories for the package versions checked at that time. Other platforms and later installations may resolve different dependency versions. Review update proposals for compatibility and rerun the checks before merging.
