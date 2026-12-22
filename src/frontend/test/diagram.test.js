@@ -538,17 +538,23 @@ test("the full SVG survives zoom and the PNG and PDF downloads use its bounds", 
       ),
     );
   };
-  $("#export").click();
+  const choose = async (format) => {
+    $("#export").click();
+    await settle();
+    assert.equal($("#export-formats").hidden, false);
+    $(`#export-formats button[aria-label="${format}"]`).click();
+    await settle();
+    assert.equal($("#export-formats").hidden, true);
+    assert.equal(window.document.activeElement, $("#export"));
+  };
+  await choose("SVG");
   const svg = await files[0].text();
   assert.match(svg, /Order tracking/);
   assert.match(svg, /Fulfill order/);
   assert.match(svg, /marker-end/);
   assert.ok(Number(svg.match(/width="([\d.]+)"/)[1]) > 1700);
   for (const format of ["png", "pdf"]) {
-    const select = $('select[aria-label="More formats"]');
-    select.value = format;
-    select.dispatchEvent(new window.Event("change"));
-    await settle();
+    await choose(format.toUpperCase());
     assert.equal(
       files.at(-1).type,
       format === "png" ? "image/png" : "application/pdf",
@@ -557,4 +563,37 @@ test("the full SVG survives zoom and the PNG and PDF downloads use its bounds", 
   }
   assert.ok(sizes[0] > 3400 && sizes[0] === sizes[1]);
   assert.equal((await files.at(-1).text()).slice(0, 4), "%PDF");
+});
+
+test("Export lists all formats and dismisses without downloading", async (t) => {
+  const { window, document, $, settle } = await mount(t, layeredModel(), true);
+  const trigger = $("#export");
+  assert.equal(trigger.textContent.trim(), "Export");
+  assert.equal(trigger.getAttribute("aria-expanded"), "false");
+  assert.deepEqual(
+    [...document.querySelectorAll("#export-formats strong")].map(
+      (e) => e.textContent,
+    ),
+    ["SVG", "PNG", "PDF"],
+  );
+  trigger.click();
+  await settle();
+  const first = $("#export-formats button");
+  first.focus();
+  first.dispatchEvent(
+    new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+  );
+  await settle();
+  assert.equal(document.activeElement, trigger);
+  assert.equal($("#export-formats").hidden, true);
+  trigger.click();
+  await settle();
+  $("#search").focus();
+  await settle();
+  assert.equal(trigger.getAttribute("aria-expanded"), "false");
+  trigger.click();
+  await settle();
+  document.body.click();
+  await settle();
+  assert.equal($("#export-formats").hidden, true);
 });

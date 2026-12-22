@@ -55,7 +55,7 @@ The HTTP service has no authentication. Keep the port local. Every visitor can r
 - Drag the canvas to pan. Use the wheel or zoom controls to change scale and **Fit diagram** to recenter. **Auto layout** temporarily ignores saved bounds and bendpoints.
 - **Labels** toggles automatic relationship type captions. Explicit names, flow labels and influence strengths remain visible when space allows. **Legend** lists colors and relationship notation.
 - Select the validation status for diagnostics. The server validates the complete model. Unknown relationship triples are marked unchecked according to the [coverage policy](sources.md).
-- **Export SVG** downloads the entire current diagram, including off-screen content. The viewer never edits source YAML.
+- Open **Export** and choose **SVG**, **PNG** or **PDF** to download the entire current diagram, including off-screen content. Press Escape to close the list. The viewer never edits source YAML.
 
 ## Share a diagram or selection
 

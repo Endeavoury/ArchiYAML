@@ -25,7 +25,7 @@ Set `ARCHYAML_POLICY` to a trusted local file readable by the API process. In Do
 
 ## Export a diagram
 
-Use **Export SVG** for vectors. Choose PNG or PDF under **More formats** for a white-background image of the entire view. The PDF embeds the same raster image. Large diagrams scale to fit 8,192 pixels per side and 24 megapixels overall.
+Open **Export** and choose **SVG** for a vector diagram. **PNG** and **PDF** include the entire view on a white background. The PDF embeds the same raster image. Large diagrams scale to fit 8,192 pixels per side and 24 megapixels overall.
 
 ## Exchange XML
 

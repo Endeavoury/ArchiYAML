@@ -8,10 +8,10 @@ Review the [source-available license](../LICENSE.md) for this revision before de
 
 ## Download a version
 
-Choose a tag from [GitHub Releases](https://github.com/Endeavoury/ArchiYAML/releases). For version 1.0.0, download all assets into an empty directory with the GitHub CLI.
+Choose a tag from [GitHub Releases](https://github.com/Endeavoury/ArchiYAML/releases). For version 1.0.1, download all assets into an empty directory with the GitHub CLI.
 
 ```sh
-version=1.0.0
+version=1.0.1
 gh release download "v$version" --repo Endeavoury/ArchiYAML
 sha256sum -c SHA256SUMS
 ```

@@ -16,6 +16,7 @@ The audit column records the npm and Python checks at release time. A pass means
 
 | Release | Dependency audits | Browser uploads | Recommendation |
 | --- | --- | --- | --- |
+| [1.0.1](https://github.com/Endeavoury/ArchiYAML/releases/tag/v1.0.1) | [Check tag audit](https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av1.0.1) | In memory | Choose SVG, PNG or PDF from a single Export button in the viewer. |
 | [1.0.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v1.0.0) | [Check tag audit](https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av1.0.0) | In memory | Stabilize CLI, REST and MCP contracts and improve workspace, policy and exchange checks. |
 | [1.0.0-rc.1](https://github.com/Endeavoury/ArchiYAML/releases/tag/v1.0.0-rc.1) | [Passed](https://github.com/Endeavoury/ArchiYAML/actions/runs/51149557958) | In memory | Preview SQLite collaboration, local MCP editing, AI chat and AWS inventory reconciliation. |
 | [0.9.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.9.0) | [Passed](https://github.com/Endeavoury/ArchiYAML/actions/runs/51148261463) | In memory | Add policy checks, quality reports, diagram downloads and ArchiMate XML exchange. |

@@ -4,6 +4,10 @@ This history follows published tags. See [security status by release](SECURITY.m
 
 ## Unreleased
 
+## [1.0.1](https://github.com/Endeavoury/ArchiYAML/releases/tag/v1.0.1)
+
+- Choose SVG, PNG or PDF from a single Export button in the viewer.
+
 ## [1.0.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v1.0.0)
 
 - Publish [1.x compatibility guarantees](docs/compatibility.md#1x-compatibility-contract) and the CLI, REST and MCP interface snapshot.

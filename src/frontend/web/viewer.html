@@ -115,31 +115,38 @@
       <i icon="CircleCheck"></i><span>Quality</span>
     </button>
   }
-  <div class="export-group">
+  <div class="export-group" #exportGroup>
     <button
       brnButton
+      #exportButton
       class="primary"
       id="export"
-      title="Export diagram as SVG"
-      aria-label="Export SVG"
+      title="Export diagram"
+      aria-label="Export"
+      aria-controls="export-formats"
+      [attr.aria-expanded]="exportOpen()"
       [disabled]="!current()?.nodes?.length || error()"
-      (click)="exportDiagram('svg')"
+      (click)="exportOpen.set(!exportOpen())"
     >
-      <i icon="Download"></i><span>Export SVG</span>
+      <i icon="Download"></i><span>Export</span><i icon="ChevronDown"></i>
     </button>
-    <label title="More formats">
-      <i icon="ChevronDown"></i>
-      <select
-        aria-label="More formats"
-        [disabled]="!current()?.nodes?.length || error()"
-        #format
-        (change)="exportDiagram(format.value); format.value = ''"
-      >
-        <option value="" disabled selected>More formats</option>
-        <option value="png">PNG</option>
-        <option value="pdf">PDF</option>
-      </select>
-    </label>
+    <div
+      id="export-formats"
+      role="group"
+      aria-label="Export format"
+      [hidden]="!exportOpen()"
+    >
+      @for (option of exportFormats; track option.format) {
+        <button
+          type="button"
+          [attr.aria-label]="option.format"
+          (click)="exportDiagram(option.format)"
+        >
+          <strong>{{ option.format }}</strong>
+          <small>{{ option.description }}</small>
+        </button>
+      }
+    </div>
   </div>
 </header>
 <div id="workspace">

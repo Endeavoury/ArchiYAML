@@ -291,9 +291,40 @@ class Viewer {
     this.dialog().nativeElement.close();
     if (record) this.choose(view ?? this.current()!, record);
   }
+  readonly exportFormats = [
+    { format: "SVG", description: "Vector graphic" },
+    { format: "PNG", description: "Image" },
+    { format: "PDF", description: "Document" },
+  ];
+  readonly exportOpen = signal(false);
+  private exportGroup =
+    viewChild.required<ElementRef<HTMLElement>>("exportGroup");
+  private exportButton =
+    viewChild.required<ElementRef<HTMLButtonElement>>("exportButton");
+
+  @HostListener("document:click", ["$event"])
+  @HostListener("document:focusin", ["$event"])
+  dismissExport(event: Event) {
+    if (
+      this.exportOpen() &&
+      !event.composedPath().includes(this.exportGroup().nativeElement)
+    )
+      this.exportOpen.set(false);
+  }
+  closeExport() {
+    this.exportOpen.set(false);
+    this.exportButton().nativeElement.focus();
+  }
   exportDiagram(format: string) {
+    this.closeExport();
     this.graph
-      .download(this.data()!.model.id + "-" + this.current()!.id + "." + format)
+      .download(
+        this.data()!.model.id +
+          "-" +
+          this.current()!.id +
+          "." +
+          format.toLowerCase(),
+      )
       .catch((e) => this.fail(e));
   }
   readonly staticProject = document.body.dataset.project;
@@ -446,6 +477,7 @@ class Viewer {
     this.graph?.destroy();
   }
   async open(name: string, files?: Record<string, string>) {
+    this.exportOpen.set(false);
     const sequence = ++this.requestId;
     try {
       const result = this.staticProject
@@ -711,6 +743,10 @@ class Viewer {
   @HostListener("document:keydown", ["$event"])
   key(event: KeyboardEvent) {
     if (this.dialog().nativeElement.open) return;
+    if (event.key === "Escape" && this.exportOpen()) {
+      this.closeExport();
+      return;
+    }
     if (event.key === "Escape") this.inspect(null);
     const input = this.search().nativeElement;
     if (event.key === "/" && document.activeElement !== input) {

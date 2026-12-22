@@ -768,36 +768,45 @@ header a.bordered {
   overflow-wrap: anywhere;
 }
 .export-group {
-  display: flex;
-  align-items: stretch;
-}
-.export-group #export {
-  border-radius: 7px 0 0 7px;
-}
-.export-group label {
   position: relative;
-  display: grid;
-  place-items: center;
-  background: var(--accent);
-  color: white;
-  border-left: 1px solid #ffffff55;
-  border-radius: 0 7px 7px 0;
-  width: 30px;
 }
-.export-group label:focus-within {
-  outline: 2px solid #8277ee;
-  outline-offset: 1px;
+#export i:last-child svg {
+  width: 14px;
+  height: 14px;
 }
-.export-group select {
+#export[aria-expanded="true"] i:last-child svg {
+  transform: rotate(180deg);
+}
+#export-formats {
   position: absolute;
-  inset: 0;
-  opacity: 0;
-  width: 100%;
-  cursor: pointer;
+  z-index: 4;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 190px;
+  padding: 5px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 8px 26px #19243820;
 }
-.export-group svg {
-  height: 16px;
-  width: 16px;
+#export-formats button {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 12px;
+  min-height: 40px;
+  color: var(--ink);
+}
+#export-formats strong {
+  width: 34px;
+  text-align: left;
+}
+#export-formats small {
+  color: var(--muted);
+  font-size: 12px;
+}
+#export-formats button:is(:hover, :focus-visible) {
+  background: var(--lavender);
+  color: var(--accent);
 }
 @media (max-width: 1030px) {
   header button span {
