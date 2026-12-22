@@ -1,4 +1,4 @@
-FROM node:22-alpine AS assets
+FROM node:26-alpine AS assets
 WORKDIR /ui
 COPY src/frontend/angular.json src/frontend/tsconfig.json src/frontend/package*.json ./
 RUN npm ci --no-audit --no-fund --ignore-scripts
