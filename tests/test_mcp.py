@@ -83,7 +83,7 @@ def test_agent_queries():
 def test_workspace_limits_and_warnings(tmp_path):
     text = Path("tests/fixtures/orders.json").read_text()
     path = tmp_path / "orders.yaml"
-    path.write_text(text.replace("Serving", "Flow"))
+    path.write_text(text.replace("Serving", "Realization"))
     (tmp_path / "link.yaml").symlink_to(path)
     (tmp_path / "bad.yaml").write_text("a: [")
     (tmp_path / "deep.yaml").write_text("[" * 70 + "]" * 70)

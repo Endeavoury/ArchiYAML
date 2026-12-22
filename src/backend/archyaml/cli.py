@@ -5,10 +5,12 @@ from pathlib import Path
 import yaml
 
 from . import export_json, list_types, load, resolve_view, validate
+from .diagnostics import diagnostics as issues
 from .io import DATA
 from .kinds import describe_kind, with_kind_context
 from .project import check_document
 from .resources import template
+from .scaffold import scaffold as starter_project
 
 
 def create_template(args):
@@ -41,6 +43,9 @@ def create_template(args):
 def main():
     parser = argparse.ArgumentParser(prog="archyaml")
     commands = parser.add_subparsers(dest="command", required=True)
+    starter = commands.add_parser("scaffold")
+    starter.add_argument("starter", choices=["service", "layered"])
+    starter.add_argument("output", type=Path)
     commands.add_parser("types")
     commands.add_parser(
         "describe", help="Print a machine-readable kind definition"
@@ -64,7 +69,9 @@ def main():
         cmd.add_argument("--strict", action="store_true")
         if name == "view":
             cmd.add_argument("id")
-        if name != "validate":
+        if name == "validate":
+            cmd.add_argument("--json", action="store_true")
+        else:
             cmd.add_argument(
                 "--with-context",
                 action="store_true",
@@ -73,6 +80,10 @@ def main():
             cmd.add_argument("--json", action="store_true", help="emit JSON (default)")
     args = parser.parse_args()
     try:
+        if args.command == "scaffold":
+            starter_project(args.output, args.starter)
+            print(args.output / "architecture.yaml")
+            return 0
         if args.command == "template":
             create_template(args)
             return 0
@@ -95,6 +106,9 @@ def main():
             diagnostics = validate(
                 result, args.strict, args.file, partial=selected is not None
             )
+            if args.command == "validate" and args.json:
+                print(export_json(issues(diagnostics, args.file)), end="")
+                return int(bool(diagnostics["errors"]))
             for level, messages in diagnostics.items():
                 for message in messages:
                     print(level, message, file=sys.stderr)
@@ -110,5 +124,11 @@ def main():
         sys.stdout.write(export_json(result))
         return 0
     except (OSError, ValueError, KeyError) as exc:
+        if args.command == "validate" and args.json:
+            print(
+                export_json(issues({"errors": [str(exc)], "warnings": []}, args.file)),
+                end="",
+            )
+            return 1
         print(f"{getattr(args, 'file', 'catalog')}: {exc}", file=sys.stderr)
         return 1

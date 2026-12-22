@@ -66,7 +66,7 @@ Use the [testing guide](docs/testing.md) to choose a suite and the [release chec
 
 ## Contribute
 
-[Get support](SUPPORT.md) · [Browse proposals](ROADMAP.md) · [Contributing guide](docs/CONTRIBUTING.md) · [Open a pull request](https://github.com/Endeavoury/ArchiYAML/compare)
+[Get support](SUPPORT.md) · [Roadmap to 1.0.0](ROADMAP.md) · [Contributing guide](docs/CONTRIBUTING.md) · [Open a pull request](https://github.com/Endeavoury/ArchiYAML/compare)
 
 [Governance](GOVERNANCE.md) · [Maintainers](MAINTAINERS.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Acknowledgements](ACKNOWLEDGEMENTS.md)
 

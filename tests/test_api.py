@@ -59,7 +59,7 @@ def test_upload_errors_and_warnings(client):
 
     assert upload("a: 1\na: 2").status_code == 422
     result = upload(
-        Path("tests/fixtures/orders.json").read_text().replace("Serving", "Flow")
+        Path("tests/fixtures/orders.json").read_text().replace("Serving", "Realization")
     )
     assert "unchecked" in result.json["warnings"][0]
 

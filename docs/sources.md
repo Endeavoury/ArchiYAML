@@ -31,7 +31,7 @@ Questions, role labels, comparisons, examples and catalog URIs are ArchiYAML gui
 
 Each [rules/v1 row](../src/contract/rules.yaml) records source type, relationship, target type, verdict and original cell letters. For example, the ApplicationService to BusinessProcess cell contains `fotv`. The letter `v` supports Serving. The BusinessProcess to BusinessObject cell contains `ao`, excluding Serving. Only explicit rows affect validation. Run `python tools/verify_rules.py` to compare every cell, verdict and type set with the pinned files. Routine validation works offline.
 
-The table covers **67 triples** (66 allowed and one denied). Unlisted triples are unchecked, including combinations beyond the examples that may be legal or illegal. Strict success means every submitted triple has an allow row and structural validation passed. It gives no general conformance guarantee.
+The table covers **260 triples** (250 allowed and 10 denied). Unlisted triples are unchecked, including combinations beyond the examples that may be legal or illegal. Strict success means every submitted triple has an allow row and structural validation passed. It gives no general conformance guarantee.
 
 ## Structural boundaries
 

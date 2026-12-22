@@ -51,6 +51,21 @@ export async function request<T>(
   if (response.status === 413)
     throw Error("Choose a project folder smaller than 8 MB.");
   const json = await response.json();
+  if (!response.ok && json.diagnostics?.length)
+    throw Error(
+      json.diagnostics
+        .map(
+          (d: {
+            code: string;
+            file: string;
+            location: string;
+            id?: string;
+            message: string;
+          }) =>
+            `[${d.code}] ${d.file} ${d.location} ${d.id ?? ""} — ${d.message}`,
+        )
+        .join("\n"),
+    );
   if (!response.ok) throw Error(json.error || "Unable to load model.");
   return json;
 }

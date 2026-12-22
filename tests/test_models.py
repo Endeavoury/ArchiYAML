@@ -214,6 +214,8 @@ def test_association(model):
 
 def test_rules(model):
     model["relationships"][0]["type"] = "Flow"
+    assert not errors(model, True)
+    model["relationships"][0]["type"] = "Realization"
     assert not errors(model)
     assert "unchecked" in api.validate(model)["warnings"][0]
     assert "unchecked" in errors(model, True)[0]

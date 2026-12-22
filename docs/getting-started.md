@@ -167,3 +167,9 @@ Errors return nonzero. JSON goes to stdout and diagnostics to stderr. Unknown tr
 New projects use `apiVersion: archyaml/v1` with `kind: Architecture` and `spec.archimate: '3.2'`. Compact `architecture/v2` projects and self-contained `architecture/v1` models remain readable. JSON exports use the self-contained model format. See the [field mapping](resources.md) to migrate one file at a time.
 
 To migrate v1, move each item in `elements` into `elements/<id>.yaml` as a single mapping without the list dash. Set `elements: elements` and `format: architecture/v2`. Replace node entries like `{ref: tracking}` with `tracking.yaml`. For styled nodes replace `ref: tracking` with `file: tracking.yaml` and keep other fields. Preserve relationship IDs, endpoints and edge references. Validate the migrated project and compare its resolved views with the originals.
+
+## Start from a complete project
+
+Run `archyaml scaffold service models/service` for one view or `archyaml scaffold layered models/delivery` for four views. Both require a new directory. Use `archyaml validate models/delivery/architecture.yaml --json --strict` for machine-readable diagnostics. Exit code 1 indicates errors. Locations refer to the normalized project unless parsing failed in a source file.
+
+In Claude Code ask `/archyaml Scaffold a layered project at models/delivery and validate strictly`. In Codex use `$archyaml Scaffold a layered project at models/delivery and validate strictly`.

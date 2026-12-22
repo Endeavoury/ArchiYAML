@@ -4,6 +4,10 @@ This history follows published tags. See [security status by release](SECURITY.m
 
 ## Unreleased
 
+## [0.6.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.6.0)
+
+- Add project starters, structured diagnostics and verified relationship checks.
+
 - The release workflow retries Helm uploads and compares the registry download with the tested package.
 - The README displays CI, release, CodeQL and dependency audit badges.
 - Contributor templates, architecture diagrams and operating guides are available from the [documentation index](README.md#documentation).

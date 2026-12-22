@@ -15,6 +15,7 @@ from archyaml import (
     resolve_view,
     with_kind_context,
 )
+from archyaml.diagnostics import diagnostics
 
 from .workspace import filenames, uploaded_project, validated_project
 
@@ -35,7 +36,18 @@ def headers(response):
 @app.errorhandler(HTTPException)
 def http_error(error):
     response = error.get_response()
-    response.data = app.json.dumps({"error": error.description})
+    payload = {"error": error.description}
+    if error.code == 422:
+        payload["diagnostics"] = diagnostics(
+            {
+                "errors": error.description.split("\n")
+                if "\n" in error.description and "fix YAML" not in error.description
+                else [error.description],
+                "warnings": [],
+            },
+            request.view_args.get("name", "upload") if request.view_args else "upload",
+        )
+    response.data = app.json.dumps(payload)
     response.content_type = "application/json"
     return response
 

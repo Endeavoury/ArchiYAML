@@ -16,6 +16,7 @@ The audit column records the npm and Python checks at release time. A pass means
 
 | Release | Dependency audits | Browser uploads | Recommendation |
 | --- | --- | --- | --- |
+| [0.6.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.6.0) | [Check tag audit](https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av0.6.0) | In memory | Add project starters, structured diagnostics and verified relationship checks. |
 | [0.5.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.5.0) | [Passed](https://github.com/Endeavoury/ArchiYAML/actions/runs/50941481485/job/157258389163) | In memory | Use this release for the updated Python dependencies and container images. |
 | [0.4.1](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.4.1) | [Passed](https://github.com/Endeavoury/ArchiYAML/actions/runs/50937424817/job/157244737532) | In memory | Upgrade for the dependency updates in 0.5.0. |
 | [0.4.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.4.0) | No release audit recorded | Temporary files | Upgrade before accepting uploads. |

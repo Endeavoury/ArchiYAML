@@ -35,7 +35,7 @@ def test_cli(tmp_path):
     bad = cli("view", source, "nope")
     assert bad.returncode and not bad.stdout and "nope" in bad.stderr
     shutil.copytree("tests/fixtures/orders-elements", tmp_path / "orders-elements")
-    p.write_text(Path(source).read_text().replace("Serving", "Flow"))
+    p.write_text(Path(source).read_text().replace("Serving", "Realization"))
     assert cli("validate", p, "--strict").returncode
     result = cli("export", p)
     assert "unchecked" in result.stderr and json.loads(result.stdout)
@@ -189,3 +189,16 @@ def test_kind_cli():
             Path(f"tests/fixtures/{sample}.json").read_text()
         )
         assert bundle["kinds"]["ApplicationService"] == definition
+
+
+def test_starters_and_diagnostics(tmp_path):
+    for kind in ("service", "layered"):
+        folder = tmp_path / kind
+        assert cli("scaffold", kind, folder).returncode == 0
+        assert cli("scaffold", kind, folder).returncode == 1
+        project = folder / "architecture.yaml"
+        assert json.loads(cli("validate", project, "--json", "--strict").stdout) == []
+        (folder / "elements/tracking.yaml").unlink()
+        error = json.loads(cli("validate", project, "--json").stdout)[0]
+        assert error["code"] == "invalid_view" and error["id"] == "services"
+        assert "tracking.yaml" in error["message"]

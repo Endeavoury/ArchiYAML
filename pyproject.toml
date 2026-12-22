@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 name = "archyaml"
 license = "LicenseRef-ArchiYAML-Source-Available-1.0"
 license-files = ["LICENSE.md"]
-version = "0.5.0"
+version = "0.6.0"
 requires-python = ">=3.11"
 dependencies = ["PyYAML>=6.0.5,<7", "jsonschema>=4.26.0,<5"]
 
@@ -21,6 +21,7 @@ archyaml = "archyaml.cli:main"
 packages = ["src/backend/archyaml"]
 
 [tool.hatch.build.targets.wheel.force-include]
+"src/contract/starter.yaml" = "archyaml/starter.yaml"
 "src/contract/base.yaml" = "archyaml/base.yaml"
 "src/contract/catalog.yaml" = "archyaml/catalog.yaml"
 "src/contract/rules.yaml" = "archyaml/rules.yaml"
