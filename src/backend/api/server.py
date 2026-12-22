@@ -15,6 +15,7 @@ from archyaml import (
     resolve_view,
     with_kind_context,
 )
+from archyaml.analysis import impact
 from archyaml.diagnostics import diagnostics
 
 from .workspace import filenames, uploaded_project, validated_project
@@ -187,3 +188,24 @@ def open_project():
             return jsonify(error="Invalid YAML path or contents."), 400
     model, warnings = uploaded_project(files, payload.get("name"))
     return jsonify(**with_kind_context(model), warnings=warnings)
+
+
+@app.get("/api/projects/<name>/impact/<ident>")
+def trace(name, ident):
+    model, warnings = read_project(name)
+    args = request.args
+    try:
+        data = impact(
+            model,
+            ident,
+            int(args.get("depth", 5)),
+            args.get("direction", "downstream"),
+            args.get("kind"),
+            args.get("target"),
+            int(args.get("limit", 100)),
+        )
+    except ValueError as exc:
+        abort(400, str(exc))
+    except KeyError as exc:
+        abort(404, str(exc))
+    return jsonify(data=data, warnings=warnings)

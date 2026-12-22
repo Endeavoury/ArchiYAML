@@ -4,6 +4,10 @@ This history follows published tags. See [security status by release](SECURITY.m
 
 ## Unreleased
 
+## [0.7.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.7.0)
+
+- Trace bounded dependency paths across layers with the CLI, API, viewer and five new MCP tools.
+
 ## [0.6.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v0.6.0)
 
 - Add project starters, structured diagnostics and verified relationship checks.

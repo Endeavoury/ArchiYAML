@@ -5,6 +5,7 @@ from pathlib import Path
 import yaml
 
 from . import export_json, list_types, load, resolve_view, validate
+from .analysis import impact
 from .diagnostics import diagnostics as issues
 from .io import DATA
 from .kinds import describe_kind, with_kind_context
@@ -78,6 +79,15 @@ def main():
                 help="Include definitions for the kinds used in the output",
             )
             cmd.add_argument("--json", action="store_true", help="emit JSON (default)")
+    trace = commands.add_parser("impact")
+    trace.add_argument("file", type=Path)
+    trace.add_argument("start")
+    trace.add_argument("--target")
+    trace.add_argument("--kind")
+    trace.add_argument("--depth", type=int, default=5)
+    trace.add_argument("--limit", type=int, default=100)
+    trace.add_argument("--direction", default="downstream")
+    trace.set_defaults(with_context=False, strict=False)
     args = parser.parse_args()
     try:
         if args.command == "scaffold":
@@ -119,6 +129,16 @@ def main():
                 return 0
             if args.command == "view":
                 result = resolve_view(result, args.id)
+            if args.command == "impact":
+                result = impact(
+                    result,
+                    args.start,
+                    args.depth,
+                    args.direction,
+                    args.kind,
+                    args.target,
+                    args.limit,
+                )
             if args.with_context:
                 result = with_kind_context(result)
         sys.stdout.write(export_json(result))

@@ -10,6 +10,7 @@ from pydantic import Field
 from werkzeug.exceptions import HTTPException, NotFound
 
 import archyaml
+from archyaml.analysis import impact, orphans, overview
 
 from .workspace import filenames, inspect_project, validated_project
 
@@ -75,6 +76,53 @@ def create_server(root):
 
         server.tool(annotations=READ_ONLY)(run)
         return fn
+
+    def query(path, fn, *args):
+        model, warnings = validated_project(root, path)
+        return {"path": path, "warnings": warnings, **fn(model, *args)}
+
+    @tool
+    def analyze_impact(
+        path: str,
+        id: str,
+        depth: int = 5,
+        direction: str = "downstream",
+        kind: str | None = None,
+        limit: Limit = 100,
+    ) -> Result:
+        """Trace upstream, downstream or both along stored links. Depth 1–20. Paths do not establish an outage."""
+        return query(path, impact, id, depth, direction, kind, None, limit)
+
+    @tool
+    def find_path(
+        path: str, id: str, target: str, depth: int = 10, direction: str = "downstream"
+    ) -> Result:
+        """Find a shortest path to target, exploring up to 500 records."""
+        return query(path, impact, id, depth, direction, None, target, 500)
+
+    @tool
+    def trace_layers(
+        path: str, id: str, depth: int = 5, direction: str = "both"
+    ) -> Result:
+        """Relate reachable links to the architecture levels of their views."""
+
+        def layers(model):
+            return {
+                **impact(model, id, depth, direction),
+                "views": archyaml.list_views(model),
+            }
+
+        return query(path, layers)
+
+    @tool
+    def find_orphans(path: str, offset: Offset = 0, limit: Limit = 25) -> Result:
+        """List IDs of elements without incident relationships."""
+        return query(path, lambda model: page(orphans(model), offset, limit))
+
+    @tool
+    def get_architecture_summary(path: str) -> Result:
+        """Count elements and relationships by kind and list views."""
+        return query(path, overview)
 
     @tool
     def list_projects() -> Result:

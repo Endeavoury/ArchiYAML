@@ -86,3 +86,17 @@ Only mounted projects are visible to agents. Browser uploads are temporary and u
 The API accepts top-level regular YAML files and their immediate element directories. It opens files relative to the workspace without following symlinks. Each snapshot is limited to 1,000 files, 8 MiB of YAML and 64 nesting levels. The Docker API runs on Linux.
 
 Missing resources and invalid models produce tool errors with `isError` and a structured `code` and `message`. The `validate` tool returns diagnostics for invalid content. Protocol, argument and resource-read failures use the SDK's error handling. Tool outputs are available as structured content and JSON text.
+
+## Cross-layer analysis
+
+Run `archyaml impact docs/demo/orders.yaml runtime --target reliable` locally. On a mounted project use `GET /api/projects/architecture.yaml/impact/runtime?direction=downstream&depth=5` or open **Impact analysis** in the viewer inspector. Use the same ID across views.
+
+| MCP tool | Additional inputs after path | Result |
+| --- | --- | --- |
+| `analyze_impact` | id, direction?, depth?, kind?, limit? | Shortest discovered paths with relationship and view IDs |
+| `find_path` | id, target, direction?, depth? | One shortest path, exploring up to 500 other records |
+| `trace_layers` | id, direction?, depth? | Paths with a view-to-level index |
+| `find_orphans` | offset?, limit? | IDs without incident relationships |
+| `get_architecture_summary` | None | Counts by kind, views and orphan count |
+
+Downstream follows stored source to target, upstream reverses traversal and both explores either direction. Undirected associations work both ways. Use depths 1–20. Inspect `truncated` before concluding that a path is absent. Results describe graph reachability. Verify each link's semantics before drawing operational conclusions.

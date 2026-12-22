@@ -11,7 +11,7 @@ def test_agent_queries():
     async def run():
         async with Client(create_server(Path("tests/fixtures"))) as client:
             tools = (await client.list_tools()).tools
-            assert len(tools) == 11
+            assert len(tools) == 16
             assert all(
                 t.annotations.read_only_hint and not t.annotations.open_world_hint
                 for t in tools

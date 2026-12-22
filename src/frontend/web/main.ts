@@ -400,6 +400,64 @@ class Viewer {
       endpoint(item.target!)
     );
   }
+  async trace(item: Concept, direction: string, depth: string, kind: string) {
+    const params = new URLSearchParams({ depth, direction, kind });
+    try {
+      const result = await request<{
+        data: {
+          items: {
+            name: string;
+            id: string;
+            path: {
+              id: string;
+              type: string;
+              source: string;
+              target: string;
+              views: string[];
+            }[];
+          }[];
+          truncated: boolean;
+        };
+        warnings: string[];
+      }>(
+        "/api/projects/" +
+          encodeURIComponent(this.project()) +
+          "/impact/" +
+          encodeURIComponent(item.id) +
+          "?" +
+          params,
+      );
+      const lines = result.data.items.map(
+        (n) =>
+          n.name +
+          " (" +
+          n.id +
+          ")\n" +
+          n.path
+            .map(
+              (e) =>
+                e.source +
+                " — " +
+                e.type +
+                " [" +
+                e.id +
+                "] → " +
+                e.target +
+                " · " +
+                e.views.join(", "),
+            )
+            .join("\n"),
+      );
+      if (!lines.length) lines.push("No matching paths.");
+      if (result.data.truncated) lines.push("Traversal limit reached.");
+      this.show({
+        title: "Modeled paths from " + item.id,
+        message: [...lines, ...result.warnings].join("\n\n"),
+      });
+    } catch (error) {
+      this.fail(error);
+    }
+  }
   inspect(item: Concept | null) {
     this.selected.set(item);
     this.graph.highlight(item);

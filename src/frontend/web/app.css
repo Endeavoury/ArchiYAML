@@ -743,3 +743,27 @@ header a.bordered {
   align-items: center;
   text-decoration: none;
 }
+
+.analysis {
+  margin-block: 12px;
+}
+.analysis summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.analysis label {
+  display: flex;
+  justify-content: space-between;
+  margin-block: 8px;
+}
+.analysis select,
+.analysis input {
+  max-width: 55%;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+  padding: 3px;
+}
+#dialogBody p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -21,8 +21,8 @@ All 18 features below are required for 1.0.0, including decision records and Arc
 
 ## 0.7.0 — Trace dependencies across layers
 
-- [ ] **Impact analysis.** Share one traversal implementation across the CLI, REST API, viewer and MCP. Support upstream and downstream queries, depth limits and relationship filters. Show the path, relationship direction and relevant views for each result. Handle cycles, disconnected elements and truncated results. Support keyboard navigation from search to an element, its neighbors and another view.
-- [ ] **Multi-hop MCP queries.** Add read-only `analyze_impact`, `find_path`, `trace_layers`, `find_orphans` and `get_architecture_summary`. Return stable IDs and project citations. Test bounded results against a running server from the [Claude Code and Codex demo](docs/demo/README.md). Add `compare_models` in 0.8.0 and `get_quality_report` in 0.9.0 as their underlying features ship.
+- [x] **Impact analysis.** Share one traversal implementation across the CLI, REST API, viewer and MCP. Support upstream and downstream queries, depth limits and relationship filters. Show the path, relationship direction and relevant views for each result. Handle cycles, disconnected elements and truncated results. Support keyboard navigation from search to an element, its neighbors and another view.
+- [x] **Multi-hop MCP queries.** Add read-only `analyze_impact`, `find_path`, `trace_layers`, `find_orphans` and `get_architecture_summary`. Return stable IDs and project citations. Test bounded results against a running server from the [Claude Code and Codex demo](docs/demo/README.md). Add `compare_models` in 0.8.0 and `get_quality_report` in 0.9.0 as their underlying features ship.
 
 Use the order-tracking demo as a regression case. Starting at `runtime`, the result must explain the path to `reliable` through `tracking`, `fulfill` and `delivery`. Distinguish the Serving dependency from the Realization links. An architecture path alone cannot confirm an outage.
 

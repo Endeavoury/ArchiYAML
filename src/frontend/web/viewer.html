@@ -28,7 +28,10 @@
         (change)="switchExample(examplePicker)"
       >
         @for (example of examples; track example.file) {
-          <option [value]="example.file" [selected]="example.file === staticProject">
+          <option
+            [value]="example.file"
+            [selected]="example.file === staticProject"
+          >
             {{ example.name }}
           </option>
         }
@@ -216,7 +219,9 @@
           !data()
             ? "No model"
             : warnings().length
-              ? warnings().length + " unchecked"
+              ? warnings().length +
+                "
+        unchecked"
               : "Validated"
         }}
       </button>
@@ -303,7 +308,8 @@
           {{
             current()
               ? "This view has no elements."
-              : "Open a YAML project or mount a folder at /models."
+              : "Open a YAML project or
+        mount a folder at /models."
           }}
         </div>
       }
@@ -383,6 +389,40 @@
             <p>Relationship</p>
           }
           <h3>{{ displayName(item) }}</h3>
+          @if (!staticProject && !uploaded()) {
+            <details class="analysis">
+              <summary>Impact analysis</summary>
+              <label
+                >Direction
+                <select #direction>
+                  <option>downstream</option>
+                  <option>upstream</option>
+                  <option>both</option>
+                </select></label
+              >
+              <label
+                >Depth <input #depth type="number" value="5" min="1" max="20"
+              /></label>
+              <label
+                >Relationship
+                <select #relation>
+                  <option value="">All</option>
+                  @for (kind of relationshipTypes; track kind) {
+                    <option>{{ kind }}</option>
+                  }
+                </select></label
+              >
+              <button
+                brnButton
+                class="bordered"
+                (click)="
+                  trace(item, direction.value, depth.value, relation.value)
+                "
+              >
+                Trace paths
+              </button>
+            </details>
+          }
           @if (!uploaded()) {
             <button
               brnButton
@@ -395,7 +435,8 @@
                 copied() === item.id
                   ? "Copied!"
                   : item.group
-                    ? "Copy element link"
+                    ? "Copy element
+            link"
                     : "Copy relationship link"
               }}</span>
             </button>
@@ -423,7 +464,10 @@
             @for (v of info.related; track v.id) {
               @let label = (level(v) ? level(v) + " · " : "") + v.name;
               @if (uploaded()) {
-                <button class="other-view" (click)="query.set(''); choose(v, item)">
+                <button
+                  class="other-view"
+                  (click)="query.set(''); choose(v, item)"
+                >
                   {{ label }}
                 </button>
               } @else {
@@ -439,8 +483,7 @@
           @if (info.connections.length) {
             <h2>Connections</h2>
             @for (connection of info.connections; track $index) {
-              @let neighbor = connection.neighbor;
-              @let view = connection.view;
+              @let neighbor = connection.neighbor; @let view = connection.view;
               <div class="connection">
                 @if (uploaded()) {
                   <button (click)="query.set(''); choose(view, neighbor)">
@@ -455,8 +498,8 @@
                 }
                 <small>
                   {{ connection.direction }}
-                  {{ connection.edge === item ? "" : connection.edge.type }}
-                  · {{ view.name }}
+                  {{ connection.edge === item ? "" : connection.edge.type }} ·
+                  {{ view.name }}
                 </small>
               </div>
             }
