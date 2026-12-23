@@ -19,7 +19,7 @@ A dispatcher allocates carriers and confirms departures. Different employees can
 Save this resource as `business-role.yaml` in the directory named by `spec.elements`. Add `business-role.yaml` to a view’s `nodes` and use `business-role` as the ID in relationships.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: BusinessRole
 metadata:
   name: business-role
@@ -31,7 +31,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessRole
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/BusinessRole
   tags:
   - orders
   - business
@@ -54,8 +54,8 @@ spec:
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe BusinessRole
-archyaml template BusinessRole --output business-role.yaml
+archiyaml describe BusinessRole
+archiyaml template BusinessRole --output business-role.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

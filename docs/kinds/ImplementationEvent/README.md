@@ -19,7 +19,7 @@ Pilot completion marks the point when rollout planning can begin. The team sched
 Save this resource as `implementation-event.yaml` in the directory named by `spec.elements`. Add `implementation-event.yaml` to a view’s `nodes` and use `implementation-event` as the ID in relationships.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: ImplementationEvent
 metadata:
   name: implementation-event
@@ -30,7 +30,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ImplementationEvent
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/ImplementationEvent
   tags:
   - orders
   - implementation-migration
@@ -52,8 +52,8 @@ spec:
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe ImplementationEvent
-archyaml template ImplementationEvent --output implementation-event.yaml
+archiyaml describe ImplementationEvent
+archiyaml template ImplementationEvent --output implementation-event.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

@@ -19,7 +19,7 @@ The carrier offers home delivery to households on weekdays. Customers use the se
 Save this resource as `business-service.yaml` in the directory named by `spec.elements`. Add `business-service.yaml` to a view’s `nodes` and use `business-service` as the ID in relationships.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: BusinessService
 metadata:
   name: business-service
@@ -31,7 +31,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessService
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/BusinessService
   tags:
   - orders
   - business
@@ -54,8 +54,8 @@ spec:
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe BusinessService
-archyaml template BusinessService --output business-service.yaml
+archiyaml describe BusinessService
+archiyaml template BusinessService --output business-service.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

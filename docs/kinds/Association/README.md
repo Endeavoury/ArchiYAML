@@ -26,7 +26,7 @@ The dispatch queue links a dispatcher to a sales order. This example gives the l
 Add the list item to `spec.relationships` in your manifest, as in the [complete relationship example](../../../tests/fixtures/relationships.yaml). Use endpoint IDs without the `.yaml` extension. Show the link in a view with `ref: association` in `edges` and include both endpoints in `nodes`.
 
 ```yaml
-- apiVersion: archyaml/v1
+- apiVersion: archiyaml/v1
   kind: Association
   metadata:
     name: association
@@ -38,7 +38,7 @@ Add the list item to `spec.relationships` in your manifest, as in the [complete 
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
-      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Association
+      archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Association
     tags:
     - orders
     - dependency
@@ -61,8 +61,8 @@ Add the list item to `spec.relationships` in your manifest, as in the [complete 
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe Association
-archyaml template Association --output association.yaml
+archiyaml describe Association
+archiyaml template Association --output association.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

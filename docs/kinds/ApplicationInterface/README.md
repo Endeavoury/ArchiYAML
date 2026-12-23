@@ -19,7 +19,7 @@ Clients reach tracking through an HTTPS endpoint at `/v1/shipments`. An OpenAPI 
 Save this resource as `application-interface.yaml` in the directory named by `spec.elements`. Add `application-interface.yaml` to a view’s `nodes` and use `application-interface` as the ID in relationships.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: ApplicationInterface
 metadata:
   name: application-interface
@@ -31,7 +31,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationInterface
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/ApplicationInterface
   tags:
   - orders
   - application
@@ -54,8 +54,8 @@ spec:
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe ApplicationInterface
-archyaml template ApplicationInterface --output application-interface.yaml
+archiyaml describe ApplicationInterface
+archiyaml template ApplicationInterface --output application-interface.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

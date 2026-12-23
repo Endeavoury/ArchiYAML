@@ -21,7 +21,7 @@ Save this resource as `or-junction.yaml` in the directory named by `spec.element
 Connect at least two relationships of the same kind to the junction before validating the project.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: OrJunction
 metadata:
   name: or-junction
@@ -33,7 +33,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/OrJunction
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/OrJunction
   tags:
   - orders
   - connector
@@ -54,8 +54,8 @@ spec:
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe OrJunction
-archyaml template OrJunction --output or-junction.yaml
+archiyaml describe OrJunction
+archiyaml template OrJunction --output or-junction.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

@@ -4,6 +4,8 @@ This history follows published tags. See [security status by release](SECURITY.m
 
 ## Unreleased
 
+- **Breaking change** — The CLI and Python package are now `archiyaml`. YAML resources use `apiVersion: archiyaml/v1`. [Migrate existing projects](docs/migration.md#rename-the-cli-and-resource-namespace) before upgrading.
+
 ## [1.1.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v1.1.0)
 
 - Browse models in a full-screen [terminal interface](docs/cli.md) and create, edit, rename, clone and delete YAML records and views.

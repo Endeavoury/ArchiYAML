@@ -19,7 +19,7 @@ Saving a shipment publishes a notification on `shipments.saved`. Subscribers can
 Save this resource as `application-event.yaml` in the directory named by `spec.elements`. Add `application-event.yaml` to a view’s `nodes` and use `application-event` as the ID in relationships.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: ApplicationEvent
 metadata:
   name: application-event
@@ -30,7 +30,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationEvent
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/ApplicationEvent
   tags:
   - orders
   - application
@@ -52,8 +52,8 @@ spec:
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe ApplicationEvent
-archyaml template ApplicationEvent --output application-event.yaml
+archiyaml describe ApplicationEvent
+archiyaml template ApplicationEvent --output application-event.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

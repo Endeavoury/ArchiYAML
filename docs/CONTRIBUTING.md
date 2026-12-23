@@ -7,13 +7,13 @@ Choose a [bug report](../.github/ISSUE_TEMPLATE/bug_report.md), [feature request
 | Project | Contents |
 | --- | --- |
 | [src/frontend](../src/frontend) | Angular viewer, diagram renderer and browser tests |
-| [src/backend](../src/backend) | Python library and CLI in `archyaml/`, REST and MCP servers in `api/` |
+| [src/backend](../src/backend) | Python library and CLI in `archiyaml/`, REST and MCP servers in `api/` |
 | [src/contract](../src/contract) | Shared type catalog, validation rules, schemas and YAML templates |
 | [src/skill](../src/skill) | Authoring and context skills linked from `.agents/skills` and `.claude/skills` |
 | [example/intelligence](../example/intelligence) | Standalone Intelligence Cycle model, diagrams, exports and example tests |
 | [example/google](../example/google) | Google product portfolio, Lantern Books exercise, exports and tests |
 
-Run commands from the repository root. Shared tests, generation tools and Helm charts live in [tests](../tests), [tools](../tools) and [charts](../charts). Compose defaults to the Google example. Set `ARCHYAML_MODELS=./models` to serve local models or point the variable at another project directory.
+Run commands from the repository root. Shared tests, generation tools and Helm charts live in [tests](../tests), [tools](../tools) and [charts](../charts). Compose defaults to the Google example. Set `ARCHIYAML_MODELS=./models` to serve local models or point the variable at another project directory.
 
 ## Development setup
 

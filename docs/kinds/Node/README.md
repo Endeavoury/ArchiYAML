@@ -19,7 +19,7 @@ The depot server provides eight CPU cores and 32 GiB of memory. Use it as the ex
 Save this resource as `node.yaml` in the directory named by `spec.elements`. Add `node.yaml` to a view’s `nodes` and use `node` as the ID in relationships.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Node
 metadata:
   name: node
@@ -31,7 +31,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Node
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Node
   tags:
   - orders
   - technology
@@ -53,8 +53,8 @@ spec:
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe Node
-archyaml template Node --output node.yaml
+archiyaml describe Node
+archiyaml template Node --output node.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

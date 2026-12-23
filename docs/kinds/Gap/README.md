@@ -19,7 +19,7 @@ The manual dispatch baseline lacks the tracking integration needed for automated
 Save this resource as `gap.yaml` in the directory named by `spec.elements`. Add `gap.yaml` to a view’s `nodes` and use `gap` as the ID in relationships.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Gap
 metadata:
   name: gap
@@ -30,7 +30,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Gap
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Gap
   tags:
   - orders
   - implementation-migration
@@ -53,8 +53,8 @@ spec:
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe Gap
-archyaml template Gap --output gap.yaml
+archiyaml describe Gap
+archiyaml template Gap --output gap.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

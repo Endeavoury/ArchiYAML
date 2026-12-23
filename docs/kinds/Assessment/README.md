@@ -19,7 +19,7 @@ A study of dispatch times finds that manual scheduling delays departures. Keep t
 Save this resource as `assessment.yaml` in the directory named by `spec.elements`. Add `assessment.yaml` to a view’s `nodes` and use `assessment` as the ID in relationships.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Assessment
 metadata:
   name: assessment
@@ -30,7 +30,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Assessment
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Assessment
   tags:
   - orders
   - motivation
@@ -52,8 +52,8 @@ spec:
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe Assessment
-archyaml template Assessment --output assessment.yaml
+archiyaml describe Assessment
+archiyaml template Assessment --output assessment.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

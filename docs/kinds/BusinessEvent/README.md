@@ -19,7 +19,7 @@ Sales records that an order has arrived. This occurrence can trigger the fulfill
 Save this resource as `business-event.yaml` in the directory named by `spec.elements`. Add `business-event.yaml` to a view’s `nodes` and use `business-event` as the ID in relationships.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: BusinessEvent
 metadata:
   name: business-event
@@ -30,7 +30,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessEvent
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/BusinessEvent
   tags:
   - orders
   - business
@@ -52,8 +52,8 @@ spec:
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe BusinessEvent
-archyaml template BusinessEvent --output business-event.yaml
+archiyaml describe BusinessEvent
+archiyaml template BusinessEvent --output business-event.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

@@ -19,7 +19,7 @@ The delivery team aims to reduce delivery time to 48 hours. Use the target to ju
 Save this resource as `goal.yaml` in the directory named by `spec.elements`. Add `goal.yaml` to a view’s `nodes` and use `goal` as the ID in relationships.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Goal
 metadata:
   name: goal
@@ -31,7 +31,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Goal
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Goal
   tags:
   - orders
   - motivation
@@ -53,8 +53,8 @@ spec:
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe Goal
-archyaml template Goal --output goal.yaml
+archiyaml describe Goal
+archiyaml template Goal --output goal.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

@@ -10,7 +10,7 @@ from urllib.request import Request, urlopen
 from flask import Blueprint, abort, current_app, jsonify, request
 from werkzeug.exceptions import ServiceUnavailable
 
-from archyaml import store, validate, with_kind_context
+from archiyaml import store, validate, with_kind_context
 
 from .workspace import checked_model, filenames, validated_project
 
@@ -18,7 +18,7 @@ features = Blueprint("features", __name__)
 
 
 def database():
-    path = os.environ.get("ARCHYAML_DB")
+    path = os.environ.get("ARCHIYAML_DB")
     if not path:
         abort(404, "No shared database configured.")
     return path
@@ -32,8 +32,8 @@ def shared_snapshot():
         **with_kind_context(model),
         warnings=warnings,
         revision=revision,
-        editable=bool(os.getenv("ARCHYAML_EDIT_TOKEN")),
-        chat=bool(os.getenv("ARCHYAML_OLLAMA_MODEL")),
+        editable=bool(os.getenv("ARCHIYAML_EDIT_TOKEN")),
+        chat=bool(os.getenv("ARCHIYAML_OLLAMA_MODEL")),
     )
 
 
@@ -47,7 +47,7 @@ def revision():
 
 @features.post("/api/workspace/layout")
 def save_layout():
-    token = os.environ.get("ARCHYAML_EDIT_TOKEN")
+    token = os.environ.get("ARCHIYAML_EDIT_TOKEN")
     if not token or not secrets.compare_digest(
         request.headers.get("Authorization", "").encode(), ("Bearer " + token).encode()
     ):
@@ -73,7 +73,7 @@ def database_error(_error):
 
 @features.post("/api/projects/<name>/chat")
 def ask(name):
-    engine = os.getenv("ARCHYAML_OLLAMA_MODEL")
+    engine = os.getenv("ARCHIYAML_OLLAMA_MODEL")
     if not engine:
         abort(404, "AI chat is disabled.")
     payload = request.get_json()

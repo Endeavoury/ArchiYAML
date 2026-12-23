@@ -19,7 +19,7 @@ Applications use versioned object storage. The storage team can change the under
 Save this resource as `technology-service.yaml` in the directory named by `spec.elements`. Add `technology-service.yaml` to a view’s `nodes` and use `technology-service` as the ID in relationships.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: TechnologyService
 metadata:
   name: technology-service
@@ -31,7 +31,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/TechnologyService
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/TechnologyService
   tags:
   - orders
   - technology
@@ -53,8 +53,8 @@ spec:
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe TechnologyService
-archyaml template TechnologyService --output technology-service.yaml
+archiyaml describe TechnologyService
+archiyaml template TechnologyService --output technology-service.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

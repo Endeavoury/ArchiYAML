@@ -19,7 +19,7 @@ The tracking application processes a JSON record for each shipment. The record c
 Save this resource as `data-object.yaml` in the directory named by `spec.elements`. Add `data-object.yaml` to a view’s `nodes` and use `data-object` as the ID in relationships.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: DataObject
 metadata:
   name: data-object
@@ -30,7 +30,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/DataObject
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/DataObject
   tags:
   - orders
   - application
@@ -53,8 +53,8 @@ spec:
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe DataObject
-archyaml template DataObject --output data-object.yaml
+archiyaml describe DataObject
+archiyaml template DataObject --output data-object.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

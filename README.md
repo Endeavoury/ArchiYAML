@@ -9,6 +9,8 @@
 
 [Google demo](https://endeavoury.github.io/ArchiYAML/) · [US Intelligence demo](https://endeavoury.github.io/ArchiYAML/intelligence/) · [Getting started](docs/getting-started.md) · [Type reference](docs/reference.md) · [Releases](https://github.com/Endeavoury/ArchiYAML/releases) · [Contribute](#contribute)
 
+This branch uses the `archiyaml` command and `apiVersion: archiyaml/v1`. If you use v1.1.0 or earlier, see the [migration guide](docs/migration.md#rename-the-cli-and-resource-namespace).
+
 ## How it works
 
 Each element lives in its own YAML file. Relationships use stable IDs and views select files by name. Rename a service once and every diagram that uses it updates. Layout and styling stay in the view.
@@ -39,12 +41,12 @@ To work from the command line, use Python 3.11+ in a virtual environment.
 
 ```sh
 python -m pip install .
-archyaml validate example/google/google.yaml --strict
-archyaml view example/google/google.yaml overview --json
-archyaml impact docs/demo/orders.yaml runtime --target reliable
+archiyaml validate example/google/google.yaml --strict
+archiyaml view example/google/google.yaml overview --json
+archiyaml impact docs/demo/orders.yaml runtime --target reliable
 ```
 
-Run `archyaml` in your project directory for an overview. Commands use `./architecture.yaml` by default. Run [`archyaml edit`](docs/getting-started.md#open-yaml-in-vi) to open the model in `vi`. To specify another model, use a command such as `archyaml list object example/google/google.yaml`. The [CLI editing walkthrough](docs/getting-started.md#edit-yaml-from-the-cli) shows how to add, edit and delete objects and relationships in a copy of a project.
+Run `archiyaml` in your project directory for an overview. Commands use `./architecture.yaml` by default. Run [`archiyaml edit`](docs/getting-started.md#open-yaml-in-vi) to open the model in `vi`. To specify another model, use a command such as `archiyaml list object example/google/google.yaml`. The [CLI editing walkthrough](docs/getting-started.md#edit-yaml-from-the-cli) shows how to add, edit and delete objects and relationships in a copy of a project.
 
 ## Example
 

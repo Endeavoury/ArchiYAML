@@ -19,7 +19,7 @@ The depot and a carrier form an alliance for joint dispatch. Model the alliance 
 Save this resource as `business-collaboration.yaml` in the directory named by `spec.elements`. Add `business-collaboration.yaml` to a view’s `nodes` and use `business-collaboration` as the ID in relationships.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: BusinessCollaboration
 metadata:
   name: business-collaboration
@@ -30,7 +30,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessCollaboration
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/BusinessCollaboration
   tags:
   - orders
   - business
@@ -54,8 +54,8 @@ spec:
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe BusinessCollaboration
-archyaml template BusinessCollaboration --output business-collaboration.yaml
+archiyaml describe BusinessCollaboration
+archiyaml template BusinessCollaboration --output business-collaboration.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

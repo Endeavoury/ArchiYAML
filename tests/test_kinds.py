@@ -4,9 +4,9 @@ from pathlib import Path
 import pytest
 import yaml
 
-import archyaml
-from archyaml.io import load
-from archyaml.kinds import build_index
+import archiyaml
+from archiyaml.io import load
+from archiyaml.kinds import build_index
 
 
 def test_catalog_index():
@@ -15,7 +15,9 @@ def test_catalog_index():
     assert len({item["uri"] for item in index.values()}) == 75
     for name, item in index.items():
         assert (
-            archyaml.describe_kind(name) == archyaml.describe_kind(item["uri"]) == item
+            archiyaml.describe_kind(name)
+            == archiyaml.describe_kind(item["uri"])
+            == item
         )
         assert item["contrastDefinition"] == index[item["contrast"]]["definition"]
         assert item["question"].endswith("?")
@@ -50,38 +52,38 @@ def test_references_and_schemas():
         else:
             record = data
             schema = schemas["element"]["then"]
-        ref = record["metadata"]["annotations"]["archyaml.io/kind-ref"]
-        info = archyaml.describe_kind(ref)
+        ref = record["metadata"]["annotations"]["archiyaml.io/kind-ref"]
+        info = archiyaml.describe_kind(ref)
         assert info["kind"] == record["kind"] == path.stem
         assert info["definition"] == record["metadata"]["description"]
         options = schema["properties"]["kind"]["oneOf"]
         choice = next(option for option in options if option["const"] == path.stem)
-        assert choice["x-archyaml-kind"] == ref
+        assert choice["x-archiyaml-kind"] == ref
         assert info["definition"] in choice["description"]
 
 
 def test_invalid_context(tmp_path):
-    catalog = archyaml.list_types()
+    catalog = archiyaml.list_types()
     catalog["semantics"]["Device"]["contrast"] = "Unknown"
     with pytest.raises(ValueError, match="Device"):
         build_index(catalog)
     record = load("src/contract/templates/technology/Device.yaml")
-    record["metadata"]["annotations"]["archyaml.io/kind-ref"] = (
-        "archyaml://catalog/archimate/3.2/Node"
+    record["metadata"]["annotations"]["archiyaml.io/kind-ref"] = (
+        "archiyaml://catalog/archimate/3.2/Node"
     )
     path = tmp_path / "device.yaml"
     path.write_text(yaml.safe_dump(record))
     with pytest.raises(ValueError, match="kind-ref"):
-        archyaml.load(path)
+        archiyaml.load(path)
     with pytest.raises(ValueError):
-        archyaml.describe_kind("https://example.org/Device")
+        archiyaml.describe_kind("https://example.org/Device")
 
 
 def test_view_context():
-    data = archyaml.load("tests/fixtures/enterprise.yaml")
-    view = archyaml.resolve_view(data, "outcomes")
-    before = archyaml.export_json(view)
-    bundle = archyaml.with_kind_context(view)
+    data = archiyaml.load("tests/fixtures/enterprise.yaml")
+    view = archiyaml.resolve_view(data, "outcomes")
+    before = archiyaml.export_json(view)
+    bundle = archiyaml.with_kind_context(view)
     assert set(bundle["kinds"]) == {
         "Architecture",
         "View",
@@ -94,7 +96,7 @@ def test_view_context():
     }
     assert json.loads(before) == bundle["data"] == view
     bundle["kinds"]["Goal"]["source"]["page"] = 0
-    assert archyaml.describe_kind("Goal")["source"]["page"] == 3
+    assert archiyaml.describe_kind("Goal")["source"]["page"] == 3
 
 
 def test_kind_guides_match_templates():
@@ -113,5 +115,5 @@ def test_kind_guides_match_templates():
         assert snippet in example
         assert f"({kind}/README.md#example)" in contents
         assert f"(kinds/{kind}/README.md)" in reference
-        assert archyaml.describe_kind(kind)["definition"] in text
+        assert archiyaml.describe_kind(kind)["definition"] in text
         assert f"../../../{template.as_posix()}" in text

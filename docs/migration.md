@@ -9,12 +9,21 @@ Record the current image tags or digests, Helm values, CLI version and project r
 For a reproducible rehearsal, use this bundled project with the old CLI, then run the same commands with the new CLI in a separate environment.
 
 ```sh
-archyaml validate tests/fixtures/orders.yaml --strict
-archyaml view tests/fixtures/orders.yaml overview --json
-archyaml export tests/fixtures/orders.yaml
+archiyaml validate tests/fixtures/orders.yaml --strict
+archiyaml view tests/fixtures/orders.yaml overview --json
+archiyaml export tests/fixtures/orders.yaml
 ```
 
 Compare model IDs, relationship endpoints, view membership and warnings. Repeat with a copy of your own project and its view ID. Keep the original YAML under version control.
+
+## Rename the CLI and resource namespace
+
+When moving from v1.1.0 or earlier to this branch, work on a copy. Install the checkout with `python -m pip install .` in a fresh virtual environment. Update scripts and Python imports to use `archiyaml` and environment variables to use the `ARCHIYAML_` prefix.
+
+1. Set `apiVersion: archiyaml/v1` on the manifest and each versioned resource in the elements directory. Leave `architecture/v1` and `architecture/v2` identifiers unchanged.
+2. Update annotation keys to `archiyaml.io/kind-ref` and URI prefixes to `archiyaml://`. Preserve the catalog path and kind. Rename the decision property to `archiyaml.decisions` where present.
+3. Run `archiyaml validate architecture.yaml --strict` and compare the export with the original. Regenerate derived files and update any schema references.
+4. Update Docker image names and the Helm chart path before deploying. Keep prior edit history separate because undo and snapshots may restore files with the previous namespace.
 
 ## Changes to check
 
@@ -27,7 +36,7 @@ Compare model IDs, relationship endpoints, view membership and warnings. Repeat 
 
 ## Upgrade from 0.5.0 through 1.0.0
 
-Existing YAML projects need no bulk conversion. Run strict validation before and after the upgrade. The relationship table expanded from 67 to 260 verified combinations in 0.6.0. Previously unchecked links can become verified denials or allowances. The optional key `model.properties.archyaml.decisions` is now reserved for [linked decisions](decision-template.md). Review existing uses of that key.
+Existing YAML projects need no bulk conversion. Run strict validation before and after the upgrade. The relationship table expanded from 67 to 260 verified combinations in 0.6.0. Previously unchecked links can become verified denials or allowances. The optional key `model.properties.archiyaml.decisions` is now reserved for [linked decisions](decision-template.md). Review existing uses of that key.
 
 Install the matching CLI and client skill archives together. The authoring helper uses the CLI package's project writer. Clients that restrict MCP tools by name can opt into [analysis](mcp.md#cross-layer-analysis), `compare_models` and `get_quality_report`. No changes to the HTTP endpoint are needed.
 

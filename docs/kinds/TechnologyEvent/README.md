@@ -19,7 +19,7 @@ Disk usage reaches the configured 98% threshold. This state change can trigger a
 Save this resource as `technology-event.yaml` in the directory named by `spec.elements`. Add `technology-event.yaml` to a view’s `nodes` and use `technology-event` as the ID in relationships.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: TechnologyEvent
 metadata:
   name: technology-event
@@ -30,7 +30,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/TechnologyEvent
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/TechnologyEvent
   tags:
   - orders
   - technology
@@ -52,8 +52,8 @@ spec:
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe TechnologyEvent
-archyaml template TechnologyEvent --output technology-event.yaml
+archiyaml describe TechnologyEvent
+archiyaml template TechnologyEvent --output technology-event.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

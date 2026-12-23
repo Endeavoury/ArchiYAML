@@ -19,7 +19,7 @@ A rail network carries freight between the Amsterdam and Rotterdam terminals. Us
 Save this resource as `distribution-network.yaml` in the directory named by `spec.elements`. Add `distribution-network.yaml` to a view’s `nodes` and use `distribution-network` as the ID in relationships.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: DistributionNetwork
 metadata:
   name: distribution-network
@@ -31,7 +31,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/DistributionNetwork
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/DistributionNetwork
   tags:
   - orders
   - physical
@@ -55,8 +55,8 @@ spec:
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe DistributionNetwork
-archyaml template DistributionNetwork --output distribution-network.yaml
+archiyaml describe DistributionNetwork
+archiyaml template DistributionNetwork --output distribution-network.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

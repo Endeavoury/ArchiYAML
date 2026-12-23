@@ -10,8 +10,20 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def cli(*args):
     return subprocess.run(
-        ["archyaml", *args], check=False, capture_output=True, text=True
+        ["archiyaml", *args], check=False, capture_output=True, text=True
     )
+
+
+def test_cli_resource_namespace(tmp_path):
+    project = tmp_path / "architecture.yaml"
+    assert cli("init", project).returncode == 0
+    assert project.read_text().startswith("apiVersion: archiyaml/v1\n")
+    resource = json.loads(cli("template", "ApplicationService").stdout)
+    assert resource["apiVersion"] == "archiyaml/v1"
+    assert resource["metadata"]["annotations"]["archiyaml.io/kind-ref"] == (
+        "archiyaml://catalog/archimate/3.2/ApplicationService"
+    )
+    assert cli("validate", project, "--strict").returncode == 0
 
 
 def test_cli(tmp_path):
@@ -150,7 +162,7 @@ def test_template_command(tmp_path):
     data["spec"]["relationships"] = json.loads(link.stdout)
     data["spec"]["views"] = [
         {
-            "apiVersion": "archyaml/v1",
+            "apiVersion": "archiyaml/v1",
             "kind": "View",
             "metadata": {"name": "support", "title": "Support"},
             "spec": {
@@ -208,11 +220,11 @@ def test_starters_and_diagnostics(tmp_path):
 def test_policy_diagnostics_and_xml(tmp_path):
     source = "docs/demo/orders.yaml"
     policy = tmp_path / "policy.yaml"
-    policy.write_text("apiVersion: archyaml/v1\nkind: Policy\nspec: {rules: []}\n")
+    policy.write_text("apiVersion: archiyaml/v1\nkind: Policy\nspec: {rules: []}\n")
     bad = cli("validate", source, "--policy", policy, "--json")
     assert bad.returncode == 1 and json.loads(bad.stdout)[0]["code"] == "invalid_policy"
     policy.write_text(
-        "apiVersion: archyaml/v1\nkind: Policy\nspec:\n  rules:\n    - {id: owner, appliesTo: ApplicationService, required: [owner], severity: warning}\n"
+        "apiVersion: archiyaml/v1\nkind: Policy\nspec:\n  rules:\n    - {id: owner, appliesTo: ApplicationService, required: [owner], severity: warning}\n"
     )
     warning = cli("validate", source, "--policy", policy, "--json")
     assert warning.returncode == 0
@@ -351,7 +363,7 @@ def test_edit_resource_views_and_quoted_values(tmp_path):
         path.read_text().replace(
             "views: []",
             """views:
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata: {name: overview, title: Overview}
     spec: {direction: TB, nodes: [], edges: []}""",
@@ -399,7 +411,7 @@ def test_edit_resource_views_and_quoted_values(tmp_path):
 def test_default_model_cli(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     assert "architecture.yaml" in cli("--help").stdout
-    assert "archyaml init" in cli("validate").stderr
+    assert "archiyaml init" in cli("validate").stderr
     assert not cli("init").returncode
     path = tmp_path / "architecture.yaml"
     assert path.is_file()
@@ -429,7 +441,7 @@ def test_default_model_cli(tmp_path, monkeypatch):
 
 
 def test_optional_model_precedes_required_arguments():
-    from archyaml.cli import command_parser
+    from archiyaml.cli import command_parser
 
     parser = command_parser()
     for command, args in (
@@ -446,7 +458,7 @@ def test_optional_model_precedes_required_arguments():
 
 
 def test_terminal_output(monkeypatch, capsys):
-    from archyaml import terminal
+    from archiyaml import terminal
 
     monkeypatch.setattr(terminal, "interactive", lambda stream: True)
     monkeypatch.setenv("NO_COLOR", "1")

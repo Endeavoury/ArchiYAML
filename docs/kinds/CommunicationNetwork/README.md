@@ -19,7 +19,7 @@ An Ethernet LAN connects depot devices in a star topology. Model the network whe
 Save this resource as `communication-network.yaml` in the directory named by `spec.elements`. Add `communication-network.yaml` to a view’s `nodes` and use `communication-network` as the ID in relationships.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: CommunicationNetwork
 metadata:
   name: communication-network
@@ -31,7 +31,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/CommunicationNetwork
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/CommunicationNetwork
   tags:
   - orders
   - technology
@@ -53,8 +53,8 @@ spec:
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe CommunicationNetwork
-archyaml template CommunicationNetwork --output communication-network.yaml
+archiyaml describe CommunicationNetwork
+archiyaml template CommunicationNetwork --output communication-network.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

@@ -24,7 +24,7 @@ Calculating arrival times implements part of the order tracking service. Start a
 Add the list item to `spec.relationships` in your manifest, as in the [complete relationship example](../../../tests/fixtures/relationships.yaml). Use endpoint IDs without the `.yaml` extension. Show the link in a view with `ref: realization` in `edges` and include both endpoints in `nodes`.
 
 ```yaml
-- apiVersion: archyaml/v1
+- apiVersion: archiyaml/v1
   kind: Realization
   metadata:
     name: realization
@@ -36,7 +36,7 @@ Add the list item to `spec.relationships` in your manifest, as in the [complete 
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
-      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Realization
+      archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Realization
     tags:
     - orders
     - structural
@@ -58,8 +58,8 @@ Add the list item to `spec.relationships` in your manifest, as in the [complete 
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe Realization
-archyaml template Realization --output realization.yaml
+archiyaml describe Realization
+archiyaml template Realization --output realization.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

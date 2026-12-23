@@ -19,7 +19,7 @@ A retailer sells express delivery as a monthly subscription. The subscription co
 Save this resource as `product.yaml` in the directory named by `spec.elements`. Add `product.yaml` to a view’s `nodes` and use `product` as the ID in relationships.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Product
 metadata:
   name: product
@@ -31,7 +31,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Product
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Product
   tags:
   - orders
   - business
@@ -53,8 +53,8 @@ spec:
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe Product
-archyaml template Product --output product.yaml
+archiyaml describe Product
+archiyaml template Product --output product.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

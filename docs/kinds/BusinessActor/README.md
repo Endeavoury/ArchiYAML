@@ -19,7 +19,7 @@ The north depot performs dispatch work for its region. It can take on several re
 Save this resource as `business-actor.yaml` in the directory named by `spec.elements`. Add `business-actor.yaml` to a view’s `nodes` and use `business-actor` as the ID in relationships.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: BusinessActor
 metadata:
   name: business-actor
@@ -31,7 +31,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessActor
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/BusinessActor
   tags:
   - orders
   - business
@@ -53,8 +53,8 @@ spec:
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe BusinessActor
-archyaml template BusinessActor --output business-actor.yaml
+archiyaml describe BusinessActor
+archiyaml template BusinessActor --output business-actor.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

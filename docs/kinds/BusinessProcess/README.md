@@ -19,7 +19,7 @@ Order receipt starts fulfillment. The process ends when the carrier accepts the 
 Save this resource as `business-process.yaml` in the directory named by `spec.elements`. Add `business-process.yaml` to a view’s `nodes` and use `business-process` as the ID in relationships.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: BusinessProcess
 metadata:
   name: business-process
@@ -31,7 +31,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessProcess
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/BusinessProcess
   tags:
   - orders
   - business
@@ -54,8 +54,8 @@ spec:
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe BusinessProcess
-archyaml template BusinessProcess --output business-process.yaml
+archiyaml describe BusinessProcess
+archiyaml template BusinessProcess --output business-process.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

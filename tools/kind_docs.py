@@ -131,7 +131,7 @@ def guide(context, item, path, snippet):
             f"```yaml\n{snippet}```",
             "## Adapt the template",
             "Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.",
-            f"```sh\narchyaml describe {kind}\narchyaml template {kind} --output {name}.yaml\n```",
+            f"```sh\narchiyaml describe {kind}\narchiyaml template {kind} --output {name}.yaml\n```",
             "Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.",
             f"[Vocabulary source](../../sources.md#kind-definitions-and-provenance) · The Open Group, N221, p. {context['source']['page']}.",
         ]

@@ -24,7 +24,7 @@ Receipt of an order starts fulfillment once payment is confirmed. The event prec
 Add the list item to `spec.relationships` in your manifest, as in the [complete relationship example](../../../tests/fixtures/relationships.yaml). Use endpoint IDs without the `.yaml` extension. Show the link in a view with `ref: triggering` in `edges` and include both endpoints in `nodes`.
 
 ```yaml
-- apiVersion: archyaml/v1
+- apiVersion: archiyaml/v1
   kind: Triggering
   metadata:
     name: triggering
@@ -35,7 +35,7 @@ Add the list item to `spec.relationships` in your manifest, as in the [complete 
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
-      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Triggering
+      archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Triggering
     tags:
     - orders
     - dynamic
@@ -57,8 +57,8 @@ Add the list item to `spec.relationships` in your manifest, as in the [complete 
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe Triggering
-archyaml template Triggering --output triggering.yaml
+archiyaml describe Triggering
+archiyaml template Triggering --output triggering.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

@@ -19,16 +19,16 @@ Choose one route per run. Start with a fresh `models/orders-demo` directory name
 **Claude Code** — run `claude` and paste this prompt.
 
 ```text
-/archyaml Create models/orders-demo from docs/demo/orders.yaml using the skill's create.py helper with --strict. Generate architecture.yaml and individual element YAML files. Preserve every ID and architecture label. Resolve all four views and show me the Serving relationship with its source and target.
+/archiyaml Create models/orders-demo from docs/demo/orders.yaml using the skill's create.py helper with --strict. Generate architecture.yaml and individual element YAML files. Preserve every ID and architecture label. Resolve all four views and show me the Serving relationship with its source and target.
 ```
 
 **Codex** — run `codex` and paste this prompt.
 
 ```text
-$archyaml Create models/orders-demo from docs/demo/orders.yaml using the skill's create.py helper with --strict. Generate architecture.yaml and individual element YAML files. Preserve every ID and architecture label. Resolve all four views and show me the Serving relationship with its source and target.
+$archiyaml Create models/orders-demo from docs/demo/orders.yaml using the skill's create.py helper with --strict. Generate architecture.yaml and individual element YAML files. Preserve every ID and architecture label. Resolve all four views and show me the Serving relationship with its source and target.
 ```
 
-**From plain language** — to design the same project without the input file, use this request instead of the prompt above. Start it with `/archyaml` in Claude Code or `$archyaml` in Codex.
+**From plain language** — to design the same project without the input file, use this request instead of the prompt above. Start it with `/archiyaml` in Claude Code or `$archiyaml` in Codex.
 
 ```text
 Create a new ArchiYAML project in models/orders-demo for Order tracking
@@ -52,14 +52,14 @@ resolve all four views. Report the generated paths and any diagnostics.
 **Terminal replay** — run the same helper directly with the [compact input](orders.yaml).
 
 ```sh
-python .agents/skills/archyaml/scripts/create.py models/orders-demo --strict < docs/demo/orders.yaml
+python .agents/skills/archiyaml/scripts/create.py models/orders-demo --strict < docs/demo/orders.yaml
 ```
 
 Check the output from any route. The manifest contains four relationships and four views. Each of the five elements has one file under `elements/`. The `services` and `deployment` views share `tracking.yaml`.
 
 ```sh
-archyaml validate models/orders-demo/architecture.yaml --strict
-archyaml view models/orders-demo/architecture.yaml services --json
+archiyaml validate models/orders-demo/architecture.yaml --strict
+archiyaml view models/orders-demo/architecture.yaml services --json
 cat models/orders-demo/elements/tracking.yaml
 ```
 
@@ -68,7 +68,7 @@ cat models/orders-demo/elements/tracking.yaml
 In the first terminal, start the API. Keep this unauthenticated demo on loopback. The server looks for manifests directly inside the configured directory.
 
 ```sh
-ARCHYAML_MODELS=./models/orders-demo python -m uvicorn api.asgi:app --app-dir src/backend --host 127.0.0.1 --port 8000
+ARCHIYAML_MODELS=./models/orders-demo python -m uvicorn api.asgi:app --app-dir src/backend --host 127.0.0.1 --port 8000
 ```
 
 In a second terminal at the repository root, run the [MCP client](../../tools/demo_mcp.py).
@@ -94,31 +94,31 @@ system / deployment
 
 ## Ask the assistant for an impact assessment
 
-If `archyaml` is already configured for this endpoint, reuse it. Otherwise run the command for your client, then start a fresh session in the repository. See [MCP configuration](../mcp.md#connect) for other connection options.
+If `archiyaml` is already configured for this endpoint, reuse it. Otherwise run the command for your client, then start a fresh session in the repository. See [MCP configuration](../mcp.md#connect) for other connection options.
 
 ```sh
 # Claude Code
-claude mcp add --transport http archyaml http://127.0.0.1:8000/mcp
+claude mcp add --transport http archiyaml http://127.0.0.1:8000/mcp
 
 # Codex
-codex mcp add archyaml --url http://127.0.0.1:8000/mcp
+codex mcp add archiyaml --url http://127.0.0.1:8000/mcp
 ```
 
 Paste the matching prompt.
 
 ```text
-/archyaml-context Use only the running archyaml MCP server. Find architecture.yaml and validate it. If Tracking runtime goes offline, which process and goal could be affected? Resolve all four views and verify the chain with get_neighbors. Cite view and relationship IDs, flag warnings and separate modeled dependencies from actual outage evidence.
+/archiyaml-context Use only the running archiyaml MCP server. Find architecture.yaml and validate it. If Tracking runtime goes offline, which process and goal could be affected? Resolve all four views and verify the chain with get_neighbors. Cite view and relationship IDs, flag warnings and separate modeled dependencies from actual outage evidence.
 ```
 
 ```text
-$archyaml-context Use only the running archyaml MCP server. Find architecture.yaml and validate it. If Tracking runtime goes offline, which process and goal could be affected? Resolve all four views and verify the chain with get_neighbors. Cite view and relationship IDs, flag warnings and separate modeled dependencies from actual outage evidence.
+$archiyaml-context Use only the running archiyaml MCP server. Find architecture.yaml and validate it. If Tracking runtime goes offline, which process and goal could be affected? Resolve all four views and verify the chain with get_neighbors. Cite view and relationship IDs, flag warnings and separate modeled dependencies from actual outage evidence.
 ```
 
 **Expected finding** — Fulfill order relies on Order tracking through `supports`. The process contributes to Reliable deliveries through Delivery management. The model shows potential impact. It contains no live health or failover data.
 
 ## Show a live change
 
-In the authoring client, try a change in plain language. Prefix the following request with `/archyaml` in Claude Code or `$archyaml` in Codex.
+In the authoring client, try a change in plain language. Prefix the following request with `/archiyaml` in Claude Code or `$archiyaml` in Codex.
 
 > In models/orders-demo, rename Order tracking to Parcel tracking. Keep the tracking ID and filename. Validate strictly and resolve both affected views.
 

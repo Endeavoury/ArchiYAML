@@ -19,7 +19,7 @@ A redundant 1,000 Mbps uplink connects the depot to remote systems. Model the co
 Save this resource as `path.yaml` in the directory named by `spec.elements`. Add `path.yaml` to a view’s `nodes` and use `path` as the ID in relationships.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Path
 metadata:
   name: path
@@ -31,7 +31,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Path
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Path
   tags:
   - orders
   - technology
@@ -53,8 +53,8 @@ spec:
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe Path
-archyaml template Path --output path.yaml
+archiyaml describe Path
+archiyaml template Path --output path.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

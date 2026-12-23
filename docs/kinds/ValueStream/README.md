@@ -19,7 +19,7 @@ Capture, fulfillment and invoicing carry an order from purchase to payment. Use 
 Save this resource as `value-stream.yaml` in the directory named by `spec.elements`. Add `value-stream.yaml` to a view’s `nodes` and use `value-stream` as the ID in relationships.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: ValueStream
 metadata:
   name: value-stream
@@ -31,7 +31,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ValueStream
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/ValueStream
   tags:
   - orders
   - strategy
@@ -56,8 +56,8 @@ spec:
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe ValueStream
-archyaml template ValueStream --output value-stream.yaml
+archiyaml describe ValueStream
+archiyaml template ValueStream --output value-stream.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

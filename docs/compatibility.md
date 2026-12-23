@@ -19,11 +19,13 @@ Use `npm ci` with the lockfile. When upgrading Angular, check the TypeScript pee
 
 | Identifier | Use | Example |
 | --- | --- | --- |
-| `archyaml/v1` | Versioned YAML resources with kind, metadata and spec | [Delivery project](../tests/fixtures/enterprise.yaml) |
+| `archiyaml/v1` | Versioned YAML resources with kind, metadata and spec | [Delivery project](../tests/fixtures/enterprise.yaml) |
 | `architecture/v2` | File-based project using element filenames | [Orders project](../tests/fixtures/orders.yaml) |
 | `architecture/v1` | Self-contained model with ID references | [Google export](../example/google/exports/google.json) |
 
 The package version, file format and ArchiMate language version are separate. See [modeling guidelines](modeling-guidelines.md) and [ArchiMate coverage](archimate-compliance.md).
+
+The unreleased [namespace change](migration.md#rename-the-cli-and-resource-namespace) breaks compatibility with YAML resources from releases through v1.1.0.
 
 ## 1.x compatibility contract
 

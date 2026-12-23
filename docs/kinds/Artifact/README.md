@@ -19,7 +19,7 @@ The scanner firmware image is a binary file released as version 2.1.0. Technicia
 Save this resource as `artifact.yaml` in the directory named by `spec.elements`. Add `artifact.yaml` to a view’s `nodes` and use `artifact` as the ID in relationships.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Artifact
 metadata:
   name: artifact
@@ -31,7 +31,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Artifact
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Artifact
   tags:
   - orders
   - technology
@@ -53,8 +53,8 @@ spec:
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe Artifact
-archyaml template Artifact --output artifact.yaml
+archiyaml describe Artifact
+archiyaml template Artifact --output artifact.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

@@ -19,7 +19,7 @@ Regional dispatch groups the work of planning routes and capacity for the next s
 Save this resource as `business-function.yaml` in the directory named by `spec.elements`. Add `business-function.yaml` to a view’s `nodes` and use `business-function` as the ID in relationships.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: BusinessFunction
 metadata:
   name: business-function
@@ -31,7 +31,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessFunction
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/BusinessFunction
   tags:
   - orders
   - business
@@ -53,8 +53,8 @@ spec:
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe BusinessFunction
-archyaml template BusinessFunction --output business-function.yaml
+archiyaml describe BusinessFunction
+archiyaml template BusinessFunction --output business-function.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

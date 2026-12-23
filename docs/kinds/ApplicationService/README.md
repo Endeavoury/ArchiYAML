@@ -19,7 +19,7 @@ Order tracking lets callers request shipment status. The team describes the serv
 Save this resource as `application-service.yaml` in the directory named by `spec.elements`. Add `application-service.yaml` to a view’s `nodes` and use `application-service` as the ID in relationships.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: ApplicationService
 metadata:
   name: application-service
@@ -31,7 +31,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationService
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/ApplicationService
   tags:
   - orders
   - application
@@ -54,8 +54,8 @@ spec:
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe ApplicationService
-archyaml template ApplicationService --output application-service.yaml
+archiyaml describe ApplicationService
+archiyaml template ApplicationService --output application-service.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

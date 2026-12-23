@@ -27,6 +27,6 @@ jobs:
           python -m venv "$RUNNER_TEMP/model-env"
           "$RUNNER_TEMP/model-env/bin/python" -m pip install --upgrade pip
           "$RUNNER_TEMP/model-env/bin/python" -m pip install '.[api,test]'
-          "$RUNNER_TEMP/model-env/bin/python" -m pip list --format=freeze --exclude archyaml > "$RUNNER_TEMP/dependencies.txt"
+          "$RUNNER_TEMP/model-env/bin/python" -m pip list --format=freeze --exclude archiyaml > "$RUNNER_TEMP/dependencies.txt"
           python -m pip install pip-audit
           pip-audit --strict --disable-pip --no-deps -r "$RUNNER_TEMP/dependencies.txt"

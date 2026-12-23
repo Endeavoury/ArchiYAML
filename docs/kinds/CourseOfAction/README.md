@@ -19,7 +19,7 @@ The carrier plans to consolidate shipments over six months to reduce costs by 8%
 Save this resource as `course-of-action.yaml` in the directory named by `spec.elements`. Add `course-of-action.yaml` to a view’s `nodes` and use `course-of-action` as the ID in relationships.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: CourseOfAction
 metadata:
   name: course-of-action
@@ -31,7 +31,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/CourseOfAction
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/CourseOfAction
   tags:
   - orders
   - strategy
@@ -53,8 +53,8 @@ spec:
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe CourseOfAction
-archyaml template CourseOfAction --output course-of-action.yaml
+archiyaml describe CourseOfAction
+archiyaml template CourseOfAction --output course-of-action.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

@@ -9,7 +9,7 @@ const [, , input, viewId, output] = process.argv;
 if (!input || !viewId || !output)
   throw Error("Supply a project YAML path, view ID and SVG output path.");
 const data = JSON.parse(
-  execFileSync("archyaml", ["export", input, "--strict"]),
+  execFileSync("archiyaml", ["export", input, "--strict"]),
 );
 const view = data.views.find((v) => v.id === viewId);
 if (!view) throw Error("Unknown view " + viewId);

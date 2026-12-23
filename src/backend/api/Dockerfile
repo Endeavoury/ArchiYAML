@@ -5,7 +5,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 COPY pyproject.toml LICENSE.md ./
 COPY gh-pages/ gh-pages/
 COPY src/contract/ src/contract/
-COPY src/backend/archyaml/ src/backend/archyaml/
+COPY src/backend/archiyaml/ src/backend/archiyaml/
 RUN python -m pip install --no-cache-dir --upgrade pip && \
     python -m pip install --no-cache-dir ".[api]"
 RUN mkdir /models

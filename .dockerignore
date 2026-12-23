@@ -3,7 +3,7 @@
 !LICENSE.md
 !src/contract/*.schema.json
 !src/contract/*.yaml
-!src/backend/archyaml/*.py
+!src/backend/archiyaml/*.py
 !src/backend/api/*.py
 !gh-pages/main.js
 !gh-pages/styles.css

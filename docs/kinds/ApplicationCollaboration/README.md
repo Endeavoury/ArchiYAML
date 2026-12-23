@@ -19,7 +19,7 @@ The orders and dispatch applications cooperate through asynchronous integration.
 Save this resource as `application-collaboration.yaml` in the directory named by `spec.elements`. Add `application-collaboration.yaml` to a view’s `nodes` and use `application-collaboration` as the ID in relationships.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: ApplicationCollaboration
 metadata:
   name: application-collaboration
@@ -31,7 +31,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationCollaboration
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/ApplicationCollaboration
   tags:
   - orders
   - application
@@ -55,8 +55,8 @@ spec:
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe ApplicationCollaboration
-archyaml template ApplicationCollaboration --output application-collaboration.yaml
+archiyaml describe ApplicationCollaboration
+archiyaml template ApplicationCollaboration --output application-collaboration.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

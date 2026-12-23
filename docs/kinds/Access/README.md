@@ -26,7 +26,7 @@ Fulfillment reads the sales order and updates its status. The example uses `read
 Add the list item to `spec.relationships` in your manifest, as in the [complete relationship example](../../../tests/fixtures/relationships.yaml). Use endpoint IDs without the `.yaml` extension. Show the link in a view with `ref: access` in `edges` and include both endpoints in `nodes`.
 
 ```yaml
-- apiVersion: archyaml/v1
+- apiVersion: archiyaml/v1
   kind: Access
   metadata:
     name: access
@@ -38,7 +38,7 @@ Add the list item to `spec.relationships` in your manifest, as in the [complete 
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
-      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Access
+      archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Access
     tags:
     - orders
     - dependency
@@ -61,8 +61,8 @@ Add the list item to `spec.relationships` in your manifest, as in the [complete 
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe Access
-archyaml template Access --output access.yaml
+archiyaml describe Access
+archiyaml template Access --output access.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.

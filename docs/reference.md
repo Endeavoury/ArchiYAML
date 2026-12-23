@@ -45,7 +45,7 @@ Whose concerns should guide the change? Compare [`BusinessActor`](#businessactor
 [YAML template](../src/contract/templates/motivation/Stakeholder.yaml) · [Worked example](kinds/Stakeholder/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Stakeholder
 metadata:
   name: stakeholder
@@ -57,7 +57,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Stakeholder
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Stakeholder
   tags:
   - orders
   - motivation
@@ -87,7 +87,7 @@ What is prompting the organization to act? Compare [`Assessment`](#assessment). 
 [YAML template](../src/contract/templates/motivation/Driver.yaml) · [Worked example](kinds/Driver/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Driver
 metadata:
   name: driver
@@ -99,7 +99,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Driver
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Driver
   tags:
   - orders
   - motivation
@@ -127,7 +127,7 @@ What did analysis of the current situation reveal? Compare [`Driver`](#driver). 
 [YAML template](../src/contract/templates/motivation/Assessment.yaml) · [Worked example](kinds/Assessment/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Assessment
 metadata:
   name: assessment
@@ -138,7 +138,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Assessment
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Assessment
   tags:
   - orders
   - motivation
@@ -166,7 +166,7 @@ What should the organization achieve? Compare [`Outcome`](#outcome). See N221, p
 [YAML template](../src/contract/templates/motivation/Goal.yaml) · [Worked example](kinds/Goal/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Goal
 metadata:
   name: goal
@@ -178,7 +178,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Goal
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Goal
   tags:
   - orders
   - motivation
@@ -206,7 +206,7 @@ What effect would we expect or observe? Compare [`Goal`](#goal). See N221, p. 3.
 [YAML template](../src/contract/templates/motivation/Outcome.yaml) · [Worked example](kinds/Outcome/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Outcome
 metadata:
   name: outcome
@@ -218,7 +218,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Outcome
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Outcome
   tags:
   - orders
   - motivation
@@ -246,7 +246,7 @@ Which rule should guide every design in scope? Compare [`Requirement`](#requirem
 [YAML template](../src/contract/templates/motivation/Principle.yaml) · [Worked example](kinds/Principle/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Principle
 metadata:
   name: principle
@@ -258,7 +258,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Principle
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Principle
   tags:
   - orders
   - motivation
@@ -286,7 +286,7 @@ What must this system provide or satisfy? Compare [`Principle`](#principle). See
 [YAML template](../src/contract/templates/motivation/Requirement.yaml) · [Worked example](kinds/Requirement/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Requirement
 metadata:
   name: requirement
@@ -298,7 +298,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Requirement
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Requirement
   tags:
   - orders
   - motivation
@@ -326,7 +326,7 @@ Which options or conditions are ruled out? Compare [`Requirement`](#requirement)
 [YAML template](../src/contract/templates/motivation/Constraint.yaml) · [Worked example](kinds/Constraint/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Constraint
 metadata:
   name: constraint
@@ -338,7 +338,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Constraint
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Constraint
   tags:
   - orders
   - motivation
@@ -367,7 +367,7 @@ What does this term signify to this audience? Compare [`Value`](#value). See N22
 [YAML template](../src/contract/templates/motivation/Meaning.yaml) · [Worked example](kinds/Meaning/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Meaning
 metadata:
   name: meaning
@@ -379,7 +379,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Meaning
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Meaning
   tags:
   - orders
   - motivation
@@ -407,7 +407,7 @@ Why is this result valuable to its recipient? Compare [`Outcome`](#outcome). See
 [YAML template](../src/contract/templates/motivation/Value.yaml) · [Worked example](kinds/Value/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Value
 metadata:
   name: value
@@ -418,7 +418,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Value
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Value
   tags:
   - orders
   - motivation
@@ -448,7 +448,7 @@ What do we have available to use? Compare [`Capability`](#capability). See N221,
 [YAML template](../src/contract/templates/strategy/Resource.yaml) · [Worked example](kinds/Resource/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Resource
 metadata:
   name: resource
@@ -460,7 +460,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Resource
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Resource
   tags:
   - orders
   - strategy
@@ -488,7 +488,7 @@ What can this party or system do? Compare [`BusinessFunction`](#businessfunction
 [YAML template](../src/contract/templates/strategy/Capability.yaml) · [Worked example](kinds/Capability/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Capability
 metadata:
   name: capability
@@ -500,7 +500,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Capability
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Capability
   tags:
   - orders
   - strategy
@@ -528,7 +528,7 @@ Through which stages is value created for the recipient? Compare [`BusinessProce
 [YAML template](../src/contract/templates/strategy/ValueStream.yaml) · [Worked example](kinds/ValueStream/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: ValueStream
 metadata:
   name: value-stream
@@ -540,7 +540,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ValueStream
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/ValueStream
   tags:
   - orders
   - strategy
@@ -571,7 +571,7 @@ How will the organization use its abilities and assets to reach the goal? Compar
 [YAML template](../src/contract/templates/strategy/CourseOfAction.yaml) · [Worked example](kinds/CourseOfAction/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: CourseOfAction
 metadata:
   name: course-of-action
@@ -583,7 +583,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/CourseOfAction
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/CourseOfAction
   tags:
   - orders
   - strategy
@@ -613,7 +613,7 @@ Who performs the work? Compare [`BusinessRole`](#businessrole). See N221, p. 6.
 [YAML template](../src/contract/templates/business/BusinessActor.yaml) · [Worked example](kinds/BusinessActor/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: BusinessActor
 metadata:
   name: business-actor
@@ -625,7 +625,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessActor
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/BusinessActor
   tags:
   - orders
   - business
@@ -653,7 +653,7 @@ In what capacity does the actor participate? Compare [`BusinessActor`](#business
 [YAML template](../src/contract/templates/business/BusinessRole.yaml) · [Worked example](kinds/BusinessRole/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: BusinessRole
 metadata:
   name: business-role
@@ -665,7 +665,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessRole
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/BusinessRole
   tags:
   - orders
   - business
@@ -694,7 +694,7 @@ Which parties form the working partnership? Compare [`BusinessInteraction`](#bus
 [YAML template](../src/contract/templates/business/BusinessCollaboration.yaml) · [Worked example](kinds/BusinessCollaboration/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: BusinessCollaboration
 metadata:
   name: business-collaboration
@@ -705,7 +705,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessCollaboration
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/BusinessCollaboration
   tags:
   - orders
   - business
@@ -735,7 +735,7 @@ Where or how does the customer access the service? Compare [`BusinessService`](#
 [YAML template](../src/contract/templates/business/BusinessInterface.yaml) · [Worked example](kinds/BusinessInterface/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: BusinessInterface
 metadata:
   name: business-interface
@@ -747,7 +747,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessInterface
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/BusinessInterface
   tags:
   - orders
   - business
@@ -777,7 +777,7 @@ What happens in sequence to produce the result? Compare [`BusinessFunction`](#bu
 [YAML template](../src/contract/templates/business/BusinessProcess.yaml) · [Worked example](kinds/BusinessProcess/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: BusinessProcess
 metadata:
   name: business-process
@@ -789,7 +789,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessProcess
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/BusinessProcess
   tags:
   - orders
   - business
@@ -818,7 +818,7 @@ Which work belongs together because it uses the same expertise? Compare [`Busine
 [YAML template](../src/contract/templates/business/BusinessFunction.yaml) · [Worked example](kinds/BusinessFunction/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: BusinessFunction
 metadata:
   name: business-function
@@ -830,7 +830,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessFunction
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/BusinessFunction
   tags:
   - orders
   - business
@@ -858,7 +858,7 @@ What do the business participants do together? Compare [`BusinessCollaboration`]
 [YAML template](../src/contract/templates/business/BusinessInteraction.yaml) · [Worked example](kinds/BusinessInteraction/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: BusinessInteraction
 metadata:
   name: business-interaction
@@ -870,7 +870,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessInteraction
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/BusinessInteraction
   tags:
   - orders
   - business
@@ -900,7 +900,7 @@ What business fact just became true? Compare [`BusinessProcess`](#businessproces
 [YAML template](../src/contract/templates/business/BusinessEvent.yaml) · [Worked example](kinds/BusinessEvent/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: BusinessEvent
 metadata:
   name: business-event
@@ -911,7 +911,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessEvent
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/BusinessEvent
   tags:
   - orders
   - business
@@ -939,7 +939,7 @@ What business behavior can a consumer request or receive? Compare [`BusinessInte
 [YAML template](../src/contract/templates/business/BusinessService.yaml) · [Worked example](kinds/BusinessService/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: BusinessService
 metadata:
   name: business-service
@@ -951,7 +951,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessService
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/BusinessService
   tags:
   - orders
   - business
@@ -980,7 +980,7 @@ Which business concept does the work concern? Compare [`DataObject`](#dataobject
 [YAML template](../src/contract/templates/business/BusinessObject.yaml) · [Worked example](kinds/BusinessObject/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: BusinessObject
 metadata:
   name: business-object
@@ -992,7 +992,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessObject
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/BusinessObject
   tags:
   - orders
   - business
@@ -1020,7 +1020,7 @@ What terms govern the offering? Compare [`Product`](#product). See N221, p. 7.
 [YAML template](../src/contract/templates/business/Contract.yaml) · [Worked example](kinds/Contract/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Contract
 metadata:
   name: contract
@@ -1032,7 +1032,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Contract
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Contract
   tags:
   - orders
   - business
@@ -1060,7 +1060,7 @@ How is the business information presented to someone? Compare [`BusinessObject`]
 [YAML template](../src/contract/templates/business/Representation.yaml) · [Worked example](kinds/Representation/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Representation
 metadata:
   name: representation
@@ -1072,7 +1072,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Representation
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Representation
   tags:
   - orders
   - business
@@ -1100,7 +1100,7 @@ What does the customer obtain as one offering? Compare [`BusinessService`](#busi
 [YAML template](../src/contract/templates/business/Product.yaml) · [Worked example](kinds/Product/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Product
 metadata:
   name: product
@@ -1112,7 +1112,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Product
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Product
   tags:
   - orders
   - business
@@ -1142,7 +1142,7 @@ Which software unit implements this behavior? Compare [`ApplicationFunction`](#a
 [YAML template](../src/contract/templates/application/ApplicationComponent.yaml) · [Worked example](kinds/ApplicationComponent/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: ApplicationComponent
 metadata:
   name: application-component
@@ -1154,7 +1154,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationComponent
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/ApplicationComponent
   tags:
   - orders
   - application
@@ -1182,7 +1182,7 @@ Which application components work as a unit? Compare [`ApplicationInteraction`](
 [YAML template](../src/contract/templates/application/ApplicationCollaboration.yaml) · [Worked example](kinds/ApplicationCollaboration/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: ApplicationCollaboration
 metadata:
   name: application-collaboration
@@ -1194,7 +1194,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationCollaboration
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/ApplicationCollaboration
   tags:
   - orders
   - application
@@ -1224,7 +1224,7 @@ Through which API, screen or endpoint is functionality reached? Compare [`Applic
 [YAML template](../src/contract/templates/application/ApplicationInterface.yaml) · [Worked example](kinds/ApplicationInterface/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: ApplicationInterface
 metadata:
   name: application-interface
@@ -1236,7 +1236,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationInterface
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/ApplicationInterface
   tags:
   - orders
   - application
@@ -1265,7 +1265,7 @@ What does the component do internally? Compare [`ApplicationService`](#applicati
 [YAML template](../src/contract/templates/application/ApplicationFunction.yaml) · [Worked example](kinds/ApplicationFunction/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: ApplicationFunction
 metadata:
   name: application-function
@@ -1277,7 +1277,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationFunction
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/ApplicationFunction
   tags:
   - orders
   - application
@@ -1307,7 +1307,7 @@ Which automated steps produce the result and in what order? Compare [`Applicatio
 [YAML template](../src/contract/templates/application/ApplicationProcess.yaml) · [Worked example](kinds/ApplicationProcess/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: ApplicationProcess
 metadata:
   name: application-process
@@ -1318,7 +1318,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationProcess
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/ApplicationProcess
   tags:
   - orders
   - application
@@ -1346,7 +1346,7 @@ What exchange or operation do the components perform jointly? Compare [`Applicat
 [YAML template](../src/contract/templates/application/ApplicationInteraction.yaml) · [Worked example](kinds/ApplicationInteraction/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: ApplicationInteraction
 metadata:
   name: application-interaction
@@ -1358,7 +1358,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationInteraction
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/ApplicationInteraction
   tags:
   - orders
   - application
@@ -1388,7 +1388,7 @@ What changed in the application? Compare [`BusinessEvent`](#businessevent). See 
 [YAML template](../src/contract/templates/application/ApplicationEvent.yaml) · [Worked example](kinds/ApplicationEvent/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: ApplicationEvent
 metadata:
   name: application-event
@@ -1399,7 +1399,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationEvent
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/ApplicationEvent
   tags:
   - orders
   - application
@@ -1427,7 +1427,7 @@ What functionality can a user or another system consume? Compare [`ApplicationIn
 [YAML template](../src/contract/templates/application/ApplicationService.yaml) · [Worked example](kinds/ApplicationService/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: ApplicationService
 metadata:
   name: application-service
@@ -1439,7 +1439,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationService
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/ApplicationService
   tags:
   - orders
   - application
@@ -1468,7 +1468,7 @@ Which logical data structure does the software process? Compare [`Artifact`](#ar
 [YAML template](../src/contract/templates/application/DataObject.yaml) · [Worked example](kinds/DataObject/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: DataObject
 metadata:
   name: data-object
@@ -1479,7 +1479,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/DataObject
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/DataObject
   tags:
   - orders
   - application
@@ -1510,7 +1510,7 @@ What resource hosts or handles the deployed workload? Compare [`Device`](#device
 [YAML template](../src/contract/templates/technology/Node.yaml) · [Worked example](kinds/Node/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Node
 metadata:
   name: node
@@ -1522,7 +1522,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Node
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Node
   tags:
   - orders
   - technology
@@ -1550,7 +1550,7 @@ Which tangible IT hardware is involved? Compare [`Equipment`](#equipment). See N
 [YAML template](../src/contract/templates/technology/Device.yaml) · [Worked example](kinds/Device/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Device
 metadata:
   name: device
@@ -1562,7 +1562,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Device
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Device
   tags:
   - orders
   - technology
@@ -1590,7 +1590,7 @@ What software provides the operating or execution environment? Compare [`Applica
 [YAML template](../src/contract/templates/technology/SystemSoftware.yaml) · [Worked example](kinds/SystemSoftware/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: SystemSoftware
 metadata:
   name: system-software
@@ -1602,7 +1602,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/SystemSoftware
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/SystemSoftware
   tags:
   - orders
   - technology
@@ -1630,7 +1630,7 @@ Which infrastructure resources cooperate as a unit? Compare [`TechnologyInteract
 [YAML template](../src/contract/templates/technology/TechnologyCollaboration.yaml) · [Worked example](kinds/TechnologyCollaboration/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: TechnologyCollaboration
 metadata:
   name: technology-collaboration
@@ -1642,7 +1642,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/TechnologyCollaboration
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/TechnologyCollaboration
   tags:
   - orders
   - technology
@@ -1670,7 +1670,7 @@ Where does the consumer connect to the infrastructure service? Compare [`Technol
 [YAML template](../src/contract/templates/technology/TechnologyInterface.yaml) · [Worked example](kinds/TechnologyInterface/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: TechnologyInterface
 metadata:
   name: technology-interface
@@ -1682,7 +1682,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/TechnologyInterface
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/TechnologyInterface
   tags:
   - orders
   - technology
@@ -1710,7 +1710,7 @@ Which participants are connected for exchange? Compare [`CommunicationNetwork`](
 [YAML template](../src/contract/templates/technology/Path.yaml) · [Worked example](kinds/Path/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Path
 metadata:
   name: path
@@ -1722,7 +1722,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Path
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Path
   tags:
   - orders
   - technology
@@ -1750,7 +1750,7 @@ What network transports the data? Compare [`Path`](#path). See N221, p. 9.
 [YAML template](../src/contract/templates/technology/CommunicationNetwork.yaml) · [Worked example](kinds/CommunicationNetwork/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: CommunicationNetwork
 metadata:
   name: communication-network
@@ -1762,7 +1762,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/CommunicationNetwork
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/CommunicationNetwork
   tags:
   - orders
   - technology
@@ -1790,7 +1790,7 @@ What operational responsibility does the infrastructure perform? Compare [`Techn
 [YAML template](../src/contract/templates/technology/TechnologyFunction.yaml) · [Worked example](kinds/TechnologyFunction/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: TechnologyFunction
 metadata:
   name: technology-function
@@ -1802,7 +1802,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/TechnologyFunction
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/TechnologyFunction
   tags:
   - orders
   - technology
@@ -1830,7 +1830,7 @@ Which infrastructure steps lead to the operational result? Compare [`TechnologyF
 [YAML template](../src/contract/templates/technology/TechnologyProcess.yaml) · [Worked example](kinds/TechnologyProcess/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: TechnologyProcess
 metadata:
   name: technology-process
@@ -1842,7 +1842,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/TechnologyProcess
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/TechnologyProcess
   tags:
   - orders
   - technology
@@ -1870,7 +1870,7 @@ What do the infrastructure resources do together? Compare [`TechnologyCollaborat
 [YAML template](../src/contract/templates/technology/TechnologyInteraction.yaml) · [Worked example](kinds/TechnologyInteraction/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: TechnologyInteraction
 metadata:
   name: technology-interaction
@@ -1882,7 +1882,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/TechnologyInteraction
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/TechnologyInteraction
   tags:
   - orders
   - technology
@@ -1912,7 +1912,7 @@ What changed in the infrastructure? Compare [`ApplicationEvent`](#applicationeve
 [YAML template](../src/contract/templates/technology/TechnologyEvent.yaml) · [Worked example](kinds/TechnologyEvent/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: TechnologyEvent
 metadata:
   name: technology-event
@@ -1923,7 +1923,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/TechnologyEvent
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/TechnologyEvent
   tags:
   - orders
   - technology
@@ -1951,7 +1951,7 @@ What infrastructure functionality can another participant consume? Compare [`Tec
 [YAML template](../src/contract/templates/technology/TechnologyService.yaml) · [Worked example](kinds/TechnologyService/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: TechnologyService
 metadata:
   name: technology-service
@@ -1963,7 +1963,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/TechnologyService
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/TechnologyService
   tags:
   - orders
   - technology
@@ -1991,7 +1991,7 @@ What file, image or other implementation item is built or deployed? Compare [`Da
 [YAML template](../src/contract/templates/technology/Artifact.yaml) · [Worked example](kinds/Artifact/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Artifact
 metadata:
   name: artifact
@@ -2003,7 +2003,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Artifact
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Artifact
   tags:
   - orders
   - technology
@@ -2033,7 +2033,7 @@ Which machine performs the physical work? Compare [`Device`](#device). See N221,
 [YAML template](../src/contract/templates/physical/Equipment.yaml) · [Worked example](kinds/Equipment/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Equipment
 metadata:
   name: equipment
@@ -2045,7 +2045,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Equipment
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Equipment
   tags:
   - orders
   - physical
@@ -2073,7 +2073,7 @@ What physical structure accommodates the operation? Compare [`Location`](#locati
 [YAML template](../src/contract/templates/physical/Facility.yaml) · [Worked example](kinds/Facility/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Facility
 metadata:
   name: facility
@@ -2085,7 +2085,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Facility
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Facility
   tags:
   - orders
   - physical
@@ -2113,7 +2113,7 @@ What carries goods or energy between sites? Compare [`CommunicationNetwork`](#co
 [YAML template](../src/contract/templates/physical/DistributionNetwork.yaml) · [Worked example](kinds/DistributionNetwork/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: DistributionNetwork
 metadata:
   name: distribution-network
@@ -2125,7 +2125,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/DistributionNetwork
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/DistributionNetwork
   tags:
   - orders
   - physical
@@ -2155,7 +2155,7 @@ What substance or energy is handled? Compare [`Equipment`](#equipment). See N221
 [YAML template](../src/contract/templates/physical/Material.yaml) · [Worked example](kinds/Material/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Material
 metadata:
   name: material
@@ -2166,7 +2166,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Material
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Material
   tags:
   - orders
   - physical
@@ -2196,7 +2196,7 @@ What work is budgeted and scheduled to deliver the change? Compare [`Deliverable
 [YAML template](../src/contract/templates/implementation_migration/WorkPackage.yaml) · [Worked example](kinds/WorkPackage/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: WorkPackage
 metadata:
   name: work-package
@@ -2208,7 +2208,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/WorkPackage
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/WorkPackage
   tags:
   - orders
   - implementation-migration
@@ -2237,7 +2237,7 @@ What output can be handed over or accepted? Compare [`WorkPackage`](#workpackage
 [YAML template](../src/contract/templates/implementation_migration/Deliverable.yaml) · [Worked example](kinds/Deliverable/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Deliverable
 metadata:
   name: deliverable
@@ -2248,7 +2248,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Deliverable
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Deliverable
   tags:
   - orders
   - implementation-migration
@@ -2276,7 +2276,7 @@ What milestone or transition has occurred in the change program? Compare [`Plate
 [YAML template](../src/contract/templates/implementation_migration/ImplementationEvent.yaml) · [Worked example](kinds/ImplementationEvent/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: ImplementationEvent
 metadata:
   name: implementation-event
@@ -2287,7 +2287,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ImplementationEvent
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/ImplementationEvent
   tags:
   - orders
   - implementation-migration
@@ -2315,7 +2315,7 @@ Which architecture state holds during this period? Compare [`Gap`](#gap). See N2
 [YAML template](../src/contract/templates/implementation_migration/Plateau.yaml) · [Worked example](kinds/Plateau/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Plateau
 metadata:
   name: plateau
@@ -2327,7 +2327,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Plateau
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Plateau
   tags:
   - orders
   - implementation-migration
@@ -2355,7 +2355,7 @@ What differs between the baseline and target states? Compare [`Requirement`](#re
 [YAML template](../src/contract/templates/implementation_migration/Gap.yaml) · [Worked example](kinds/Gap/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Gap
 metadata:
   name: gap
@@ -2366,7 +2366,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Gap
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Gap
   tags:
   - orders
   - implementation-migration
@@ -2397,7 +2397,7 @@ What concepts belong together for this analysis? Compare [`BusinessCollaboration
 [YAML template](../src/contract/templates/composite/Grouping.yaml) · [Worked example](kinds/Grouping/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Grouping
 metadata:
   name: grouping
@@ -2409,7 +2409,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Grouping
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Grouping
   tags:
   - orders
   - composite
@@ -2437,7 +2437,7 @@ Where is the concept situated or the activity performed? Compare [`Facility`](#f
 [YAML template](../src/contract/templates/composite/Location.yaml) · [Worked example](kinds/Location/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Location
 metadata:
   name: location
@@ -2449,7 +2449,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Location
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Location
   tags:
   - orders
   - composite
@@ -2479,7 +2479,7 @@ Must all branches participate? Compare [`OrJunction`](#orjunction). See N221, p.
 [YAML template](../src/contract/templates/connector/AndJunction.yaml) · [Worked example](kinds/AndJunction/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: AndJunction
 metadata:
   name: and-junction
@@ -2491,7 +2491,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/AndJunction
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/AndJunction
   tags:
   - orders
   - connector
@@ -2518,7 +2518,7 @@ Can one or several branches participate? Compare [`AndJunction`](#andjunction). 
 [YAML template](../src/contract/templates/connector/OrJunction.yaml) · [Worked example](kinds/OrJunction/README.md#example)
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: OrJunction
 metadata:
   name: or-junction
@@ -2530,7 +2530,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/OrJunction
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/OrJunction
   tags:
   - orders
   - connector
@@ -2559,7 +2559,7 @@ Which concept forms an integral part of this whole? Compare [`Aggregation`](#agg
 [YAML template](../src/contract/templates/structural/Composition.yaml) · [Worked example](kinds/Composition/README.md#example)
 
 ```yaml
-- apiVersion: archyaml/v1
+- apiVersion: archiyaml/v1
   kind: Composition
   metadata:
     name: composition
@@ -2570,7 +2570,7 @@ Which concept forms an integral part of this whole? Compare [`Aggregation`](#agg
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
-      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Composition
+      archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Composition
     tags:
     - orders
     - structural
@@ -2598,7 +2598,7 @@ Which members are collected together? Compare [`Composition`](#composition). See
 [YAML template](../src/contract/templates/structural/Aggregation.yaml) · [Worked example](kinds/Aggregation/README.md#example)
 
 ```yaml
-- apiVersion: archyaml/v1
+- apiVersion: archiyaml/v1
   kind: Aggregation
   metadata:
     name: aggregation
@@ -2610,7 +2610,7 @@ Which members are collected together? Compare [`Composition`](#composition). See
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
-      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Aggregation
+      archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Aggregation
     tags:
     - orders
     - structural
@@ -2638,7 +2638,7 @@ Who performs the work or what hosts the item? Compare [`Realization`](#realizati
 [YAML template](../src/contract/templates/structural/Assignment.yaml) · [Worked example](kinds/Assignment/README.md#example)
 
 ```yaml
-- apiVersion: archyaml/v1
+- apiVersion: archiyaml/v1
   kind: Assignment
   metadata:
     name: assignment
@@ -2650,7 +2650,7 @@ Who performs the work or what hosts the item? Compare [`Realization`](#realizati
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
-      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Assignment
+      archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Assignment
     tags:
     - orders
     - structural
@@ -2678,7 +2678,7 @@ What concrete implementation makes this abstraction possible? Compare [`Serving`
 [YAML template](../src/contract/templates/structural/Realization.yaml) · [Worked example](kinds/Realization/README.md#example)
 
 ```yaml
-- apiVersion: archyaml/v1
+- apiVersion: archiyaml/v1
   kind: Realization
   metadata:
     name: realization
@@ -2690,7 +2690,7 @@ What concrete implementation makes this abstraction possible? Compare [`Serving`
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
-      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Realization
+      archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Realization
     tags:
     - orders
     - structural
@@ -2720,7 +2720,7 @@ Which provider supports this consumer? Compare [`Realization`](#realization). Se
 [YAML template](../src/contract/templates/dependency/Serving.yaml) · [Worked example](kinds/Serving/README.md#example)
 
 ```yaml
-- apiVersion: archyaml/v1
+- apiVersion: archiyaml/v1
   kind: Serving
   metadata:
     name: serving
@@ -2731,7 +2731,7 @@ Which provider supports this consumer? Compare [`Realization`](#realization). Se
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
-      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Serving
+      archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Serving
     tags:
     - orders
     - dependency
@@ -2760,7 +2760,7 @@ What does the participant read or write? Compare [`Flow`](#flow). See N221, p. 2
 [YAML template](../src/contract/templates/dependency/Access.yaml) · [Worked example](kinds/Access/README.md#example)
 
 ```yaml
-- apiVersion: archyaml/v1
+- apiVersion: archiyaml/v1
   kind: Access
   metadata:
     name: access
@@ -2772,7 +2772,7 @@ What does the participant read or write? Compare [`Flow`](#flow). See N221, p. 2
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
-      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Access
+      archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Access
     tags:
     - orders
     - dependency
@@ -2801,7 +2801,7 @@ What affects the attainment of the target? Compare [`Triggering`](#triggering). 
 [YAML template](../src/contract/templates/dependency/Influence.yaml) · [Worked example](kinds/Influence/README.md#example)
 
 ```yaml
-- apiVersion: archyaml/v1
+- apiVersion: archiyaml/v1
   kind: Influence
   metadata:
     name: influence
@@ -2812,7 +2812,7 @@ What affects the attainment of the target? Compare [`Triggering`](#triggering). 
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
-      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Influence
+      archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Influence
     tags:
     - orders
     - dependency
@@ -2841,7 +2841,7 @@ Is there a relevant link without a more precise relationship type? Compare [`Ser
 [YAML template](../src/contract/templates/dependency/Association.yaml) · [Worked example](kinds/Association/README.md#example)
 
 ```yaml
-- apiVersion: archyaml/v1
+- apiVersion: archiyaml/v1
   kind: Association
   metadata:
     name: association
@@ -2853,7 +2853,7 @@ Is there a relevant link without a more precise relationship type? Compare [`Ser
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
-      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Association
+      archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Association
     tags:
     - orders
     - dependency
@@ -2884,7 +2884,7 @@ What starts or precedes the next behavior? Compare [`Flow`](#flow). See N221, p.
 [YAML template](../src/contract/templates/dynamic/Triggering.yaml) · [Worked example](kinds/Triggering/README.md#example)
 
 ```yaml
-- apiVersion: archyaml/v1
+- apiVersion: archiyaml/v1
   kind: Triggering
   metadata:
     name: triggering
@@ -2895,7 +2895,7 @@ What starts or precedes the next behavior? Compare [`Flow`](#flow). See N221, p.
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
-      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Triggering
+      archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Triggering
     tags:
     - orders
     - dynamic
@@ -2923,7 +2923,7 @@ What is transferred and between whom? Compare [`Triggering`](#triggering). See N
 [YAML template](../src/contract/templates/dynamic/Flow.yaml) · [Worked example](kinds/Flow/README.md#example)
 
 ```yaml
-- apiVersion: archyaml/v1
+- apiVersion: archiyaml/v1
   kind: Flow
   metadata:
     name: flow
@@ -2935,7 +2935,7 @@ What is transferred and between whom? Compare [`Triggering`](#triggering). See N
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
-      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Flow
+      archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Flow
     tags:
     - orders
     - dynamic
@@ -2967,7 +2967,7 @@ Which concept is the more specific case? Compare [`Composition`](#composition). 
 [YAML template](../src/contract/templates/other/Specialization.yaml) · [Worked example](kinds/Specialization/README.md#example)
 
 ```yaml
-- apiVersion: archyaml/v1
+- apiVersion: archiyaml/v1
   kind: Specialization
   metadata:
     name: specialization
@@ -2978,7 +2978,7 @@ Which concept is the more specific case? Compare [`Composition`](#composition). 
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
-      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Specialization
+      archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Specialization
     tags:
     - orders
     - other

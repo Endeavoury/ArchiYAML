@@ -19,7 +19,7 @@ A customer gains peace of mind by seeing the latest shipment status. A satisfact
 Save this resource as `value.yaml` in the directory named by `spec.elements`. Add `value.yaml` to a view’s `nodes` and use `value` as the ID in relationships.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Value
 metadata:
   name: value
@@ -30,7 +30,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Value
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Value
   tags:
   - orders
   - motivation
@@ -52,8 +52,8 @@ spec:
 Choose a unique `metadata.name` and a descriptive `metadata.title`. Replace the sample owner, labels, links and `spec.properties` with project data or remove the optional fields.
 
 ```sh
-archyaml describe Value
-archyaml template Value --output value.yaml
+archiyaml describe Value
+archiyaml template Value --output value.yaml
 ```
 
 Run the commands in a scratch directory with the [CLI installed](../../installation.md#install-the-cli). The template command creates a new file and refuses to overwrite an existing one.
