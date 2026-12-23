@@ -124,6 +124,7 @@ Hosting the interactive viewer for third parties requires [prior written permiss
 With the CLI installed, the static build opens Google by default. Select the project name in the header to switch to **US Intelligence** or back to **Google**. To build just one project without the selector, append `-- "$PWD/example/intelligence/intelligence.yaml"` to the build command. Use an absolute path because npm runs the script inside `src/frontend/`. Optionally append a public HTTPS URL to show a **View YAML** button.
 
 ```sh
+python -m pip install -e .
 npm ci --prefix src/frontend
 npm run pages --prefix src/frontend
 python -m http.server 8081 --bind 127.0.0.1 --directory src/frontend/dist/pages

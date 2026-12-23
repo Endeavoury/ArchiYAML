@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Google · ArchiYAML</title>
+  </head>
+  <body>
+    <a href="gh-pages/">Open the Google demo</a>
+    <script>
+      const demo = new URL(document.querySelector("a").href);
+      demo.search = location.search;
+      demo.hash = location.hash;
+      location.replace(demo.href);
+    </script>
+  </body>
+</html>
