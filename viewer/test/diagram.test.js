@@ -163,8 +163,8 @@ function layeredModel() {
 }
 
 test("every supplied view renders its selected nodes and links", () => {
-  const model = process.env.ARCHYAML_TEST_MODEL
-    ? json(process.env.ARCHYAML_TEST_MODEL)
+  const model = process.env.ARCHIYAML_TEST_MODEL
+    ? json(process.env.ARCHIYAML_TEST_MODEL)
     : layeredModel();
   for (const view of model.views) {
     const svg = root();

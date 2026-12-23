@@ -2,21 +2,21 @@
 
 The API serves a read-only [Model Context Protocol](https://modelcontextprotocol.io/specification/latest/basic/transports) endpoint at `http://127.0.0.1:8000/mcp`. It uses Streamable HTTP and the [official Python SDK](https://github.com/modelcontextprotocol/python-sdk). REST remains under `/api`. The web container is optional.
 
-Install the [client skills](releases.md#install-the-skills) or use the ones in this checkout. Invoke `$archyaml-context` in Codex or `/archyaml-context` in Claude Code after configuring the connection.
+Install the [client skills](releases.md#install-the-skills) or use the ones in this checkout. Invoke `$archiyaml-context` in Codex or `/archiyaml-context` in Claude Code after configuring the connection.
 
 ## Connect
 
 ```sh
-ARCHYAML_MODELS=./tests/fixtures docker compose up -d --build --wait api
+ARCHIYAML_MODELS=./tests/fixtures docker compose up -d --build --wait api
 docker compose exec -T api python - < tools/check_mcp.py
 ```
 
-The check uses the orders fixture in the test workspace. For your own directory, run `ARCHYAML_MODELS="$HOME/my-architecture" docker compose up -d --wait api`. The host port follows `ARCHYAML_API_PORT` when you override it.
+The check uses the orders fixture in the test workspace. For your own directory, run `ARCHIYAML_MODELS="$HOME/my-architecture" docker compose up -d --wait api`. The host port follows `ARCHIYAML_API_PORT` when you override it.
 
 For a local [Codex client](https://developers.openai.com/codex/mcp/), add the following entry to the client's configuration.
 
 ```toml
-[mcp_servers.archyaml]
+[mcp_servers.archiyaml]
 url = "http://127.0.0.1:8000/mcp"
 ```
 
@@ -25,7 +25,7 @@ For clients using an HTTP entry in `mcpServers`, use the following configuration
 ```json
 {
   "mcpServers": {
-    "archyaml": {
+    "archiyaml": {
       "type": "http",
       "url": "http://127.0.0.1:8000/mcp"
     }
@@ -72,12 +72,12 @@ The following URIs are available through MCP `resources/read`. The last four are
 
 | Resource | Equivalent tool |
 | --- | --- |
-| `archyaml://workspace/projects` | `list_projects` |
-| `archyaml://catalog/types` | `list_types` |
-| `archyaml://workspace/orders.yaml` | `export_json` |
-| `archyaml://workspace/orders.yaml/views/overview` | `resolve_view` |
-| `archyaml://workspace/orders.yaml/elements/tracking` | `get_element` |
-| `archyaml://catalog/archimate/3.2/Serving` | `describe_kind` |
+| `archiyaml://workspace/projects` | `list_projects` |
+| `archiyaml://catalog/types` | `list_types` |
+| `archiyaml://workspace/orders.yaml` | `export_json` |
+| `archiyaml://workspace/orders.yaml/views/overview` | `resolve_view` |
+| `archiyaml://workspace/orders.yaml/elements/tracking` | `get_element` |
+| `archiyaml://catalog/archimate/3.2/Serving` | `describe_kind` |
 
 ## Data access and errors
 

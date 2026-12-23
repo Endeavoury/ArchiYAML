@@ -68,10 +68,10 @@ def test_agent_queries():
             assert len(resources) == 2
             assert len((await client.list_resource_templates()).resource_templates) == 4
             for uri, expected in [
-                ("archyaml://workspace/projects", {"items": items}),
-                ("archyaml://workspace/enterprise.yaml", model),
-                ("archyaml://workspace/enterprise.yaml/views/outcomes", view),
-                ("archyaml://workspace/enterprise.yaml/elements/tracking", item),
+                ("archiyaml://workspace/projects", {"items": items}),
+                ("archiyaml://workspace/enterprise.yaml", model),
+                ("archiyaml://workspace/enterprise.yaml/views/outcomes", view),
+                ("archiyaml://workspace/enterprise.yaml/elements/tracking", item),
                 (item["kind"]["uri"], item["kind"]),
             ]:
                 response = await client.read_resource(uri)

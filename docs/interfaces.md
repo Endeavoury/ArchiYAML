@@ -3,7 +3,7 @@
 ## Python
 
 ```python
-import archyaml as arch
+import archiyaml as arch
 
 path = "tests/fixtures/orders.yaml"
 data = arch.load(path)
@@ -32,7 +32,7 @@ print(arch.export_json(arch.resolve_view(data, "overview")), end="")
 A resource uses `kind: ApplicationService`. Its normalized record uses `type: ApplicationService`. Both values are keys into [kinds.json](../kinds.json). The index covers 60 elements, two junction variants, 11 relationships and the ArchiYAML resources `Architecture` and `View`.
 
 ```python
-import archyaml as arch
+import archiyaml as arch
 
 model = arch.load("tests/fixtures/orders.yaml")
 assert not arch.validate(model, strict=True)["errors"]
@@ -58,13 +58,13 @@ The `data` member retains the original model or resolved view. The `kinds` membe
 
 Relationship direction describes the stored endpoints. Access always lists the accessor first, including reads. Association is undirected unless `directed` is true. Example endpoints illustrate one use. Consult [rules.yaml](../rules.yaml) and validation diagnostics for legality.
 
-Generated resource schemas include a titled, described constant and an `x-archyaml-kind` URI for each `kind` alternative. Generated templates also carry `metadata.annotations["archyaml.io/kind-ref"]`. The annotation is optional. When present it must match the declared kind. Pass that URI to `describe_kind` or `archyaml describe` for an offline lookup. Change the instance description freely without affecting the catalog definition. No network request or local PDF is needed.
+Generated resource schemas include a titled, described constant and an `x-archiyaml-kind` URI for each `kind` alternative. Generated templates also carry `metadata.annotations["archiyaml.io/kind-ref"]`. The annotation is optional. When present it must match the declared kind. Pass that URI to `describe_kind` or `archiyaml describe` for an offline lookup. Change the instance description freely without affecting the catalog definition. No network request or local PDF is needed.
 
 ## Rendering boundary
 
 A [resolved view](../tests/fixtures/overview.json) carries `format`, `archimate`, `model`, `elements`, `relationships` and a single `view`. The first five fields use the [model schema](../model.schema.json). The two arrays contain only selected records, ordered by the corresponding view references. The view retains all presentation fields. Join `view.nodes[].ref` and `view.edges[].ref` to record IDs. Resolution copies data and leaves the source unchanged.
 
-Implement the `archyaml.Renderer` protocol with `render(self, view: dict) -> bytes`. Accept the resolved object, lay out missing coordinates, honor supplied bounds and routes and return document bytes. Renderers own style interpretation and output media type.
+Implement the `archiyaml.Renderer` protocol with `render(self, view: dict) -> bytes`. Accept the resolved object, lay out missing coordinates, honor supplied bounds and routes and return document bytes. Renderers own style interpretation and output media type.
 
 ## Model Context Protocol
 

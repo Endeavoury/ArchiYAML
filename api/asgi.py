@@ -17,7 +17,7 @@ app = mcp.streamable_http_app(
             "127.0.0.1:*",
             "localhost:*",
             "[::1]:*",
-            os.environ.get("ARCHYAML_MCP_HOST", "api:8000"),
+            os.environ.get("ARCHIYAML_MCP_HOST", "api:8000"),
         ],
         allowed_origins=["http://127.0.0.1:*", "http://localhost:*", "http://[::1]:*"],
     ),

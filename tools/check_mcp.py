@@ -23,7 +23,7 @@ async def check(url, mode):
             and link["neighbor"]["id"] == "fulfill"
         )
         view = await client.read_resource(
-            "archyaml://workspace/orders.yaml/views/overview"
+            "archiyaml://workspace/orders.yaml/views/overview"
         )
         assert json.loads(view.contents[0].text)["data"]["view"]["id"] == "overview"
         print(
