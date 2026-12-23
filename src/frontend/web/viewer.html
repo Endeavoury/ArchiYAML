@@ -342,11 +342,114 @@
     </div>
     <div id="canvas">
       <svg
+        (contextmenu)="menu($event)"
+        (pointerdown)="startMove($event)"
+        (pointermove)="drag($event)"
+        (pointerup)="drag($event, true)"
+        (pointercancel)="drag($event, true)"
+        [class.moving]="dragging()"
         #map
         id="map"
         xmlns="http://www.w3.org/2000/svg"
         aria-label="Architecture diagram"
       ></svg>
+      @if (current()) {
+        <div class="workspace-tools">
+          <button
+            brnButton
+            class="tool-trigger"
+            [attr.aria-expanded]="tools()"
+            (click)="tools.set(!tools())"
+          >
+            Diagram tools <i icon="ChevronDown"></i>
+          </button>
+          @if (tools()) {
+            <div class="tool-menu">
+              <button (click)="toggleTheme()">
+                {{ dark() ? "Light" : "Dark" }} theme
+              </button>
+              <button (click)="miniature.set(!miniature())">
+                {{ miniature() ? "Hide" : "Show" }} minimap
+              </button>
+              <button (click)="tools.set(false); present()">
+                Present full screen
+              </button>
+              <button
+                [disabled]="!!snapshot()?.revision && !editToken()"
+                (click)="dragging.set(!dragging()); tools.set(false)"
+              >
+                {{ dragging() ? "Finish moving" : "Move nodes" }}
+              </button>
+              <button (click)="baseline.click()">Compare with JSON…</button>
+              @if (compareRows().length) {
+                <button (click)="compareRows.set([]); graph.mark([])">
+                  Clear comparison
+                </button>
+              }
+            </div>
+          }
+          <input
+            #baseline
+            type="file"
+            hidden
+            accept=".json"
+            (change)="compareFile(baseline)"
+          />
+        </div>
+        @if (dragging()) {
+          <button class="drag-note" (click)="dragging.set(false)">
+            {{
+              snapshot()?.revision
+                ? "Moves save to workspace"
+                : "Local layout
+        only"
+            }}
+            · Done
+          </button>
+        }
+        @if (miniature()) {
+          <svg
+            id="mini"
+            aria-label="Diagram minimap"
+            [attr.viewBox]="miniBox()"
+          >
+            @for (box of mini(); track box.id) {
+              <rect
+                [attr.x]="box.x"
+                [attr.y]="box.y"
+                [attr.width]="box.width"
+                [attr.height]="box.height"
+                [class.active]="selected()?.id === box.id"
+                (click)="
+                  graph.center(box.x + box.width / 2, box.y + box.height / 2)
+                "
+              >
+                <title>{{ box.id }}</title>
+              </rect>
+            }
+            <rect
+              class="window"
+              [attr.x]="windowBox()[0]"
+              [attr.y]="windowBox()[1]"
+              [attr.width]="windowBox()[2]"
+              [attr.height]="windowBox()[3]"
+            ></rect>
+          </svg>
+        }
+        @if (context(); as point) {
+          <div
+            class="tool-menu pop"
+            [style.left.px]="point.x"
+            [style.top.px]="point.y"
+          >
+            <button (click)="copy(selected())" [disabled]="uploaded()">
+              Copy record link
+            </button>
+            <button (click)="graph.fit()">Fit diagram</button>
+            <button (click)="inspect(null)">Clear selection</button>
+          </div>
+        }
+      }
       @if (!current()?.nodes?.length) {
         <div id="empty">
           {{
@@ -637,6 +740,14 @@
         readonly
         (focus)="$any($event.target).select()"
       />
+    }
+    @if (modal().kind === "compare") {
+      @for (row of compareRows(); track $index) {
+        <p class="delta" [attr.data-change]="row.change">
+          <strong>{{ row.change }}</strong> · {{ row.section }} · {{ row.id }}
+          {{ row.fields.join(", ") }}
+        </p>
+      }
     }
     @if (modal().kind === "chat") {
       <p>

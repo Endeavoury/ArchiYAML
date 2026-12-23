@@ -1,9 +1,12 @@
 """Structural checks and reports on normalized models."""
 
 import json
+import re
+import sys
 from collections import defaultdict
 
-from . import load
+from . import list_types, load
+from .analysis import impact
 from .scaffold import check
 
 
@@ -80,9 +83,59 @@ def structure(model):
     return {"cycles": sorted(groups), "potentialSinglePointsOfFailure": sorted(cuts)}
 
 
+def diagram(model, args):
+    nodes = model["elements"]
+    if args.focus:
+        around = impact(
+            model, args.focus, depth=args.depth, direction="both", limit=500
+        )
+        ids = {args.focus, *[x["id"] for x in around["items"]]}
+        nodes = [n for n in nodes if n["id"] in ids]
+        if around["truncated"]:
+            print("Focus traversal limited by depth or record count", file=sys.stderr)
+    if args.viewpoint:
+        matches = [
+            v for v in model["views"] if args.viewpoint in (v.get("viewpoint"), v["id"])
+        ]
+        if matches:
+            visible = {x["ref"] for v in matches for x in v["nodes"]}
+            nodes = [n for n in nodes if n["id"] in visible]
+        elif args.viewpoint in list_types()["elements"]:
+            args.layer = args.viewpoint
+        else:
+            raise ValueError("Choose a view ID, viewpoint or layer")
+    if args.layer:
+        nodes = [n for n in nodes if n["group"] == args.layer]
+    if not nodes:
+        raise ValueError("No matching elements")
+    index = {x["id"]: f"n{i}" for i, x in enumerate(nodes)}
+    edges = [
+        e
+        for e in model["relationships"]
+        if e["source"] in index and e["target"] in index
+    ]
+    if args.format == "json":
+        return json.dumps(
+            {"elements": nodes, "relationships": edges}, ensure_ascii=False, indent=2
+        )
+    lines = ["flowchart " + args.direction]
+    for n in nodes:
+        label = re.sub(r"[^\w .-]", lambda m: f"#{ord(m[0])};", n.get("name", n["id"]))
+        lines.append(f'  {index[n["id"]]}["{label}"]')
+    for e in edges:
+        arrow = "---" if e["type"] == "Association" and not e.get("directed") else "-->"
+        lines.append(
+            f"  {index[e['source']]} {arrow}|{e['type']}| {index[e['target']]}"
+        )
+    return "\n".join(lines)
+
+
 def run(args):
     model = load(args.file)
     check(model, False, args.file)
+    if args.command == "diagram":
+        print(diagram(model, args))
+        return 0
     if args.command == "explain":
         from .kinds import describe_kind
 

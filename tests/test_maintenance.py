@@ -69,3 +69,13 @@ def test_cycle_and_cut():
         "cycles": [["a", "b"]],
         "potentialSinglePointsOfFailure": ["b"],
     }
+
+
+def test_diagram(capsys):
+    file = ["--file", "tests/fixtures/orders.yaml"]
+    assert main(["diagram", "--focus", "tracking", *file]) == 0
+    assert "-->|Serving|" in capsys.readouterr().out
+    assert main(["diagram", "--layer", "application", "--format", "json", *file]) == 0
+    graph = json.loads(capsys.readouterr().out)
+    assert len(graph["elements"]) == 1 and not graph["relationships"]
+    assert main(["diagram", "--viewpoint", "unknown", *file]) == 1

@@ -817,3 +817,166 @@ header a.bordered {
     padding: 0 8px;
   }
 }
+
+.workspace-tools,
+#mini,
+.drag-note {
+  position: absolute;
+  right: 18px;
+  top: 16px;
+  z-index: 2;
+}
+.tool-trigger,
+.tool-menu,
+#mini,
+.drag-note {
+  color: var(--ink);
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 3px 14px #25355712;
+}
+.workspace-tools {
+  z-index: 4;
+}
+.tool-menu {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  width: 198px;
+  padding: 6px;
+}
+.tool-menu.pop {
+  position: fixed;
+  z-index: 12;
+}
+.tool-menu button {
+  width: 100%;
+  justify-content: flex-start;
+}
+.tool-menu button:hover {
+  background: var(--lavender);
+}
+.drag-note {
+  right: auto;
+  left: 16px;
+  color: var(--accent);
+}
+#mini {
+  top: 62px;
+  width: min(28%, 188px);
+  height: 114px;
+  padding: 7px;
+  fill: #9d9bcf;
+}
+#mini rect {
+  cursor: pointer;
+}
+#mini rect:hover,
+#mini rect.active {
+  fill: #4430cc;
+}
+#mini .window {
+  fill: #624ece0c;
+  stroke: var(--accent);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+#map.moving .item {
+  cursor: move;
+}
+.item.related .wire,
+.item.related .shape {
+  stroke: #6754da;
+  stroke-width: 2.5;
+}
+.item[data-change="added"] :is(.shape, .wire) {
+  stroke: #008660;
+  stroke-width: 3;
+}
+.item[data-change="changed"] :is(.shape, .wire) {
+  stroke: #c16a00;
+  stroke-width: 3;
+}
+.delta {
+  padding: 8px;
+  border-left: 3px solid #ca7a1a;
+}
+.delta[data-change="added"] {
+  border-color: #008660;
+}
+.delta[data-change="removed"] {
+  border-color: #cc3958;
+}
+body.night {
+  color-scheme: dark;
+  --ink: #edf0ff;
+  --muted: #a9b5d1;
+  --accent: #ac9bff;
+  --lavender: #343450;
+  --border: #36405a;
+  color: var(--ink);
+  background: #141a29;
+}
+.night
+  :is(
+    header,
+    aside,
+    .bar,
+    footer,
+    .floating,
+    dialog,
+    .tool-menu,
+    .tool-trigger,
+    .drag-note,
+    #mini,
+    #details,
+    #nav,
+    .picker,
+    #searchBox,
+    input,
+    select,
+    #formats
+  ) {
+  background: #1d263b;
+  color: var(--ink);
+  border-color: var(--border);
+}
+.night :is(button, h1, h2, h3, small, summary, p, .swatch, label, a) {
+  color: var(--ink);
+}
+.night
+  :is(button:hover, button.active, .picker:hover, button[aria-pressed="true"]) {
+  background: var(--lavender);
+}
+.night #canvas {
+  background:
+    radial-gradient(#30384b 1px, transparent 1px) 0 0/19px 19px,
+    #111827;
+}
+.night .stage > g:first-child rect {
+  fill: #24324b;
+}
+.night .stage > g:first-child text {
+  fill: #fff;
+}
+.night :is(h2 span, #shareItem, #shareView, .summary:hover, .entry:hover) {
+  background: #323e5b;
+  color: #ececff;
+}
+.night .item:not(.related) .wire {
+  stroke: #b7c3da;
+}
+#canvas:fullscreen {
+  width: 100vw;
+  height: 100vh;
+}
+@media (max-width: 640px) {
+  .drag-note {
+    top: 60px;
+  }
+  .workspace-tools {
+    right: 10px;
+  }
+}

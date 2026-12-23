@@ -10,10 +10,13 @@ export function canvas(
   map: SVGSVGElement,
   onSelect: (item: Concept | null) => void,
   onZoom: (k: number) => void,
+  viewport: (bounds: number[]) => void,
+  moving: () => boolean,
 ) {
   const svg = select(map);
   let diagram: ReturnType<typeof render> | undefined;
   const zoomer = zoom<SVGSVGElement, unknown>()
+    .filter((e) => !moving() && (!e.ctrlKey || e.type === "wheel") && !e.button)
     .scaleExtent([0.01, 6])
     .extent((): [[number, number], [number, number]] => [
       [0, 0],
@@ -22,6 +25,8 @@ export function canvas(
     .on("zoom", (event) => {
       diagram?.stage.attr("transform", event.transform);
       onZoom(Math.round(event.transform.k * 100));
+      const { x, y, k } = event.transform;
+      viewport([-x / k, -y / k, map.clientWidth / k, map.clientHeight / k]);
     });
   svg
     .call(zoomer)
@@ -49,6 +54,8 @@ export function canvas(
   observer.observe(map);
   return {
     fit,
+    box: () => diagram?.box ?? [0, 0, 1, 1],
+    center: (x: number, y: number) => svg.call(zoomer.translateTo, x, y),
     positions: () => structuredClone(diagram?.positions ?? {}),
     scale: (k: number) => svg.call(zoomer.scaleBy, k),
     destroy() {
@@ -68,7 +75,28 @@ export function canvas(
       });
       fit();
     },
-    highlight(item: Concept | null) {
+    mark(rows: { id: string; change: string }[]) {
+      const changes = new Map(rows.map((r) => [r.id, r.change]));
+      svg
+        .selectAll<SVGGElement, unknown>(".item")
+        .attr("data-change", function () {
+          return changes.get(this.dataset.id!) ?? null;
+        });
+    },
+    highlight(item: Concept | null, edges: Concept[]) {
+      const adjacent = new Set<string>();
+      if (item)
+        for (const edge of edges)
+          if ([edge.id, edge.source, edge.target].includes(item.id)) {
+            adjacent.add(edge.id);
+            adjacent.add(edge.source!);
+            adjacent.add(edge.target!);
+          }
+      svg
+        .selectAll<SVGGElement, unknown>(".item")
+        .classed("related", function () {
+          return adjacent.has(this.dataset.id!);
+        });
       svg
         .selectAll<SVGGElement, unknown>(".item")
         .classed("selected", function () {

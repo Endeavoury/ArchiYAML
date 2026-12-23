@@ -131,3 +131,19 @@ python -m http.server 8081 --bind 127.0.0.1 --directory src/frontend/dist/pages
 ```
 
 Review the complete model, including its properties, before publishing `src/frontend/dist/pages`. The build validates the selected project strictly and includes its JSON export and kind definitions. Only the API deployment provides REST, MCP and uploads.
+
+## Interactive diagrams
+
+Open **Diagram tools** to switch theme, show the minimap or present the current view full screen. Click a rectangle on the minimap to center that node. Select a record to highlight its links. Right-click a node or relationship for a link or to fit the view.
+
+Choose **Move nodes** to drag a node and reroute its relationships. Static demos and local projects keep layout changes in the current browser session. Export the diagram before reloading. In an editable shared workspace, supply the edit token in the inspector first. Each drop saves a revision.
+
+For a comparison, export a baseline with `archiyaml export > before.json`, then open the updated model and choose **Compare with JSON**. The comparison lists added, removed and changed records by ID. Green and amber outlines indicate additions and changes visible on the current diagram. Clear the comparison from Diagram tools.
+
+Generate a Mermaid flowchart from the CLI. Select a view ID, layer or focus object. The default focus depth is one hop. For machine-readable output, use `--format json`.
+
+```sh
+archiyaml diagram --viewpoint overview --direction LR --format mermaid
+archiyaml diagram --layer application
+archiyaml diagram --focus tracking --depth 2
+```

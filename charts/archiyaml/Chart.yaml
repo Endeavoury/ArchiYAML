@@ -2,8 +2,8 @@ apiVersion: v2
 name: archiyaml
 description: ArchiYAML web viewer, REST API and read-only Model Context Protocol server
 type: application
-version: 2.1.0
-appVersion: "2.1.0"
+version: 2.2.0
+appVersion: "2.2.0"
 home: https://github.com/Endeavoury/ArchiYAML
 sources:
   - https://github.com/Endeavoury/ArchiYAML

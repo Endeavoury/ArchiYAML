@@ -4,6 +4,10 @@ Historical downloads through 1.1.0 are [reissued builds](docs/releases.md#histor
 
 ## Unreleased
 
+## [2.2.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.2.0)
+
+Interactive diagrams. Generate Mermaid and JSON diagrams, compare exported models, switch themes, navigate the minimap, drag elements and present a view full screen.
+
 ## [2.1.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.1.0)
 
 Project tools and architecture intelligence. Create a model from five validated templates, navigate dependencies, find cycles and bottlenecks, migrate YAML, edit multiple objects and watch validation results.

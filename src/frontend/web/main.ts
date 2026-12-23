@@ -1,3 +1,4 @@
+import { differences } from "./compare.js";
 import {
   Component,
   Directive,
@@ -126,7 +127,7 @@ const fields = (values?: Fields) =>
 type Modal = {
   title: string;
   message?: string;
-  kind?: "legend" | "upload" | "quality" | "chat";
+  kind?: "legend" | "upload" | "quality" | "chat" | "compare";
   url?: string;
   picker?: Awaited<ReturnType<typeof readFiles>>;
 };
@@ -144,6 +145,127 @@ type Modal = {
   templateUrl: "./viewer.html",
 })
 class Viewer {
+  readonly tools = signal(false);
+  readonly dark = signal(false);
+  readonly miniature = signal(false);
+  readonly dragging = signal(false);
+  readonly compareRows = signal<ReturnType<typeof differences>>([]);
+  readonly context = signal<{ x: number; y: number } | null>(null);
+  readonly mini = signal<
+    { id: string; x: number; y: number; width: number; height: number }[]
+  >([]);
+  readonly miniBox = signal("0 0 1 1");
+  readonly windowBox = signal([0, 0, 1, 1]);
+  private gesture?: {
+    node: SVGGElement;
+    id: string;
+    x: number;
+    y: number;
+    k: number;
+    transform: string;
+    pointer: number;
+  };
+
+  toggleTheme() {
+    this.dark.set(!this.dark());
+    document.body.classList.toggle("night", this.dark());
+  }
+  async present() {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.getElementById("canvas")!.requestFullscreen();
+    } catch (error) {
+      this.fail(error);
+    }
+  }
+  async compareFile(input: HTMLInputElement) {
+    const file = input.files?.[0];
+    input.value = "";
+    if (!file || !this.data()) return;
+    try {
+      if (file.size > 8 * 1024 * 1024)
+        throw Error("Choose an export smaller than 8 MB.");
+      const json = JSON.parse(await file.text());
+      const rows = differences(json.data ?? json, this.data());
+      this.compareRows.set(rows);
+      this.graph.mark(rows);
+      this.show({
+        title: "Architecture comparison",
+        kind: "compare",
+        message:
+          rows.length +
+          " changes from " +
+          file.name +
+          " to this model. Added and changed records are outlined in the current view.",
+      });
+    } catch (error) {
+      this.fail(error);
+    }
+  }
+  @HostListener("document:click", ["$event"])
+  dismiss(event: MouseEvent) {
+    this.context.set(null);
+    if (!(event.target as Element).closest(".workspace-tools"))
+      this.tools.set(false);
+  }
+  menu(event: MouseEvent) {
+    const id = (event.target as Element).closest<SVGGElement>(".item")?.dataset
+      .id;
+    const model = this.data();
+    if (!id || !model) return;
+    const record = [...model.elements, ...model.relationships].find(
+      (x) => x.id === id,
+    );
+    if (!record) return;
+    event.preventDefault();
+    this.inspect(record);
+    this.context.set({
+      x: Math.max(0, Math.min(event.clientX, window.innerWidth - 210)),
+      y: Math.max(0, Math.min(event.clientY, window.innerHeight - 156)),
+    });
+  }
+  startMove(event: PointerEvent) {
+    if (!this.dragging() || event.button !== 0 || this.editing) return;
+    const node = (event.target as Element).closest<SVGGElement>(".item");
+    const id = node?.dataset.id;
+    if (!node || !id || !Object.hasOwn(this.graph.positions(), id)) return;
+    node.setPointerCapture(event.pointerId);
+    this.gesture = {
+      node,
+      id,
+      x: event.clientX,
+      y: event.clientY,
+      k: node.getScreenCTM()?.a || 1,
+      transform: node.getAttribute("transform") || "",
+      pointer: event.pointerId,
+    };
+  }
+  drag(event: PointerEvent, finish = false) {
+    const g = this.gesture;
+    if (!g || event.pointerId !== g.pointer) return;
+    const dx = Math.round((event.clientX - g.x) / g.k),
+      dy = Math.round((event.clientY - g.y) / g.k);
+    if (!finish) {
+      g.node.setAttribute(
+        "transform",
+        "translate(" + dx + "," + dy + ") " + g.transform,
+      );
+      return;
+    }
+    g.node.setAttribute("transform", g.transform);
+    this.gesture = undefined;
+    if (event.type === "pointercancel" || (!dx && !dy)) return;
+    if (this.snapshot()?.revision) void this.move(g.id, dx, dy);
+    else {
+      const view = this.current()!;
+      const positions = this.graph.positions();
+      positions[g.id].x += dx;
+      positions[g.id].y += dy;
+      view.nodes = view.nodes.map((n) => ({ ...n, bounds: positions[n.ref] }));
+      this.automatic.set(false);
+      this.draw();
+    }
+  }
   private refresh?: number;
   private editing = false;
   readonly editToken = signal("");
@@ -209,7 +331,12 @@ class Viewer {
     }
   }
   async sync() {
-    if (this.editing || document.hidden || this.dialog().nativeElement.open)
+    if (
+      this.editing ||
+      this.gesture ||
+      document.hidden ||
+      this.dialog().nativeElement.open
+    )
       return;
     const revision = this.snapshot()?.revision;
     if (!revision) return;
@@ -456,6 +583,8 @@ class Viewer {
       this.map().nativeElement,
       (item) => this.inspect(item),
       (k) => this.percent.set(k),
+      (rect) => this.windowBox.set(rect),
+      () => !!this.gesture,
     );
     try {
       const names = this.staticProject
@@ -474,6 +603,7 @@ class Viewer {
   }
   ngOnDestroy() {
     window.clearInterval(this.refresh);
+
     this.graph?.destroy();
   }
   async open(name: string, files?: Record<string, string>) {
@@ -494,9 +624,12 @@ class Viewer {
       if (sequence !== this.requestId) return;
       const restore = !files && (!this.project() || name === this.project());
       window.clearInterval(this.refresh);
-      if (result.revision)
+
+      this.dragging.set(false);
+      this.compareRows.set([]);
+      if (result.revision) {
         this.refresh = window.setInterval(() => this.sync(), 2000);
-      else this.editToken.set("");
+      } else this.editToken.set("");
       this.snapshot.set(result);
       this.project.set(name);
       this.uploaded.set(!!files);
@@ -547,6 +680,14 @@ class Viewer {
       this.error.set(false);
       this.inspect(null);
       this.graph.draw(this.data()!, view, this.automatic(), this.labels());
+      this.graph.mark(this.compareRows());
+      this.miniBox.set(this.graph.box().join(" "));
+      this.mini.set(
+        Object.entries(this.graph.positions()).map(([id, b]) => ({
+          id,
+          ...(b as { x: number; y: number; width: number; height: number }),
+        })),
+      );
     } catch (error) {
       this.error.set(true);
       this.fail(error);
@@ -660,7 +801,7 @@ class Viewer {
   }
   inspect(item: Concept | null) {
     this.selected.set(item);
-    this.graph.highlight(item);
+    this.graph.highlight(item, this.data()?.relationships ?? []);
     this.inspector().nativeElement.scrollTop = 0;
     document.body.classList.remove("expanded");
     if (this.current())
@@ -743,13 +884,20 @@ class Viewer {
   @HostListener("document:keydown", ["$event"])
   key(event: KeyboardEvent) {
     if (this.dialog().nativeElement.open) return;
+    if (event.key === "Escape") {
+      this.tools.set(false);
+      this.context.set(null);
+    }
     if (event.key === "Escape" && this.exportOpen()) {
       this.closeExport();
       return;
     }
     if (event.key === "Escape") this.inspect(null);
     const input = this.search().nativeElement;
-    if (event.key === "/" && document.activeElement !== input) {
+    if (
+      event.key === "/" &&
+      !document.activeElement?.matches("input,textarea,select")
+    ) {
       event.preventDefault();
       document.body.classList.remove("closed");
       document.body.classList.add("expanded");

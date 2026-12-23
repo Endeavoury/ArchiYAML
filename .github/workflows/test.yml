@@ -179,6 +179,10 @@ jobs:
               echo 'Project tools and architecture intelligence. Create a model from five validated templates, navigate dependencies, find cycles and bottlenecks, migrate YAML, edit multiple objects and watch validation results.'
               echo
             fi
+            if [[ "$VERSION" == "2.2.0" ]]; then
+              echo 'Interactive diagrams. Generate Mermaid and JSON diagrams, compare exported models, switch themes, navigate the minimap, drag elements and present a view full screen.'
+              echo
+            fi
             echo "This release uses the [ArchiYAML Source-Available License 1.0](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/LICENSE.md). Internal use and contributions are permitted. Separate products and third-party hosting require prior written permission."
             echo
             echo "Helm chart: oci://$registry/charts/archiyaml --version $VERSION"

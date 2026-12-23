@@ -54,3 +54,11 @@ def register(new, commands):
     new("explain", "Explain a record and its connections", insights.run).add_argument(
         "id"
     )
+    c = new(
+        "diagram", "Generate a filtered Mermaid diagram or JSON subgraph", insights.run
+    )
+    for field in ("layer", "viewpoint", "focus"):
+        c.add_argument("--" + field)
+    c.add_argument("--depth", type=int, default=1)
+    c.add_argument("--format", choices=["mermaid", "json"], default="mermaid")
+    c.add_argument("--direction", choices=["TB", "BT", "LR", "RL"], default="LR")

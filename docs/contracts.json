@@ -295,6 +295,33 @@
         "-o"
       ]
     ],
+    "diagram": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "--layer"
+      ],
+      [
+        "--viewpoint"
+      ],
+      [
+        "--focus"
+      ],
+      [
+        "--depth"
+      ],
+      [
+        "--format"
+      ],
+      [
+        "--direction"
+      ]
+    ],
     "diff": [
       [
         "-h",
