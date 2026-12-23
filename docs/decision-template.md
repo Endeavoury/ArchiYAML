@@ -19,7 +19,7 @@ Describe ownership, migration, trade-offs and follow-up work.
 Copy this template to your repository. Add the following under the manifest's `spec.properties`, replacing the example URL. Use `model.properties` in compact models.
 
 ```yaml
-archyaml.decisions:
+archiyaml.decisions:
   - id: adr-001
     title: Use a shared tracking service
     status: proposed

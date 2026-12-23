@@ -6,7 +6,7 @@ from pathlib import Path
 from flask import Flask, abort, jsonify, request
 from werkzeug.exceptions import HTTPException
 
-from archyaml import (
+from archiyaml import (
     describe_kind,
     get_element,
     get_neighbors,
@@ -16,8 +16,8 @@ from archyaml import (
     store,
     with_kind_context,
 )
-from archyaml.analysis import impact
-from archyaml.diagnostics import diagnostics
+from archiyaml.analysis import impact
+from archiyaml.diagnostics import diagnostics
 
 from .collaboration import features, shared_snapshot
 from .reports import report
@@ -26,7 +26,7 @@ from .workspace import filenames, uploaded_project, validated_project
 app = Flask(__name__, static_folder=None)
 app.register_blueprint(features)
 app.config.update(
-    MODELS=Path(os.environ.get("ARCHYAML_MODELS", "/models")),
+    MODELS=Path(os.environ.get("ARCHIYAML_MODELS", "/models")),
     MAX_CONTENT_LENGTH=8 * 1024 * 1024,
 )
 
@@ -87,10 +87,10 @@ def read_project(name, root=None):
 
 
 def snapshot(name, root=None):
-    if name == store.NAME and os.getenv("ARCHYAML_DB"):
+    if name == store.NAME and os.getenv("ARCHIYAML_DB"):
         return shared_snapshot()
     model, warnings = read_project(name, root)
-    options = {"chat": True} if os.getenv("ARCHYAML_OLLAMA_MODEL") else {}
+    options = {"chat": True} if os.getenv("ARCHIYAML_OLLAMA_MODEL") else {}
     return jsonify(**with_kind_context(model), warnings=warnings, **options)
 
 

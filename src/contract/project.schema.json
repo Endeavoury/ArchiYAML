@@ -469,7 +469,7 @@
           ],
           "properties": {
             "apiVersion": {
-              "const": "archyaml/v1"
+              "const": "archiyaml/v1"
             },
             "kind": {
               "oneOf": [
@@ -477,67 +477,67 @@
                   "const": "Composition",
                   "description": "A whole includes a constituent as an integral part of its structure. Which concept forms an integral part of this whole?",
                   "title": "Composition",
-                  "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Composition"
+                  "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Composition"
                 },
                 {
                   "const": "Aggregation",
                   "description": "A collection brings together members that can retain their independent identities. Which members are collected together?",
                   "title": "Aggregation",
-                  "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Aggregation"
+                  "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Aggregation"
                 },
                 {
                   "const": "Assignment",
                   "description": "A participant takes on responsibility for a role, behavior, storage or execution. Who performs the work or what hosts the item?",
                   "title": "Assignment",
-                  "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Assignment"
+                  "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Assignment"
                 },
                 {
                   "const": "Realization",
                   "description": "A concrete concept helps create, maintain or implement a more abstract concept. What concrete implementation makes this abstraction possible?",
                   "title": "Realization",
-                  "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Realization"
+                  "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Realization"
                 },
                 {
                   "const": "Serving",
                   "description": "A provider makes its functionality available for use by a consumer. Which provider supports this consumer?",
                   "title": "Serving",
-                  "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Serving"
+                  "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Serving"
                 },
                 {
                   "const": "Access",
                   "description": "An active participant or behavior observes or changes passive information or material. What does the participant read or write?",
                   "title": "Access",
-                  "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Access"
+                  "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Access"
                 },
                 {
                   "const": "Influence",
                   "description": "A factor affects how a motivation element is achieved or implemented. What affects the attainment of the target?",
                   "title": "Influence",
-                  "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Influence"
+                  "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Influence"
                 },
                 {
                   "const": "Association",
                   "description": "A connection whose meaning is unspecified or is outside the more specific relationship kinds. Is there a relevant link without a more precise relationship type?",
                   "title": "Association",
-                  "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Association"
+                  "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Association"
                 },
                 {
                   "const": "Triggering",
                   "description": "One occurrence or behavior precedes or causes another in time. What starts or precedes the next behavior?",
                   "title": "Triggering",
-                  "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Triggering"
+                  "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Triggering"
                 },
                 {
                   "const": "Flow",
                   "description": "Something passes from a sender to a receiver, such as a package, message or payment. What is transferred and between whom?",
                   "title": "Flow",
-                  "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Flow"
+                  "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Flow"
                 },
                 {
                   "const": "Specialization",
                   "description": "A specific concept is a particular kind of a more general concept. Which concept is the more specific case?",
                   "title": "Specialization",
-                  "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Specialization"
+                  "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Specialization"
                 }
               ]
             },
@@ -926,7 +926,7 @@
           "additionalProperties": false,
           "properties": {
             "apiVersion": {
-              "const": "archyaml/v1"
+              "const": "archiyaml/v1"
             },
             "kind": {
               "oneOf": [
@@ -934,7 +934,7 @@
                   "const": "View",
                   "description": "A named selection of model elements and relationships with optional layout and styling for a particular audience. Which existing concepts and links should this audience see?",
                   "title": "View",
-                  "x-archyaml-kind": "archyaml://catalog/archyaml/v1/View"
+                  "x-archiyaml-kind": "archiyaml://catalog/archiyaml/v1/View"
                 }
               ]
             },
@@ -1313,7 +1313,7 @@
     "additionalProperties": false,
     "properties": {
       "apiVersion": {
-        "const": "archyaml/v1"
+        "const": "archiyaml/v1"
       },
       "kind": {
         "oneOf": [
@@ -1321,7 +1321,7 @@
             "const": "Architecture",
             "description": "An ArchiYAML project that declares the language version, element directory, relationships and views sharing one ID space. Which concepts and relationships belong to this model?",
             "title": "Architecture",
-            "x-archyaml-kind": "archyaml://catalog/archyaml/v1/Architecture"
+            "x-archiyaml-kind": "archiyaml://catalog/archiyaml/v1/Architecture"
           }
         ]
       },

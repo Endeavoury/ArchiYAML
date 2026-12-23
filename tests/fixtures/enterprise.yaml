@@ -1,4 +1,4 @@
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Architecture
 metadata:
   name: logistics
@@ -12,11 +12,11 @@ spec:
   lifecycle: pilot
   elements: enterprise-elements
   relationships:
-    - apiVersion: archyaml/v1
+    - apiVersion: archiyaml/v1
       kind: Realization
       metadata: {name: achieve}
       spec: {source: dispatch, target: speed}
-    - apiVersion: archyaml/v1
+    - apiVersion: archiyaml/v1
       kind: Serving
       metadata:
         name: supports
@@ -27,40 +27,40 @@ spec:
         target: fulfill
         owner: order-platform
         properties: {fallback: manual-tracking}
-    - apiVersion: archyaml/v1
+    - apiVersion: archiyaml/v1
       kind: Realization
       metadata: {name: expose}
       spec: {source: compute, target: tracking}
-    - apiVersion: archyaml/v1
+    - apiVersion: archiyaml/v1
       kind: Assignment
       metadata: {name: perform}
       spec: {source: backend, target: compute}
-    - apiVersion: archyaml/v1
+    - apiVersion: archiyaml/v1
       kind: Assignment
       metadata: {name: deploy}
       spec: {source: host, target: release}
-    - apiVersion: archyaml/v1
+    - apiVersion: archiyaml/v1
       kind: Realization
       metadata: {name: deliver}
       spec: {source: pilot, target: package}
-    - apiVersion: archyaml/v1
+    - apiVersion: archiyaml/v1
       kind: Realization
       metadata: {name: enable}
       spec: {source: fulfill, target: dispatch}
-    - apiVersion: archyaml/v1
+    - apiVersion: archiyaml/v1
       kind: Aggregation
       metadata: {name: contain}
       spec: {source: depot, target: host}
-    - apiVersion: archyaml/v1
+    - apiVersion: archiyaml/v1
       kind: Realization
       metadata: {name: implement}
       spec: {source: release, target: backend}
-    - apiVersion: archyaml/v1
+    - apiVersion: archiyaml/v1
       kind: Realization
       metadata: {name: supply}
       spec: {source: package, target: release}
   views:
-    - apiVersion: archyaml/v1
+    - apiVersion: archiyaml/v1
       kind: View
       metadata:
         name: outcomes
@@ -72,7 +72,7 @@ spec:
         direction: LR
         nodes: [speed.yaml, dispatch.yaml, fulfill.yaml, tracking.yaml]
         edges: [{ref: achieve}, {ref: enable}, {ref: supports}]
-    - apiVersion: archyaml/v1
+    - apiVersion: archiyaml/v1
       kind: View
       metadata:
         name: rollout

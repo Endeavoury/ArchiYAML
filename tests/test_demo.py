@@ -32,8 +32,8 @@ def test_order_demo(capsys):
 def test_traversal():
     import pytest
 
-    from archyaml import load
-    from archyaml.analysis import impact, orphans
+    from archiyaml import load
+    from archiyaml.analysis import impact, orphans
 
     model = load("docs/demo/orders.yaml")
     assert not orphans(model)

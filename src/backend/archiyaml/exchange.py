@@ -8,7 +8,7 @@ from . import list_types, validate
 
 NS = "http://www.opengroup.org/xsd/archimate/3.0/"
 TYPE = "{http://www.w3.org/2001/XMLSchema-instance}type"
-EXTRA = "archyaml.v1.fields"
+EXTRA = "archiyaml.v1.fields"
 
 
 def checked(model):
@@ -37,7 +37,7 @@ def export_xml(model):
             prop = ET.SubElement(
                 ET.SubElement(node, "properties"),
                 "property",
-                propertyDefinitionRef="_archyaml",
+                propertyDefinitionRef="_archiyaml",
             )
             ET.SubElement(prop, "value").text = json.dumps(extra, ensure_ascii=False)
 
@@ -65,7 +65,7 @@ def export_xml(model):
     definition = ET.SubElement(
         ET.SubElement(root, "propertyDefinitions"),
         "propertyDefinition",
-        identifier="_archyaml",
+        identifier="_archiyaml",
         type="string",
     )
     ET.SubElement(definition, "name").text = EXTRA

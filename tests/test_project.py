@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-import archyaml as api
+import archiyaml as api
 
 
 @pytest.fixture

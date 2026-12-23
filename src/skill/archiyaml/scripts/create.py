@@ -4,8 +4,8 @@ import argparse
 import sys
 from pathlib import Path
 
-from archyaml.io import parse_yaml
-from archyaml.scaffold import create
+from archiyaml.io import parse_yaml
+from archiyaml.scaffold import create
 
 
 def main():

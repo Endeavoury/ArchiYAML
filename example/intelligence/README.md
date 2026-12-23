@@ -186,7 +186,7 @@ For an agent-assisted review, ask “Which records support the port assessment, 
 Run these commands from the [repository root](../../README.md). Compose mounts only the example folder read-only. Open the [local diagram](http://127.0.0.1:8080).
 
 ```sh
-ARCHYAML_MODELS=./example/intelligence docker compose up --build -d --wait
+ARCHIYAML_MODELS=./example/intelligence docker compose up --build -d --wait
 ```
 
 ## Edit and verify
@@ -195,9 +195,9 @@ Edit [intelligence.yaml](intelligence.yaml) and [elements](elements/). Keep stab
 
 ```sh
 demo=example/intelligence
-archyaml validate "$demo/intelligence.yaml" --strict
-archyaml export "$demo/intelligence.yaml" --json > "$demo/exports/intelligence.json"
-archyaml view "$demo/intelligence.yaml" overview --json > "$demo/exports/overview.json"
+archiyaml validate "$demo/intelligence.yaml" --strict
+archiyaml export "$demo/intelligence.yaml" --json > "$demo/exports/intelligence.json"
+archiyaml view "$demo/intelligence.yaml" overview --json > "$demo/exports/overview.json"
 python -m pytest -q "$demo"
 ```
 
@@ -211,7 +211,7 @@ npm ci --prefix src/frontend
 npm run preview --prefix src/frontend -- "$demo/intelligence.yaml" overview "$demo/intelligence.svg"
 npm run preview --prefix src/frontend -- "$demo/intelligence.yaml" foundry-functions "$demo/foundry-functions.svg"
 npm run pages --prefix src/frontend -- "$demo/intelligence.yaml" https://github.com/Endeavoury/ArchiYAML/tree/master/example/intelligence
-ARCHYAML_TEST_MODEL="$demo/exports/intelligence.json" npm test --prefix src/frontend
+ARCHIYAML_TEST_MODEL="$demo/exports/intelligence.json" npm test --prefix src/frontend
 ```
 
 This command builds a standalone preview. The [release workflow](../../docs/releases.md#publish-the-pages-demos) publishes this example under `/intelligence/` and keeps Google at the site root.

@@ -18,7 +18,7 @@ def diagnostics(report, fallback="<memory>"):
                 code = message.split()[0] + "_relationship"
             elif (
                 "policy rule" in message
-                or "archyaml/v1 Policy" in message
+                or "archiyaml/v1 Policy" in message
                 or "spec.rules array" in message
             ):
                 code = "invalid_policy"
