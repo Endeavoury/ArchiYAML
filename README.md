@@ -18,7 +18,7 @@ The Python library and CLI validate models and export JSON. The web viewer rende
 From the repository root, run the [Intelligence Cycle example](example/intelligence/README.md) with Docker Compose.
 
 ```sh
-ARCHYAML_MODELS=./example/intelligence docker compose up --build -d --wait
+ARCHIYAML_MODELS=./example/intelligence docker compose up --build -d --wait
 ```
 
 Open [the local viewer](http://127.0.0.1:8080/#view/foundry-functions). Select **Link claims to observations** and follow **Other views** to see which records it reads. Stop the services with `docker compose down`.
@@ -27,8 +27,8 @@ To work from the command line, use Python 3.11+ in a virtual environment.
 
 ```sh
 python -m pip install .
-archyaml validate tests/fixtures/orders.yaml --strict
-archyaml view tests/fixtures/orders.yaml overview --json
+archiyaml validate tests/fixtures/orders.yaml --strict
+archiyaml view tests/fixtures/orders.yaml overview --json
 ```
 
 ## Documentation

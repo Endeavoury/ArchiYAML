@@ -1,4 +1,4 @@
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Architecture
 metadata:
   name: architecture
@@ -7,7 +7,7 @@ spec:
   archimate: '3.2'
   elements: relationship-elements
   relationships:
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Composition
     metadata:
       name: composition
@@ -18,7 +18,7 @@ spec:
         portfolio: delivery
       annotations:
         example.org/review-cycle: quarterly
-        archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Composition
+        archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Composition
       tags:
       - orders
       - structural
@@ -33,7 +33,7 @@ spec:
       lifecycle: production
       properties:
         partResponsibility: Pack the confirmed order
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Aggregation
     metadata:
       name: aggregation
@@ -45,7 +45,7 @@ spec:
         portfolio: delivery
       annotations:
         example.org/review-cycle: quarterly
-        archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Aggregation
+        archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Aggregation
       tags:
       - orders
       - structural
@@ -60,7 +60,7 @@ spec:
       lifecycle: production
       properties:
         membership: regional
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: assignment
@@ -72,7 +72,7 @@ spec:
         portfolio: delivery
       annotations:
         example.org/review-cycle: quarterly
-        archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Assignment
+        archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Assignment
       tags:
       - orders
       - structural
@@ -87,7 +87,7 @@ spec:
       lifecycle: production
       properties:
         coverage: weekday-shift
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: realization
@@ -99,7 +99,7 @@ spec:
         portfolio: delivery
       annotations:
         example.org/review-cycle: quarterly
-        archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Realization
+        archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Realization
       tags:
       - orders
       - structural
@@ -114,7 +114,7 @@ spec:
       lifecycle: production
       properties:
         evidence: arrival-estimate-acceptance-test
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: serving
@@ -125,7 +125,7 @@ spec:
         portfolio: delivery
       annotations:
         example.org/review-cycle: quarterly
-        archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Serving
+        archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Serving
       tags:
       - orders
       - dependency
@@ -141,7 +141,7 @@ spec:
       properties:
         criticality: high
         fallback: manual-tracking
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: access
@@ -153,7 +153,7 @@ spec:
         portfolio: delivery
       annotations:
         example.org/review-cycle: quarterly
-        archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Access
+        archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Access
       tags:
       - orders
       - dependency
@@ -169,7 +169,7 @@ spec:
       lifecycle: production
       properties:
         purpose: update-fulfillment-status
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Influence
     metadata:
       name: influence
@@ -180,7 +180,7 @@ spec:
         portfolio: delivery
       annotations:
         example.org/review-cycle: quarterly
-        archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Influence
+        archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Influence
       tags:
       - orders
       - dependency
@@ -196,7 +196,7 @@ spec:
       lifecycle: production
       properties:
         rationale: Delays increase the cost of each delivery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: association
@@ -208,7 +208,7 @@ spec:
         portfolio: delivery
       annotations:
         example.org/review-cycle: quarterly
-        archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Association
+        archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Association
       tags:
       - orders
       - dependency
@@ -224,7 +224,7 @@ spec:
       lifecycle: production
       properties:
         context: dispatch-queue
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Triggering
     metadata:
       name: triggering
@@ -235,7 +235,7 @@ spec:
         portfolio: delivery
       annotations:
         example.org/review-cycle: quarterly
-        archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Triggering
+        archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Triggering
       tags:
       - orders
       - dynamic
@@ -250,7 +250,7 @@ spec:
       lifecycle: production
       properties:
         condition: Payment confirmed
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Flow
     metadata:
       name: flow
@@ -262,7 +262,7 @@ spec:
         portfolio: delivery
       annotations:
         example.org/review-cycle: quarterly
-        archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Flow
+        archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Flow
       tags:
       - orders
       - dynamic
@@ -279,7 +279,7 @@ spec:
       properties:
         unit: parcel
         frequency: per-order
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Specialization
     metadata:
       name: specialization
@@ -290,7 +290,7 @@ spec:
         portfolio: delivery
       annotations:
         example.org/review-cycle: quarterly
-        archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Specialization
+        archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Specialization
       tags:
       - orders
       - other

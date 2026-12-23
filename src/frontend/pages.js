@@ -10,7 +10,7 @@ if (!input)
   throw Error("Supply a project YAML path and optionally an HTTPS source URL.");
 const project = resolve(input);
 const model = execFileSync(
-  "archyaml",
+  "archiyaml",
   ["export", project, "--strict", "--with-context"],
   { maxBuffer: 32 * 1024 * 1024 },
 );

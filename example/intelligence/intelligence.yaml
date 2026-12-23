@@ -1,4 +1,4 @@
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Architecture
 metadata:
   name: intelligence
@@ -20,7 +20,7 @@ spec:
   archimate: '3.2'
   elements: elements
   relationships:
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Triggering
     metadata:
       name: stage-plan-triggering-stage-collect
@@ -28,28 +28,28 @@ spec:
     spec:
       source: stage-plan
       target: stage-collect
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-plan-serving-stage-plan
     spec:
       source: cap-plan
       target: stage-plan
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Composition
     metadata:
       name: mission-composition-stage-plan
     spec:
       source: mission
       target: stage-plan
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: role-plan-assignment-plan
     spec:
       source: role-plan
       target: plan
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Flow
     metadata:
       name: plan-flow-collect
@@ -57,7 +57,7 @@ spec:
       label: Question
       source: plan
       target: collect
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: plan-access-record-plan
@@ -65,7 +65,7 @@ spec:
       accessMode: write
       source: plan
       target: record-plan
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: collect-access-record-plan
@@ -73,35 +73,35 @@ spec:
       accessMode: read
       source: collect
       target: record-plan
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: plan-realization-cap-plan
     spec:
       source: plan
       target: cap-plan
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: request-service-serving-plan
     spec:
       source: request-service
       target: plan
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: app-plan-assignment-function-plan
     spec:
       source: app-plan
       target: function-plan
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: function-plan-realization-request-service
     spec:
       source: function-plan
       target: request-service
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Triggering
     metadata:
       name: stage-collect-triggering-stage-process
@@ -109,28 +109,28 @@ spec:
     spec:
       source: stage-collect
       target: stage-process
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-collect-serving-stage-collect
     spec:
       source: cap-collect
       target: stage-collect
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Composition
     metadata:
       name: mission-composition-stage-collect
     spec:
       source: mission
       target: stage-collect
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: role-collect-assignment-collect
     spec:
       source: role-collect
       target: collect
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Flow
     metadata:
       name: collect-flow-process
@@ -138,7 +138,7 @@ spec:
       label: Reports
       source: collect
       target: process
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: collect-access-record-collect
@@ -146,7 +146,7 @@ spec:
       accessMode: write
       source: collect
       target: record-collect
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: process-access-record-collect
@@ -154,35 +154,35 @@ spec:
       accessMode: read
       source: process
       target: record-collect
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: collect-realization-cap-collect
     spec:
       source: collect
       target: cap-collect
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: catalog-service-serving-collect
     spec:
       source: catalog-service
       target: collect
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: app-collect-assignment-function-collect
     spec:
       source: app-collect
       target: function-collect
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: function-collect-realization-catalog-service
     spec:
       source: function-collect
       target: catalog-service
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Triggering
     metadata:
       name: stage-process-triggering-stage-analyze
@@ -190,28 +190,28 @@ spec:
     spec:
       source: stage-process
       target: stage-analyze
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-process-serving-stage-process
     spec:
       source: cap-process
       target: stage-process
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Composition
     metadata:
       name: mission-composition-stage-process
     spec:
       source: mission
       target: stage-process
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: role-process-assignment-process
     spec:
       source: role-process
       target: process
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Flow
     metadata:
       name: process-flow-analyze
@@ -219,7 +219,7 @@ spec:
       label: Timeline
       source: process
       target: analyze
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: process-access-record-process
@@ -227,7 +227,7 @@ spec:
       accessMode: write
       source: process
       target: record-process
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: analyze-access-record-process
@@ -235,35 +235,35 @@ spec:
       accessMode: read
       source: analyze
       target: record-process
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: process-realization-cap-process
     spec:
       source: process
       target: cap-process
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: timeline-service-serving-process
     spec:
       source: timeline-service
       target: process
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: app-process-assignment-function-process
     spec:
       source: app-process
       target: function-process
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: function-process-realization-timeline-service
     spec:
       source: function-process
       target: timeline-service
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Triggering
     metadata:
       name: stage-analyze-triggering-stage-disseminate
@@ -271,28 +271,28 @@ spec:
     spec:
       source: stage-analyze
       target: stage-disseminate
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-analyze-serving-stage-analyze
     spec:
       source: cap-analyze
       target: stage-analyze
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Composition
     metadata:
       name: mission-composition-stage-analyze
     spec:
       source: mission
       target: stage-analyze
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: role-analyze-assignment-analyze
     spec:
       source: role-analyze
       target: analyze
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Flow
     metadata:
       name: analyze-flow-disseminate
@@ -300,7 +300,7 @@ spec:
       label: Judgments
       source: analyze
       target: disseminate
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: analyze-access-record-analyze
@@ -308,7 +308,7 @@ spec:
       accessMode: write
       source: analyze
       target: record-analyze
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: disseminate-access-record-analyze
@@ -316,35 +316,35 @@ spec:
       accessMode: read
       source: disseminate
       target: record-analyze
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: analyze-realization-cap-analyze
     spec:
       source: analyze
       target: cap-analyze
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: analysis-service-serving-analyze
     spec:
       source: analysis-service
       target: analyze
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: app-analyze-assignment-function-analyze
     spec:
       source: app-analyze
       target: function-analyze
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: function-analyze-realization-analysis-service
     spec:
       source: function-analyze
       target: analysis-service
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Triggering
     metadata:
       name: stage-disseminate-triggering-stage-evaluate
@@ -352,28 +352,28 @@ spec:
     spec:
       source: stage-disseminate
       target: stage-evaluate
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-disseminate-serving-stage-disseminate
     spec:
       source: cap-disseminate
       target: stage-disseminate
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Composition
     metadata:
       name: mission-composition-stage-disseminate
     spec:
       source: mission
       target: stage-disseminate
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: role-disseminate-assignment-disseminate
     spec:
       source: role-disseminate
       target: disseminate
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Flow
     metadata:
       name: disseminate-flow-evaluate
@@ -381,7 +381,7 @@ spec:
       label: Brief
       source: disseminate
       target: evaluate
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: disseminate-access-record-disseminate
@@ -389,7 +389,7 @@ spec:
       accessMode: write
       source: disseminate
       target: record-disseminate
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: evaluate-access-record-disseminate
@@ -397,35 +397,35 @@ spec:
       accessMode: read
       source: evaluate
       target: record-disseminate
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: disseminate-realization-cap-disseminate
     spec:
       source: disseminate
       target: cap-disseminate
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: briefing-service-serving-disseminate
     spec:
       source: briefing-service
       target: disseminate
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: app-disseminate-assignment-function-disseminate
     spec:
       source: app-disseminate
       target: function-disseminate
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: function-disseminate-realization-briefing-service
     spec:
       source: function-disseminate
       target: briefing-service
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Triggering
     metadata:
       name: stage-evaluate-triggering-stage-plan
@@ -433,28 +433,28 @@ spec:
     spec:
       source: stage-evaluate
       target: stage-plan
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-evaluate-serving-stage-evaluate
     spec:
       source: cap-evaluate
       target: stage-evaluate
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Composition
     metadata:
       name: mission-composition-stage-evaluate
     spec:
       source: mission
       target: stage-evaluate
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: role-evaluate-assignment-evaluate
     spec:
       source: role-evaluate
       target: evaluate
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Flow
     metadata:
       name: evaluate-flow-plan
@@ -462,7 +462,7 @@ spec:
       label: Feedback
       source: evaluate
       target: plan
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: evaluate-access-record-evaluate
@@ -470,7 +470,7 @@ spec:
       accessMode: write
       source: evaluate
       target: record-evaluate
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: plan-access-record-evaluate
@@ -478,42 +478,42 @@ spec:
       accessMode: read
       source: plan
       target: record-evaluate
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: evaluate-realization-cap-evaluate
     spec:
       source: evaluate
       target: cap-evaluate
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: feedback-service-serving-evaluate
     spec:
       source: feedback-service
       target: evaluate
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: app-evaluate-assignment-function-evaluate
     spec:
       source: app-evaluate
       target: function-evaluate
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: function-evaluate-realization-feedback-service
     spec:
       source: function-evaluate
       target: feedback-service
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: desk-association-uncertainty
     spec:
       source: desk
       target: uncertainty
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Influence
     metadata:
       name: uncertainty-influence-decision
@@ -521,35 +521,35 @@ spec:
       source: uncertainty
       strength: ++
       target: decision
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: option-realization-decision
     spec:
       source: option
       target: decision
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: mission-realization-option
     spec:
       source: mission
       target: option
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: mission-association-trust
     spec:
       source: mission
       target: trust
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: trace-realization-decision
     spec:
       source: trace
       target: decision
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Influence
     metadata:
       name: standard-influence-decision
@@ -557,119 +557,119 @@ spec:
       source: standard
       strength: +
       target: decision
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: privacy-realization-decision
     spec:
       source: privacy
       target: decision
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: analyze-realization-trace
     spec:
       source: analyze
       target: trace
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: odni-assignment-odni-role
     spec:
       source: odni
       target: odni-role
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: odni-role-association-odni-context
     spec:
       source: odni-role
       target: odni-context
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: fbi-assignment-fbi-role
     spec:
       source: fbi
       target: fbi-role
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: fbi-role-association-fbi-context
     spec:
       source: fbi-role
       target: fbi-context
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: nsa-assignment-nsa-role
     spec:
       source: nsa
       target: nsa-role
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: nsa-role-association-nsa-context
     spec:
       source: nsa-role
       target: nsa-context
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: cia-assignment-cia-role
     spec:
       source: cia
       target: cia-role
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: cia-role-association-cia-context
     spec:
       source: cia-role
       target: cia-context
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: nga-assignment-nga-role
     spec:
       source: nga
       target: nga-role
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: nga-role-association-nga-context
     spec:
       source: nga-role
       target: nga-context
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: dia-assignment-dia-role
     spec:
       source: dia
       target: dia-role
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: dia-role-association-dia-context
     spec:
       source: dia-role
       target: dia-context
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: inr-assignment-inr-role
     spec:
       source: inr
       target: inr-role
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: inr-role-association-inr-context
     spec:
       source: inr-role
       target: inr-context
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: relevance-access-cia-context
@@ -677,7 +677,7 @@ spec:
       accessMode: read
       source: relevance
       target: cia-context
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: relevance-access-nga-context
@@ -685,7 +685,7 @@ spec:
       accessMode: read
       source: relevance
       target: nga-context
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: relevance-access-inr-context
@@ -693,42 +693,42 @@ spec:
       accessMode: read
       source: relevance
       target: inr-context
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Triggering
     metadata:
       name: relevance-triggering-collect
     spec:
       source: relevance
       target: collect
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Aggregation
     metadata:
       name: record-collect-aggregation-bulletin
     spec:
       source: record-collect
       target: bulletin
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Aggregation
     metadata:
       name: record-collect-aggregation-forecast
     spec:
       source: record-collect
       target: forecast
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Aggregation
     metadata:
       name: record-collect-aggregation-terminal
     spec:
       source: record-collect
       target: terminal
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Aggregation
     metadata:
       name: record-collect-aggregation-mirror
     spec:
       source: record-collect
       target: mirror
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: mirror-association-bulletin
@@ -737,42 +737,42 @@ spec:
       directed: true
       source: mirror
       target: bulletin
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: partial-association-record-analyze
     spec:
       source: partial
       target: record-analyze
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: delay-association-record-analyze
     spec:
       source: delay
       target: record-analyze
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Specialization
     metadata:
       name: reviewer-specialization-analyst
     spec:
       source: reviewer
       target: analyst
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Specialization
     metadata:
       name: role-analyze-specialization-analyst
     spec:
       source: role-analyze
       target: analyst
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: reviewer-assignment-challenge
     spec:
       source: reviewer
       target: challenge
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: challenge-access-record-analyze
@@ -780,21 +780,21 @@ spec:
       accessMode: readWrite
       source: challenge
       target: record-analyze
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: challenge-realization-trace
     spec:
       source: challenge
       target: trace
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Triggering
     metadata:
       name: challenge-triggering-disseminate
     spec:
       source: challenge
       target: disseminate
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: function-process-access-data-process
@@ -802,14 +802,14 @@ spec:
       accessMode: write
       source: function-process
       target: data-process
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: data-process-realization-record-process
     spec:
       source: data-process
       target: record-process
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: function-analyze-access-data-analyze
@@ -817,14 +817,14 @@ spec:
       accessMode: write
       source: function-analyze
       target: data-analyze
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: data-analyze-realization-record-analyze
     spec:
       source: data-analyze
       target: record-analyze
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: function-disseminate-access-data-disseminate
@@ -832,546 +832,546 @@ spec:
       accessMode: write
       source: function-disseminate
       target: data-disseminate
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: data-disseminate-realization-record-disseminate
     spec:
       source: data-disseminate
       target: record-disseminate
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: package-realization-app-disseminate
     spec:
       source: package
       target: app-disseminate
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Aggregation
     metadata:
       name: site-aggregation-host
     spec:
       source: site
       target: host
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: host-assignment-package
     spec:
       source: host
       target: package
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: host-assignment-runtime
     spec:
       source: host
       target: runtime
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: runtime-realization-hosting
     spec:
       source: runtime
       target: hosting
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: hosting-serving-app-disseminate
     spec:
       source: hosting
       target: app-disseminate
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: before-association-gap
     spec:
       source: before
       target: gap
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: gap-association-after
     spec:
       source: gap
       target: after
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Triggering
     metadata:
       name: before-triggering-pilot
     spec:
       source: before
       target: pilot
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: pilot-realization-release
     spec:
       source: pilot
       target: release
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: release-realization-package
     spec:
       source: release
       target: package
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Triggering
     metadata:
       name: pilot-triggering-test
     spec:
       source: pilot
       target: test
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: test-realization-report
     spec:
       source: test
       target: report
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: test-realization-after
     spec:
       source: test
       target: after
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Aggregation
     metadata:
       name: after-aggregation-app-disseminate
     spec:
       source: after
       target: app-disseminate
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: pool-assignment-cap-analyze
     spec:
       source: pool
       target: cap-analyze
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: approach-serving-cap-analyze
     spec:
       source: approach
       target: cap-analyze
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: cap-analyze-realization-decision
     spec:
       source: cap-analyze
       target: decision
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: stage-analyze-realization-option
     spec:
       source: stage-analyze
       target: option
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: odni-role-realization-cap-odni
     spec:
       source: odni-role
       target: cap-odni
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: fbi-role-realization-cap-fbi
     spec:
       source: fbi-role
       target: cap-fbi
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-odni-serving-cap-fbi
     spec:
       source: cap-odni
       target: cap-fbi
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: nsa-role-realization-cap-nsa
     spec:
       source: nsa-role
       target: cap-nsa
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-odni-serving-cap-nsa
     spec:
       source: cap-odni
       target: cap-nsa
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: cia-role-realization-cap-cia
     spec:
       source: cia-role
       target: cap-cia
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-odni-serving-cap-cia
     spec:
       source: cap-odni
       target: cap-cia
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: nga-role-realization-cap-nga
     spec:
       source: nga-role
       target: cap-nga
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-odni-serving-cap-nga
     spec:
       source: cap-odni
       target: cap-nga
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: dia-role-realization-cap-dia
     spec:
       source: dia-role
       target: cap-dia
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-odni-serving-cap-dia
     spec:
       source: cap-odni
       target: cap-dia
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: inr-role-realization-cap-inr
     spec:
       source: inr-role
       target: cap-inr
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-odni-serving-cap-inr
     spec:
       source: cap-odni
       target: cap-inr
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: nro-assignment-nro-role
     spec:
       source: nro
       target: nro-role
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: nro-role-association-nro-context
     spec:
       source: nro-role
       target: nro-context
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: nro-role-realization-cap-nro
     spec:
       source: nro-role
       target: cap-nro
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-odni-serving-cap-nro
     spec:
       source: cap-odni
       target: cap-nro
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: army-assignment-army-role
     spec:
       source: army
       target: army-role
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: army-role-association-army-context
     spec:
       source: army-role
       target: army-context
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: army-role-realization-cap-army
     spec:
       source: army-role
       target: cap-army
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-odni-serving-cap-army
     spec:
       source: cap-odni
       target: cap-army
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: navy-assignment-navy-role
     spec:
       source: navy
       target: navy-role
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: navy-role-association-navy-context
     spec:
       source: navy-role
       target: navy-context
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: navy-role-realization-cap-navy
     spec:
       source: navy-role
       target: cap-navy
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-odni-serving-cap-navy
     spec:
       source: cap-odni
       target: cap-navy
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: marines-assignment-marines-role
     spec:
       source: marines
       target: marines-role
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: marines-role-association-marines-context
     spec:
       source: marines-role
       target: marines-context
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: marines-role-realization-cap-marines
     spec:
       source: marines-role
       target: cap-marines
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-odni-serving-cap-marines
     spec:
       source: cap-odni
       target: cap-marines
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: air-force-assignment-air-force-role
     spec:
       source: air-force
       target: air-force-role
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: air-force-role-association-air-force-context
     spec:
       source: air-force-role
       target: air-force-context
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: air-force-role-realization-cap-air-force
     spec:
       source: air-force-role
       target: cap-air-force
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-odni-serving-cap-air-force
     spec:
       source: cap-odni
       target: cap-air-force
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: space-force-assignment-space-force-role
     spec:
       source: space-force
       target: space-force-role
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: space-force-role-association-space-force-context
     spec:
       source: space-force-role
       target: space-force-context
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: space-force-role-realization-cap-space-force
     spec:
       source: space-force-role
       target: cap-space-force
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-odni-serving-cap-space-force
     spec:
       source: cap-odni
       target: cap-space-force
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: doe-assignment-doe-role
     spec:
       source: doe
       target: doe-role
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: doe-role-association-doe-context
     spec:
       source: doe-role
       target: doe-context
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: doe-role-realization-cap-doe
     spec:
       source: doe-role
       target: cap-doe
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-odni-serving-cap-doe
     spec:
       source: cap-odni
       target: cap-doe
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: dhs-assignment-dhs-role
     spec:
       source: dhs
       target: dhs-role
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: dhs-role-association-dhs-context
     spec:
       source: dhs-role
       target: dhs-context
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: dhs-role-realization-cap-dhs
     spec:
       source: dhs-role
       target: cap-dhs
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-odni-serving-cap-dhs
     spec:
       source: cap-odni
       target: cap-dhs
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: uscg-assignment-uscg-role
     spec:
       source: uscg
       target: uscg-role
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: uscg-role-association-uscg-context
     spec:
       source: uscg-role
       target: uscg-context
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: uscg-role-realization-cap-uscg
     spec:
       source: uscg-role
       target: cap-uscg
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-odni-serving-cap-uscg
     spec:
       source: cap-odni
       target: cap-uscg
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: dea-assignment-dea-role
     spec:
       source: dea
       target: dea-role
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: dea-role-association-dea-context
     spec:
       source: dea-role
       target: dea-context
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: dea-role-realization-cap-dea
     spec:
       source: dea-role
       target: cap-dea
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-odni-serving-cap-dea
     spec:
       source: cap-odni
       target: cap-dea
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: treasury-assignment-treasury-role
     spec:
       source: treasury
       target: treasury-role
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: treasury-role-association-treasury-context
     spec:
       source: treasury-role
       target: treasury-context
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: treasury-role-realization-cap-treasury
     spec:
       source: treasury-role
       target: cap-treasury
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-odni-serving-cap-treasury
     spec:
       source: cap-odni
       target: cap-treasury
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: function-analyze-access-data-process
@@ -1379,7 +1379,7 @@ spec:
       source: function-analyze
       target: data-process
       accessMode: read
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: function-disseminate-access-data-analyze
@@ -1387,7 +1387,7 @@ spec:
       source: function-disseminate
       target: data-analyze
       accessMode: read
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: foundry-assignment-group-reports
@@ -1395,7 +1395,7 @@ spec:
     spec:
       source: foundry
       target: group-reports
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: group-reports-serving-evidence-quality
@@ -1403,7 +1403,7 @@ spec:
     spec:
       source: group-reports
       target: evidence-quality
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: role-process-assignment-evidence-quality
@@ -1411,7 +1411,7 @@ spec:
     spec:
       source: role-process
       target: evidence-quality
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: group-reports-access-data-process
@@ -1420,7 +1420,7 @@ spec:
       source: group-reports
       target: data-process
       accessMode: readWrite
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: foundry-assignment-link-claims
@@ -1428,7 +1428,7 @@ spec:
     spec:
       source: foundry
       target: link-claims
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: link-claims-serving-assessment-management
@@ -1436,7 +1436,7 @@ spec:
     spec:
       source: link-claims
       target: assessment-management
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: role-analyze-assignment-assessment-management
@@ -1444,7 +1444,7 @@ spec:
     spec:
       source: role-analyze
       target: assessment-management
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: link-claims-access-data-analyze
@@ -1453,7 +1453,7 @@ spec:
       source: link-claims
       target: data-analyze
       accessMode: readWrite
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: foundry-assignment-flag-gaps
@@ -1461,7 +1461,7 @@ spec:
     spec:
       source: foundry
       target: flag-gaps
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: flag-gaps-serving-independent-review
@@ -1469,7 +1469,7 @@ spec:
     spec:
       source: flag-gaps
       target: independent-review
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: reviewer-assignment-independent-review
@@ -1477,7 +1477,7 @@ spec:
     spec:
       source: reviewer
       target: independent-review
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: flag-gaps-access-data-analyze
@@ -1486,7 +1486,7 @@ spec:
       source: flag-gaps
       target: data-analyze
       accessMode: read
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: link-claims-access-data-process
@@ -1496,7 +1496,7 @@ spec:
       target: data-process
       accessMode: read
   views:
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: enterprise
@@ -1525,7 +1525,7 @@ spec:
       - ref: cap-analyze-realization-decision
       - ref: standard-influence-decision
       viewpoint: Enterprise architecture
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: overview
@@ -1671,7 +1671,7 @@ spec:
           fill: '#ffefd2'
           stroke: '#b87828'
       viewpoint: Enterprise architecture
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: agencies
@@ -1829,7 +1829,7 @@ spec:
           fill: '#ffdd95'
       edges: []
       viewpoint: Enterprise architecture
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: agency-capabilities
@@ -1987,7 +1987,7 @@ spec:
           fill: '#ffd9ad'
       edges: []
       viewpoint: Enterprise architecture
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: coordination
@@ -2010,7 +2010,7 @@ spec:
       - ref: cap-odni-serving-cap-dhs
       - ref: cap-odni-serving-cap-inr
       viewpoint: Enterprise architecture
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: purpose
@@ -2042,7 +2042,7 @@ spec:
       - privacy.yaml
       - analyze.yaml
       viewpoint: Enterprise architecture
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: value
@@ -2069,7 +2069,7 @@ spec:
       - stage-disseminate.yaml
       - stage-evaluate.yaml
       viewpoint: Enterprise architecture
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: strategy
@@ -2097,7 +2097,7 @@ spec:
       - decision.yaml
       - option.yaml
       viewpoint: Enterprise architecture
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: domain
@@ -2128,7 +2128,7 @@ spec:
       - ref: role-disseminate-assignment-disseminate
       - ref: disseminate-realization-cap-disseminate
       viewpoint: Domain architecture
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: national
@@ -2172,7 +2172,7 @@ spec:
       - ref: cap-odni-serving-cap-nro
       - ref: cap-odni-serving-cap-cia
       viewpoint: Domain architecture
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: military
@@ -2319,7 +2319,7 @@ spec:
       - ref: cap-odni-serving-cap-space-force
       - ref: cap-odni-serving-cap-dia
       viewpoint: Domain architecture
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: security
@@ -2424,7 +2424,7 @@ spec:
       - ref: cap-odni-serving-cap-dea
       - ref: cap-odni-serving-cap-dhs
       viewpoint: Domain architecture
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: policy
@@ -2508,7 +2508,7 @@ spec:
       - ref: cap-odni-serving-cap-treasury
       - ref: cap-odni-serving-cap-inr
       viewpoint: Domain architecture
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: national-reports
@@ -2547,7 +2547,7 @@ spec:
       - ref: nga-role-association-nga-context
       - ref: nro-assignment-nro-role
       - ref: nro-role-association-nro-context
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: military-reports
@@ -2591,7 +2591,7 @@ spec:
       - ref: air-force-role-association-air-force-context
       - ref: space-force-assignment-space-force-role
       - ref: space-force-role-association-space-force-context
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: security-reports
@@ -2625,7 +2625,7 @@ spec:
       - ref: fbi-role-association-fbi-context
       - ref: dea-assignment-dea-role
       - ref: dea-role-association-dea-context
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: policy-reports
@@ -2654,7 +2654,7 @@ spec:
       - ref: doe-role-association-doe-context
       - ref: treasury-assignment-treasury-role
       - ref: treasury-role-association-treasury-context
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: capabilities
@@ -2710,7 +2710,7 @@ spec:
       - stage-disseminate.yaml
       - stage-evaluate.yaml
       viewpoint: Domain architecture
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: perspectives
@@ -2746,7 +2746,7 @@ spec:
       - relevance.yaml
       - collect.yaml
       viewpoint: Domain architecture
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: handoffs
@@ -2802,7 +2802,7 @@ spec:
           x: 0
           y: 344
       viewpoint: Domain architecture
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: solution
@@ -2831,7 +2831,7 @@ spec:
       - ref: data-analyze-realization-record-analyze
       - ref: data-disseminate-realization-record-disseminate
       viewpoint: Solution architecture
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: sources
@@ -2864,7 +2864,7 @@ spec:
       - role-collect.yaml
       - role-process.yaml
       viewpoint: Solution architecture
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: products
@@ -2897,7 +2897,7 @@ spec:
       - role-disseminate.yaml
       - role-evaluate.yaml
       viewpoint: Solution architecture
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: lineage
@@ -2929,7 +2929,7 @@ spec:
       - analyze.yaml
       - record-analyze.yaml
       viewpoint: Solution architecture
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: challenge-view
@@ -2963,7 +2963,7 @@ spec:
       - disseminate.yaml
       - analyze.yaml
       viewpoint: Solution architecture
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: services
@@ -3019,7 +3019,7 @@ spec:
       - disseminate.yaml
       - evaluate.yaml
       viewpoint: Solution architecture
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: migration
@@ -3051,7 +3051,7 @@ spec:
       - test.yaml
       - report.yaml
       viewpoint: Solution architecture
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: system
@@ -3078,7 +3078,7 @@ spec:
       - ref: function-disseminate-access-data-disseminate
       - ref: function-disseminate-realization-briefing-service
       viewpoint: System architecture
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: foundry-functions
@@ -3120,7 +3120,7 @@ spec:
       - ref: foundry-assignment-flag-gaps
       - ref: flag-gaps-serving-independent-review
       - ref: reviewer-assignment-independent-review
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: foundry-records
@@ -3153,7 +3153,7 @@ spec:
       - ref: flag-gaps-access-data-analyze
       - ref: function-process-access-data-process
       - ref: function-disseminate-access-data-analyze
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: information
@@ -3194,7 +3194,7 @@ spec:
       - record-disseminate.yaml
       - disseminate.yaml
       viewpoint: System architecture
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: edition
@@ -3219,7 +3219,7 @@ spec:
       - ref: function-analyze-access-data-analyze
       - ref: function-disseminate-access-data-disseminate
       viewpoint: System architecture
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: platform

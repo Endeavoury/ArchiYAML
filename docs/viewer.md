@@ -6,7 +6,7 @@ Run the following command at the repository root with Docker Compose installed.
 docker compose up --build -d --wait
 ```
 
-Open [http://127.0.0.1:8080](http://127.0.0.1:8080). The web service serves static files and forwards `/api` to the [standalone JSON API](api.md). The API mounts `models/` read-only by default. It starts empty. Use **Open YAML** or point `ARCHYAML_MODELS` at a directory containing your project manifests.
+Open [http://127.0.0.1:8080](http://127.0.0.1:8080). The web service serves static files and forwards `/api` to the [standalone JSON API](api.md). The API mounts `models/` read-only by default. It starts empty. Use **Open YAML** or point `ARCHIYAML_MODELS` at a directory containing your project manifests.
 
 ## Open your project
 
@@ -15,7 +15,7 @@ Open [http://127.0.0.1:8080](http://127.0.0.1:8080). The web service serves stat
 For regular use, mount a dedicated project directory instead. The directory must be readable by the non-root container user. Use the reload button next to the project name to see saved changes.
 
 ```sh
-ARCHYAML_MODELS="$HOME/my-architecture" ARCHYAML_PORT=8080 docker compose up -d --wait
+ARCHIYAML_MODELS="$HOME/my-architecture" ARCHIYAML_PORT=8080 docker compose up -d --wait
 docker compose logs web api
 docker compose down
 ```
@@ -33,14 +33,14 @@ docker compose up -d --build --wait web
 For deployment without Compose, these commands use a private Docker network and an explicit model mount.
 
 ```sh
-docker build -f api/Dockerfile -t archyaml-api:local .
-docker build -t archyaml-web:local viewer
-docker network create archyaml
-docker run -d --name api --network archyaml -v "$PWD/models:/models:ro" -p 127.0.0.1:8000:8000 archyaml-api:local
-docker run -d --name web --network archyaml -p 127.0.0.1:8080:8080 archyaml-web:local
+docker build -f api/Dockerfile -t archiyaml-api:local .
+docker build -t archiyaml-web:local viewer
+docker network create archiyaml
+docker run -d --name api --network archiyaml -v "$PWD/models:/models:ro" -p 127.0.0.1:8000:8000 archiyaml-api:local
+docker run -d --name web --network archiyaml -p 127.0.0.1:8080:8080 archiyaml-web:local
 ```
 
-Set `ARCHYAML_PORT` and `ARCHYAML_API_PORT` to change the host ports in Compose. For a separately hosted API, set `API_UPSTREAM` in the web container to a reachable backend address such as `api.internal:8000`. The default is `api:8000`.
+Set `ARCHIYAML_PORT` and `ARCHIYAML_API_PORT` to change the host ports in Compose. For a separately hosted API, set `API_UPSTREAM` in the web container to a reachable backend address such as `api.internal:8000`. The default is `api:8000`.
 
 The HTTP service has no authentication. Keep the port local. Every visitor can read the models in the mounted directory. The viewer bundles scripts, icons and the Inter font locally and requires no CDN.
 
@@ -103,7 +103,7 @@ npm ci --prefix src/frontend
 npm test --prefix src/frontend
 npm run build --prefix src/frontend
 npm run preview --prefix src/frontend -- "$PWD/tests/fixtures/orders.yaml" overview "$PWD/src/frontend/dist/overview.svg"
-ARCHYAML_MODELS="$PWD/tests/fixtures" python -m uvicorn --app-dir src/backend api.asgi:app --port 8000
+ARCHIYAML_MODELS="$PWD/tests/fixtures" python -m uvicorn --app-dir src/backend api.asgi:app --port 8000
 ```
 
 `npm test` compiles the Angular app and runs the Node and jsdom tests in `src/frontend/test/*.test.js`. The Docker image serves the production build from `src/frontend/dist/build/browser/`.

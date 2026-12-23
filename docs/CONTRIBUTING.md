@@ -7,12 +7,12 @@ Use [GitHub issues](https://github.com/Endeavoury/ArchiYAML/issues) to report bu
 | Project | Contents |
 | --- | --- |
 | [src/frontend](../src/frontend) | Angular viewer, diagram renderer and browser tests |
-| [src/backend](../src/backend) | Python library and CLI in `archyaml/`, REST and MCP servers in `api/` |
+| [src/backend](../src/backend) | Python library and CLI in `archiyaml/`, REST and MCP servers in `api/` |
 | [src/contract](../src/contract) | Shared type catalog, validation rules, schemas and YAML templates |
 | [src/skill](../src/skill) | Authoring and context skills linked from `.agents/skills` and `.claude/skills` |
 | [example/intelligence](../example/intelligence) | Standalone Intelligence Cycle model, diagrams, exports and example tests |
 
-Run commands from the repository root. Shared tests, generation tools and Helm charts live in [tests](../tests), [tools](../tools) and [charts](../charts). Keep local models in `models/` or mount a different directory with `ARCHYAML_MODELS`.
+Run commands from the repository root. Shared tests, generation tools and Helm charts live in [tests](../tests), [tools](../tools) and [charts](../charts). Keep local models in `models/` or mount a different directory with `ARCHIYAML_MODELS`.
 
 ## Development setup
 
