@@ -48,6 +48,15 @@ jobs:
           helm lint --strict charts/archiyaml
           helm package charts/archiyaml --destination release
           python -m pytest -q tests/test_release.py
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Package the VS Code extension
+        run: |
+          npm ci --prefix src/vscode --ignore-scripts
+          npm audit --prefix src/vscode --audit-level=moderate
+          npm run package --prefix src/vscode
+          cp src/vscode/dist/archiyaml.vsix "release/archiyaml-${{ steps.version.outputs.version }}.vsix"
       - uses: actions/upload-artifact@v7
         with:
           name: client-and-chart
@@ -181,6 +190,10 @@ jobs:
             fi
             if [[ "$VERSION" == "2.2.0" ]]; then
               echo 'Interactive diagrams. Generate Mermaid and JSON diagrams, compare exported models, switch themes, navigate the minimap, drag elements and present a view full screen.'
+              echo
+            fi
+            if [[ "$VERSION" == "2.3.0" ]]; then
+              echo 'Editor integration. Install the VS Code extension and use the language server for completion, hover definitions, diagnostics, relationship suggestions and live diagram preview.'
               echo
             fi
             echo "This release uses the [ArchiYAML Source-Available License 1.0](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/LICENSE.md). Internal use and contributions are permitted. Separate products and third-party hosting require prior written permission."

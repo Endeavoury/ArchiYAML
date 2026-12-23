@@ -62,3 +62,15 @@ def register(new, commands):
     c.add_argument("--depth", type=int, default=1)
     c.add_argument("--format", choices=["mermaid", "json"], default="mermaid")
     c.add_argument("--direction", choices=["TB", "BT", "LR", "RL"], default="LR")
+
+    def language_server(args):
+        from .language import serve
+
+        return serve()
+
+    new(
+        "lsp",
+        "Run the YAML language server over standard input/output",
+        language_server,
+        model=False,
+    )

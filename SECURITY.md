@@ -16,6 +16,7 @@ The audit column records npm and Python checks at the original release date. The
 
 | Release | Dependency audits | Browser uploads | Recommendation |
 | --- | --- | --- | --- |
+| [2.3.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.3.0) | [Check tag audit](https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av2.3.0) | In memory | Review the [release notes](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.3.0) before deploying. |
 | [2.2.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.2.0) | [Check tag audit](https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av2.2.0) | In memory | Review the [release notes](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.2.0) before deploying. |
 | [2.1.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.1.0) | [Check tag audit](https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av2.1.0) | In memory | Review the [release notes](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.1.0) before deploying. |
 | [2.0.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.0.0) | [Passed](https://github.com/Endeavoury/ArchiYAML/actions/runs/51450694731) | In memory | Review renamed environment variables and validate a copy of each [migrated project](docs/migration.md#rename-the-cli-and-resource-namespace). |

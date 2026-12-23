@@ -4,6 +4,10 @@ Historical downloads through 1.1.0 are [reissued builds](docs/releases.md#histor
 
 ## Unreleased
 
+## [2.3.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.3.0)
+
+Editor integration. Install the VS Code extension and use the language server for completion, hover definitions, diagnostics, relationship suggestions and live diagram preview.
+
 ## [2.2.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.2.0)
 
 Interactive diagrams. Generate Mermaid and JSON diagrams, compare exported models, switch themes, navigate the minimap, drag elements and present a view full screen.

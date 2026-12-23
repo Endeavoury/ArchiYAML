@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "schemas": [
+    {
+      "name": "ArchiYAML project",
+      "description": "Architecture manifest with views and relationships",
+      "fileMatch": ["architecture.yaml"],
+      "url": "https://raw.githubusercontent.com/Endeavoury/ArchiYAML/master/src/contract/project.schema.json"
+    },
+    {
+      "name": "ArchiYAML element",
+      "description": "Versioned ArchiMate element",
+      "fileMatch": ["**/elements/*.yaml"],
+      "url": "https://raw.githubusercontent.com/Endeavoury/ArchiYAML/master/src/contract/element.schema.json"
+    }
+  ]
+}
