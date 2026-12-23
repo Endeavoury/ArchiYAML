@@ -4,5 +4,5 @@
 !base.yaml
 !catalog.yaml
 !rules.yaml
-!src/archyaml/*.py
+!src/archiyaml/*.py
 !api/*.py

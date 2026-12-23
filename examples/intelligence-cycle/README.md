@@ -81,7 +81,7 @@ For an agent-assisted review, ask “Which records support the port assessment, 
 Run these commands from the [repository root](../../README.md). Compose mounts only the example folder read-only. Open the [local diagram](http://127.0.0.1:8080).
 
 ```sh
-ARCHYAML_MODELS=./examples/intelligence-cycle docker compose up --build -d --wait
+ARCHIYAML_MODELS=./examples/intelligence-cycle docker compose up --build -d --wait
 ```
 
 ## Edit and verify
@@ -90,9 +90,9 @@ Edit [intelligence.yaml](intelligence.yaml) and [elements](elements/). Keep stab
 
 ```sh
 demo=examples/intelligence-cycle
-archyaml validate "$demo/intelligence.yaml" --strict
-archyaml export "$demo/intelligence.yaml" --json > "$demo/exports/intelligence.json"
-archyaml view "$demo/intelligence.yaml" overview --json > "$demo/exports/overview.json"
+archiyaml validate "$demo/intelligence.yaml" --strict
+archiyaml export "$demo/intelligence.yaml" --json > "$demo/exports/intelligence.json"
+archiyaml view "$demo/intelligence.yaml" overview --json > "$demo/exports/overview.json"
 python -m pytest -q "$demo"
 ```
 
@@ -106,7 +106,7 @@ npm ci --prefix viewer
 npm run preview --prefix viewer -- "$demo/intelligence.yaml" overview "$demo/intelligence.svg"
 npm run preview --prefix viewer -- "$demo/intelligence.yaml" foundry-functions "$demo/foundry-functions.svg"
 npm run pages --prefix viewer -- "$demo/intelligence.yaml" https://github.com/Endeavoury/ArchiYAML/tree/master/examples/intelligence-cycle
-ARCHYAML_TEST_MODEL="$demo/exports/intelligence.json" npm test --prefix viewer
+ARCHIYAML_TEST_MODEL="$demo/exports/intelligence.json" npm test --prefix viewer
 ```
 
 Publish the contents of `viewer/dist/pages`, including `.nojekyll`, to the `gh-pages` branch.

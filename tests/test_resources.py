@@ -4,8 +4,8 @@ from pathlib import Path
 import pytest
 import yaml
 
-import archyaml as api
-from archyaml.io import load as read_yaml
+import archiyaml as api
+from archiyaml.io import load as read_yaml
 
 
 def test_resource_round_trip():
@@ -28,7 +28,7 @@ def test_resource_round_trip():
 @pytest.mark.parametrize(
     "section,key,bad",
     [
-        (None, "apiVersion", "archyaml/v3"),
+        (None, "apiVersion", "archiyaml/v3"),
         (None, "kind", "Unknown"),
         (None, "status", {}),
         ("metadata", "name", "bad/name"),
@@ -71,7 +71,7 @@ def test_catalog_completeness():
     for path in snippets:
         data = read_yaml(path)
         doc = data[0] if isinstance(data, list) else data
-        assert doc["apiVersion"] == "archyaml/v1"
+        assert doc["apiVersion"] == "archiyaml/v1"
         assert doc["kind"] == path.stem
         assert doc["metadata"]["tags"]
         assert (

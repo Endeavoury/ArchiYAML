@@ -19,37 +19,37 @@ Each release includes two Docker archives, the Helm chart, the Python CLI wheel,
 Load the downloaded images or pull their equivalents from GitHub Container Registry. Use a dedicated directory containing project manifests and element folders. Both ports bind to loopback.
 
 ```sh
-docker load -i "archyaml-api-$version-linux-amd64.tar.gz"
-docker load -i "archyaml-web-$version-linux-amd64.tar.gz"
+docker load -i "archiyaml-api-$version-linux-amd64.tar.gz"
+docker load -i "archiyaml-web-$version-linux-amd64.tar.gz"
 mkdir -p models
-docker network create archyaml
-docker run -d --name api --network archyaml -p 127.0.0.1:8000:8000 \
-  -v "$PWD/models:/models:ro" "ghcr.io/endeavoury/archyaml-api:$version"
-docker run -d --name web --network archyaml -p 127.0.0.1:8080:8080 \
-  "ghcr.io/endeavoury/archyaml-web:$version"
+docker network create archiyaml
+docker run -d --name api --network archiyaml -p 127.0.0.1:8000:8000 \
+  -v "$PWD/models:/models:ro" "ghcr.io/endeavoury/archiyaml-api:$version"
+docker run -d --name web --network archiyaml -p 127.0.0.1:8080:8080 \
+  "ghcr.io/endeavoury/archiyaml-web:$version"
 ```
 
 Open [the viewer](http://127.0.0.1:8080) or query [the API](http://127.0.0.1:8000/api). Use the API port for MCP. Uploaded files are temporary and unavailable through MCP.
 
 ## Kubernetes and Helm
 
-Install the [chart](../charts/archyaml) from the downloaded archive or the OCI registry. Use one of these commands with an existing Kubernetes context.
+Install the [chart](../charts/archiyaml) from the downloaded archive or the OCI registry. Use one of these commands with an existing Kubernetes context.
 
 ```sh
-helm upgrade --install archyaml "./archyaml-$version.tgz" --wait
-helm upgrade --install archyaml oci://ghcr.io/endeavoury/charts/archyaml --version "$version" --wait
+helm upgrade --install archiyaml "./archiyaml-$version.tgz" --wait
+helm upgrade --install archiyaml oci://ghcr.io/endeavoury/charts/archiyaml --version "$version" --wait
 ```
 
-The chart creates two Deployments and internal ClusterIP Services. Only the API mounts model files. By default the directory is empty. Set `--set models.existingClaim=my-models` for an existing persistent volume claim. Optionally add `--set models.subPath=projects`. The unprivileged process needs read access to regular files. Use `--set 'imagePullSecrets[0].name=registry'` for private images. Override `api.repository` and `web.repository` to use a mirror. See [values.yaml](../charts/archyaml/values.yaml).
+The chart creates two Deployments and internal ClusterIP Services. Only the API mounts model files. By default the directory is empty. Set `--set models.existingClaim=my-models` for an existing persistent volume claim. Optionally add `--set models.subPath=projects`. The unprivileged process needs read access to regular files. Use `--set 'imagePullSecrets[0].name=registry'` for private images. Override `api.repository` and `web.repository` to use a mirror. See [values.yaml](../charts/archiyaml/values.yaml).
 
 Forward each port in its own terminal.
 
 ```sh
-kubectl port-forward svc/archyaml-web 8080:8080
-kubectl port-forward svc/archyaml-api 8000:8000
+kubectl port-forward svc/archiyaml-web 8080:8080
+kubectl port-forward svc/archiyaml-api 8000:8000
 ```
 
-The API has no built-in authentication. Restrict network access to trusted clients. An MCP client in the same namespace can use `http://archyaml-api:8000/mcp` for this release name. The chart sets `ARCHYAML_MCP_HOST` to the exact API service host and port.
+The API has no built-in authentication. Restrict network access to trusted clients. An MCP client in the same namespace can use `http://archiyaml-api:8000/mcp` for this release name. The chart sets `ARCHIYAML_MCP_HOST` to the exact API service host and port.
 
 ## Install the skills
 
@@ -58,29 +58,29 @@ From a target workspace, extract the ZIP for your client. The following commands
 ```sh
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install "archyaml-$version-py3-none-any.whl"
-unzip -n "archyaml-codex-skills-$version.zip"
-unzip -n "archyaml-claude-skills-$version.zip"
+python -m pip install "archiyaml-$version-py3-none-any.whl"
+unzip -n "archiyaml-codex-skills-$version.zip"
+unzip -n "archiyaml-claude-skills-$version.zip"
 ```
 
-The commands skip existing files. For upgrades, review existing skill directories before replacing them. Merge the server entry from `archyaml-mcp.example.toml` into Codex configuration or from `archyaml-mcp.example.json` into Claude Code's project `.mcp.json`. Check the endpoint against the [MCP guide](mcp.md). Start a new client session in the workspace.
+The commands skip existing files. For upgrades, review existing skill directories before replacing them. Merge the server entry from `archiyaml-mcp.example.toml` into Codex configuration or from `archiyaml-mcp.example.json` into Claude Code's project `.mcp.json`. Check the endpoint against the [MCP guide](mcp.md). Start a new client session in the workspace.
 
 | Task | Codex | Claude Code |
 | --- | --- | --- |
-| Create or edit local models | `$archyaml` | `/archyaml` |
-| Read architecture through MCP | `$archyaml-context` | `/archyaml-context` |
+| Create or edit local models | `$archiyaml` | `/archiyaml` |
+| Read architecture through MCP | `$archiyaml-context` | `/archiyaml-context` |
 
 Try “Which processes depend on Order tracking? Cite the relationship IDs and views.” The context skill reads the mounted workspace. It cannot change model files.
 
 ## Publish a release
 
-1. Set the same stable version in [pyproject.toml](../pyproject.toml) and both `version` and `appVersion` in [Chart.yaml](../charts/archyaml/Chart.yaml). Commit the change. Wait for branch CI to pass.
+1. Set the same stable version in [pyproject.toml](../pyproject.toml) and both `version` and `appVersion` in [Chart.yaml](../charts/archiyaml/Chart.yaml). Commit the change. Wait for branch CI to pass.
 2. Run the preflight below from the repository root with PyYAML and Helm installed. Use **Actions → CI and release → Run workflow** to test packaging without publication.
 3. Tag the tested commit and push that tag to publish.
 
 ```sh
 version=$(python tools/release.py)
-helm lint --strict charts/archyaml
+helm lint --strict charts/archiyaml
 git tag -a "v$version" -m "Release ArchiYAML $version"
 git push origin "v$version"
 ```

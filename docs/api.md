@@ -7,7 +7,7 @@ Agents can also use [MCP over Streamable HTTP](mcp.md) on the same API server at
 ## Read a model
 
 ```sh
-ARCHYAML_MODELS=./tests/fixtures docker compose up -d --build --wait api
+ARCHIYAML_MODELS=./tests/fixtures docker compose up -d --build --wait api
 api=http://127.0.0.1:8000/api
 curl -fsS "$api/projects"
 curl -fsS "$api/projects/orders.yaml/views"

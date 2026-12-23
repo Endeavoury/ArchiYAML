@@ -41,7 +41,7 @@ An interest represented by a person, team or organization affected by architectu
 Whose concerns should guide the change? Compare [`BusinessActor`](#businessactor). See N221, p. 3.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Stakeholder
 metadata:
   name: stakeholder
@@ -53,7 +53,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Stakeholder
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Stakeholder
   tags:
   - orders
   - motivation
@@ -79,7 +79,7 @@ A condition inside or outside the organization that creates pressure to set goal
 What is prompting the organization to act? Compare [`Assessment`](#assessment). See N221, p. 3.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Driver
 metadata:
   name: driver
@@ -91,7 +91,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Driver
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Driver
   tags:
   - orders
   - motivation
@@ -115,7 +115,7 @@ A conclusion reached by evaluating the enterprise in light of a driver.
 What did analysis of the current situation reveal? Compare [`Driver`](#driver). See N221, p. 3.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Assessment
 metadata:
   name: assessment
@@ -126,7 +126,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Assessment
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Assessment
   tags:
   - orders
   - motivation
@@ -150,7 +150,7 @@ A direction or future state that stakeholders want the organization to pursue.
 What should the organization achieve? Compare [`Outcome`](#outcome). See N221, p. 3.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Goal
 metadata:
   name: goal
@@ -162,7 +162,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Goal
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Goal
   tags:
   - orders
   - motivation
@@ -186,7 +186,7 @@ A consequence or result of a situation, decision or action, whether intended or 
 What effect would we expect or observe? Compare [`Goal`](#goal). See N221, p. 3.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Outcome
 metadata:
   name: outcome
@@ -198,7 +198,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Outcome
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Outcome
   tags:
   - orders
   - motivation
@@ -222,7 +222,7 @@ A general expectation that guides design decisions across systems in a defined c
 Which rule should guide every design in scope? Compare [`Requirement`](#requirement). See N221, p. 4.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Principle
 metadata:
   name: principle
@@ -234,7 +234,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Principle
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Principle
   tags:
   - orders
   - motivation
@@ -258,7 +258,7 @@ A specific property or behavior needed from a particular system in the architect
 What must this system provide or satisfy? Compare [`Principle`](#principle). See N221, p. 4.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Requirement
 metadata:
   name: requirement
@@ -270,7 +270,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Requirement
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Requirement
   tags:
   - orders
   - motivation
@@ -294,7 +294,7 @@ A boundary on architectural choices, implementation work or the way a solution c
 Which options or conditions are ruled out? Compare [`Requirement`](#requirement). See N221, p. 4.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Constraint
 metadata:
   name: constraint
@@ -306,7 +306,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Constraint
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Constraint
   tags:
   - orders
   - motivation
@@ -331,7 +331,7 @@ The interpretation or knowledge attached to a concept within a particular contex
 What does this term signify to this audience? Compare [`Value`](#value). See N221, p. 4.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Meaning
 metadata:
   name: meaning
@@ -343,7 +343,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Meaning
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Meaning
   tags:
   - orders
   - motivation
@@ -367,7 +367,7 @@ The worth or usefulness that a party attributes to a concept in context.
 Why is this result valuable to its recipient? Compare [`Outcome`](#outcome). See N221, p. 4.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Value
 metadata:
   name: value
@@ -378,7 +378,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Value
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Value
   tags:
   - orders
   - motivation
@@ -404,7 +404,7 @@ An asset a person or organization controls and can put to use in pursuit of a st
 What do we have available to use? Compare [`Capability`](#capability). See N221, p. 5.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Resource
 metadata:
   name: resource
@@ -416,7 +416,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Resource
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Resource
   tags:
   - orders
   - strategy
@@ -440,7 +440,7 @@ An ability possessed by an organization, person or system that can be exercised 
 What can this party or system do? Compare [`BusinessFunction`](#businessfunction). See N221, p. 5.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Capability
 metadata:
   name: capability
@@ -452,7 +452,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Capability
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Capability
   tags:
   - orders
   - strategy
@@ -476,7 +476,7 @@ A progression of activities whose combined result delivers value to a customer o
 Through which stages is value created for the recipient? Compare [`BusinessProcess`](#businessprocess). See N221, p. 5.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: ValueStream
 metadata:
   name: value-stream
@@ -488,7 +488,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ValueStream
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/ValueStream
   tags:
   - orders
   - strategy
@@ -515,7 +515,7 @@ A strategic approach that arranges resources and capabilities to pursue a goal.
 How will the organization use its abilities and assets to reach the goal? Compare [`WorkPackage`](#workpackage). See N221, p. 5.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: CourseOfAction
 metadata:
   name: course-of-action
@@ -527,7 +527,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/CourseOfAction
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/CourseOfAction
   tags:
   - orders
   - strategy
@@ -553,7 +553,7 @@ A person, organizational unit or other business entity able to carry out busines
 Who performs the work? Compare [`BusinessRole`](#businessrole). See N221, p. 6.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: BusinessActor
 metadata:
   name: business-actor
@@ -565,7 +565,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessActor
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/BusinessActor
   tags:
   - orders
   - business
@@ -589,7 +589,7 @@ A set of responsibilities or a part in an activity that a business actor can tak
 In what capacity does the actor participate? Compare [`BusinessActor`](#businessactor). See N221, p. 6.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: BusinessRole
 metadata:
   name: business-role
@@ -601,7 +601,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessRole
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/BusinessRole
   tags:
   - orders
   - business
@@ -626,7 +626,7 @@ Two or more business participants organized to perform behavior together.
 Which parties form the working partnership? Compare [`BusinessInteraction`](#businessinteraction). See N221, p. 6.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: BusinessCollaboration
 metadata:
   name: business-collaboration
@@ -637,7 +637,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessCollaboration
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/BusinessCollaboration
   tags:
   - orders
   - business
@@ -663,7 +663,7 @@ A channel or contact point through which consumers reach a business service.
 Where or how does the customer access the service? Compare [`BusinessService`](#businessservice). See N221, p. 6.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: BusinessInterface
 metadata:
   name: business-interface
@@ -675,7 +675,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessInterface
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/BusinessInterface
   tags:
   - orders
   - business
@@ -701,7 +701,7 @@ An ordered set of business activities organized around producing a particular bu
 What happens in sequence to produce the result? Compare [`BusinessFunction`](#businessfunction). See N221, p. 6.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: BusinessProcess
 metadata:
   name: business-process
@@ -713,7 +713,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessProcess
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/BusinessProcess
   tags:
   - orders
   - business
@@ -738,7 +738,7 @@ Business activities grouped by a shared criterion such as skills, resources or o
 Which work belongs together because it uses the same expertise? Compare [`BusinessProcess`](#businessprocess). See N221, p. 6.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: BusinessFunction
 metadata:
   name: business-function
@@ -750,7 +750,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessFunction
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/BusinessFunction
   tags:
   - orders
   - business
@@ -774,7 +774,7 @@ Business behavior carried out jointly by multiple actors, roles or collaboration
 What do the business participants do together? Compare [`BusinessCollaboration`](#businesscollaboration). See N221, p. 7.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: BusinessInteraction
 metadata:
   name: business-interaction
@@ -786,7 +786,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessInteraction
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/BusinessInteraction
   tags:
   - orders
   - business
@@ -812,7 +812,7 @@ A change in a business situation that matters to the organization.
 What business fact just became true? Compare [`BusinessProcess`](#businessprocess). See N221, p. 7.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: BusinessEvent
 metadata:
   name: business-event
@@ -823,7 +823,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessEvent
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/BusinessEvent
   tags:
   - orders
   - business
@@ -847,7 +847,7 @@ Defined business behavior made available by an actor, role or collaboration to i
 What business behavior can a consumer request or receive? Compare [`BusinessInterface`](#businessinterface). See N221, p. 7.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: BusinessService
 metadata:
   name: business-service
@@ -859,7 +859,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessService
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/BusinessService
   tags:
   - orders
   - business
@@ -884,7 +884,7 @@ A concept in the business domain that participants reason about or act upon.
 Which business concept does the work concern? Compare [`DataObject`](#dataobject). See N221, p. 7.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: BusinessObject
 metadata:
   name: business-object
@@ -896,7 +896,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/BusinessObject
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/BusinessObject
   tags:
   - orders
   - business
@@ -920,7 +920,7 @@ An agreement defining provider and consumer obligations, rights and terms of int
 What terms govern the offering? Compare [`Product`](#product). See N221, p. 7.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Contract
 metadata:
   name: contract
@@ -932,7 +932,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Contract
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Contract
   tags:
   - orders
   - business
@@ -956,7 +956,7 @@ A form in which information about a business object can be perceived by a person
 How is the business information presented to someone? Compare [`BusinessObject`](#businessobject). See N221, p. 7.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Representation
 metadata:
   name: representation
@@ -968,7 +968,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Representation
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Representation
   tags:
   - orders
   - business
@@ -992,7 +992,7 @@ A bundle of services or other business items offered together to a customer unde
 What does the customer obtain as one offering? Compare [`BusinessService`](#businessservice). See N221, p. 7.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Product
 metadata:
   name: product
@@ -1004,7 +1004,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Product
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Product
   tags:
   - orders
   - business
@@ -1030,7 +1030,7 @@ A replaceable software module that packages application functionality along impl
 Which software unit implements this behavior? Compare [`ApplicationFunction`](#applicationfunction). See N221, p. 8.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: ApplicationComponent
 metadata:
   name: application-component
@@ -1042,7 +1042,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationComponent
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/ApplicationComponent
   tags:
   - orders
   - application
@@ -1066,7 +1066,7 @@ A combination of application participants that cooperate to carry out shared app
 Which application components work as a unit? Compare [`ApplicationInteraction`](#applicationinteraction). See N221, p. 8.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: ApplicationCollaboration
 metadata:
   name: application-collaboration
@@ -1078,7 +1078,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationCollaboration
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/ApplicationCollaboration
   tags:
   - orders
   - application
@@ -1104,7 +1104,7 @@ A point where users, other applications or nodes can access application services
 Through which API, screen or endpoint is functionality reached? Compare [`ApplicationService`](#applicationservice). See N221, p. 8.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: ApplicationInterface
 metadata:
   name: application-interface
@@ -1116,7 +1116,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationInterface
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/ApplicationInterface
   tags:
   - orders
   - application
@@ -1141,7 +1141,7 @@ Automated behavior performed by an application component to carry out a responsi
 What does the component do internally? Compare [`ApplicationService`](#applicationservice). See N221, p. 8.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: ApplicationFunction
 metadata:
   name: application-function
@@ -1153,7 +1153,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationFunction
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/ApplicationFunction
   tags:
   - orders
   - application
@@ -1179,7 +1179,7 @@ A sequence of application activities that produces a particular result.
 Which automated steps produce the result and in what order? Compare [`ApplicationFunction`](#applicationfunction). See N221, p. 8.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: ApplicationProcess
 metadata:
   name: application-process
@@ -1190,7 +1190,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationProcess
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/ApplicationProcess
   tags:
   - orders
   - application
@@ -1214,7 +1214,7 @@ A unit of behavior that two or more application components perform together.
 What exchange or operation do the components perform jointly? Compare [`ApplicationCollaboration`](#applicationcollaboration). See N221, p. 8.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: ApplicationInteraction
 metadata:
   name: application-interaction
@@ -1226,7 +1226,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationInteraction
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/ApplicationInteraction
   tags:
   - orders
   - application
@@ -1252,7 +1252,7 @@ A transition in application state that can be observed or acted upon.
 What changed in the application? Compare [`BusinessEvent`](#businessevent). See N221, p. 8.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: ApplicationEvent
 metadata:
   name: application-event
@@ -1263,7 +1263,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationEvent
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/ApplicationEvent
   tags:
   - orders
   - application
@@ -1287,7 +1287,7 @@ Defined application behavior made available to consumers independently of the co
 What functionality can a user or another system consume? Compare [`ApplicationInterface`](#applicationinterface). See N221, p. 8.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: ApplicationService
 metadata:
   name: application-service
@@ -1299,7 +1299,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ApplicationService
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/ApplicationService
   tags:
   - orders
   - application
@@ -1324,7 +1324,7 @@ Information arranged in a form that software can process automatically.
 Which logical data structure does the software process? Compare [`Artifact`](#artifact). See N221, p. 8.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: DataObject
 metadata:
   name: data-object
@@ -1335,7 +1335,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/DataObject
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/DataObject
   tags:
   - orders
   - application
@@ -1362,7 +1362,7 @@ A computational or physical resource that hosts, manipulates or interacts with o
 What resource hosts or handles the deployed workload? Compare [`Device`](#device). See N221, p. 9.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Node
 metadata:
   name: node
@@ -1374,7 +1374,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Node
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Node
   tags:
   - orders
   - technology
@@ -1398,7 +1398,7 @@ Physical computing equipment capable of storing or running deployed software and
 Which tangible IT hardware is involved? Compare [`Equipment`](#equipment). See N221, p. 9.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Device
 metadata:
   name: device
@@ -1410,7 +1410,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Device
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Device
   tags:
   - orders
   - technology
@@ -1434,7 +1434,7 @@ Software that supplies an environment for executing other software or storing an
 What software provides the operating or execution environment? Compare [`ApplicationComponent`](#applicationcomponent). See N221, p. 9.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: SystemSoftware
 metadata:
   name: system-software
@@ -1446,7 +1446,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/SystemSoftware
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/SystemSoftware
   tags:
   - orders
   - technology
@@ -1470,7 +1470,7 @@ A combination of infrastructure participants organized to perform technology beh
 Which infrastructure resources cooperate as a unit? Compare [`TechnologyInteraction`](#technologyinteraction). See N221, p. 9.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: TechnologyCollaboration
 metadata:
   name: technology-collaboration
@@ -1482,7 +1482,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/TechnologyCollaboration
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/TechnologyCollaboration
   tags:
   - orders
   - technology
@@ -1506,7 +1506,7 @@ An access point through which a consumer reaches an infrastructure service.
 Where does the consumer connect to the infrastructure service? Compare [`TechnologyService`](#technologyservice). See N221, p. 9.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: TechnologyInterface
 metadata:
   name: technology-interface
@@ -1518,7 +1518,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/TechnologyInterface
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/TechnologyInterface
   tags:
   - orders
   - technology
@@ -1542,7 +1542,7 @@ A connection through which technology participants can exchange data, energy or 
 Which participants are connected for exchange? Compare [`CommunicationNetwork`](#communicationnetwork). See N221, p. 9.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Path
 metadata:
   name: path
@@ -1554,7 +1554,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Path
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Path
   tags:
   - orders
   - technology
@@ -1578,7 +1578,7 @@ The infrastructure and behavior connecting devices or system software to carry a
 What network transports the data? Compare [`Path`](#path). See N221, p. 9.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: CommunicationNetwork
 metadata:
   name: communication-network
@@ -1590,7 +1590,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/CommunicationNetwork
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/CommunicationNetwork
   tags:
   - orders
   - technology
@@ -1614,7 +1614,7 @@ A related set of infrastructure operations performed by a technology resource.
 What operational responsibility does the infrastructure perform? Compare [`TechnologyService`](#technologyservice). See N221, p. 10.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: TechnologyFunction
 metadata:
   name: technology-function
@@ -1626,7 +1626,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/TechnologyFunction
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/TechnologyFunction
   tags:
   - orders
   - technology
@@ -1650,7 +1650,7 @@ An ordered set of infrastructure activities that produces a defined operational 
 Which infrastructure steps lead to the operational result? Compare [`TechnologyFunction`](#technologyfunction). See N221, p. 10.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: TechnologyProcess
 metadata:
   name: technology-process
@@ -1662,7 +1662,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/TechnologyProcess
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/TechnologyProcess
   tags:
   - orders
   - technology
@@ -1686,7 +1686,7 @@ An infrastructure operation performed jointly by multiple technology participant
 What do the infrastructure resources do together? Compare [`TechnologyCollaboration`](#technologycollaboration). See N221, p. 10.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: TechnologyInteraction
 metadata:
   name: technology-interaction
@@ -1698,7 +1698,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/TechnologyInteraction
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/TechnologyInteraction
   tags:
   - orders
   - technology
@@ -1724,7 +1724,7 @@ A transition in the state of infrastructure or its operating environment.
 What changed in the infrastructure? Compare [`ApplicationEvent`](#applicationevent). See N221, p. 10.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: TechnologyEvent
 metadata:
   name: technology-event
@@ -1735,7 +1735,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/TechnologyEvent
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/TechnologyEvent
   tags:
   - orders
   - technology
@@ -1759,7 +1759,7 @@ Defined infrastructure behavior offered to consumers through the technology envi
 What infrastructure functionality can another participant consume? Compare [`TechnologyInterface`](#technologyinterface). See N221, p. 10.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: TechnologyService
 metadata:
   name: technology-service
@@ -1771,7 +1771,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/TechnologyService
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/TechnologyService
   tags:
   - orders
   - technology
@@ -1795,7 +1795,7 @@ A concrete data item used or produced when software is built, deployed or operat
 What file, image or other implementation item is built or deployed? Compare [`DataObject`](#dataobject). See N221, p. 10.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Artifact
 metadata:
   name: artifact
@@ -1807,7 +1807,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Artifact
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Artifact
   tags:
   - orders
   - technology
@@ -1833,7 +1833,7 @@ A machine, tool or instrument used to handle, transform, move or store physical 
 Which machine performs the physical work? Compare [`Device`](#device). See N221, p. 11.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Equipment
 metadata:
   name: equipment
@@ -1845,7 +1845,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Equipment
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Equipment
   tags:
   - orders
   - physical
@@ -1869,7 +1869,7 @@ A physical structure or environment in which resources or activities can be situ
 What physical structure accommodates the operation? Compare [`Location`](#location). See N221, p. 11.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Facility
 metadata:
   name: facility
@@ -1881,7 +1881,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Facility
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Facility
   tags:
   - orders
   - physical
@@ -1905,7 +1905,7 @@ Physical infrastructure used to transport material or energy between places.
 What carries goods or energy between sites? Compare [`CommunicationNetwork`](#communicationnetwork). See N221, p. 11.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: DistributionNetwork
 metadata:
   name: distribution-network
@@ -1917,7 +1917,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/DistributionNetwork
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/DistributionNetwork
   tags:
   - orders
   - physical
@@ -1943,7 +1943,7 @@ Physical matter or energy that can be handled, transferred or transformed.
 What substance or energy is handled? Compare [`Equipment`](#equipment). See N221, p. 11.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Material
 metadata:
   name: material
@@ -1954,7 +1954,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Material
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Material
   tags:
   - orders
   - physical
@@ -1980,7 +1980,7 @@ A defined set of implementation activities with a specified result, timeframe an
 What work is budgeted and scheduled to deliver the change? Compare [`Deliverable`](#deliverable). See N221, p. 12.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: WorkPackage
 metadata:
   name: work-package
@@ -1992,7 +1992,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/WorkPackage
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/WorkPackage
   tags:
   - orders
   - implementation-migration
@@ -2017,7 +2017,7 @@ A precisely identified output that a work package must produce.
 What output can be handed over or accepted? Compare [`WorkPackage`](#workpackage). See N221, p. 12.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Deliverable
 metadata:
   name: deliverable
@@ -2028,7 +2028,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Deliverable
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Deliverable
   tags:
   - orders
   - implementation-migration
@@ -2052,7 +2052,7 @@ A change of state that matters to an implementation or migration effort.
 What milestone or transition has occurred in the change program? Compare [`Plateau`](#plateau). See N221, p. 12.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: ImplementationEvent
 metadata:
   name: implementation-event
@@ -2063,7 +2063,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/ImplementationEvent
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/ImplementationEvent
   tags:
   - orders
   - implementation-migration
@@ -2087,7 +2087,7 @@ An architecture configuration that remains relatively stable for a period of tim
 Which architecture state holds during this period? Compare [`Gap`](#gap). See N221, p. 12.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Plateau
 metadata:
   name: plateau
@@ -2099,7 +2099,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Plateau
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Plateau
   tags:
   - orders
   - implementation-migration
@@ -2123,7 +2123,7 @@ A stated difference between two relatively stable architecture states.
 What differs between the baseline and target states? Compare [`Requirement`](#requirement). See N221, p. 12.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Gap
 metadata:
   name: gap
@@ -2134,7 +2134,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Gap
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Gap
   tags:
   - orders
   - implementation-migration
@@ -2161,7 +2161,7 @@ A collection of concepts that share a chosen characteristic and are treated toge
 What concepts belong together for this analysis? Compare [`BusinessCollaboration`](#businesscollaboration). See N221, p. 13.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Grouping
 metadata:
   name: grouping
@@ -2173,7 +2173,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Grouping
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Grouping
   tags:
   - orders
   - composite
@@ -2197,7 +2197,7 @@ A conceptual or physical position where structures are situated or behavior occu
 Where is the concept situated or the activity performed? Compare [`Facility`](#facility). See N221, p. 13.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Location
 metadata:
   name: location
@@ -2209,7 +2209,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Location
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Location
   tags:
   - orders
   - composite
@@ -2235,7 +2235,7 @@ A connector combining or splitting relationships of one type where every partici
 Must all branches participate? Compare [`OrJunction`](#orjunction). See N221, p. 2.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: AndJunction
 metadata:
   name: and-junction
@@ -2247,7 +2247,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/AndJunction
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/AndJunction
   tags:
   - orders
   - connector
@@ -2270,7 +2270,7 @@ A connector combining or splitting relationships of one type where at least one 
 Can one or several branches participate? Compare [`AndJunction`](#andjunction). See N221, p. 2.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: OrJunction
 metadata:
   name: or-junction
@@ -2282,7 +2282,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/OrJunction
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/OrJunction
   tags:
   - orders
   - connector
@@ -2307,7 +2307,7 @@ A whole includes a constituent as an integral part of its structure. Fulfill ord
 Which concept forms an integral part of this whole? Compare [`Aggregation`](#aggregation). See N221, p. 2.
 
 ```yaml
-- apiVersion: archyaml/v1
+- apiVersion: archiyaml/v1
   kind: Composition
   metadata:
     name: composition
@@ -2318,7 +2318,7 @@ Which concept forms an integral part of this whole? Compare [`Aggregation`](#agg
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
-      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Composition
+      archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Composition
     tags:
     - orders
     - structural
@@ -2342,7 +2342,7 @@ A collection brings together members that can retain their independent identitie
 Which members are collected together? Compare [`Composition`](#composition). See N221, p. 2.
 
 ```yaml
-- apiVersion: archyaml/v1
+- apiVersion: archiyaml/v1
   kind: Aggregation
   metadata:
     name: aggregation
@@ -2354,7 +2354,7 @@ Which members are collected together? Compare [`Composition`](#composition). See
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
-      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Aggregation
+      archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Aggregation
     tags:
     - orders
     - structural
@@ -2378,7 +2378,7 @@ A participant takes on responsibility for a role, behavior, storage or execution
 Who performs the work or what hosts the item? Compare [`Realization`](#realization). See N221, p. 2.
 
 ```yaml
-- apiVersion: archyaml/v1
+- apiVersion: archiyaml/v1
   kind: Assignment
   metadata:
     name: assignment
@@ -2390,7 +2390,7 @@ Who performs the work or what hosts the item? Compare [`Realization`](#realizati
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
-      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Assignment
+      archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Assignment
     tags:
     - orders
     - structural
@@ -2414,7 +2414,7 @@ A concrete concept helps create, maintain or implement a more abstract concept. 
 What concrete implementation makes this abstraction possible? Compare [`Serving`](#serving). See N221, p. 2.
 
 ```yaml
-- apiVersion: archyaml/v1
+- apiVersion: archiyaml/v1
   kind: Realization
   metadata:
     name: realization
@@ -2426,7 +2426,7 @@ What concrete implementation makes this abstraction possible? Compare [`Serving`
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
-      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Realization
+      archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Realization
     tags:
     - orders
     - structural
@@ -2452,7 +2452,7 @@ A provider makes its functionality available for use by a consumer. Order tracki
 Which provider supports this consumer? Compare [`Realization`](#realization). See N221, p. 2.
 
 ```yaml
-- apiVersion: archyaml/v1
+- apiVersion: archiyaml/v1
   kind: Serving
   metadata:
     name: serving
@@ -2463,7 +2463,7 @@ Which provider supports this consumer? Compare [`Realization`](#realization). Se
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
-      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Serving
+      archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Serving
     tags:
     - orders
     - dependency
@@ -2488,7 +2488,7 @@ An active participant or behavior observes or changes passive information or mat
 What does the participant read or write? Compare [`Flow`](#flow). See N221, p. 2.
 
 ```yaml
-- apiVersion: archyaml/v1
+- apiVersion: archiyaml/v1
   kind: Access
   metadata:
     name: access
@@ -2500,7 +2500,7 @@ What does the participant read or write? Compare [`Flow`](#flow). See N221, p. 2
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
-      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Access
+      archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Access
     tags:
     - orders
     - dependency
@@ -2525,7 +2525,7 @@ A factor affects how a motivation element is achieved or implemented. Rising del
 What affects the attainment of the target? Compare [`Triggering`](#triggering). See N221, p. 2.
 
 ```yaml
-- apiVersion: archyaml/v1
+- apiVersion: archiyaml/v1
   kind: Influence
   metadata:
     name: influence
@@ -2536,7 +2536,7 @@ What affects the attainment of the target? Compare [`Triggering`](#triggering). 
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
-      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Influence
+      archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Influence
     tags:
     - orders
     - dependency
@@ -2561,7 +2561,7 @@ A connection whose meaning is unspecified or is outside the more specific relati
 Is there a relevant link without a more precise relationship type? Compare [`Serving`](#serving). See N221, p. 2.
 
 ```yaml
-- apiVersion: archyaml/v1
+- apiVersion: archiyaml/v1
   kind: Association
   metadata:
     name: association
@@ -2573,7 +2573,7 @@ Is there a relevant link without a more precise relationship type? Compare [`Ser
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
-      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Association
+      archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Association
     tags:
     - orders
     - dependency
@@ -2600,7 +2600,7 @@ One occurrence or behavior precedes or causes another in time. Order received â†
 What starts or precedes the next behavior? Compare [`Flow`](#flow). See N221, p. 2.
 
 ```yaml
-- apiVersion: archyaml/v1
+- apiVersion: archiyaml/v1
   kind: Triggering
   metadata:
     name: triggering
@@ -2611,7 +2611,7 @@ What starts or precedes the next behavior? Compare [`Flow`](#flow). See N221, p.
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
-      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Triggering
+      archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Triggering
     tags:
     - orders
     - dynamic
@@ -2635,7 +2635,7 @@ Something passes from a sender to a receiver, such as a package, message or paym
 What is transferred and between whom? Compare [`Triggering`](#triggering). See N221, p. 2.
 
 ```yaml
-- apiVersion: archyaml/v1
+- apiVersion: archiyaml/v1
   kind: Flow
   metadata:
     name: flow
@@ -2647,7 +2647,7 @@ What is transferred and between whom? Compare [`Triggering`](#triggering). See N
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
-      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Flow
+      archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Flow
     tags:
     - orders
     - dynamic
@@ -2675,7 +2675,7 @@ A specific concept is a particular kind of a more general concept. Senior dispat
 Which concept is the more specific case? Compare [`Composition`](#composition). See N221, p. 2.
 
 ```yaml
-- apiVersion: archyaml/v1
+- apiVersion: archiyaml/v1
   kind: Specialization
   metadata:
     name: specialization
@@ -2686,7 +2686,7 @@ Which concept is the more specific case? Compare [`Composition`](#composition). 
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
-      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Specialization
+      archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Specialization
     tags:
     - orders
     - other

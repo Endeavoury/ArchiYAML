@@ -6,11 +6,11 @@ import yaml
 from jsonschema import Draft202012Validator
 from schema import element, model, project, registry, relationship_snippet, resolved
 
-from archyaml import export_json, resolve_view
-from archyaml.io import load
-from archyaml.kinds import build_index
-from archyaml.project import load as load_project
-from archyaml.resources import template
+from archiyaml import export_json, resolve_view
+from archiyaml.io import load
+from archiyaml.kinds import build_index
+from archiyaml.project import load as load_project
+from archiyaml.resources import template
 
 
 def write(path, text):

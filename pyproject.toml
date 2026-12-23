@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "archyaml"
+name = "archiyaml"
 version = "0.2.0"
 requires-python = ">=3.11"
 dependencies = ["PyYAML>=6.0.2,<7", "jsonschema>=4.21,<5"]
@@ -13,16 +13,16 @@ test = ["pytest>=8", "ruff>=0.11", "Flask>=3.1,<4", "mcp>=2.4,<3", "a2wsgi>=1.10
 api = ["Flask>=3.1,<4", "mcp>=2.4,<3", "a2wsgi>=1.10,<2", "uvicorn>=0.35,<1"]
 
 [project.scripts]
-archyaml = "archyaml.cli:main"
+archiyaml = "archiyaml.cli:main"
 
 [tool.hatch.build.targets.wheel.force-include]
-"base.yaml" = "archyaml/base.yaml"
-"catalog.yaml" = "archyaml/catalog.yaml"
-"rules.yaml" = "archyaml/rules.yaml"
-"model.schema.json" = "archyaml/model.schema.json"
-"project.schema.json" = "archyaml/project.schema.json"
-"element.schema.json" = "archyaml/element.schema.json"
-"relationship.schema.json" = "archyaml/relationship.schema.json"
+"base.yaml" = "archiyaml/base.yaml"
+"catalog.yaml" = "archiyaml/catalog.yaml"
+"rules.yaml" = "archiyaml/rules.yaml"
+"model.schema.json" = "archiyaml/model.schema.json"
+"project.schema.json" = "archiyaml/project.schema.json"
+"element.schema.json" = "archiyaml/element.schema.json"
+"relationship.schema.json" = "archiyaml/relationship.schema.json"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
