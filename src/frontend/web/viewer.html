@@ -537,10 +537,10 @@
           }
           <h3>{{ displayName(item) }}</h3>
           @if (!staticProject && !uploaded()) {
-            @if (snapshot()?.editable && info.visible && item.group) {
-              <details class="analysis">
+            @if (snapshot()?.editable && info.visible) {
+              <details class="analysis workspace">
                 <summary>
-                  Edit layout · revision {{ snapshot()?.revision }}
+                  Edit workspace · revision {{ snapshot()?.revision }}
                 </summary>
                 <label
                   >Edit token
@@ -551,27 +551,60 @@
                     [value]="editToken()"
                     (input)="editToken.set(token.value)"
                 /></label>
-                <p>
-                  Move this node by 24 units. Each move saves the current layout
-                  to the shared workspace.
-                </p>
-                @for (
-                  step of [
-                    [-24, 0],
-                    [0, -24],
-                    [0, 24],
-                    [24, 0],
-                  ];
-                  track $index
-                ) {
+                @for (record of [item]; track record.id) {
+                  <label
+                    >Title<input #recordTitle [value]="record.name || ''"
+                  /></label>
+                  <label
+                    >Description<textarea
+                      #recordDescription
+                      [value]="record.description || ''"
+                    ></textarea>
+                  </label>
                   <button
-                    brnButton
                     class="bordered"
                     [disabled]="!editToken()"
-                    (click)="move(item.id, step[0], step[1])"
+                    (click)="
+                      saveRecord(
+                        record.id,
+                        recordTitle.value,
+                        recordDescription.value
+                      )
+                    "
                   >
-                    {{ ["Left", "Up", "Down", "Right"][$index] }}
+                    Save record
                   </button>
+                }
+                <button
+                  class="bordered"
+                  [disabled]="!editToken()"
+                  (click)="activity()"
+                >
+                  Recent activity
+                </button>
+                @if (item.group) {
+                  <p>
+                    Move this node by 24 units. Each move saves the current
+                    layout to the shared workspace.
+                  </p>
+                  @for (
+                    step of [
+                      [-24, 0],
+                      [0, -24],
+                      [0, 24],
+                      [24, 0],
+                    ];
+                    track $index
+                  ) {
+                    <button
+                      brnButton
+                      class="bordered"
+                      [disabled]="!editToken()"
+                      (click)="move(item.id, step[0], step[1])"
+                    >
+                      {{ ["Left", "Up", "Down", "Right"][$index] }}
+                    </button>
+                  }
                 }
               </details>
             }

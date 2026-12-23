@@ -43,6 +43,6 @@ If sensitive data becomes public, restrict access, review copies and exports, an
 
 ## Optional workspace boundaries
 
-The database is an additional readable project when `ARCHIYAML_DB` is configured. Keep it outside public web directories. Only enable layout writes with a private `ARCHIYAML_EDIT_TOKEN` on a trusted network. Shared tokens do not authenticate individual authors. Restrict filesystem access to the database and backups. The separate stdio editor inherits local filesystem privileges and should run only for trusted clients with per-write approval.
+The database is an additional readable project when `ARCHIYAML_DB` is configured. Keep it outside public web directories. Only enable record and layout writes on a trusted network. Use private per-editor tokens in `ARCHIYAML_EDITORS` or a shared `ARCHIYAML_EDIT_TOKEN`. Shared tokens do not authenticate individual authors. Restrict filesystem access to the database and backups. The separate stdio editor inherits local filesystem privileges and should run only for trusted clients with per-write approval.
 
 Chat is disabled by default. Enabling it allows connected readers to submit questions and a limited view context to the configured model on the API host. Verify model provenance, retention and resource limits before use. AI output is untrusted text. The AWS CLI integration uses the operator's active profile and region. Prefer an offline inventory when testing.

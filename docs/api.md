@@ -80,4 +80,6 @@ Errors use a JSON object with an `error` message. Check the HTTP status before r
 
 The [workspace guide](workspace.md) covers optional database and AI settings. A database snapshot adds integer `revision` and boolean `editable` and `chat` fields. `GET /api/workspace/revision` returns the latest revision. `POST /api/workspace/layout` accepts a bearer token and JSON containing `revision`, `view` and `bounds` keyed by visible node ID. Success returns a new revision. Unauthorized and stale edits return 403 and 409 respectively.
 
+`GET /api/workspace/events` streams revision numbers as server-sent events on the ASGI service. `GET /api/workspace/activity` returns the 50 most recent revision, timestamp and action tuples. `POST /api/workspace/record` accepts a JSON object such as `{"revision":1,"id":"tracking","fields":{"name":"Parcel tracking"}}`. Only nonblank names and descriptions of up to 4,096 characters are accepted. Activity and record endpoints require a bearer edit token. A stale revision must be reloaded before retrying.
+
 `POST /api/projects/<name>/chat` accepts `question` and `view` and returns `answer`, `ids` and `warnings` when enabled. See also [impact analysis](mcp.md#cross-layer-analysis) and the [quality report](governance.md#apply-a-policy).

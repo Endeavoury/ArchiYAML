@@ -123,3 +123,52 @@ def test_contracts():
         "tests/fixtures/enterprise.yaml",
     ):
         assert not validate(load(filename), strict=True)["errors"]
+
+
+def test_concurrent_record_edit(database, monkeypatch):
+    monkeypatch.delenv("ARCHIYAML_EDIT_TOKEN")
+    monkeypatch.setenv(
+        "ARCHIYAML_EDITORS", json.dumps({"Omar": "first", "Eva": "second"})
+    )
+    first = app.test_client()
+    second = app.test_client()
+    a = {"Authorization": "Bearer first"}
+    b = {"Authorization": "Bearer second"}
+    url = "/api/workspace/record"
+    change = {"revision": 1, "id": "tracking", "fields": {"name": "Parcel tracker"}}
+    assert first.post(url, json=change).status_code == 403
+    assert (
+        first.post(
+            url, json={**change, "fields": {"id": "renamed"}}, headers=a
+        ).status_code
+        == 400
+    )
+    assert first.post(url, json=change, headers=a).json == {"revision": 2}
+    assert second.post(url, json=change, headers=b).status_code == 409
+    assert second.post(
+        url,
+        json={**change, "revision": 2, "fields": {"description": "Live tracking"}},
+        headers=b,
+    ).json == {"revision": 3}
+    assert first.get("/api/workspace/activity").status_code == 403
+    log = first.get("/api/workspace/activity", headers=a).json
+    assert log[0][2] == "Eva edited tracking"
+    assert log[1][2] == "Omar edited tracking"
+    assert "first" not in str(log)
+    monkeypatch.setenv("ARCHIYAML_EDITORS", '{"Sam":"same","Jo":"same"}')
+    assert first.post(url, json=change, headers=a).status_code == 503
+
+
+def test_revision_stream(database):
+    from backend.api.asgi import events
+
+    async def read_stream():
+        response = await events(None)
+        assert response.media_type == "text/event-stream"
+        iterator = response.body_iterator
+        assert await anext(iterator) == "data: 1\n\n"
+        store.save(database, 1, store.read(database)[1], "saved")
+        assert await anext(iterator) == "data: 2\n\n"
+        await iterator.aclose()
+
+    asyncio.run(read_stream())

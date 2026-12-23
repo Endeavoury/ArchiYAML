@@ -28,6 +28,7 @@ async def contracts():
         for method in r.methods
         if method in ("GET", "POST")
     )
+    routes = sorted([*routes, "GET /api/workspace/events"])
     async with Client(create_server(Path("tests/fixtures"))) as client:
         tools = {t.name: t.input_schema for t in (await client.list_tools()).tools}
     return {"cli": cli, "rest": routes, "mcp": tools}

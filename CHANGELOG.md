@@ -4,6 +4,10 @@ Historical downloads through 1.1.0 are [reissued builds](docs/releases.md#histor
 
 ## Unreleased
 
+## [2.5.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.5.0)
+
+Shared workspaces and distribution. Collaborate with individual edit tokens, live revision updates, conflict detection and activity history. Download standalone CLI builds for Linux, macOS and Windows.
+
 ## [2.4.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.4.0)
 
 Governance and Git. Score model quality, audit policy violations, export HTML reports, compare Git revisions, prepare pull request summaries and validate staged models.

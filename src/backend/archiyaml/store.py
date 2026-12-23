@@ -76,7 +76,7 @@ def save(path, expected, model, action):
         ).lastrowid
 
 
-def layout(path, expected, view_id, bounds):
+def layout(path, expected, view_id, bounds, *, actor=None):
     revision, model = read(path)
     if expected != revision:
         raise Conflict("Reload the latest revision before saving.")
@@ -89,7 +89,9 @@ def layout(path, expected, view_id, bounds):
         raise ValueError("Supply positions for all nodes in the selected view")
     for item in view["nodes"]:
         item["bounds"] = bounds[item["ref"]]
-    return save(path, revision, model, "layout " + view_id)
+    return save(
+        path, revision, model, (actor + " " if actor else "") + "layout " + view_id
+    )
 
 
 def rename(path, ident, title, expected, apply=False):

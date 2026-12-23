@@ -116,8 +116,60 @@ jobs:
         with:
           fail-on-severity: low
 
+  standalone:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, macos-15, windows-2025]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install . pyinstaller==6.22.3
+      - if: runner.os == 'Windows'
+        run: python -m pip install windows-curses
+      - run: python tools/build_native.py
+        env:
+          PYTHONUTF8: '1'
+      - uses: actions/upload-artifact@v7
+        with:
+          name: native-${{ matrix.os }}
+          path: dist/native/*
+          if-no-files-found: error
+          retention-days: 7
+
+  installers:
+    needs: [standalone, package]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: native-*
+          path: binaries
+          merge-multiple: true
+      - run: |
+          cp LICENSE.md binaries/LICENSE
+          python3 tools/installers.py binaries "${{ needs.package.outputs.version }}"
+          ruby -c binaries/archiyaml.rb
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package-managers
+          path: |
+            binaries/*.tar.gz
+            binaries/*.rb
+            binaries/*.yaml
+          if-no-files-found: error
+          retention-days: 7
+
   publish:
-    needs: [test, viewer, package, security]
+    needs: [test, viewer, package, security, installers]
     if: github.event_name == 'push' && github.ref_type == 'tag'
     runs-on: ubuntu-latest
     concurrency: release-${{ github.ref }}
@@ -198,6 +250,10 @@ jobs:
             fi
             if [[ "$VERSION" == "2.4.0" ]]; then
               echo 'Governance and Git. Score model quality, audit policy violations, export HTML reports, compare Git revisions, prepare pull request summaries and validate staged models.'
+              echo
+            fi
+            if [[ "$VERSION" == "2.5.0" ]]; then
+              echo 'Shared workspaces and distribution. Collaborate with individual edit tokens, live revision updates, conflict detection and activity history. Download standalone CLI builds for Linux, macOS and Windows.'
               echo
             fi
             echo "This release uses the [ArchiYAML Source-Available License 1.0](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/LICENSE.md). Internal use and contributions are permitted. Separate products and third-party hosting require prior written permission."

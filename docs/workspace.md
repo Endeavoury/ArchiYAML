@@ -21,9 +21,9 @@ export ARCHIYAML_EDIT_TOKEN
 python -m uvicorn --app-dir src/backend api.local:app --host 127.0.0.1 --port 8000
 ```
 
-Open [the viewer](http://127.0.0.1:8000/viewer/) in two windows and select `workspace.yaml`. Choose an element, expand **Edit layout**, enter the token and move the element. The viewer pins the displayed positions and saves the layout. Visible clients check for newer revisions every two seconds, except during an edit or dialog. A stale write returns HTTP 409. Reload before reapplying your move.
+Open [the viewer](http://127.0.0.1:8000/viewer/) in two windows and select `workspace.yaml`. Choose an element, expand **Edit workspace**, enter the token and move the element. The viewer pins the displayed positions and saves the layout. Visible clients follow revision events and check every two seconds as a fallback. Close the editing panel to resume updates. A stale write returns HTTP 409. Reload before reapplying your move.
 
-The virtual project reserves the filename `workspace.yaml`. All connected readers can see it, including HTTP MCP clients. Only the layout endpoint requires the edit token. Keep the service on loopback or use authenticated private infrastructure with TLS. Leave the token unset to disable browser writes. Keep the database on local storage and back it up. Each revision stores a full snapshot of up to 8 MiB.
+The virtual project reserves the filename `workspace.yaml`. All connected readers can see it, including HTTP MCP clients. Layout writes, record edits and activity history require an edit token. Keep the service on loopback or use authenticated private infrastructure with TLS. Leave the token unset to disable browser writes. Keep the database on local storage and back it up. Each revision stores a full snapshot of up to 8 MiB.
 
 ## Review and undo
 
@@ -62,3 +62,17 @@ archiyaml discover-aws docs/demo/orders.yaml --inventory docs/demo/ec2.json --ou
 ```
 
 The first command previews changes. The second writes a new project with technology nodes. The importer matches `properties.aws.instanceId`, preserves existing names and updates state and instance type. It never deletes missing instances or modifies cloud resources. Review new nodes before adding them to views.
+
+## Individual editors
+
+To attribute changes, configure `ARCHIYAML_EDITORS` on the API process as a JSON object mapping editor names to distinct private bearer tokens. Generate independent random values, keep them out of source control and provide each person only their own token. Use a secret manager or a private shell. For example, before starting the server in Bash, enter a JSON object with the shape `{"Alex":"<first secret>","Sam":"<second secret>"}` at this prompt.
+
+```bash
+unset ARCHIYAML_EDIT_TOKEN
+read -rs -p "Editor credentials as JSON " ARCHIYAML_EDITORS
+export ARCHIYAML_EDITORS
+```
+
+Open **Edit workspace** on a selected element or relationship, enter the assigned token and save a title or description. Use **Recent activity** to check author and revision. With the panel closed, another session receives the new revision automatically. To adjust positions, enable **Move nodes** from **Diagram tools**. Edits save to SQLite. Use `db-export` to publish a reviewed revision back to a new YAML folder.
+
+The single edit token remains supported as the shared identity. Each named editor has the same write permissions. Read endpoints are still accessible to any connected client. For remote use, provide authenticated access, HTTPS and a proxy that allows event streaming. If a save conflicts, copy the draft, reload the project and reconcile it with the latest revision.

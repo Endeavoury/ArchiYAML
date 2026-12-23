@@ -32,7 +32,7 @@ def shared_snapshot():
         **with_kind_context(model),
         warnings=warnings,
         revision=revision,
-        editable=bool(os.getenv("ARCHIYAML_EDIT_TOKEN")),
+        editable=bool(editors()),
         chat=bool(os.getenv("ARCHIYAML_OLLAMA_MODEL")),
     )
 
@@ -45,19 +45,95 @@ def revision():
         )
 
 
+def editors():
+    try:
+        users = json.loads(os.getenv("ARCHIYAML_EDITORS", "{}"))
+        if not isinstance(users, dict) or not all(
+            isinstance(t, str) and t.strip() and name.strip() and len(name) <= 80
+            for name, t in users.items()
+        ):
+            raise ValueError()
+        if os.getenv("ARCHIYAML_EDIT_TOKEN"):
+            users["shared"] = os.environ["ARCHIYAML_EDIT_TOKEN"]
+        if len(set(users.values())) != len(users):
+            raise ValueError()
+        return users
+    except ValueError:
+        abort(503, "Check workspace editor configuration.")
+
+
+def actor():
+    supplied = request.headers.get("Authorization", "").encode()
+    for name, token in editors().items():
+        if secrets.compare_digest(supplied, ("Bearer " + token).encode()):
+            return name
+    abort(403, "A valid edit token is required.")
+
+
+@features.post("/api/workspace/record")
+def edit_record():
+    user = actor()
+    data = request.get_json()
+    if not isinstance(data, dict) or type(data.get("revision")) is not int:
+        abort(400, "Supply the current revision.")
+    path = database()
+    rev, model = store.read(path)
+    if rev != data["revision"]:
+        abort(409, "Reload the workspace before saving.")
+    item = next(
+        (
+            x
+            for x in model["elements"] + model["relationships"]
+            if x["id"] == data.get("id")
+        ),
+        None,
+    )
+    fields = data.get("fields")
+    if (
+        item is None
+        or not isinstance(fields, dict)
+        or not fields
+        or set(fields) - {"name", "description"}
+    ):
+        abort(400, "Choose an element or relationship and supply name or description.")
+    for key, value in fields.items():
+        if not isinstance(value, str) or not value.strip() or len(value) > 4096:
+            abort(400, "Provide nonblank text up to 4096 characters.")
+        item[key] = value.strip()
+    try:
+        return jsonify(
+            revision=store.save(path, rev, model, f"{user} edited {item['id']}")
+        )
+    except store.Conflict as exc:
+        abort(409, str(exc))
+    except ValueError as exc:
+        abort(422, str(exc))
+
+
+@features.get("/api/workspace/activity")
+def activity():
+    actor()
+    with store.connection(database()) as db:
+        return jsonify(
+            db.execute(
+                "SELECT revision,created,action FROM revisions ORDER BY revision DESC LIMIT 50"
+            ).fetchall()
+        )
+
+
 @features.post("/api/workspace/layout")
 def save_layout():
-    token = os.environ.get("ARCHIYAML_EDIT_TOKEN")
-    if not token or not secrets.compare_digest(
-        request.headers.get("Authorization", "").encode(), ("Bearer " + token).encode()
-    ):
-        abort(403, "A valid edit token is required.")
+    user = actor()
     data = request.get_json()
     if not isinstance(data, dict) or type(data.get("revision")) is not int:
         abort(400, "Supply the current revision, view ID and bounds.")
     try:
         version = store.layout(
-            database(), data["revision"], data.get("view"), data.get("bounds")
+            database(),
+            data["revision"],
+            data.get("view"),
+            data.get("bounds"),
+            actor=user,
         )
     except store.Conflict as exc:
         abort(409, str(exc))

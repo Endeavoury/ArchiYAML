@@ -266,6 +266,50 @@ class Viewer {
       this.draw();
     }
   }
+  private events?: EventSource;
+  async activity() {
+    try {
+      const rows = await request<[number, string, string][]>(
+        "/api/workspace/activity",
+        { headers: { Authorization: "Bearer " + this.editToken() } },
+      );
+      this.show({
+        title: "Workspace history",
+        message: rows.map((r) => r.join(" · ")).join("\n"),
+      });
+    } catch (error) {
+      this.fail(error);
+    }
+  }
+  async saveRecord(id: string, name: string, description: string) {
+    const revision = this.snapshot()?.revision;
+    if (!revision || this.editing || !this.editToken()) return;
+    this.editing = true;
+    const seq = this.requestId;
+    try {
+      await request("/api/workspace/record", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + this.editToken(),
+        },
+        body: JSON.stringify({
+          revision,
+          id,
+          fields: {
+            ...(name.trim() ? { name } : {}),
+            ...(description.trim() ? { description } : {}),
+          },
+        }),
+      });
+      if (seq === this.requestId) await this.open(this.project());
+    } catch (error) {
+      this.fail(error);
+    } finally {
+      this.editing = false;
+    }
+  }
+
   private refresh?: number;
   private editing = false;
   readonly editToken = signal("");
@@ -334,6 +378,7 @@ class Viewer {
     if (
       this.editing ||
       this.gesture ||
+      document.querySelector("#details details.workspace[open]") ||
       document.hidden ||
       this.dialog().nativeElement.open
     )
@@ -604,6 +649,7 @@ class Viewer {
   ngOnDestroy() {
     window.clearInterval(this.refresh);
 
+    this.events?.close();
     this.graph?.destroy();
   }
   async open(name: string, files?: Record<string, string>) {
@@ -625,9 +671,16 @@ class Viewer {
       const restore = !files && (!this.project() || name === this.project());
       window.clearInterval(this.refresh);
 
+      this.events?.close();
       this.dragging.set(false);
       this.compareRows.set([]);
       if (result.revision) {
+        if (typeof EventSource !== "undefined") {
+          this.events = new EventSource("/api/workspace/events");
+          this.events.onmessage = (e) => {
+            if (Number(e.data) > (result.revision ?? 0)) void this.sync();
+          };
+        }
         this.refresh = window.setInterval(() => this.sync(), 2000);
       } else this.editToken.set("");
       this.snapshot.set(result);

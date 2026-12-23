@@ -120,3 +120,30 @@ def test_helm_services(claim):
             assert mounts["models"]["subPath"] == "projects"
         else:
             assert "emptyDir" in volume
+
+
+def test_native_installer_manifests(tmp_path):
+    import hashlib
+    import tarfile
+
+    from tools.installers import generate
+
+    (tmp_path / "LICENSE").write_text("License")
+    for platform in ("linux-x86_64", "darwin-arm64"):
+        (tmp_path / f"archiyaml-2.5.0-{platform}").write_bytes(b"native")
+    with pytest.raises(ValueError):
+        generate(tmp_path, "2.5.0")
+    (tmp_path / "archiyaml-2.5.0-windows-x86_64.exe").write_bytes(b"test")
+    generate(tmp_path, "2.5.0")
+    manifest = yaml.safe_load((tmp_path / "Endeavoury.ArchiYAML.yaml").read_text())
+    assert (
+        manifest["Installers"][0]["InstallerSha256"]
+        == hashlib.sha256(b"test").hexdigest().upper()
+    )
+    for path in tmp_path.glob("*.tar.gz"):
+        assert (
+            hashlib.sha256(path.read_bytes()).hexdigest()
+            in (tmp_path / "archiyaml.rb").read_text()
+        )
+        with tarfile.open(path) as archive:
+            assert archive.getmember("archiyaml").mode == 0o755

@@ -1637,9 +1637,12 @@
     "GET /api/projects/<name>/views",
     "GET /api/projects/<name>/views/<ident>",
     "GET /api/types",
+    "GET /api/workspace/activity",
+    "GET /api/workspace/events",
     "GET /api/workspace/revision",
     "POST /api/open",
     "POST /api/projects/<name>/chat",
-    "POST /api/workspace/layout"
+    "POST /api/workspace/layout",
+    "POST /api/workspace/record"
   ]
 }
