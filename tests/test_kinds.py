@@ -95,3 +95,23 @@ def test_view_context():
     assert json.loads(before) == bundle["data"] == view
     bundle["kinds"]["Goal"]["source"]["page"] = 0
     assert archyaml.describe_kind("Goal")["source"]["page"] == 3
+
+
+def test_kind_guides_match_templates():
+    root = Path("docs/kinds")
+    contents = (root / "README.md").read_text(encoding="utf-8")
+    reference = Path("docs/reference.md").read_text(encoding="utf-8")
+    templates = {p.stem: p for p in Path("src/contract/templates").glob("*/*.yaml")}
+    assert {p.parent.name for p in root.glob("*/README.md")} == set(templates)
+    assert reference.count("\n#### Example\n") == len(templates)
+    for kind, template in templates.items():
+        page = root / kind / "README.md"
+        text = page.read_text(encoding="utf-8")
+        assert text.count("\n## Example\n") == 1
+        example = text.split("\n## Example\n")[1].split("\n## ")[0]
+        snippet = f"```yaml\n{template.read_text(encoding='utf-8')}```"
+        assert snippet in example
+        assert f"({kind}/README.md#example)" in contents
+        assert f"(kinds/{kind}/README.md)" in reference
+        assert archyaml.describe_kind(kind)["definition"] in text
+        assert f"../../../{template.as_posix()}" in text

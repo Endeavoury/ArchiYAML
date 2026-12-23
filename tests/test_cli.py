@@ -67,6 +67,7 @@ def test_drift(tmp_path):
         "src/contract/kinds.json",
         "src/contract/templates/**/*.yaml",
         "docs/reference.md",
+        "docs/kinds/**/README.md",
         "tests/fixtures/relationships.yaml",
         "tests/fixtures/relationship-elements/*.yaml",
         "tests/fixtures/orders.json",

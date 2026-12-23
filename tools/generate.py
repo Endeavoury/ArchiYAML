@@ -4,6 +4,7 @@ from pathlib import Path
 
 import yaml
 from jsonschema import Draft202012Validator
+from kind_docs import guide
 from schema import element, model, project, registry, relationship_snippet, resolved
 
 from archyaml import export_json, resolve_view
@@ -39,9 +40,14 @@ def generate():
         {"id": k, "group": groups[t], "type": t, "name": n}
         for k, (t, n) in c["endpoints"].items()
     ]
+    guides = [
+        "# ArchiMate examples",
+        "Choose a kind to see its definition, modeling guidance and a worked YAML example. The examples follow an order from purchase through dispatch and delivery.",
+        "[Elements](#elements) · [Junctions](#junctions) · [Relationships](#relationships) · [Combined reference](../reference.md) · [Resource fields](../resources.md)",
+    ]
     doc = [
         "# ArchiMate 3.2 type reference",
-        "Generated from [catalog.yaml](../src/contract/catalog.yaml). See the [machine-readable kind index](../src/contract/kinds.json) and [verification notes](sources.md).",
+        "[Browse individual guides and examples](kinds/README.md). Generated from [catalog.yaml](../src/contract/catalog.yaml). See the [machine-readable kind index](../src/contract/kinds.json) and [verification notes](sources.md).",
         "Save each element or junction as its own file named `<id>.yaml` in the element directory. Copy relationship list items into `relationships`. Set `metadata.name` to a stable ID and edit `metadata.title` for display. See the [resource guide](resources.md) for field meanings and optional example data.",
         "Relationships point from `spec.source` to `spec.target` by ID. Undirected Association has no semantic order. The examples share these endpoint elements.",
     ]
@@ -58,10 +64,19 @@ def generate():
     contents["elements"] = "relationship-elements"
     for n in endpoints:
         write(f"tests/fixtures/relationship-elements/{n['id']}.yaml", block(n))
-    for family in ("elements", "connectors", "relationships"):
+    families = {
+        "elements": "Elements",
+        "connectors": "Junctions",
+        "relationships": "Relationships",
+    }
+    for family, title in families.items():
+        guides.append(f"## {title}")
         for group, items in c[family].items():
             section = "relationships" if family == "relationships" else "elements"
             doc.append(f"## {group} in `{section}`")
+            if len(c[family]) > 1:
+                guides.append("### " + group.replace("_", " and ").capitalize())
+            table = ["| Kind | Modeling question | Example |", "| --- | --- | --- |"]
             for kind, (_, *example) in items.items():
                 item = template(c, kind)
                 context = index[kind]
@@ -80,14 +95,23 @@ def generate():
                 snippet = block([item] if section == "relationships" else item)
                 path = f"src/contract/templates/{group}/{kind}.yaml"
                 write(path, snippet)
+                page = f"{kind}/README.md"
+                write(f"docs/kinds/{page}", guide(context, item, path, snippet))
+                table.append(
+                    f"| [{kind}]({page}) | {context['question']} | [{item['metadata']['title']}]({page}#example) |"
+                )
                 doc.extend(
                     [
-                        f"### [{kind}](../{path})",
+                        f"### [{kind}](kinds/{page})",
                         purpose + ".",
                         f"{context['question']} Compare [`{context['contrast']}`](#{context['contrast'].lower()}). See N221, p. {context['source']['page']}.",
+                        "#### Example",
+                        f"[YAML template](../{path}) · [Worked example](kinds/{page}#example)",
                         f"```yaml\n{snippet}```",
                     ]
                 )
+            guides.append("\n".join(table))
+    write("docs/kinds/README.md", "\n\n".join(guides) + "\n")
     write("tests/fixtures/relationships.yaml", block(fixture))
     write("docs/reference.md", "\n\n".join(doc) + "\n")
     orders = load_project("tests/fixtures/orders.yaml")

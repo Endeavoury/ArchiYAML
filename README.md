@@ -46,6 +46,12 @@ archyaml impact docs/demo/orders.yaml runtime --target reliable
 
 Run `archyaml` in your project directory for an overview. Commands use `./architecture.yaml` by default. Run [`archyaml edit`](docs/getting-started.md#open-yaml-in-vi) to open the model in `vi`. To specify another model, use a command such as `archyaml list object example/google/google.yaml`. The [CLI editing walkthrough](docs/getting-started.md#edit-yaml-from-the-cli) shows how to add, edit and delete objects and relationships in a copy of a project.
 
+## Example
+
+[Order tracking](docs/kinds/ApplicationService/README.md#example) provides a service to [Fulfill order](docs/kinds/BusinessProcess/README.md#example). The [Serving relationship](docs/kinds/Serving/README.md#example) points from the provider to the process that uses it.
+
+Browse [all 73 ArchiMate guides and YAML examples](docs/kinds/README.md) or go directly to [junctions](docs/kinds/README.md#junctions) and [relationships](docs/kinds/README.md#relationships).
+
 ## Explore both examples
 
 The [Google example](example/google/README.md) follows a bookstore event across Google products and a fictional booking application. The [Intelligence Cycle](example/intelligence/README.md) follows an assessment of a storm-damaged port. Both use the same four architecture levels and 25 recommended viewpoints.

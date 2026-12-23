@@ -39,7 +39,7 @@ ruff format --check src tools tests
 
 ## Update the YAML contract
 
-Edit [the catalog](../src/contract/catalog.yaml) for vocabulary changes. Regenerate the schemas, templates, reference and sample exports. Commit generated changes together. The generator validates the registry against [its schema](../src/contract/catalog.schema.json). Tests in `tests/test_*.py` check every snippet in a model and compare regenerated files byte for byte. Run `python tools/verify_rules.py` separately with network access to audit the pinned relationship data.
+Edit [the catalog](../src/contract/catalog.yaml) for vocabulary changes. Update the worked scenarios in [`tools/kind_docs.py`](../tools/kind_docs.py) when adding or changing examples. Regenerate the schemas, templates, [individual guides](kinds/README.md), reference and sample exports. Commit generated changes together. The generator validates the registry against [its schema](../src/contract/catalog.schema.json). Tests in `tests/test_*.py` check every snippet in a model and compare regenerated files byte for byte. Run `python tools/verify_rules.py` separately with network access to audit the pinned relationship data.
 
 ```sh
 PYTHONPATH=src/backend python tools/generate.py
