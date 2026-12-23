@@ -1,8 +1,8 @@
 import pytest
 
-from archyaml import load
-from archyaml.exchange import export_xml, import_xml
-from archyaml.quality import quality
+from archiyaml import load
+from archiyaml.exchange import export_xml, import_xml
+from archiyaml.quality import quality
 
 
 @pytest.mark.parametrize(
@@ -42,7 +42,7 @@ def test_policy():
         "appliesTo": "ApplicationService",
         "required": ["owner"],
     }
-    policy = {"apiVersion": "archyaml/v1", "kind": "Policy", "spec": {"rules": [rule]}}
+    policy = {"apiVersion": "archiyaml/v1", "kind": "Policy", "spec": {"rules": [rule]}}
     report = quality(model, [], policy)
     assert report["violations"] == [
         {"id": "tracking", "field": "owner", "severity": "error", "rule": "own"}

@@ -6,10 +6,10 @@ Choose the authoring skill when a client should create or edit YAML in a workspa
 
 | Task | Codex | Claude Code | Access needed |
 | --- | --- | --- | --- |
-| Author local YAML | `$archyaml` | `/archyaml` | Workspace files and an installed CLI |
-| Explore a model | `$archyaml-context` | `/archyaml-context` | Configured read-only MCP connection |
+| Author local YAML | `$archiyaml` | `/archiyaml` | Workspace files and an installed CLI |
+| Explore a model | `$archiyaml-context` | `/archiyaml-context` | Configured read-only MCP connection |
 
-Use the [release skill archives](releases.md#install-the-skills) or the repository's [authoring](../src/skill/archyaml/SKILL.md) and [context](../src/skill/archyaml-context/SKILL.md) skills. Follow the [MCP configuration guide](mcp.md#connect) for the endpoint and client settings.
+Use the [release skill archives](releases.md#install-the-skills) or the repository's [authoring](../src/skill/archiyaml/SKILL.md) and [context](../src/skill/archiyaml-context/SKILL.md) skills. Follow the [MCP configuration guide](mcp.md#connect) for the endpoint and client settings.
 
 ## Author a small project
 

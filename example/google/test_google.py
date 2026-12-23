@@ -3,7 +3,7 @@
 from collections import Counter
 from pathlib import Path
 
-import archyaml as arch
+import archiyaml as arch
 import pytest
 
 ROOT = Path(__file__).parent

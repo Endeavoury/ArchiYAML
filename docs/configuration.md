@@ -6,16 +6,16 @@
 
 | Variable | Default | Effect |
 | --- | --- | --- |
-| `ARCHYAML_MODELS` | `./example/google` | Host directory mounted read-only at `/models` in the API container |
-| `ARCHYAML_PORT` | `8080` | Loopback port for the viewer and REST proxy |
-| `ARCHYAML_API_PORT` | `8000` | Loopback port for direct REST and MCP access |
+| `ARCHIYAML_MODELS` | `./example/google` | Host directory mounted read-only at `/models` in the API container |
+| `ARCHIYAML_PORT` | `8080` | Loopback port for the viewer and REST proxy |
+| `ARCHIYAML_API_PORT` | `8000` | Loopback port for direct REST and MCP access |
 
 For example, preview the test workspace on alternate ports. Review the resolved configuration before starting it.
 
 ```sh
-export ARCHYAML_MODELS=./tests/fixtures
-export ARCHYAML_PORT=18080
-export ARCHYAML_API_PORT=18000
+export ARCHIYAML_MODELS=./tests/fixtures
+export ARCHIYAML_PORT=18080
+export ARCHIYAML_API_PORT=18000
 docker compose config
 docker compose up --build -d --wait
 curl -fsS http://127.0.0.1:18080/api/projects
@@ -25,10 +25,10 @@ The listing should include `orders.yaml`. Use `http://127.0.0.1:18000/mcp` for M
 
 ## Service settings
 
-When running the API directly, `ARCHYAML_MODELS` is a path inside the server environment and defaults to `/models`. The [MCP transport](../src/backend/api/asgi.py) accepts loopback hosts and an additional host and port from `ARCHYAML_MCP_HOST`, defaulting to `api:8000`.
+When running the API directly, `ARCHIYAML_MODELS` is a path inside the server environment and defaults to `/models`. The [MCP transport](../src/backend/api/asgi.py) accepts loopback hosts and an additional host and port from `ARCHIYAML_MCP_HOST`, defaulting to `api:8000`.
 
 The [web proxy](../src/frontend/Caddyfile) reads `API_UPSTREAM` in the web container and defaults to `api:8000`. Changing a published host port does not change the internal service address.
 
 ## Helm
 
-The [chart defaults](../charts/archyaml/values.yaml) use one replica per component. Set `models.existingClaim` to an existing claim and optionally `models.subPath` to a directory within it. Without a claim the model directory is empty. Set `api.repository` and `web.repository` for a registry mirror and `imagePullSecrets` for authenticated pulls. See the [deployment example](releases.md#kubernetes-and-helm).
+The [chart defaults](../charts/archiyaml/values.yaml) use one replica per component. Set `models.existingClaim` to an existing claim and optionally `models.subPath` to a directory within it. Without a claim the model directory is empty. Set `api.repository` and `web.repository` for a registry mirror and `imagePullSecrets` for authenticated pulls. See the [deployment example](releases.md#kubernetes-and-helm).

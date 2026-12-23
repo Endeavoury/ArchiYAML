@@ -23,8 +23,8 @@ ArchiYAML models concepts from ArchiMate® 3.2. It is an independent implementat
 For example, an `ApplicationService` can serve a `BusinessProcess` in the checked subset. The reverse claim needs its own evidence. The validator does not infer a rule by reversing endpoints.
 
 ```sh
-archyaml describe Serving
-archyaml validate tests/fixtures/orders.yaml --strict
+archiyaml describe Serving
+archiyaml validate tests/fixtures/orders.yaml --strict
 ```
 
 A strict pass establishes coverage for the submitted triples. It cannot certify a system design, derive every indirect relationship or verify the real-world accuracy of model statements.

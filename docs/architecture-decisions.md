@@ -10,7 +10,7 @@ Keep identity and ownership in one element file. Store layout and visibility in 
 
 ## ADR 002 — Separate rule coverage from validity
 
-**Implemented.** The available relationship evidence covers a subset of possible combinations. The [validator](../src/backend/archyaml/validation.py) warns about unchecked triples in ordinary mode and rejects them in strict mode. Explicitly denied triples fail in both modes.
+**Implemented.** The available relationship evidence covers a subset of possible combinations. The [validator](../src/backend/archiyaml/validation.py) warns about unchecked triples in ordinary mode and rejects them in strict mode. Explicitly denied triples fail in both modes.
 
 This lets teams explore a new combination while keeping published examples within the [verified subset](sources.md#relationship-evidence). A new allow rule needs evidence and regression tests.
 

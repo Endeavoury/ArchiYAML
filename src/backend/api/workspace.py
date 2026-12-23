@@ -7,9 +7,9 @@ from pathlib import PurePosixPath
 
 from werkzeug.exceptions import NotFound, ServiceUnavailable, UnprocessableEntity
 
-from archyaml import load, store, validate
-from archyaml.io import Loader, parse_yaml
-from archyaml.project import expand_project
+from archiyaml import load, store, validate
+from archiyaml.io import Loader, parse_yaml
+from archiyaml.project import expand_project
 
 
 class WorkspaceLoader(Loader):
@@ -76,7 +76,7 @@ def filenames(root):
             and p.is_file()
             and "\\" not in p.name
         )
-        if os.getenv("ARCHYAML_DB"):
+        if os.getenv("ARCHIYAML_DB"):
             if store.NAME in names:
                 raise ServiceUnavailable(
                     "Rename the mounted workspace.yaml to enable database storage."
@@ -91,9 +91,9 @@ def inspect_project(root, name, strict=False):
     if name not in filenames(root):
         raise NotFound("Select a top-level YAML project from list_projects.")
     try:
-        if name == store.NAME and os.getenv("ARCHYAML_DB"):
+        if name == store.NAME and os.getenv("ARCHIYAML_DB"):
             try:
-                _, model = store.read(os.environ["ARCHYAML_DB"])
+                _, model = store.read(os.environ["ARCHIYAML_DB"])
             except sqlite3.Error:
                 raise ServiceUnavailable(
                     "Check the configured workspace database."

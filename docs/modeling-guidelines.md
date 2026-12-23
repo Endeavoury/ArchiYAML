@@ -13,7 +13,7 @@ Use the same element file in every relevant view. Keep layout, bendpoints and st
 The service provides its functionality to the process. This relationship from the [delivery project](../tests/fixtures/enterprise.yaml) belongs under `spec.relationships`.
 
 ```yaml
-- apiVersion: archyaml/v1
+- apiVersion: archiyaml/v1
   kind: Serving
   metadata:
     name: supports
@@ -23,7 +23,7 @@ The service provides its functionality to the process. This relationship from th
     target: fulfill
 ```
 
-A view lists `tracking.yaml` and `fulfill.yaml` as nodes and `{ref: supports}` as an edge. Use `Flow` for what moves between participants and `Triggering` for what initiates a later activity. Check each direction with `archyaml describe`.
+A view lists `tracking.yaml` and `fulfill.yaml` as nodes and `{ref: supports}` as an edge. Use `Flow` for what moves between participants and `Triggering` for what initiates a later activity. Check each direction with `archiyaml describe`.
 
 ## Choose a level
 
@@ -39,8 +39,8 @@ Set `metadata.labels.architecture` on a view. Reuse an element at the next level
 ## Review the result
 
 ```sh
-archyaml validate tests/fixtures/enterprise.yaml --strict
-archyaml view tests/fixtures/enterprise.yaml outcomes --json
+archiyaml validate tests/fixtures/enterprise.yaml --strict
+archiyaml view tests/fixtures/enterprise.yaml outcomes --json
 ```
 
 Check that the view answers its question, both endpoints are visible and the source links support the claims. Validate the entire manifest as well as the selected view. See [resource examples](resources.md) and [validation limits](archimate-compliance.md).

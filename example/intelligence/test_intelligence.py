@@ -1,6 +1,6 @@
 from pathlib import Path
 
-import archyaml as arch
+import archiyaml as arch
 
 ROOT = Path(__file__).resolve().parent
 PROJECT = ROOT / "intelligence.yaml"

@@ -40,7 +40,7 @@
     },
     "sourceRole": "accessor",
     "targetRole": "passive item",
-    "uri": "archyaml://catalog/archimate/3.2/Access",
+    "uri": "archiyaml://catalog/archimate/3.2/Access",
     "version": "3.2"
   },
   "Aggregation": {
@@ -73,7 +73,7 @@
     },
     "sourceRole": "collection",
     "targetRole": "member",
-    "uri": "archyaml://catalog/archimate/3.2/Aggregation",
+    "uri": "archiyaml://catalog/archimate/3.2/Aggregation",
     "version": "3.2"
   },
   "AndJunction": {
@@ -95,7 +95,7 @@
       "page": 2,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/AndJunction",
+    "uri": "archiyaml://catalog/archimate/3.2/AndJunction",
     "version": "3.2"
   },
   "ApplicationCollaboration": {
@@ -116,7 +116,7 @@
       "page": 8,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/ApplicationCollaboration",
+    "uri": "archiyaml://catalog/archimate/3.2/ApplicationCollaboration",
     "version": "3.2"
   },
   "ApplicationComponent": {
@@ -137,7 +137,7 @@
       "page": 8,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/ApplicationComponent",
+    "uri": "archiyaml://catalog/archimate/3.2/ApplicationComponent",
     "version": "3.2"
   },
   "ApplicationEvent": {
@@ -158,7 +158,7 @@
       "page": 8,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/ApplicationEvent",
+    "uri": "archiyaml://catalog/archimate/3.2/ApplicationEvent",
     "version": "3.2"
   },
   "ApplicationFunction": {
@@ -179,7 +179,7 @@
       "page": 8,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/ApplicationFunction",
+    "uri": "archiyaml://catalog/archimate/3.2/ApplicationFunction",
     "version": "3.2"
   },
   "ApplicationInteraction": {
@@ -200,7 +200,7 @@
       "page": 8,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/ApplicationInteraction",
+    "uri": "archiyaml://catalog/archimate/3.2/ApplicationInteraction",
     "version": "3.2"
   },
   "ApplicationInterface": {
@@ -221,7 +221,7 @@
       "page": 8,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/ApplicationInterface",
+    "uri": "archiyaml://catalog/archimate/3.2/ApplicationInterface",
     "version": "3.2"
   },
   "ApplicationProcess": {
@@ -242,7 +242,7 @@
       "page": 8,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/ApplicationProcess",
+    "uri": "archiyaml://catalog/archimate/3.2/ApplicationProcess",
     "version": "3.2"
   },
   "ApplicationService": {
@@ -263,7 +263,7 @@
       "page": 8,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/ApplicationService",
+    "uri": "archiyaml://catalog/archimate/3.2/ApplicationService",
     "version": "3.2"
   },
   "Architecture": {
@@ -277,7 +277,7 @@
     "language": "ArchiYAML",
     "question": "Which concepts and relationships belong to this model?",
     "role": "model",
-    "uri": "archyaml://catalog/archyaml/v1/Architecture",
+    "uri": "archiyaml://catalog/archiyaml/v1/Architecture",
     "version": "v1"
   },
   "Artifact": {
@@ -298,7 +298,7 @@
       "page": 10,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/Artifact",
+    "uri": "archiyaml://catalog/archimate/3.2/Artifact",
     "version": "3.2"
   },
   "Assessment": {
@@ -318,7 +318,7 @@
       "page": 3,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/Assessment",
+    "uri": "archiyaml://catalog/archimate/3.2/Assessment",
     "version": "3.2"
   },
   "Assignment": {
@@ -351,7 +351,7 @@
     },
     "sourceRole": "responsible participant or host",
     "targetRole": "role, behavior or hosted item",
-    "uri": "archyaml://catalog/archimate/3.2/Assignment",
+    "uri": "archiyaml://catalog/archimate/3.2/Assignment",
     "version": "3.2"
   },
   "Association": {
@@ -389,7 +389,7 @@
     },
     "sourceRole": "first concept",
     "targetRole": "second concept",
-    "uri": "archyaml://catalog/archimate/3.2/Association",
+    "uri": "archiyaml://catalog/archimate/3.2/Association",
     "version": "3.2"
   },
   "BusinessActor": {
@@ -410,7 +410,7 @@
       "page": 6,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/BusinessActor",
+    "uri": "archiyaml://catalog/archimate/3.2/BusinessActor",
     "version": "3.2"
   },
   "BusinessCollaboration": {
@@ -431,7 +431,7 @@
       "page": 6,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/BusinessCollaboration",
+    "uri": "archiyaml://catalog/archimate/3.2/BusinessCollaboration",
     "version": "3.2"
   },
   "BusinessEvent": {
@@ -452,7 +452,7 @@
       "page": 7,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/BusinessEvent",
+    "uri": "archiyaml://catalog/archimate/3.2/BusinessEvent",
     "version": "3.2"
   },
   "BusinessFunction": {
@@ -473,7 +473,7 @@
       "page": 6,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/BusinessFunction",
+    "uri": "archiyaml://catalog/archimate/3.2/BusinessFunction",
     "version": "3.2"
   },
   "BusinessInteraction": {
@@ -494,7 +494,7 @@
       "page": 7,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/BusinessInteraction",
+    "uri": "archiyaml://catalog/archimate/3.2/BusinessInteraction",
     "version": "3.2"
   },
   "BusinessInterface": {
@@ -515,7 +515,7 @@
       "page": 6,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/BusinessInterface",
+    "uri": "archiyaml://catalog/archimate/3.2/BusinessInterface",
     "version": "3.2"
   },
   "BusinessObject": {
@@ -536,7 +536,7 @@
       "page": 7,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/BusinessObject",
+    "uri": "archiyaml://catalog/archimate/3.2/BusinessObject",
     "version": "3.2"
   },
   "BusinessProcess": {
@@ -557,7 +557,7 @@
       "page": 6,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/BusinessProcess",
+    "uri": "archiyaml://catalog/archimate/3.2/BusinessProcess",
     "version": "3.2"
   },
   "BusinessRole": {
@@ -578,7 +578,7 @@
       "page": 6,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/BusinessRole",
+    "uri": "archiyaml://catalog/archimate/3.2/BusinessRole",
     "version": "3.2"
   },
   "BusinessService": {
@@ -599,7 +599,7 @@
       "page": 7,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/BusinessService",
+    "uri": "archiyaml://catalog/archimate/3.2/BusinessService",
     "version": "3.2"
   },
   "Capability": {
@@ -620,7 +620,7 @@
       "page": 5,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/Capability",
+    "uri": "archiyaml://catalog/archimate/3.2/Capability",
     "version": "3.2"
   },
   "CommunicationNetwork": {
@@ -641,7 +641,7 @@
       "page": 9,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/CommunicationNetwork",
+    "uri": "archiyaml://catalog/archimate/3.2/CommunicationNetwork",
     "version": "3.2"
   },
   "Composition": {
@@ -674,7 +674,7 @@
     },
     "sourceRole": "whole",
     "targetRole": "integral part",
-    "uri": "archyaml://catalog/archimate/3.2/Composition",
+    "uri": "archiyaml://catalog/archimate/3.2/Composition",
     "version": "3.2"
   },
   "Constraint": {
@@ -694,7 +694,7 @@
       "page": 4,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/Constraint",
+    "uri": "archiyaml://catalog/archimate/3.2/Constraint",
     "version": "3.2"
   },
   "Contract": {
@@ -715,7 +715,7 @@
       "page": 7,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/Contract",
+    "uri": "archiyaml://catalog/archimate/3.2/Contract",
     "version": "3.2"
   },
   "CourseOfAction": {
@@ -736,7 +736,7 @@
       "page": 5,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/CourseOfAction",
+    "uri": "archiyaml://catalog/archimate/3.2/CourseOfAction",
     "version": "3.2"
   },
   "DataObject": {
@@ -757,7 +757,7 @@
       "page": 8,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/DataObject",
+    "uri": "archiyaml://catalog/archimate/3.2/DataObject",
     "version": "3.2"
   },
   "Deliverable": {
@@ -778,7 +778,7 @@
       "page": 12,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/Deliverable",
+    "uri": "archiyaml://catalog/archimate/3.2/Deliverable",
     "version": "3.2"
   },
   "Device": {
@@ -799,7 +799,7 @@
       "page": 9,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/Device",
+    "uri": "archiyaml://catalog/archimate/3.2/Device",
     "version": "3.2"
   },
   "DistributionNetwork": {
@@ -820,7 +820,7 @@
       "page": 11,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/DistributionNetwork",
+    "uri": "archiyaml://catalog/archimate/3.2/DistributionNetwork",
     "version": "3.2"
   },
   "Driver": {
@@ -840,7 +840,7 @@
       "page": 3,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/Driver",
+    "uri": "archiyaml://catalog/archimate/3.2/Driver",
     "version": "3.2"
   },
   "Equipment": {
@@ -861,7 +861,7 @@
       "page": 11,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/Equipment",
+    "uri": "archiyaml://catalog/archimate/3.2/Equipment",
     "version": "3.2"
   },
   "Facility": {
@@ -882,7 +882,7 @@
       "page": 11,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/Facility",
+    "uri": "archiyaml://catalog/archimate/3.2/Facility",
     "version": "3.2"
   },
   "Flow": {
@@ -920,7 +920,7 @@
     },
     "sourceRole": "sender",
     "targetRole": "receiver",
-    "uri": "archyaml://catalog/archimate/3.2/Flow",
+    "uri": "archiyaml://catalog/archimate/3.2/Flow",
     "version": "3.2"
   },
   "Gap": {
@@ -941,7 +941,7 @@
       "page": 12,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/Gap",
+    "uri": "archiyaml://catalog/archimate/3.2/Gap",
     "version": "3.2"
   },
   "Goal": {
@@ -961,7 +961,7 @@
       "page": 3,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/Goal",
+    "uri": "archiyaml://catalog/archimate/3.2/Goal",
     "version": "3.2"
   },
   "Grouping": {
@@ -981,7 +981,7 @@
       "page": 13,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/Grouping",
+    "uri": "archiyaml://catalog/archimate/3.2/Grouping",
     "version": "3.2"
   },
   "ImplementationEvent": {
@@ -1002,7 +1002,7 @@
       "page": 12,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/ImplementationEvent",
+    "uri": "archiyaml://catalog/archimate/3.2/ImplementationEvent",
     "version": "3.2"
   },
   "Influence": {
@@ -1047,7 +1047,7 @@
     },
     "sourceRole": "influencing factor",
     "targetRole": "affected motivation",
-    "uri": "archyaml://catalog/archimate/3.2/Influence",
+    "uri": "archiyaml://catalog/archimate/3.2/Influence",
     "version": "3.2"
   },
   "Location": {
@@ -1067,7 +1067,7 @@
       "page": 13,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/Location",
+    "uri": "archiyaml://catalog/archimate/3.2/Location",
     "version": "3.2"
   },
   "Material": {
@@ -1088,7 +1088,7 @@
       "page": 11,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/Material",
+    "uri": "archiyaml://catalog/archimate/3.2/Material",
     "version": "3.2"
   },
   "Meaning": {
@@ -1108,7 +1108,7 @@
       "page": 4,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/Meaning",
+    "uri": "archiyaml://catalog/archimate/3.2/Meaning",
     "version": "3.2"
   },
   "Node": {
@@ -1129,7 +1129,7 @@
       "page": 9,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/Node",
+    "uri": "archiyaml://catalog/archimate/3.2/Node",
     "version": "3.2"
   },
   "OrJunction": {
@@ -1151,7 +1151,7 @@
       "page": 2,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/OrJunction",
+    "uri": "archiyaml://catalog/archimate/3.2/OrJunction",
     "version": "3.2"
   },
   "Outcome": {
@@ -1171,7 +1171,7 @@
       "page": 3,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/Outcome",
+    "uri": "archiyaml://catalog/archimate/3.2/Outcome",
     "version": "3.2"
   },
   "Path": {
@@ -1192,7 +1192,7 @@
       "page": 9,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/Path",
+    "uri": "archiyaml://catalog/archimate/3.2/Path",
     "version": "3.2"
   },
   "Plateau": {
@@ -1213,7 +1213,7 @@
       "page": 12,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/Plateau",
+    "uri": "archiyaml://catalog/archimate/3.2/Plateau",
     "version": "3.2"
   },
   "Principle": {
@@ -1233,7 +1233,7 @@
       "page": 4,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/Principle",
+    "uri": "archiyaml://catalog/archimate/3.2/Principle",
     "version": "3.2"
   },
   "Product": {
@@ -1254,7 +1254,7 @@
       "page": 7,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/Product",
+    "uri": "archiyaml://catalog/archimate/3.2/Product",
     "version": "3.2"
   },
   "Realization": {
@@ -1287,7 +1287,7 @@
     },
     "sourceRole": "concrete implementation",
     "targetRole": "abstraction",
-    "uri": "archyaml://catalog/archimate/3.2/Realization",
+    "uri": "archiyaml://catalog/archimate/3.2/Realization",
     "version": "3.2"
   },
   "Representation": {
@@ -1308,7 +1308,7 @@
       "page": 7,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/Representation",
+    "uri": "archiyaml://catalog/archimate/3.2/Representation",
     "version": "3.2"
   },
   "Requirement": {
@@ -1328,7 +1328,7 @@
       "page": 4,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/Requirement",
+    "uri": "archiyaml://catalog/archimate/3.2/Requirement",
     "version": "3.2"
   },
   "Resource": {
@@ -1349,7 +1349,7 @@
       "page": 5,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/Resource",
+    "uri": "archiyaml://catalog/archimate/3.2/Resource",
     "version": "3.2"
   },
   "Serving": {
@@ -1382,7 +1382,7 @@
     },
     "sourceRole": "provider",
     "targetRole": "consumer",
-    "uri": "archyaml://catalog/archimate/3.2/Serving",
+    "uri": "archiyaml://catalog/archimate/3.2/Serving",
     "version": "3.2"
   },
   "Specialization": {
@@ -1415,7 +1415,7 @@
     },
     "sourceRole": "specific concept",
     "targetRole": "general concept",
-    "uri": "archyaml://catalog/archimate/3.2/Specialization",
+    "uri": "archiyaml://catalog/archimate/3.2/Specialization",
     "version": "3.2"
   },
   "Stakeholder": {
@@ -1435,7 +1435,7 @@
       "page": 3,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/Stakeholder",
+    "uri": "archiyaml://catalog/archimate/3.2/Stakeholder",
     "version": "3.2"
   },
   "SystemSoftware": {
@@ -1456,7 +1456,7 @@
       "page": 9,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/SystemSoftware",
+    "uri": "archiyaml://catalog/archimate/3.2/SystemSoftware",
     "version": "3.2"
   },
   "TechnologyCollaboration": {
@@ -1477,7 +1477,7 @@
       "page": 9,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/TechnologyCollaboration",
+    "uri": "archiyaml://catalog/archimate/3.2/TechnologyCollaboration",
     "version": "3.2"
   },
   "TechnologyEvent": {
@@ -1498,7 +1498,7 @@
       "page": 10,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/TechnologyEvent",
+    "uri": "archiyaml://catalog/archimate/3.2/TechnologyEvent",
     "version": "3.2"
   },
   "TechnologyFunction": {
@@ -1519,7 +1519,7 @@
       "page": 10,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/TechnologyFunction",
+    "uri": "archiyaml://catalog/archimate/3.2/TechnologyFunction",
     "version": "3.2"
   },
   "TechnologyInteraction": {
@@ -1540,7 +1540,7 @@
       "page": 10,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/TechnologyInteraction",
+    "uri": "archiyaml://catalog/archimate/3.2/TechnologyInteraction",
     "version": "3.2"
   },
   "TechnologyInterface": {
@@ -1561,7 +1561,7 @@
       "page": 9,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/TechnologyInterface",
+    "uri": "archiyaml://catalog/archimate/3.2/TechnologyInterface",
     "version": "3.2"
   },
   "TechnologyProcess": {
@@ -1582,7 +1582,7 @@
       "page": 10,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/TechnologyProcess",
+    "uri": "archiyaml://catalog/archimate/3.2/TechnologyProcess",
     "version": "3.2"
   },
   "TechnologyService": {
@@ -1603,7 +1603,7 @@
       "page": 10,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/TechnologyService",
+    "uri": "archiyaml://catalog/archimate/3.2/TechnologyService",
     "version": "3.2"
   },
   "Triggering": {
@@ -1636,7 +1636,7 @@
     },
     "sourceRole": "predecessor",
     "targetRole": "successor",
-    "uri": "archyaml://catalog/archimate/3.2/Triggering",
+    "uri": "archiyaml://catalog/archimate/3.2/Triggering",
     "version": "3.2"
   },
   "Value": {
@@ -1656,7 +1656,7 @@
       "page": 4,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/Value",
+    "uri": "archiyaml://catalog/archimate/3.2/Value",
     "version": "3.2"
   },
   "ValueStream": {
@@ -1677,7 +1677,7 @@
       "page": 5,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/ValueStream",
+    "uri": "archiyaml://catalog/archimate/3.2/ValueStream",
     "version": "3.2"
   },
   "View": {
@@ -1691,7 +1691,7 @@
     "language": "ArchiYAML",
     "question": "Which existing concepts and links should this audience see?",
     "role": "presentation",
-    "uri": "archyaml://catalog/archyaml/v1/View",
+    "uri": "archiyaml://catalog/archiyaml/v1/View",
     "version": "v1"
   },
   "WorkPackage": {
@@ -1712,7 +1712,7 @@
       "page": 12,
       "publisher": "The Open Group"
     },
-    "uri": "archyaml://catalog/archimate/3.2/WorkPackage",
+    "uri": "archiyaml://catalog/archimate/3.2/WorkPackage",
     "version": "3.2"
   }
 }
