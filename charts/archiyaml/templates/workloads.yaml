@@ -12,7 +12,7 @@ kind: Service
 metadata:
   name: {{ $name }}
   labels: &labels
-    app.kubernetes.io/name: archyaml
+    app.kubernetes.io/name: archiyaml
     app.kubernetes.io/instance: {{ $.Release.Name | quote }}
     app.kubernetes.io/component: {{ $component }}
 spec:
@@ -28,7 +28,7 @@ kind: Deployment
 metadata:
   name: {{ $name }}
   labels: &labels
-    app.kubernetes.io/name: archyaml
+    app.kubernetes.io/name: archiyaml
     app.kubernetes.io/instance: {{ $.Release.Name | quote }}
     app.kubernetes.io/component: {{ $component }}
 spec:
@@ -62,7 +62,7 @@ spec:
             - name: http
               containerPort: {{ $port }}
           env:
-            - name: {{ ternary "ARCHYAML_MCP_HOST" "API_UPSTREAM" $api }}
+            - name: {{ ternary "ARCHIYAML_MCP_HOST" "API_UPSTREAM" $api }}
               value: {{ printf "%s-api:8000" $.Release.Name | quote }}
           readinessProbe:
             httpGet:

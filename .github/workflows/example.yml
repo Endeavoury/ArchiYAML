@@ -26,7 +26,7 @@ jobs:
       - run: python -m pip install . pytest
       - run: python -m pytest -q "example/$PROJECT"
       - run: npm ci --prefix src/frontend
-      - run: ARCHYAML_TEST_MODEL="$PWD/example/$PROJECT/exports/$PROJECT.json" npm test --prefix src/frontend
+      - run: ARCHIYAML_TEST_MODEL="$PWD/example/$PROJECT/exports/$PROJECT.json" npm test --prefix src/frontend
       - name: Verify the default Google demo and explicit project builds
         run: |
           if [ "$PROJECT" = google ]; then

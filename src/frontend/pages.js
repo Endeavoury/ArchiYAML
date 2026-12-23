@@ -8,7 +8,7 @@ import { JSDOM } from "jsdom";
 const [, , input = "../../example/google/google.yaml", source] = process.argv;
 const project = resolve(input);
 const model = execFileSync(
-  "archyaml",
+  "archiyaml",
   ["export", project, "--strict", "--with-context"],
   { maxBuffer: 32 * 1024 * 1024 },
 );

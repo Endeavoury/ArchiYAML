@@ -5,8 +5,8 @@ import stat
 
 from werkzeug.exceptions import NotFound, ServiceUnavailable, UnprocessableEntity
 
-from archyaml import load, validate
-from archyaml.io import Loader, parse_yaml
+from archiyaml import load, validate
+from archiyaml.io import Loader, parse_yaml
 
 
 class WorkspaceLoader(Loader):

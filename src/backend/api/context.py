@@ -9,7 +9,7 @@ from mcp.types import CallToolResult, TextContent, ToolAnnotations
 from pydantic import Field
 from werkzeug.exceptions import HTTPException, NotFound
 
-import archyaml
+import archiyaml
 
 from .workspace import filenames, inspect_project, validated_project
 
@@ -81,7 +81,7 @@ def create_server(root):
         """List mounted project filenames and resource URIs. Use an exact filename as path."""
         return {
             "items": [
-                {"path": p, "uri": "archyaml://workspace/" + quote(p, safe="")}
+                {"path": p, "uri": "archiyaml://workspace/" + quote(p, safe="")}
                 for p in filenames(root)
             ]
         }
@@ -92,7 +92,7 @@ def create_server(root):
         data, warnings = validated_project(root, path)
         return {
             "model": data["model"],
-            "items": archyaml.list_views(data),
+            "items": archiyaml.list_views(data),
             "elements": len(data["elements"]),
             "relationships": len(data["relationships"]),
             "warnings": warnings,
@@ -129,7 +129,7 @@ def create_server(root):
     def get_element(path: str, id: str) -> Result:
         """Read one element, its properties, kind definition and the views that show it."""
         data, warnings = validated_project(root, path)
-        item = archyaml.get_element(data, id)
+        item = archiyaml.get_element(data, id)
         views = [
             v["id"]
             for v in data["views"]
@@ -137,7 +137,7 @@ def create_server(root):
         ]
         return {
             "element": item,
-            "kind": archyaml.describe_kind(item["type"]),
+            "kind": archiyaml.describe_kind(item["type"]),
             "views": views,
             "warnings": warnings,
         }
@@ -153,7 +153,7 @@ def create_server(root):
             for section in ("elements", "relationships")
             for r in data[section]
         }
-        neighbors = archyaml.get_neighbors(data, id)
+        neighbors = archiyaml.get_neighbors(data, id)
         result = page(neighbors, offset, limit)
         items = []
         for pair in result["items"]:
@@ -186,7 +186,7 @@ def create_server(root):
             "relationship": rel,
             "source": summary(records[rel["source"]]),
             "target": summary(records[rel["target"]]),
-            "kind": archyaml.describe_kind(rel["type"]),
+            "kind": archiyaml.describe_kind(rel["type"]),
             "warnings": warnings,
         }
 
@@ -195,7 +195,7 @@ def create_server(root):
         """Return the concepts, links and presentation of a named view with kind definitions."""
         data, warnings = validated_project(root, path)
         return {
-            **archyaml.with_kind_context(archyaml.resolve_view(data, id)),
+            **archiyaml.with_kind_context(archiyaml.resolve_view(data, id)),
             "warnings": warnings,
         }
 
@@ -207,12 +207,12 @@ def create_server(root):
     @tool
     def describe_kind(kind: str) -> Result:
         """Look up one ArchiMate kind by name or catalog URI, including N221 references."""
-        return archyaml.describe_kind(kind)
+        return archiyaml.describe_kind(kind)
 
     @tool
     def list_types() -> Result:
         """List available element, connector and relationship kind names by group."""
-        catalog = archyaml.list_types()
+        catalog = archiyaml.list_types()
         return {
             family: {group: list(entries) for group, entries in catalog[family].items()}
             for family in ("elements", "connectors", "relationships")
@@ -224,16 +224,16 @@ def create_server(root):
         data, warnings = validated_project(root, path)
         return {"data": data, "warnings": warnings}
 
-    server.resource("archyaml://workspace/projects", mime_type=JSON)(list_projects)
-    server.resource("archyaml://catalog/types", mime_type=JSON)(list_types)
-    server.resource("archyaml://workspace/{path}", mime_type=JSON)(export_json)
-    server.resource("archyaml://workspace/{path}/views/{id}", mime_type=JSON)(
+    server.resource("archiyaml://workspace/projects", mime_type=JSON)(list_projects)
+    server.resource("archiyaml://catalog/types", mime_type=JSON)(list_types)
+    server.resource("archiyaml://workspace/{path}", mime_type=JSON)(export_json)
+    server.resource("archiyaml://workspace/{path}/views/{id}", mime_type=JSON)(
         resolve_view
     )
-    server.resource("archyaml://workspace/{path}/elements/{id}", mime_type=JSON)(
+    server.resource("archiyaml://workspace/{path}/elements/{id}", mime_type=JSON)(
         get_element
     )
-    server.resource("archyaml://catalog/archimate/3.2/{kind}", mime_type=JSON)(
+    server.resource("archiyaml://catalog/archimate/3.2/{kind}", mime_type=JSON)(
         describe_kind
     )
     return server

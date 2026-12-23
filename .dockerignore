@@ -3,5 +3,5 @@
 !LICENSE
 !src/contract/*.schema.json
 !src/contract/*.yaml
-!src/backend/archyaml/*.py
+!src/backend/archiyaml/*.py
 !src/backend/api/*.py

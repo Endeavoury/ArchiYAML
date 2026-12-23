@@ -2,11 +2,11 @@ import subprocess
 import sys
 from pathlib import Path
 
-from archyaml import load, resolve_view, validate
-from archyaml.io import dump
-from archyaml.io import load as raw
+from archiyaml import load, resolve_view, validate
+from archiyaml.io import dump
+from archiyaml.io import load as raw
 
-SKILL = Path(".agents/skills/archyaml")
+SKILL = Path(".agents/skills/archiyaml")
 
 
 def run(folder, content, *args):
@@ -20,7 +20,7 @@ def run(folder, content, *args):
 
 
 def test_skill_discovery():
-    for name in ("archyaml", "archyaml-context"):
+    for name in ("archiyaml", "archiyaml-context"):
         source = Path("src/skill") / name / "SKILL.md"
         for client in (".agents", ".claude"):
             assert (Path(client) / "skills" / name / "SKILL.md").samefile(source)
@@ -28,7 +28,7 @@ def test_skill_discovery():
 
 def test_shared_skill_example(tmp_path):
     instructions = (SKILL / "SKILL.md").read_text()
-    assert Path(".claude/skills/archyaml/SKILL.md").read_text() == instructions
+    assert Path(".claude/skills/archiyaml/SKILL.md").read_text() == instructions
     example = instructions.split("<<'MODEL'\n")[1].split("\nMODEL")[0]
     folder = tmp_path / "models/orders"
     result = run(folder, example, "--strict")
