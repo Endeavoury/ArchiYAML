@@ -177,12 +177,3 @@ jobs:
           if [[ "$VERSION" == *-rc.* ]]; then options+=(--prerelease); fi
           gh release create "${options[@]}" "$GITHUB_REF_NAME" release/* --repo "$GITHUB_REPOSITORY" \
             --verify-tag --title "ArchiYAML $VERSION" --generate-notes --notes-file notes.md
-
-  pages:
-    if: "!contains(github.ref_name, '-rc.')"
-    needs: publish
-    permissions:
-      contents: write
-      pages: write
-      id-token: write
-    uses: ./.github/workflows/pages.yml
