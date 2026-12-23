@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "archyaml"
+name = "archiyaml"
 license = "LicenseRef-ArchiYAML-Source-Available-1.0"
 license-files = ["LICENSE.md"]
 version = "1.1.0"
@@ -22,26 +22,26 @@ test = ["pytest>=9.2.0", "ruff>=0.17.8", "Flask>=3.1.3,<4", "mcp>=2.4,<3", "a2ws
 api = ["Flask>=3.1.3,<4", "mcp>=2.4,<3", "a2wsgi>=1.10.11,<2", "uvicorn>=0.58.0,<1"]
 
 [project.scripts]
-archyaml = "archyaml.cli:main"
+archiyaml = "archiyaml.cli:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/backend/archyaml"]
+packages = ["src/backend/archiyaml"]
 
 [tool.hatch.build.targets.wheel.force-include]
-"gh-pages/main.js" = "archyaml/viewer/main.js"
-"gh-pages/styles.css" = "archyaml/viewer/styles.css"
-"gh-pages/media/inter-latin-wght-normal.woff2" = "archyaml/viewer/media/inter-latin-wght-normal.woff2"
-"gh-pages/brand.svg" = "archyaml/viewer/brand.svg"
-"gh-pages/3rdpartylicenses.txt" = "archyaml/viewer/3rdpartylicenses.txt"
-"gh-pages/fonts/LICENSE" = "archyaml/viewer/fonts/LICENSE"
-"src/contract/starter.yaml" = "archyaml/starter.yaml"
-"src/contract/base.yaml" = "archyaml/base.yaml"
-"src/contract/catalog.yaml" = "archyaml/catalog.yaml"
-"src/contract/rules.yaml" = "archyaml/rules.yaml"
-"src/contract/model.schema.json" = "archyaml/model.schema.json"
-"src/contract/project.schema.json" = "archyaml/project.schema.json"
-"src/contract/element.schema.json" = "archyaml/element.schema.json"
-"src/contract/relationship.schema.json" = "archyaml/relationship.schema.json"
+"gh-pages/main.js" = "archiyaml/viewer/main.js"
+"gh-pages/styles.css" = "archiyaml/viewer/styles.css"
+"gh-pages/media/inter-latin-wght-normal.woff2" = "archiyaml/viewer/media/inter-latin-wght-normal.woff2"
+"gh-pages/brand.svg" = "archiyaml/viewer/brand.svg"
+"gh-pages/3rdpartylicenses.txt" = "archiyaml/viewer/3rdpartylicenses.txt"
+"gh-pages/fonts/LICENSE" = "archiyaml/viewer/fonts/LICENSE"
+"src/contract/starter.yaml" = "archiyaml/starter.yaml"
+"src/contract/base.yaml" = "archiyaml/base.yaml"
+"src/contract/catalog.yaml" = "archiyaml/catalog.yaml"
+"src/contract/rules.yaml" = "archiyaml/rules.yaml"
+"src/contract/model.schema.json" = "archiyaml/model.schema.json"
+"src/contract/project.schema.json" = "archiyaml/project.schema.json"
+"src/contract/element.schema.json" = "archiyaml/element.schema.json"
+"src/contract/relationship.schema.json" = "archiyaml/relationship.schema.json"
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

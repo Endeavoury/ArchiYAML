@@ -10,8 +10,8 @@ from urllib.request import urlopen
 
 import pytest
 
-from archyaml.cli import main
-from archyaml.preview import handler
+from archiyaml.cli import main
+from archiyaml.preview import handler
 
 
 @pytest.fixture
@@ -128,7 +128,7 @@ def test_inline_rename_and_fix(run):
 
 def test_context_and_completion(run):
     def shell(*argv):
-        return subprocess.check_output(["archyaml", *argv], text=True)
+        return subprocess.check_output(["archiyaml", *argv], text=True)
 
     shell("context", "add", "demo", "architecture.yaml")
     shell("context", "use", "demo")
@@ -136,7 +136,7 @@ def test_context_and_completion(run):
     assert "tracking" in shell("ls", "obj")
     shell("context", "clear")
     assert "other.yaml" in shell("config", "get", "default-file")
-    assert "archyaml" in shell("completion", "bash")
+    assert "archiyaml" in shell("completion", "bash")
     shell("config", "set", "editor", "true")
     assert "No changes" in shell("edit", "architecture.yaml")
 

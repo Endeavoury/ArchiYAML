@@ -1,4 +1,4 @@
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: CommunicationNetwork
 metadata:
   name: communication-network
@@ -10,7 +10,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/CommunicationNetwork
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/CommunicationNetwork
   tags:
   - orders
   - technology

@@ -39,12 +39,12 @@ To work from the command line, use Python 3.11+ in a virtual environment.
 
 ```sh
 python -m pip install .
-archyaml validate example/google/google.yaml --strict
-archyaml view example/google/google.yaml overview --json
-archyaml impact docs/demo/orders.yaml runtime --target reliable
+archiyaml validate example/google/google.yaml --strict
+archiyaml view example/google/google.yaml overview --json
+archiyaml impact docs/demo/orders.yaml runtime --target reliable
 ```
 
-Run `archyaml` in your project directory for an overview. Commands use `./architecture.yaml` by default. Run [`archyaml edit`](docs/getting-started.md#open-yaml-in-vi) to open the model in `vi`. To specify another model, use a command such as `archyaml list object example/google/google.yaml`. The [CLI editing walkthrough](docs/getting-started.md#edit-yaml-from-the-cli) shows how to add, edit and delete objects and relationships in a copy of a project.
+Run `archiyaml` in your project directory for an overview. Commands use `./architecture.yaml` by default. Run [`archiyaml edit`](docs/getting-started.md#open-yaml-in-vi) to open the model in `vi`. To specify another model, use a command such as `archiyaml list object example/google/google.yaml`. The [CLI editing walkthrough](docs/getting-started.md#edit-yaml-from-the-cli) shows how to add, edit and delete objects and relationships in a copy of a project.
 
 ## Explore both examples
 

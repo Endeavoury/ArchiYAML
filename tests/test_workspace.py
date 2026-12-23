@@ -5,9 +5,9 @@ import json
 import pytest
 from mcp import Client
 
-from archyaml import load, store, validate
-from archyaml.discovery import reconcile
-from archyaml.editor import editor
+from archiyaml import load, store, validate
+from archiyaml.discovery import reconcile
+from archiyaml.editor import editor
 from backend.api.context import create_server
 from backend.api.server import app
 
@@ -16,8 +16,8 @@ from backend.api.server import app
 def database(tmp_path, monkeypatch):
     path = tmp_path / "shared.db"
     monkeypatch.setitem(app.config, "MODELS", tmp_path)
-    monkeypatch.setenv("ARCHYAML_DB", str(path))
-    monkeypatch.setenv("ARCHYAML_EDIT_TOKEN", "demo")
+    monkeypatch.setenv("ARCHIYAML_DB", str(path))
+    monkeypatch.setenv("ARCHIYAML_EDIT_TOKEN", "demo")
     store.initialize(path, load("docs/demo/orders.yaml"))
     return path
 
@@ -81,9 +81,9 @@ def test_ask(database, monkeypatch):
     client = app.test_client()
     url = "/api/projects/workspace.yaml/chat"
     args = {"view": "services", "question": "Who uses tracking?"}
-    monkeypatch.delenv("ARCHYAML_OLLAMA_MODEL", raising=False)
+    monkeypatch.delenv("ARCHIYAML_OLLAMA_MODEL", raising=False)
     assert client.post(url, json=args).status_code == 404
-    monkeypatch.setenv("ARCHYAML_OLLAMA_MODEL", "mock")
+    monkeypatch.setenv("ARCHIYAML_OLLAMA_MODEL", "mock")
 
     def reply(request, timeout):
         assert b"tracking" in request.data and b"reliable" not in request.data

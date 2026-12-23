@@ -20,7 +20,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m pip install '.[test,api]'
       - run: python -m pytest -q
-      - run: archyaml validate tests/fixtures/orders.yaml --strict
+      - run: archiyaml validate tests/fixtures/orders.yaml --strict
   package:
     runs-on: ubuntu-latest
     outputs:
@@ -44,9 +44,9 @@ jobs:
           python -m build --wheel --outdir release
           python -m pip install release/*.whl
           cp LICENSE.md release/LICENSE
-          cp LICENSE.md charts/archyaml/LICENSE
-          helm lint --strict charts/archyaml
-          helm package charts/archyaml --destination release
+          cp LICENSE.md charts/archiyaml/LICENSE
+          helm lint --strict charts/archiyaml
+          helm package charts/archiyaml --destination release
           python -m pytest -q tests/test_release.py
       - uses: actions/upload-artifact@v7
         with:
@@ -58,7 +58,7 @@ jobs:
   viewer:
     needs: package
     env:
-      ARCHYAML_MODELS: ./tests/fixtures
+      ARCHIYAML_MODELS: ./tests/fixtures
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -81,9 +81,9 @@ jobs:
         run: |
           mkdir release
           for component in api web; do
-            image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/archyaml-$component:$VERSION"
-            docker tag "archyaml-$component:local" "$image"
-            docker save "$image" | gzip -1 > "release/archyaml-$component-$VERSION-linux-amd64.tar.gz"
+            image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/archiyaml-$component:$VERSION"
+            docker tag "archiyaml-$component:local" "$image"
+            docker save "$image" | gzip -1 > "release/archiyaml-$component-$VERSION-linux-amd64.tar.gz"
           done
       - uses: actions/upload-artifact@v7
         if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
@@ -139,8 +139,8 @@ jobs:
         run: |
           set -euo pipefail
           for component in api web; do
-            docker load -i "release/archyaml-$component-$VERSION-linux-amd64.tar.gz"
-            image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/archyaml-$component:$VERSION"
+            docker load -i "release/archiyaml-$component-$VERSION-linux-amd64.tar.gz"
+            image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/archiyaml-$component:$VERSION"
             for attempt in 1 2 3; do
               if docker push "$image"; then break; fi
               if [[ "$attempt" == 3 ]]; then
@@ -154,18 +154,18 @@ jobs:
       - name: Publish Helm chart
         run: |
           registry="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}"
-          chart="archyaml-$VERSION.tgz"
+          chart="archiyaml-$VERSION.tgz"
           for attempt in 1 2 3; do
             if helm push "release/$chart" "oci://$registry/charts"; then break; fi
             sleep $((attempt * 5))
           done
           # A failed upload can still leave a complete chart in the registry.
-          helm pull "oci://$registry/charts/archyaml" --version "$VERSION"
+          helm pull "oci://$registry/charts/archiyaml" --version "$VERSION"
           cmp "release/$chart" "$chart"
           {
             echo "This release uses the [ArchiYAML Source-Available License 1.0](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/LICENSE.md). Internal use and contributions are permitted. Separate products and third-party hosting require prior written permission."
             echo
-            echo "Helm chart: oci://$registry/charts/archyaml --version $VERSION"
+            echo "Helm chart: oci://$registry/charts/archiyaml --version $VERSION"
             echo "Installation: https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/docs/releases.md"
           } > notes.md
       - name: Publish checksummed downloads and release notes
