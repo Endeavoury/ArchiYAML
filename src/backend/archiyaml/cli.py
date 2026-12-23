@@ -307,7 +307,18 @@ def main(argv=None):
             return 0
         if args.command == "diff":
             snapshots = []
-            for path in (args.file, args.after) if args.after else ():
+            if (
+                args.after
+                and not args.after.exists()
+                and args.after.suffix not in (".yaml", ".yml")
+            ):
+                from .revisions import snapshot
+
+                snapshots = [snapshot(args.file, str(args.after)), load(args.file)]
+                from .scaffold import check
+
+                check(snapshots[1], False, args.file)
+            for path in (args.file, args.after) if args.after and not snapshots else ():
                 model = load(path)
                 report = validate(model, file=path)
                 if report["errors"]:

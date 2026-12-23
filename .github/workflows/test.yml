@@ -196,6 +196,10 @@ jobs:
               echo 'Editor integration. Install the VS Code extension and use the language server for completion, hover definitions, diagnostics, relationship suggestions and live diagram preview.'
               echo
             fi
+            if [[ "$VERSION" == "2.4.0" ]]; then
+              echo 'Governance and Git. Score model quality, audit policy violations, export HTML reports, compare Git revisions, prepare pull request summaries and validate staged models.'
+              echo
+            fi
             echo "This release uses the [ArchiYAML Source-Available License 1.0](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/LICENSE.md). Internal use and contributions are permitted. Separate products and third-party hosting require prior written permission."
             echo
             echo "Helm chart: oci://$registry/charts/archiyaml --version $VERSION"

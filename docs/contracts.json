@@ -72,6 +72,33 @@
         "--file"
       ]
     ],
+    "audit": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "--policy"
+      ],
+      [
+        "--format"
+      ]
+    ],
+    "blame": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "id"
+      ]
+    ],
     "bulk": [
       [
         "-h",
@@ -97,6 +124,21 @@
       ],
       [
         "--value"
+      ]
+    ],
+    "changes": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "--since"
+      ],
+      [
+        "--format"
       ]
     ],
     "clone": [
@@ -169,6 +211,9 @@
       ],
       [
         "--file"
+      ],
+      [
+        "--policy"
       ],
       [
         "--format"
@@ -533,6 +578,18 @@
         "-o"
       ]
     ],
+    "git": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "operation"
+      ]
+    ],
     "history": [
       [
         "-h",
@@ -787,6 +844,24 @@
         "--json"
       ]
     ],
+    "policy": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "operation"
+      ],
+      [
+        "--policy"
+      ],
+      [
+        "--format"
+      ]
+    ],
     "redo": [
       [
         "-h",
@@ -820,6 +895,21 @@
         "new"
       ]
     ],
+    "report": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "--policy"
+      ],
+      [
+        "--format"
+      ]
+    ],
     "scaffold": [
       [
         "-h",
@@ -830,6 +920,21 @@
       ],
       [
         "output"
+      ]
+    ],
+    "score": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "--policy"
+      ],
+      [
+        "--format"
       ]
     ],
     "search": [

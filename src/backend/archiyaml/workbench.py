@@ -1,6 +1,8 @@
 """Register the project and analysis tools."""
 
-from . import insights, interactive, maintenance
+from pathlib import Path
+
+from . import insights, interactive, maintenance, revisions
 
 
 def register(new, commands):
@@ -48,9 +50,22 @@ def register(new, commands):
             c.add_argument("ids", nargs="*")
             c.add_argument("--field")
             c.add_argument("--value")
-    new(
-        "cycles", "Find directed cycle groups and potential cut points", insights.run
-    ).add_argument("--format", choices=["table", "json"], default="table")
+    for name, help_text in (
+        ("cycles", "Find directed cycle groups"),
+        ("score", "Score five quality dimensions"),
+        ("audit", "Check governance and structural risks"),
+        ("report", "Export an architecture quality report"),
+        ("policy", "Check a governance policy"),
+    ):
+        c = new(name, help_text, insights.run)
+        if name == "policy":
+            c.add_argument("operation", choices=["validate"])
+        c.add_argument(
+            "--policy",
+            type=Path,
+            default=Path("policy.yaml") if name == "policy" else None,
+        )
+        c.add_argument("--format", choices=["table", "html", "json"], default="table")
     new("explain", "Explain a record and its connections", insights.run).add_argument(
         "id"
     )
@@ -74,3 +89,10 @@ def register(new, commands):
         language_server,
         model=False,
     )
+    new("blame", "Show Git line authors for a record", revisions.run).add_argument("id")
+    new(
+        "git", "Install a non-overwriting staged model validation hook", revisions.run
+    ).add_argument("operation", choices=["install-hooks", "check-index"])
+    c = new("changes", "Summarize semantic changes since a Git revision", revisions.run)
+    c.add_argument("--since", required=True)
+    c.add_argument("--format", choices=["markdown", "json"], default="markdown")

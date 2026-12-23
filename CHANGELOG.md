@@ -4,6 +4,10 @@ Historical downloads through 1.1.0 are [reissued builds](docs/releases.md#histor
 
 ## Unreleased
 
+## [2.4.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.4.0)
+
+Governance and Git. Score model quality, audit policy violations, export HTML reports, compare Git revisions, prepare pull request summaries and validate staged models.
+
 ## [2.3.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.3.0)
 
 Editor integration. Install the VS Code extension and use the language server for completion, hover definitions, diagnostics, relationship suggestions and live diagram preview.

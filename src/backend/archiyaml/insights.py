@@ -1,12 +1,18 @@
 """Structural checks and reports on normalized models."""
 
+import html
 import json
 import re
 import sys
 from collections import defaultdict
 
+from rich.console import Console
+from rich.table import Table
+
 from . import list_types, load
 from .analysis import impact
+from .io import load as read_yaml
+from .quality import quality
 from .scaffold import check
 
 
@@ -130,9 +136,40 @@ def diagram(model, args):
     return "\n".join(lines)
 
 
+def audit(model, warnings, policy=None):
+    info = quality(model, warnings, policy)
+    elements = model["elements"]
+    info["naming"] = [
+        e["id"]
+        for e in elements
+        if not e.get("name", "").strip() or not re.fullmatch("[a-z][a-z0-9-]*", e["id"])
+    ]
+    info["warnings"] = warnings
+
+    def pct(missing, total):
+        return round(100 * max(0, total - len(set(missing))) / total) if total else 0
+
+    scores = {
+        name: pct(info[field], len(elements))
+        for name, field in [
+            ("Documentation", "missingDescription"),
+            ("Ownership", "missingOwner"),
+            ("Connections", "orphans"),
+            ("Naming", "naming"),
+        ]
+    }
+    scores["Validation"] = round(100 / (1 + len(warnings) + len(info["violations"])))
+    return {
+        "score": round(sum(scores.values()) / len(scores)) if elements else 0,
+        "categories": scores,
+        **info,
+        **structure(model),
+    }
+
+
 def run(args):
     model = load(args.file)
-    check(model, False, args.file)
+    warnings = check(model, False, args.file)
     if args.command == "diagram":
         print(diagram(model, args))
         return 0
@@ -166,10 +203,33 @@ def run(args):
             or "none",
         )
         return 0
-    data = structure(model)
+    policy = read_yaml(args.policy) if args.policy else None
+    data = (
+        structure(model) if args.command == "cycles" else audit(model, warnings, policy)
+    )
+    if args.command == "policy":
+        data = {"violations": data["violations"]}
+    if args.command == "score":
+        data = {k: data[k] for k in ("score", "categories")}
     if args.format == "json":
-        print(json.dumps(data, indent=2))
+        print(json.dumps(data, ensure_ascii=False, indent=2))
+    elif args.format == "html":
+        print(
+            '<!doctype html><meta charset="utf-8"><title>ArchiYAML audit</title><style>body{font:16px system-ui;margin:4% auto;max-width:62rem;background:#f6f7fc;color:#21314a}section{padding:1rem;background:white;border-left:4px solid #5542d4;margin:1rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><h1>'
+            + html.escape(model["model"]["name"])
+            + "</h1>"
+        )
+        for k, v in data.items():
+            print(
+                "<section><strong>"
+                + html.escape(k)
+                + "</strong><pre>"
+                + html.escape(json.dumps(v, ensure_ascii=False, indent=2))
+                + "</pre></section>"
+            )
     else:
-        for name, values in data.items():
-            print(name, json.dumps(values))
-    return 0
+        table = Table("Architecture quality", "Result", header_style="bold cyan")
+        for k, v in data.items():
+            table.add_row(k, json.dumps(v, ensure_ascii=False))
+        Console(markup=False).print(table)
+    return int(any(x["severity"] == "error" for x in data.get("violations", [])))
