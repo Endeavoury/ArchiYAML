@@ -19,7 +19,7 @@ flowchart LR
   W --> S[SVG diagram]
 ```
 
-For example, the [orders manifest](tests/fixtures/orders.yaml) references `tracking.yaml` in a view and `tracking` in a relationship. The [loader](src/backend/archyaml/project.py) checks the filename against the ID and expands the project. The [validator](src/backend/archyaml/validation.py) checks the graph. The [renderer](src/frontend/web/diagram.js) lays out the selected nodes and edges.
+For example, the [orders manifest](tests/fixtures/orders.yaml) references `tracking.yaml` in a view and `tracking` in a relationship. The [loader](src/backend/archiyaml/project.py) checks the filename against the ID and expands the project. The [validator](src/backend/archiyaml/validation.py) checks the graph. The [renderer](src/frontend/web/diagram.js) lays out the selected nodes and edges.
 
 ## Deployment paths
 

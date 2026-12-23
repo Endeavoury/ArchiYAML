@@ -1,4 +1,4 @@
-- apiVersion: archyaml/v1
+- apiVersion: archiyaml/v1
   kind: Access
   metadata:
     name: access
@@ -10,7 +10,7 @@
       portfolio: delivery
     annotations:
       example.org/review-cycle: quarterly
-      archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/Access
+      archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Access
     tags:
     - orders
     - dependency

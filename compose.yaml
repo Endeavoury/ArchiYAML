@@ -3,11 +3,11 @@ services:
     build:
       context: .
       dockerfile: src/backend/api/Dockerfile
-    image: archyaml-api:local
+    image: archiyaml-api:local
     ports:
-      - "127.0.0.1:${ARCHYAML_API_PORT:-8000}:8000"
+      - "127.0.0.1:${ARCHIYAML_API_PORT:-8000}:8000"
     volumes:
-      - "${ARCHYAML_MODELS:-./example/google}:/models:ro"
+      - "${ARCHIYAML_MODELS:-./example/google}:/models:ro"
     read_only: true
     tmpfs:
       - /tmp:size=64m
@@ -18,12 +18,12 @@ services:
     build:
       context: .
       dockerfile: src/frontend/Dockerfile
-    image: archyaml-web:local
+    image: archiyaml-web:local
     depends_on:
       api:
         condition: service_healthy
     ports:
-      - "127.0.0.1:${ARCHYAML_PORT:-8080}:8080"
+      - "127.0.0.1:${ARCHIYAML_PORT:-8080}:8080"
     read_only: true
     tmpfs:
       - /tmp:size=8m

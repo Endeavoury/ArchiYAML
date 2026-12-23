@@ -18,8 +18,8 @@ For a first diagram, copy the [orders.yaml](../tests/fixtures/orders.yaml) examp
 mkdir first
 cp -r tests/fixtures/orders-elements first/
 cp -n tests/fixtures/orders.yaml first/architecture.yaml
-archyaml validate first/architecture.yaml --strict
-archyaml view first/architecture.yaml overview --json > first.json
+archiyaml validate first/architecture.yaml --strict
+archiyaml view first/architecture.yaml overview --json > first.json
 ```
 
 ## Build from templates
@@ -29,9 +29,9 @@ Create a project directory from the repository root. The CLI creates a project a
 ```sh
 mkdir -p models/orders-demo
 cd models/orders-demo
-archyaml init my-model.yaml
-archyaml template BusinessProcess --name fulfill --title "Fulfill order" --output elements/fulfill.yaml
-archyaml template ApplicationService --name tracking --title "Order tracking" --owner order-platform --lifecycle pilot --output elements/tracking.yaml
+archiyaml init my-model.yaml
+archiyaml template BusinessProcess --name fulfill --title "Fulfill order" --output elements/fulfill.yaml
+archiyaml template ApplicationService --name tracking --title "Order tracking" --owner order-platform --lifecycle pilot --output elements/tracking.yaml
 ```
 
 See [the service file](../tests/fixtures/enterprise-elements/tracking.yaml) for tags, ownership and output. Replace sample data with your own values. Keep `metadata.name` equal to the filename without `.yaml`. Change `metadata.title` to rename the element on a diagram.
@@ -39,7 +39,7 @@ See [the service file](../tests/fixtures/enterprise-elements/tracking.yaml) for 
 Use the following content for `my-model.yaml`. The two views share `tracking.yaml`. The Serving relationship references the stable IDs.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Architecture
 metadata:
   name: orders
@@ -50,7 +50,7 @@ spec:
   owner: order-platform
   elements: elements
   relationships:
-    - apiVersion: archyaml/v1
+    - apiVersion: archiyaml/v1
       kind: Serving
       metadata:
         name: supports
@@ -58,7 +58,7 @@ spec:
         source: tracking
         target: fulfill
   views:
-    - apiVersion: archyaml/v1
+    - apiVersion: archiyaml/v1
       kind: View
       metadata:
         name: overview
@@ -67,7 +67,7 @@ spec:
         direction: TB
         nodes: [fulfill.yaml, tracking.yaml]
         edges: [{ref: supports}]
-    - apiVersion: archyaml/v1
+    - apiVersion: archiyaml/v1
       kind: View
       metadata:
         name: services
@@ -78,9 +78,9 @@ spec:
 ```
 
 ```sh
-archyaml validate my-model.yaml --strict
-archyaml export my-model.yaml --json > my-model.json
-archyaml view my-model.yaml services --json
+archiyaml validate my-model.yaml --strict
+archiyaml export my-model.yaml --json > my-model.json
+archiyaml view my-model.yaml services --json
 ```
 
 Open the [viewer](viewer.md) and choose **Open YAML**. Select the entire `models/orders-demo` folder. Switch between **Business support** and **Service inventory** to see the same service in both views.
@@ -90,34 +90,34 @@ Open the [viewer](viewer.md) and choose **Open YAML**. Select the entire `models
 Return to the repository root for these commands.
 
 ```sh
-archyaml validate tests/fixtures/orders.yaml --strict
-archyaml export tests/fixtures/orders.yaml --json
-archyaml view tests/fixtures/orders.yaml overview --json
+archiyaml validate tests/fixtures/orders.yaml --strict
+archiyaml export tests/fixtures/orders.yaml --json
+archiyaml view tests/fixtures/orders.yaml overview --json
 ```
 
 Compare [model JSON](../tests/fixtures/orders.json) with [resolved view JSON](../tests/fixtures/overview.json).
 
 ## Create diagrams from a prompt
 
-Follow the [installation steps](#install-the-cli) to install ArchiYAML. Launch Codex or Claude Code from this checkout with the virtual environment active. Both discover the same [project skill](../src/skill/archyaml/SKILL.md). MCP is optional.
+Follow the [installation steps](#install-the-cli) to install ArchiYAML. Launch Codex or Claude Code from this checkout with the virtual environment active. Both discover the same [project skill](../src/skill/archiyaml/SKILL.md). MCP is optional.
 
 In Codex, try this prompt.
 
 ```text
-$archyaml Create models/orders. The Order tracking application service supports the Fulfill order business process. Show both in an overview. Validate strictly.
+$archiyaml Create models/orders. The Order tracking application service supports the Fulfill order business process. Show both in an overview. Validate strictly.
 ```
 
-In Claude Code, use the same prompt with `/archyaml`, or extend the result.
+In Claude Code, use the same prompt with `/archiyaml`, or extend the result.
 
 ```text
-/archyaml Add a service inventory view to models/orders/architecture.yaml. Reuse Order tracking and keep the overview intact.
+/archiyaml Add a service inventory view to models/orders/architecture.yaml. Reuse Order tracking and keep the overview intact.
 ```
 
 The agent interprets the prompt and writes local files. The creation helper accepts an architecture/v1 model on stdin and refuses existing output directories. Open `models/orders` in the viewer or check the result locally.
 
 ```sh
-archyaml validate models/orders/architecture.yaml --strict
-archyaml view models/orders/architecture.yaml overview --json
+archiyaml validate models/orders/architecture.yaml --strict
+archiyaml view models/orders/architecture.yaml overview --json
 ```
 
 ## Look up what a kind means
@@ -125,10 +125,10 @@ archyaml view models/orders/architecture.yaml overview --json
 The [kind index](../src/contract/kinds.json) gives software a definition, modeling question, example, comparison and source page for each ArchiMate kind. Look up a single kind or send a model with its vocabulary to another tool.
 
 ```sh
-archyaml describe ApplicationService
-archyaml describe archyaml://catalog/archimate/3.2/Serving
-archyaml export tests/fixtures/orders.yaml --with-context > orders-context.json
-archyaml view tests/fixtures/orders.yaml overview --with-context > overview-context.json
+archiyaml describe ApplicationService
+archiyaml describe archiyaml://catalog/archimate/3.2/Serving
+archiyaml export tests/fixtures/orders.yaml --with-context > orders-context.json
+archiyaml view tests/fixtures/orders.yaml overview --with-context > overview-context.json
 ```
 
 With `--with-context`, read the original JSON from `data` and look up each record's `type` in `kinds`. A view includes only the kinds it uses. See the [integration guide](interfaces.md#kind-context) for field meanings.
@@ -164,12 +164,12 @@ Errors return nonzero. JSON goes to stdout and diagnostics to stderr. Unknown tr
 
 ## Version migration
 
-New projects use `apiVersion: archyaml/v1` with `kind: Architecture` and `spec.archimate: '3.2'`. Compact `architecture/v2` projects and self-contained `architecture/v1` models remain readable. JSON exports use the self-contained model format. See the [field mapping](resources.md) to migrate one file at a time.
+New projects use `apiVersion: archiyaml/v1` with `kind: Architecture` and `spec.archimate: '3.2'`. Compact `architecture/v2` projects and self-contained `architecture/v1` models remain readable. JSON exports use the self-contained model format. See the [field mapping](resources.md) to migrate one file at a time.
 
 To migrate v1, move each item in `elements` into `elements/<id>.yaml` as a single mapping without the list dash. Set `elements: elements` and `format: architecture/v2`. Replace node entries like `{ref: tracking}` with `tracking.yaml`. For styled nodes replace `ref: tracking` with `file: tracking.yaml` and keep other fields. Preserve relationship IDs, endpoints and edge references. Validate the migrated project and compare its resolved views with the originals.
 
 ## Start from a complete project
 
-Run `archyaml scaffold service models/service` for one view or `archyaml scaffold layered models/delivery` for four views. Both require a new directory. Use `archyaml validate models/delivery/architecture.yaml --json --strict` for machine-readable diagnostics. Exit code 1 indicates errors. Locations refer to the normalized project unless parsing failed in a source file.
+Run `archiyaml scaffold service models/service` for one view or `archiyaml scaffold layered models/delivery` for four views. Both require a new directory. Use `archiyaml validate models/delivery/architecture.yaml --json --strict` for machine-readable diagnostics. Exit code 1 indicates errors. Locations refer to the normalized project unless parsing failed in a source file.
 
-In Claude Code ask `/archyaml Scaffold a layered project at models/delivery and validate strictly`. In Codex use `$archyaml Scaffold a layered project at models/delivery and validate strictly`.
+In Claude Code ask `/archiyaml Scaffold a layered project at models/delivery and validate strictly`. In Codex use `$archiyaml Scaffold a layered project at models/delivery and validate strictly`.

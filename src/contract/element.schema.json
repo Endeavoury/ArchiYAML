@@ -723,7 +723,7 @@
     ],
     "properties": {
       "apiVersion": {
-        "const": "archyaml/v1"
+        "const": "archiyaml/v1"
       },
       "kind": {
         "oneOf": [
@@ -731,373 +731,373 @@
             "const": "Stakeholder",
             "description": "An interest represented by a person, team or organization affected by architectural choices. Whose concerns should guide the change?",
             "title": "Stakeholder",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Stakeholder"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Stakeholder"
           },
           {
             "const": "Driver",
             "description": "A condition inside or outside the organization that creates pressure to set goals or make changes. What is prompting the organization to act?",
             "title": "Driver",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Driver"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Driver"
           },
           {
             "const": "Assessment",
             "description": "A conclusion reached by evaluating the enterprise in light of a driver. What did analysis of the current situation reveal?",
             "title": "Assessment",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Assessment"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Assessment"
           },
           {
             "const": "Goal",
             "description": "A direction or future state that stakeholders want the organization to pursue. What should the organization achieve?",
             "title": "Goal",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Goal"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Goal"
           },
           {
             "const": "Outcome",
             "description": "A consequence or result of a situation, decision or action, whether intended or incidental. What effect would we expect or observe?",
             "title": "Outcome",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Outcome"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Outcome"
           },
           {
             "const": "Principle",
             "description": "A general expectation that guides design decisions across systems in a defined context. Which rule should guide every design in scope?",
             "title": "Principle",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Principle"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Principle"
           },
           {
             "const": "Requirement",
             "description": "A specific property or behavior needed from a particular system in the architecture. What must this system provide or satisfy?",
             "title": "Requirement",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Requirement"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Requirement"
           },
           {
             "const": "Constraint",
             "description": "A boundary on architectural choices, implementation work or the way a solution can be realized. Which options or conditions are ruled out?",
             "title": "Constraint",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Constraint"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Constraint"
           },
           {
             "const": "Meaning",
             "description": "The interpretation or knowledge attached to a concept within a particular context. What does this term signify to this audience?",
             "title": "Meaning",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Meaning"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Meaning"
           },
           {
             "const": "Value",
             "description": "The worth or usefulness that a party attributes to a concept in context. Why is this result valuable to its recipient?",
             "title": "Value",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Value"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Value"
           },
           {
             "const": "Resource",
             "description": "An asset a person or organization controls and can put to use in pursuit of a strategy. What do we have available to use?",
             "title": "Resource",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Resource"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Resource"
           },
           {
             "const": "Capability",
             "description": "An ability possessed by an organization, person or system that can be exercised in different ways. What can this party or system do?",
             "title": "Capability",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Capability"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Capability"
           },
           {
             "const": "ValueStream",
             "description": "A progression of activities whose combined result delivers value to a customer or other stakeholder. Through which stages is value created for the recipient?",
             "title": "Value Stream",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/ValueStream"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/ValueStream"
           },
           {
             "const": "CourseOfAction",
             "description": "A strategic approach that arranges resources and capabilities to pursue a goal. How will the organization use its abilities and assets to reach the goal?",
             "title": "Course Of Action",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/CourseOfAction"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/CourseOfAction"
           },
           {
             "const": "BusinessActor",
             "description": "A person, organizational unit or other business entity able to carry out business behavior. Who performs the work?",
             "title": "Business Actor",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/BusinessActor"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/BusinessActor"
           },
           {
             "const": "BusinessRole",
             "description": "A set of responsibilities or a part in an activity that a business actor can take on. In what capacity does the actor participate?",
             "title": "Business Role",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/BusinessRole"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/BusinessRole"
           },
           {
             "const": "BusinessCollaboration",
             "description": "Two or more business participants organized to perform behavior together. Which parties form the working partnership?",
             "title": "Business Collaboration",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/BusinessCollaboration"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/BusinessCollaboration"
           },
           {
             "const": "BusinessInterface",
             "description": "A channel or contact point through which consumers reach a business service. Where or how does the customer access the service?",
             "title": "Business Interface",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/BusinessInterface"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/BusinessInterface"
           },
           {
             "const": "BusinessProcess",
             "description": "An ordered set of business activities organized around producing a particular business result. What happens in sequence to produce the result?",
             "title": "Business Process",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/BusinessProcess"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/BusinessProcess"
           },
           {
             "const": "BusinessFunction",
             "description": "Business activities grouped by a shared criterion such as skills, resources or organizational responsibility. Which work belongs together because it uses the same expertise?",
             "title": "Business Function",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/BusinessFunction"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/BusinessFunction"
           },
           {
             "const": "BusinessInteraction",
             "description": "Business behavior carried out jointly by multiple actors, roles or collaborations. What do the business participants do together?",
             "title": "Business Interaction",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/BusinessInteraction"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/BusinessInteraction"
           },
           {
             "const": "BusinessEvent",
             "description": "A change in a business situation that matters to the organization. What business fact just became true?",
             "title": "Business Event",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/BusinessEvent"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/BusinessEvent"
           },
           {
             "const": "BusinessService",
             "description": "Defined business behavior made available by an actor, role or collaboration to its environment. What business behavior can a consumer request or receive?",
             "title": "Business Service",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/BusinessService"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/BusinessService"
           },
           {
             "const": "BusinessObject",
             "description": "A concept in the business domain that participants reason about or act upon. Which business concept does the work concern?",
             "title": "Business Object",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/BusinessObject"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/BusinessObject"
           },
           {
             "const": "Contract",
             "description": "An agreement defining provider and consumer obligations, rights and terms of interaction for an offering. What terms govern the offering?",
             "title": "Contract",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Contract"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Contract"
           },
           {
             "const": "Representation",
             "description": "A form in which information about a business object can be perceived by a person. How is the business information presented to someone?",
             "title": "Representation",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Representation"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Representation"
           },
           {
             "const": "Product",
             "description": "A bundle of services or other business items offered together to a customer under agreed terms. What does the customer obtain as one offering?",
             "title": "Product",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Product"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Product"
           },
           {
             "const": "ApplicationComponent",
             "description": "A replaceable software module that packages application functionality along implementation boundaries. Which software unit implements this behavior?",
             "title": "Application Component",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/ApplicationComponent"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/ApplicationComponent"
           },
           {
             "const": "ApplicationCollaboration",
             "description": "A combination of application participants that cooperate to carry out shared application behavior. Which application components work as a unit?",
             "title": "Application Collaboration",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/ApplicationCollaboration"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/ApplicationCollaboration"
           },
           {
             "const": "ApplicationInterface",
             "description": "A point where users, other applications or nodes can access application services. Through which API, screen or endpoint is functionality reached?",
             "title": "Application Interface",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/ApplicationInterface"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/ApplicationInterface"
           },
           {
             "const": "ApplicationFunction",
             "description": "Automated behavior performed by an application component to carry out a responsibility. What does the component do internally?",
             "title": "Application Function",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/ApplicationFunction"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/ApplicationFunction"
           },
           {
             "const": "ApplicationProcess",
             "description": "A sequence of application activities that produces a particular result. Which automated steps produce the result and in what order?",
             "title": "Application Process",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/ApplicationProcess"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/ApplicationProcess"
           },
           {
             "const": "ApplicationInteraction",
             "description": "A unit of behavior that two or more application components perform together. What exchange or operation do the components perform jointly?",
             "title": "Application Interaction",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/ApplicationInteraction"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/ApplicationInteraction"
           },
           {
             "const": "ApplicationEvent",
             "description": "A transition in application state that can be observed or acted upon. What changed in the application?",
             "title": "Application Event",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/ApplicationEvent"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/ApplicationEvent"
           },
           {
             "const": "ApplicationService",
             "description": "Defined application behavior made available to consumers independently of the component that implements it or the interface used to reach it. What functionality can a user or another system consume?",
             "title": "Application Service",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/ApplicationService"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/ApplicationService"
           },
           {
             "const": "DataObject",
             "description": "Information arranged in a form that software can process automatically. Which logical data structure does the software process?",
             "title": "Data Object",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/DataObject"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/DataObject"
           },
           {
             "const": "Node",
             "description": "A computational or physical resource that hosts, manipulates or interacts with other resources in the technology environment. What resource hosts or handles the deployed workload?",
             "title": "Node",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Node"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Node"
           },
           {
             "const": "Device",
             "description": "Physical computing equipment capable of storing or running deployed software and artifacts. Which tangible IT hardware is involved?",
             "title": "Device",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Device"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Device"
           },
           {
             "const": "SystemSoftware",
             "description": "Software that supplies an environment for executing other software or storing and using data. What software provides the operating or execution environment?",
             "title": "System Software",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/SystemSoftware"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/SystemSoftware"
           },
           {
             "const": "TechnologyCollaboration",
             "description": "A combination of infrastructure participants organized to perform technology behavior together. Which infrastructure resources cooperate as a unit?",
             "title": "Technology Collaboration",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/TechnologyCollaboration"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/TechnologyCollaboration"
           },
           {
             "const": "TechnologyInterface",
             "description": "An access point through which a consumer reaches an infrastructure service. Where does the consumer connect to the infrastructure service?",
             "title": "Technology Interface",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/TechnologyInterface"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/TechnologyInterface"
           },
           {
             "const": "Path",
             "description": "A connection through which technology participants can exchange data, energy or physical material. Which participants are connected for exchange?",
             "title": "Path",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Path"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Path"
           },
           {
             "const": "CommunicationNetwork",
             "description": "The infrastructure and behavior connecting devices or system software to carry and route data. What network transports the data?",
             "title": "Communication Network",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/CommunicationNetwork"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/CommunicationNetwork"
           },
           {
             "const": "TechnologyFunction",
             "description": "A related set of infrastructure operations performed by a technology resource. What operational responsibility does the infrastructure perform?",
             "title": "Technology Function",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/TechnologyFunction"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/TechnologyFunction"
           },
           {
             "const": "TechnologyProcess",
             "description": "An ordered set of infrastructure activities that produces a defined operational result. Which infrastructure steps lead to the operational result?",
             "title": "Technology Process",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/TechnologyProcess"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/TechnologyProcess"
           },
           {
             "const": "TechnologyInteraction",
             "description": "An infrastructure operation performed jointly by multiple technology participants. What do the infrastructure resources do together?",
             "title": "Technology Interaction",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/TechnologyInteraction"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/TechnologyInteraction"
           },
           {
             "const": "TechnologyEvent",
             "description": "A transition in the state of infrastructure or its operating environment. What changed in the infrastructure?",
             "title": "Technology Event",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/TechnologyEvent"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/TechnologyEvent"
           },
           {
             "const": "TechnologyService",
             "description": "Defined infrastructure behavior offered to consumers through the technology environment. What infrastructure functionality can another participant consume?",
             "title": "Technology Service",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/TechnologyService"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/TechnologyService"
           },
           {
             "const": "Artifact",
             "description": "A concrete data item used or produced when software is built, deployed or operated. What file, image or other implementation item is built or deployed?",
             "title": "Artifact",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Artifact"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Artifact"
           },
           {
             "const": "Equipment",
             "description": "A machine, tool or instrument used to handle, transform, move or store physical materials. Which machine performs the physical work?",
             "title": "Equipment",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Equipment"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Equipment"
           },
           {
             "const": "Facility",
             "description": "A physical structure or environment in which resources or activities can be situated. What physical structure accommodates the operation?",
             "title": "Facility",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Facility"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Facility"
           },
           {
             "const": "DistributionNetwork",
             "description": "Physical infrastructure used to transport material or energy between places. What carries goods or energy between sites?",
             "title": "Distribution Network",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/DistributionNetwork"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/DistributionNetwork"
           },
           {
             "const": "Material",
             "description": "Physical matter or energy that can be handled, transferred or transformed. What substance or energy is handled?",
             "title": "Material",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Material"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Material"
           },
           {
             "const": "WorkPackage",
             "description": "A defined set of implementation activities with a specified result, timeframe and resource limits. What work is budgeted and scheduled to deliver the change?",
             "title": "Work Package",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/WorkPackage"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/WorkPackage"
           },
           {
             "const": "Deliverable",
             "description": "A precisely identified output that a work package must produce. What output can be handed over or accepted?",
             "title": "Deliverable",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Deliverable"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Deliverable"
           },
           {
             "const": "ImplementationEvent",
             "description": "A change of state that matters to an implementation or migration effort. What milestone or transition has occurred in the change program?",
             "title": "Implementation Event",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/ImplementationEvent"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/ImplementationEvent"
           },
           {
             "const": "Plateau",
             "description": "An architecture configuration that remains relatively stable for a period of time. Which architecture state holds during this period?",
             "title": "Plateau",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Plateau"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Plateau"
           },
           {
             "const": "Gap",
             "description": "A stated difference between two relatively stable architecture states. What differs between the baseline and target states?",
             "title": "Gap",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Gap"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Gap"
           },
           {
             "const": "Grouping",
             "description": "A collection of concepts that share a chosen characteristic and are treated together. What concepts belong together for this analysis?",
             "title": "Grouping",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Grouping"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Grouping"
           },
           {
             "const": "Location",
             "description": "A conceptual or physical position where structures are situated or behavior occurs. Where is the concept situated or the activity performed?",
             "title": "Location",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/Location"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/Location"
           },
           {
             "const": "AndJunction",
             "description": "A connector combining or splitting relationships of one type where every participating branch applies. Must all branches participate?",
             "title": "And Junction",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/AndJunction"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/AndJunction"
           },
           {
             "const": "OrJunction",
             "description": "A connector combining or splitting relationships of one type where at least one branch applies. Can one or several branches participate?",
             "title": "Or Junction",
-            "x-archyaml-kind": "archyaml://catalog/archimate/3.2/OrJunction"
+            "x-archiyaml-kind": "archiyaml://catalog/archimate/3.2/OrJunction"
           }
         ]
       },
