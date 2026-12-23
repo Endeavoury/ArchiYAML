@@ -4,7 +4,6 @@ import html
 import json
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from mimetypes import guess_type
 from pathlib import Path
 from urllib.parse import quote, urlsplit
 
@@ -14,7 +13,12 @@ from .scaffold import check
 ASSETS = Path(__file__).parent / "viewer"
 if not ASSETS.is_dir():
     ASSETS = Path(__file__).parents[3] / "gh-pages"
-STATIC = ("main.js", "styles.css", "brand.svg", "media/inter-latin-wght-normal.woff2")
+STATIC = {
+    "main.js": "text/javascript",
+    "styles.css": "text/css",
+    "brand.svg": "image/svg+xml",
+    "media/inter-latin-wght-normal.woff2": "font/woff2",
+}
 PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ArchiYAML</title><link rel="icon" href="brand.svg"><link rel="stylesheet" href="styles.css">
@@ -58,6 +62,12 @@ def revision(path):
 
 
 def handler(path, watch):
+    # Resolve bundled files once, before any request can influence a path or MIME type.
+    assets = {
+        "/" + name: ((ASSETS / name).read_bytes(), mime)
+        for name, mime in STATIC.items()
+    }
+
     class Viewer(BaseHTTPRequestHandler):
         def do_GET(self):
             if self.headers.get("Host", "").split(":")[0] not in (
@@ -84,17 +94,13 @@ def handler(path, watch):
                 elif route == "/revision" and watch:
                     data = revision(path).encode()
                     mime = "application/json"
-                elif route[1:] in STATIC:
-                    data = (ASSETS / route[1:]).read_bytes()
-                    mime = guess_type(route)[0] or "application/octet-stream"
+                elif route in assets:
+                    data, mime = assets[route]
                 else:
                     self.send_error(404)
                     return
-            except (OSError, ValueError, TypeError, AttributeError, KeyError) as exc:
-                self.send_error(
-                    422,
-                    str(exc).splitlines()[0][:100].encode("ascii", "replace").decode(),
-                )
+            except (OSError, ValueError, TypeError, AttributeError, KeyError):
+                self.send_error(422, "Unable to load preview model")
                 return
             self.send_response(200)
             self.send_header("Content-Type", mime)

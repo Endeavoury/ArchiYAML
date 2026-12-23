@@ -141,28 +141,45 @@ def test_context_and_completion(run):
     assert "No changes" in shell("edit", "architecture.yaml")
 
 
-def test_viewer(run):
+def test_viewer(run, monkeypatch):
     server = ThreadingHTTPServer(
         ("127.0.0.1", 0), handler(Path("architecture.yaml"), True)
     )
     worker = threading.Thread(target=server.serve_forever)
     worker.start()
 
-    def get(path):
+    def get(path, mime=None):
         with urlopen(
             f"http://127.0.0.1:{server.server_port}/{path}", timeout=5
         ) as response:
+            if mime:
+                assert response.headers.get_all("Content-Type") == [mime]
             return response.read()
 
     try:
-        assert b"location.reload" in get("")
-        assert get("main.js") and get("styles.css")
-        assert json.loads(get("model.json"))["data"]["model"]["id"] == "order-demo"
+        assert b"location.reload" in get("", "text/html; charset=utf-8")
+        # Requests must use the assets captured when the handler was created.
+        monkeypatch.setattr("archyaml.preview.ASSETS", Path("missing"))
+        for asset, mime in (
+            ("main.js", "text/javascript"),
+            ("styles.css", "text/css"),
+            ("brand.svg", "image/svg+xml"),
+            ("media/inter-latin-wght-normal.woff2", "font/woff2"),
+        ):
+            assert get(asset + "?version=1", mime) == get(asset, mime)
+        model = json.loads(get("model.json", "application/json"))
+        assert model["data"]["model"]["id"] == "order-demo"
         before = get("revision")
         run("edit", "obj", "tracking", "--title", "Tracking v2")
         assert get("revision") != before
-        with pytest.raises(HTTPError, match="404"):
-            get("elements/tracking.yaml")
+        for unknown in ("elements/tracking.yaml", "other.js", "media/../main.js"):
+            with pytest.raises(HTTPError, match="404"):
+                get(unknown)
+        Path("architecture.yaml").write_text("private draft: [")
+        with pytest.raises(HTTPError) as error:
+            get("model.json")
+        assert error.value.code == 422
+        assert error.value.reason == "Unable to load preview model"
     finally:
         server.shutdown()
         server.server_close()
