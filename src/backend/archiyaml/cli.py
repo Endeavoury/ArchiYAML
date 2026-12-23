@@ -41,7 +41,7 @@ def create_template(args):
 
 
 def main():
-    parser = argparse.ArgumentParser(prog="archyaml")
+    parser = argparse.ArgumentParser(prog="archiyaml")
     commands = parser.add_subparsers(dest="command", required=True)
     starter = commands.add_parser("scaffold")
     starter.add_argument("starter", choices=["service", "layered"])

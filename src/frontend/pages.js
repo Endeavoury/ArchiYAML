@@ -11,7 +11,7 @@ rmSync(out, { recursive: true, force: true });
 
 function publish(project, directory, yamlUrl, examples) {
   const model = execFileSync(
-    "archyaml",
+    "archiyaml",
     ["export", project, "--strict", "--with-context"],
     { maxBuffer: 32 * 1024 * 1024 },
   );
