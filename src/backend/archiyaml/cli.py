@@ -39,7 +39,7 @@ def create_template(args):
 
 
 def main():
-    parser = argparse.ArgumentParser(prog="archyaml")
+    parser = argparse.ArgumentParser(prog="archiyaml")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("types")
     commands.add_parser(

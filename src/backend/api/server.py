@@ -6,7 +6,7 @@ from pathlib import Path
 from flask import Flask, abort, jsonify, request
 from werkzeug.exceptions import HTTPException
 
-from archyaml import (
+from archiyaml import (
     describe_kind,
     get_element,
     get_neighbors,
@@ -20,7 +20,7 @@ from .workspace import filenames, uploaded_project, validated_project
 
 app = Flask(__name__, static_folder=None)
 app.config.update(
-    MODELS=Path(os.environ.get("ARCHYAML_MODELS", "/models")),
+    MODELS=Path(os.environ.get("ARCHIYAML_MODELS", "/models")),
     MAX_CONTENT_LENGTH=8 * 1024 * 1024,
 )
 

@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "archyaml"
+name = "archiyaml"
 license = "LicenseRef-ArchiYAML-Source-Available-1.0"
 license-files = ["LICENSE.md"]
 version = "0.4.1"
@@ -15,19 +15,19 @@ test = ["pytest>=8", "ruff>=0.11", "Flask>=3.1,<4", "mcp>=2.4,<3", "a2wsgi>=1.10
 api = ["Flask>=3.1,<4", "mcp>=2.4,<3", "a2wsgi>=1.10,<2", "uvicorn>=0.35,<1"]
 
 [project.scripts]
-archyaml = "archyaml.cli:main"
+archiyaml = "archiyaml.cli:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/backend/archyaml"]
+packages = ["src/backend/archiyaml"]
 
 [tool.hatch.build.targets.wheel.force-include]
-"src/contract/base.yaml" = "archyaml/base.yaml"
-"src/contract/catalog.yaml" = "archyaml/catalog.yaml"
-"src/contract/rules.yaml" = "archyaml/rules.yaml"
-"src/contract/model.schema.json" = "archyaml/model.schema.json"
-"src/contract/project.schema.json" = "archyaml/project.schema.json"
-"src/contract/element.schema.json" = "archyaml/element.schema.json"
-"src/contract/relationship.schema.json" = "archyaml/relationship.schema.json"
+"src/contract/base.yaml" = "archiyaml/base.yaml"
+"src/contract/catalog.yaml" = "archiyaml/catalog.yaml"
+"src/contract/rules.yaml" = "archiyaml/rules.yaml"
+"src/contract/model.schema.json" = "archiyaml/model.schema.json"
+"src/contract/project.schema.json" = "archiyaml/project.schema.json"
+"src/contract/element.schema.json" = "archiyaml/element.schema.json"
+"src/contract/relationship.schema.json" = "archiyaml/relationship.schema.json"
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

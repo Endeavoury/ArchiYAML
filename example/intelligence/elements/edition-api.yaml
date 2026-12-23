@@ -1,4 +1,4 @@
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: ApplicationInterface
 metadata:
   name: edition-api

@@ -21,7 +21,7 @@ def test_tag_must_match_package_and_chart(tmp_path, monkeypatch):
     shutil.copy("pyproject.toml", tmp_path)
     shutil.copytree("charts", tmp_path / "charts")
     monkeypatch.chdir(tmp_path)
-    chart = Path("charts/archyaml/Chart.yaml")
+    chart = Path("charts/archiyaml/Chart.yaml")
     chart.write_text(chart.read_text().replace(version, "9.9.9-dev"))
     with pytest.raises(ValueError, match="Align Helm"):
         release_version()
@@ -33,29 +33,29 @@ def test_tag_must_match_package_and_chart(tmp_path, monkeypatch):
 def test_installed_skills(client, folder, tmp_path):
     version = release_version()
     package_skills(tmp_path, version)
-    with ZipFile(tmp_path / f"archyaml-{client}-skills-{version}.zip") as archive:
+    with ZipFile(tmp_path / f"archiyaml-{client}-skills-{version}.zip") as archive:
         archive.extractall(tmp_path)
     root = tmp_path / folder / "skills"
-    for name in ("archyaml", "archyaml-context"):
+    for name in ("archiyaml", "archiyaml-context"):
         assert (root / name / "LICENSE").read_bytes() == Path("LICENSE.md").read_bytes()
         body = (root / name / "SKILL.md").read_text()
         assert yaml.safe_load(body.split("---", 2)[1])["name"] == name
         if client == "codex":
             assert (root / name / "agents/openai.yaml").is_file()
     if client == "codex":
-        server = tomllib.loads((tmp_path / "archyaml-mcp.example.toml").read_text())[
+        server = tomllib.loads((tmp_path / "archiyaml-mcp.example.toml").read_text())[
             "mcp_servers"
-        ]["archyaml"]
+        ]["archiyaml"]
     else:
-        server = json.loads((tmp_path / "archyaml-mcp.example.json").read_text())[
+        server = json.loads((tmp_path / "archiyaml-mcp.example.json").read_text())[
             "mcpServers"
-        ]["archyaml"]
+        ]["archiyaml"]
     assert server["url"] == "http://127.0.0.1:8000/mcp"
-    assert (root / "archyaml/model.schema.json").read_bytes() == Path(
+    assert (root / "archiyaml/model.schema.json").read_bytes() == Path(
         "src/contract/model.schema.json"
     ).read_bytes()
     subprocess.run(
-        [sys.executable, root / "archyaml/scripts/create.py", "sample", "--strict"],
+        [sys.executable, root / "archiyaml/scripts/create.py", "sample", "--strict"],
         input=Path("tests/fixtures/orders.json").read_bytes(),
         cwd=tmp_path,
         check=True,
@@ -68,7 +68,7 @@ def test_installed_skills(client, folder, tmp_path):
 )
 @pytest.mark.parametrize("claim", ["", "architecture"])
 def test_helm_services(claim):
-    args = ["helm", "template", "demo", "charts/archyaml"]
+    args = ["helm", "template", "demo", "charts/archiyaml"]
     if claim:
         args += ["--set", f"models.existingClaim={claim},models.subPath=projects"]
     output = subprocess.check_output(args, text=True)
@@ -90,7 +90,7 @@ def test_helm_services(claim):
         )
         assert (
             container["image"]
-            == f"ghcr.io/endeavoury/archyaml-{name}:{release_version()}"
+            == f"ghcr.io/endeavoury/archiyaml-{name}:{release_version()}"
         )
         assert container["env"][0]["value"] == "demo-api:8000"
         assert container["securityContext"]["readOnlyRootFilesystem"]

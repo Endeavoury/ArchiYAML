@@ -7,9 +7,9 @@ from tempfile import TemporaryDirectory
 
 import yaml
 
-from archyaml import load, resolve_view, validate
-from archyaml.io import parse_yaml
-from archyaml.resources import API_VERSION, CATALOG_FIELDS
+from archiyaml import load, resolve_view, validate
+from archiyaml.io import parse_yaml
+from archiyaml.resources import API_VERSION, CATALOG_FIELDS
 
 
 def resource(item, kind=None):

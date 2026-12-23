@@ -6,9 +6,9 @@ from pathlib import PurePosixPath
 
 from werkzeug.exceptions import NotFound, ServiceUnavailable, UnprocessableEntity
 
-from archyaml import load, validate
-from archyaml.io import Loader, parse_yaml
-from archyaml.project import expand_project
+from archiyaml import load, validate
+from archiyaml.io import Loader, parse_yaml
+from archiyaml.project import expand_project
 
 
 class WorkspaceLoader(Loader):
