@@ -9,7 +9,7 @@
 
 [Google demo](https://endeavoury.github.io/ArchiYAML/) · [US Intelligence demo](https://endeavoury.github.io/ArchiYAML/intelligence/) · [Getting started](docs/getting-started.md) · [Type reference](docs/reference.md) · [Releases](https://github.com/Endeavoury/ArchiYAML/releases) · [Contribute](#contribute)
 
-**2.0.0 is a major release because the CLI and YAML namespace changed.** Use `archiyaml` and `apiVersion: archiyaml/v1`. If you use v1.1.0 or earlier, see the [migration guide](docs/migration.md#rename-the-cli-and-resource-namespace).
+**2.0.0 is a major release because the CLI and YAML namespace changed.** Use `archiyaml` and `apiVersion: archiyaml/v1`. If your project uses the original pre-2.0 namespace, see the [migration guide](docs/migration.md#rename-the-cli-and-resource-namespace).
 
 ## How it works
 

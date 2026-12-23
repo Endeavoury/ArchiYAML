@@ -8,7 +8,7 @@ Review the [source-available license](../LICENSE.md) for this revision before de
 
 ## Download a version
 
-The CLI and YAML namespace rename makes 2.0.0 a major release. [Migrate existing projects](migration.md#rename-the-cli-and-resource-namespace) before upgrading. For v1.1.0 and earlier, use the instructions from the matching tag, such as the [v1.1.0 release guide](https://github.com/Endeavoury/ArchiYAML/blob/v1.1.0/docs/releases.md).
+The CLI and YAML namespace rename makes 2.0.0 a major release. [Migrate existing projects](migration.md#rename-the-cli-and-resource-namespace) before upgrading.
 
 Download [2.0.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.0.0) into an empty directory with the GitHub CLI.
 
@@ -19,6 +19,20 @@ sha256sum -c SHA256SUMS
 ```
 
 Each release includes two Docker archives, the Helm chart, the Python CLI wheel, separate Codex and Claude Code skill ZIPs, image digest references in `images.txt`, and SHA-256 checksums. No example or private model data is bundled.
+
+## Historical builds
+
+Versions 0.1.0 through 1.1.0, including 1.0.0-rc.1, were rebuilt from their original Git tags with the `archiyaml` CLI, package names and YAML namespace. These builds retain their original features. Use the [changelog](../CHANGELOG.md) to choose a download.
+
+For example, the original `v1.1.0` tag preserves the source before the rename. The [release branch](https://github.com/Endeavoury/ArchiYAML/tree/release/v1.1.0) contains the renamed code. The [reissued release](https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v1.1.0) uses the tag `archiyaml-v1.1.0`. The wheel, container images and Helm chart still use version `1.1.0`.
+
+```sh
+version=1.1.0
+gh release download "archiyaml-v$version" --repo Endeavoury/ArchiYAML
+sha256sum -c SHA256SUMS
+```
+
+Use the new download URLs and checksums for these builds. For 2.0.0 and newer, use the standard `v` tag shown above.
 
 ## Docker
 

@@ -18,7 +18,7 @@ Compare model IDs, relationship endpoints, view membership and warnings. Repeat 
 
 ## Rename the CLI and resource namespace
 
-The CLI and resource namespace rename is the breaking change in 2.0.0. Work on a copy of your 1.x project. Install the [2.0.0 wheel](releases.md) in a fresh virtual environment. Update scripts and Python imports to use `archiyaml` and environment variables to use the `ARCHIYAML_` prefix.
+The CLI and resource namespace rename is the breaking change in 2.0.0. If you used the original pre-2.0 packages, work on a copy of your project. The [historical rebuilds](releases.md#historical-builds) already use the new namespace. Install the [2.0.0 wheel](releases.md) in a fresh virtual environment. Update scripts and Python imports to use `archiyaml` and environment variables to use the `ARCHIYAML_` prefix.
 
 1. Set `apiVersion: archiyaml/v1` on the manifest and each versioned resource in the elements directory. Leave `architecture/v1` and `architecture/v2` identifiers unchanged.
 2. Update annotation keys to `archiyaml.io/kind-ref` and URI prefixes to `archiyaml://`. Preserve the catalog path and kind. Rename the decision property to `archiyaml.decisions` where present.

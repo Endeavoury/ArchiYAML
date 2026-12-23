@@ -25,7 +25,7 @@ Use `npm ci` with the lockfile. When upgrading Angular, check the TypeScript pee
 
 The package version, file format and ArchiMate language version are separate. See [modeling guidelines](modeling-guidelines.md) and [ArchiMate coverage](archimate-compliance.md).
 
-The 2.0.0 [namespace change](migration.md#rename-the-cli-and-resource-namespace) breaks compatibility with YAML resources from releases through v1.1.0.
+The 2.0.0 [namespace change](migration.md#rename-the-cli-and-resource-namespace) breaks compatibility with YAML resources from the original releases through v1.1.0. The [historical rebuilds](releases.md#historical-builds) already use the new namespace.
 
 ## 2.x compatibility contract
 
