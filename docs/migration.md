@@ -18,12 +18,12 @@ Compare model IDs, relationship endpoints, view membership and warnings. Repeat 
 
 ## Rename the CLI and resource namespace
 
-When moving from v1.1.0 or earlier to this branch, work on a copy. Install the checkout with `python -m pip install .` in a fresh virtual environment. Update scripts and Python imports to use `archiyaml` and environment variables to use the `ARCHIYAML_` prefix.
+The CLI and resource namespace rename is the breaking change in 2.0.0. Work on a copy of your 1.x project. Install the [2.0.0 wheel](releases.md) in a fresh virtual environment. Update scripts and Python imports to use `archiyaml` and environment variables to use the `ARCHIYAML_` prefix.
 
 1. Set `apiVersion: archiyaml/v1` on the manifest and each versioned resource in the elements directory. Leave `architecture/v1` and `architecture/v2` identifiers unchanged.
 2. Update annotation keys to `archiyaml.io/kind-ref` and URI prefixes to `archiyaml://`. Preserve the catalog path and kind. Rename the decision property to `archiyaml.decisions` where present.
 3. Run `archiyaml validate architecture.yaml --strict` and compare the export with the original. Regenerate derived files and update any schema references.
-4. Update Docker image names and the Helm chart path before deploying. Keep prior edit history separate because undo and snapshots may restore files with the previous namespace.
+4. Use the `archiyaml-api` and `archiyaml-web` images and the `archiyaml` Helm chart. Reinstall the `archiyaml` and `archiyaml-context` skills if you use them. Keep prior edit history separate because undo and snapshots may restore files with the previous namespace.
 
 ## Changes to check
 

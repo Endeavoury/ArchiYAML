@@ -163,6 +163,18 @@ jobs:
           helm pull "oci://$registry/charts/archiyaml" --version "$VERSION"
           cmp "release/$chart" "$chart"
           {
+            if [[ "$VERSION" == "2.0.0" ]]; then
+              echo '## Major update — CLI and YAML namespace rename'
+              echo
+              echo '**The rename makes 2.0.0 a major release.** Existing scripts and versioned YAML resources must be updated before they will work with this release.'
+              echo
+              echo '- Run `archiyaml` and use `import archiyaml` in Python. Environment variables now start with `ARCHIYAML_`.'
+              echo '- Use `apiVersion: archiyaml/v1` in manifests and element files. The resource format stays at v1. The compact identifiers `architecture/v1` and `architecture/v2` are unchanged.'
+              echo '- Update catalog references, decision properties, skill names, Docker images and Helm deployments.'
+              echo
+              echo "[Read the migration guide](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/docs/migration.md#rename-the-cli-and-resource-namespace) before upgrading."
+              echo
+            fi
             echo "This release uses the [ArchiYAML Source-Available License 1.0](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/LICENSE.md). Internal use and contributions are permitted. Separate products and third-party hosting require prior written permission."
             echo
             echo "Helm chart: oci://$registry/charts/archiyaml --version $VERSION"

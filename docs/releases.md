@@ -8,12 +8,12 @@ Review the [source-available license](../LICENSE.md) for this revision before de
 
 ## Download a version
 
-The asset names below apply to releases built after the namespace change. For v1.1.0 and earlier, use the instructions from the matching tag, such as the [v1.1.0 release guide](https://github.com/Endeavoury/ArchiYAML/blob/v1.1.0/docs/releases.md).
+The CLI and YAML namespace rename makes 2.0.0 a major release. [Migrate existing projects](migration.md#rename-the-cli-and-resource-namespace) before upgrading. For v1.1.0 and earlier, use the instructions from the matching tag, such as the [v1.1.0 release guide](https://github.com/Endeavoury/ArchiYAML/blob/v1.1.0/docs/releases.md).
 
-Choose a [GitHub release](https://github.com/Endeavoury/ArchiYAML/releases) with the renamed assets. In an empty directory, enter its version without the leading `v`.
+Download [2.0.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.0.0) into an empty directory with the GitHub CLI.
 
 ```sh
-read -r version
+version=2.0.0
 gh release download "v$version" --repo Endeavoury/ArchiYAML
 sha256sum -c SHA256SUMS
 ```

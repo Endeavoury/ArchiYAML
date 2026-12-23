@@ -4,7 +4,13 @@ This history follows published tags. See [security status by release](SECURITY.m
 
 ## Unreleased
 
-- **Breaking change** — The CLI and Python package are now `archiyaml`. YAML resources use `apiVersion: archiyaml/v1`. [Migrate existing projects](docs/migration.md#rename-the-cli-and-resource-namespace) before upgrading.
+## [2.0.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.0.0)
+
+**The rename makes this a major release.** Scripts using the previous CLI name and YAML resources using the previous namespace will fail until updated.
+
+- Run `archiyaml` and use `import archiyaml` in Python. Update environment variables to use the `ARCHIYAML_` prefix.
+- Use `apiVersion: archiyaml/v1` for versioned resources. The resource format stays at v1. The compact identifiers `architecture/v1` and `architecture/v2` are unchanged.
+- Update catalog references, decision properties, skill names, container images and Helm deployments. [Follow the migration guide](docs/migration.md#rename-the-cli-and-resource-namespace) before upgrading.
 
 ## [1.1.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v1.1.0)
 
@@ -19,7 +25,7 @@ This history follows published tags. See [security status by release](SECURITY.m
 
 ## [1.0.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v1.0.0)
 
-- Publish [1.x compatibility guarantees](docs/compatibility.md#1x-compatibility-contract) and the CLI, REST and MCP interface snapshot.
+- Publish [1.x compatibility guarantees](https://github.com/Endeavoury/ArchiYAML/blob/v1.1.0/docs/compatibility.md#1x-compatibility-contract) and the CLI, REST and MCP interface snapshot.
 - Add a [shared workspace](docs/workspace.md) with revision checks, layout editing, history, rollback and an opt-in local MCP editor.
 - Enable view-scoped AI questions with a local Ollama model and EC2 discovery from the AWS CLI or saved inventory.
 - Improve narrow-screen controls, PDF handling, policy diagnostics and XML import checks. See [migration notes](docs/migration.md) before upgrading.
