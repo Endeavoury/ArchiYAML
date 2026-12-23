@@ -3,7 +3,7 @@
 Use [Architecture](../tests/fixtures/enterprise.yaml) for a project, [ApplicationService](../tests/fixtures/enterprise-elements/tracking.yaml) for a service and [Serving](../src/contract/templates/dependency/Serving.yaml) for a relationship. Each resource has the same four top-level fields.
 
 ```yaml
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: ApplicationService
 metadata:
   name: tracking
@@ -44,15 +44,15 @@ These are ArchiYAML documents. Kubernetes and Backstage have their own APIs, kin
 
 ## Template commands
 
-Use `archyaml types` to inspect the catalog. Each of the [73 templates](reference.md) supplies editable logistics examples. Review all values before committing, especially team assignments, production status, example.org URLs and performance targets. Example properties describe a particular scenario. They are optional and have no built-in operational effect.
+Use `archiyaml types` to inspect the catalog. Each of the [73 templates](reference.md) supplies editable logistics examples. Review all values before committing, especially team assignments, production status, example.org URLs and performance targets. Example properties describe a particular scenario. They are optional and have no built-in operational effect.
 
 ```sh
-archyaml template ApplicationService --name tracking --owner order-platform
-archyaml template Capability --name dispatch --title "Automated dispatch" --output elements/dispatch.yaml
-archyaml template Serving --name supports --source tracking --target fulfill --output serving.yaml
+archiyaml template ApplicationService --name tracking --owner order-platform
+archiyaml template Capability --name dispatch --title "Automated dispatch" --output elements/dispatch.yaml
+archiyaml template Serving --name supports --source tracking --target fulfill --output serving.yaml
 ```
 
-With no output path, the CLI prints a JSON preview. With `--output` it creates YAML and refuses to overwrite an existing file. Run `archyaml init my-model.yaml` first to create the element directory. Relationship templates are list items. Copy the contents of `serving.yaml` under `spec.relationships` and indent them to match the list. Keep relationship snippets outside the element directory.
+With no output path, the CLI prints a JSON preview. With `--output` it creates YAML and refuses to overwrite an existing file. Run `archiyaml init my-model.yaml` first to create the element directory. Relationship templates are list items. Copy the contents of `serving.yaml` under `spec.relationships` and indent them to match the list. Keep relationship snippets outside the element directory.
 
 Use `--name`, `--title`, `--owner`, `--system` and `--lifecycle` to customize any catalog entry. Only relationships accept `--source` and `--target`. Changing an endpoint removes the example title unless you supply one. To create a project use `init`. Copy a view from the [two-view example](getting-started.md#build-from-templates) into `spec.views`.
 
@@ -62,7 +62,7 @@ The CLI reads existing compact projects and allows rich and compact records in t
 
 | Resource field | Meaning | Normalized field |
 | --- | --- | --- |
-| `apiVersion` | Required resource version `archyaml/v1` | Consumed during loading |
+| `apiVersion` | Required resource version `archiyaml/v1` | Consumed during loading |
 | `kind` | Architecture, View or a catalog type | Record placement or `type` |
 | `metadata.name` | Required unique lowercase ID | `id` |
 | `metadata.title` | Display text, required except on junctions and relationships | `name` |
@@ -72,4 +72,4 @@ The CLI reads existing compact projects and allows rich and compact records in t
 | `spec.owner`, `spec.system`, `spec.lifecycle` | Optional nonblank team, system and lifecycle strings | Fields under `metadata` |
 | `spec.properties` | Optional JSON object for custom data | `properties` |
 
-Architecture puts `archimate`, `elements`, `relationships` and `views` in its spec. View requires `nodes` and `edges` there. Elements and junctions require the catalog group. Relationships require source and target IDs and accept only their own optional attributes. Run `archyaml validate my-model.yaml --strict` to check the assembled project. Check the [rule coverage](sources.md) when a combination is unchecked.
+Architecture puts `archimate`, `elements`, `relationships` and `views` in its spec. View requires `nodes` and `edges` there. Elements and junctions require the catalog group. Relationships require source and target IDs and accept only their own optional attributes. Run `archiyaml validate my-model.yaml --strict` to check the assembled project. Check the [rule coverage](sources.md) when a combination is unchecked.

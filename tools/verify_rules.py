@@ -3,7 +3,7 @@
 import xml.etree.ElementTree as ET
 from urllib.request import urlopen
 
-from archyaml import list_types, load
+from archiyaml import list_types, load
 
 
 def verify():

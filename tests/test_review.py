@@ -1,7 +1,7 @@
 from copy import deepcopy
 
-from archyaml import load, validate
-from archyaml.review import compare, decisions
+from archiyaml import load, validate
+from archiyaml.review import compare, decisions
 
 
 def test_diff_and_decisions():
@@ -21,7 +21,7 @@ def test_diff_and_decisions():
         "membership",
     ]
     new["model"]["properties"] = {
-        "archyaml.decisions": [
+        "archiyaml.decisions": [
             {
                 "id": "adr1",
                 "status": "accepted",
@@ -33,5 +33,5 @@ def test_diff_and_decisions():
     }
     assert decisions(new, "tracking")[0]["id"] == "adr1"
     assert "missing decision reference supports" in validate(new)["errors"][0]
-    new["model"]["properties"]["archyaml.decisions"][0]["refs"].pop()
+    new["model"]["properties"]["archiyaml.decisions"][0]["refs"].pop()
     assert not validate(new)["errors"]

@@ -19,9 +19,9 @@ Pytest defaults to `tests/`. Run the example paths explicitly. Use `python -m py
 For a change to the meaning of Serving, inspect the definition, validate the fixture and resolve its view.
 
 ```sh
-archyaml describe Serving
-archyaml validate tests/fixtures/orders.yaml --strict
-archyaml view tests/fixtures/orders.yaml overview --json
+archiyaml describe Serving
+archiyaml validate tests/fixtures/orders.yaml --strict
+archiyaml view tests/fixtures/orders.yaml overview --json
 ```
 
 The `supports` edge should point from `tracking` to `fulfill`. Add a failure case for an invalid endpoint and check the diagnostic. For a UI change, also inspect a diagram in the browser and attach a sanitized screenshot.

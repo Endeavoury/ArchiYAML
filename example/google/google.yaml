@@ -1,4 +1,4 @@
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: Architecture
 metadata:
   name: google
@@ -28,28 +28,28 @@ spec:
   archimate: '3.2'
   elements: google-elements
   relationships:
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: role-search-assignment-task-search
     spec:
       source: role-search
       target: task-search
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: task-search-realization-cap-search
     spec:
       source: task-search
       target: cap-search
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-search-serving-area-discovery
     spec:
       source: cap-search
       target: area-discovery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: task-search-access-rec-search
@@ -57,28 +57,28 @@ spec:
       source: task-search
       target: rec-search
       accessMode: write
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: search-assignment-fn-search
     spec:
       source: search
       target: fn-search
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: fn-search-realization-svc-search
     spec:
       source: fn-search
       target: svc-search
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: svc-search-serving-task-search
     spec:
       source: svc-search
       target: task-search
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: fn-search-access-data-search
@@ -88,35 +88,35 @@ spec:
       source: fn-search
       target: data-search
       accessMode: read
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: data-search-realization-rec-search
     spec:
       source: data-search
       target: rec-search
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: role-maps-assignment-task-maps
     spec:
       source: role-maps
       target: task-maps
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: task-maps-realization-cap-maps
     spec:
       source: task-maps
       target: cap-maps
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-maps-serving-area-discovery
     spec:
       source: cap-maps
       target: area-discovery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: task-maps-access-rec-maps
@@ -124,28 +124,28 @@ spec:
       source: task-maps
       target: rec-maps
       accessMode: write
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: maps-assignment-fn-maps
     spec:
       source: maps
       target: fn-maps
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: fn-maps-realization-svc-maps
     spec:
       source: fn-maps
       target: svc-maps
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: svc-maps-serving-task-maps
     spec:
       source: svc-maps
       target: task-maps
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: fn-maps-access-data-maps
@@ -155,35 +155,35 @@ spec:
       source: fn-maps
       target: data-maps
       accessMode: read
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: data-maps-realization-rec-maps
     spec:
       source: data-maps
       target: rec-maps
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: role-profile-assignment-task-profile
     spec:
       source: role-profile
       target: task-profile
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: task-profile-realization-cap-profile
     spec:
       source: task-profile
       target: cap-profile
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-profile-serving-area-discovery
     spec:
       source: cap-profile
       target: area-discovery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: task-profile-access-rec-profile
@@ -191,28 +191,28 @@ spec:
       source: task-profile
       target: rec-profile
       accessMode: write
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: profile-assignment-fn-profile
     spec:
       source: profile
       target: fn-profile
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: fn-profile-realization-svc-profile
     spec:
       source: fn-profile
       target: svc-profile
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: svc-profile-serving-task-profile
     spec:
       source: svc-profile
       target: task-profile
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: fn-profile-access-data-profile
@@ -222,35 +222,35 @@ spec:
       source: fn-profile
       target: data-profile
       accessMode: read
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: data-profile-realization-rec-profile
     spec:
       source: data-profile
       target: rec-profile
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: role-youtube-assignment-task-youtube
     spec:
       source: role-youtube
       target: task-youtube
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: task-youtube-realization-cap-youtube
     spec:
       source: task-youtube
       target: cap-youtube
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-youtube-serving-area-discovery
     spec:
       source: cap-youtube
       target: area-discovery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: task-youtube-access-rec-youtube
@@ -258,28 +258,28 @@ spec:
       source: task-youtube
       target: rec-youtube
       accessMode: write
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: youtube-assignment-fn-youtube
     spec:
       source: youtube
       target: fn-youtube
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: fn-youtube-realization-svc-youtube
     spec:
       source: fn-youtube
       target: svc-youtube
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: svc-youtube-serving-task-youtube
     spec:
       source: svc-youtube
       target: task-youtube
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: fn-youtube-access-data-youtube
@@ -287,35 +287,35 @@ spec:
       source: fn-youtube
       target: data-youtube
       accessMode: readWrite
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: data-youtube-realization-rec-youtube
     spec:
       source: data-youtube
       target: rec-youtube
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: role-ads-assignment-task-ads
     spec:
       source: role-ads
       target: task-ads
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: task-ads-realization-cap-ads
     spec:
       source: task-ads
       target: cap-ads
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-ads-serving-area-growth
     spec:
       source: cap-ads
       target: area-growth
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: task-ads-access-rec-ads
@@ -323,28 +323,28 @@ spec:
       source: task-ads
       target: rec-ads
       accessMode: write
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: ads-assignment-fn-ads
     spec:
       source: ads
       target: fn-ads
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: fn-ads-realization-svc-ads
     spec:
       source: fn-ads
       target: svc-ads
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: svc-ads-serving-task-ads
     spec:
       source: svc-ads
       target: task-ads
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: fn-ads-access-data-ads
@@ -352,35 +352,35 @@ spec:
       source: fn-ads
       target: data-ads
       accessMode: readWrite
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: data-ads-realization-rec-ads
     spec:
       source: data-ads
       target: rec-ads
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: role-tags-assignment-task-tags
     spec:
       source: role-tags
       target: task-tags
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: task-tags-realization-cap-tags
     spec:
       source: task-tags
       target: cap-tags
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-tags-serving-area-growth
     spec:
       source: cap-tags
       target: area-growth
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: task-tags-access-rec-tags
@@ -388,28 +388,28 @@ spec:
       source: task-tags
       target: rec-tags
       accessMode: write
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: tags-assignment-fn-tags
     spec:
       source: tags
       target: fn-tags
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: fn-tags-realization-svc-tags
     spec:
       source: fn-tags
       target: svc-tags
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: svc-tags-serving-task-tags
     spec:
       source: svc-tags
       target: task-tags
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: fn-tags-access-data-tags
@@ -417,35 +417,35 @@ spec:
       source: fn-tags
       target: data-tags
       accessMode: readWrite
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: data-tags-realization-rec-tags
     spec:
       source: data-tags
       target: rec-tags
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: role-analytics-assignment-task-analytics
     spec:
       source: role-analytics
       target: task-analytics
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: task-analytics-realization-cap-analytics
     spec:
       source: task-analytics
       target: cap-analytics
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-analytics-serving-area-growth
     spec:
       source: cap-analytics
       target: area-growth
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: task-analytics-access-rec-analytics
@@ -453,28 +453,28 @@ spec:
       source: task-analytics
       target: rec-analytics
       accessMode: write
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: analytics-assignment-fn-analytics
     spec:
       source: analytics
       target: fn-analytics
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: fn-analytics-realization-svc-analytics
     spec:
       source: fn-analytics
       target: svc-analytics
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: svc-analytics-serving-task-analytics
     spec:
       source: svc-analytics
       target: task-analytics
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: fn-analytics-access-data-analytics
@@ -482,35 +482,35 @@ spec:
       source: fn-analytics
       target: data-analytics
       accessMode: readWrite
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: data-analytics-realization-rec-analytics
     spec:
       source: data-analytics
       target: rec-analytics
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: role-console-assignment-task-console
     spec:
       source: role-console
       target: task-console
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: task-console-realization-cap-console
     spec:
       source: task-console
       target: cap-console
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-console-serving-area-growth
     spec:
       source: cap-console
       target: area-growth
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: task-console-access-rec-console
@@ -518,28 +518,28 @@ spec:
       source: task-console
       target: rec-console
       accessMode: write
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: console-assignment-fn-console
     spec:
       source: console
       target: fn-console
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: fn-console-realization-svc-console
     spec:
       source: fn-console
       target: svc-console
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: svc-console-serving-task-console
     spec:
       source: svc-console
       target: task-console
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: fn-console-access-data-console
@@ -549,35 +549,35 @@ spec:
       source: fn-console
       target: data-console
       accessMode: read
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: data-console-realization-rec-console
     spec:
       source: data-console
       target: rec-console
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: role-sheets-assignment-task-sheets
     spec:
       source: role-sheets
       target: task-sheets
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: task-sheets-realization-cap-sheets
     spec:
       source: task-sheets
       target: cap-sheets
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-sheets-serving-area-workspace
     spec:
       source: cap-sheets
       target: area-workspace
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: task-sheets-access-rec-sheets
@@ -585,28 +585,28 @@ spec:
       source: task-sheets
       target: rec-sheets
       accessMode: write
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: sheets-assignment-fn-sheets
     spec:
       source: sheets
       target: fn-sheets
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: fn-sheets-realization-svc-sheets
     spec:
       source: fn-sheets
       target: svc-sheets
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: svc-sheets-serving-task-sheets
     spec:
       source: svc-sheets
       target: task-sheets
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: fn-sheets-access-data-sheets
@@ -614,35 +614,35 @@ spec:
       source: fn-sheets
       target: data-sheets
       accessMode: readWrite
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: data-sheets-realization-rec-sheets
     spec:
       source: data-sheets
       target: rec-sheets
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: role-drive-assignment-task-drive
     spec:
       source: role-drive
       target: task-drive
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: task-drive-realization-cap-drive
     spec:
       source: task-drive
       target: cap-drive
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-drive-serving-area-workspace
     spec:
       source: cap-drive
       target: area-workspace
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: task-drive-access-rec-drive
@@ -650,28 +650,28 @@ spec:
       source: task-drive
       target: rec-drive
       accessMode: write
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: drive-assignment-fn-drive
     spec:
       source: drive
       target: fn-drive
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: fn-drive-realization-svc-drive
     spec:
       source: fn-drive
       target: svc-drive
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: svc-drive-serving-task-drive
     spec:
       source: svc-drive
       target: task-drive
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: fn-drive-access-data-drive
@@ -679,35 +679,35 @@ spec:
       source: fn-drive
       target: data-drive
       accessMode: readWrite
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: data-drive-realization-rec-drive
     spec:
       source: data-drive
       target: rec-drive
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: role-calendar-assignment-task-calendar
     spec:
       source: role-calendar
       target: task-calendar
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: task-calendar-realization-cap-calendar
     spec:
       source: task-calendar
       target: cap-calendar
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-calendar-serving-area-workspace
     spec:
       source: cap-calendar
       target: area-workspace
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: task-calendar-access-rec-calendar
@@ -715,28 +715,28 @@ spec:
       source: task-calendar
       target: rec-calendar
       accessMode: write
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: calendar-assignment-fn-calendar
     spec:
       source: calendar
       target: fn-calendar
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: fn-calendar-realization-svc-calendar
     spec:
       source: fn-calendar
       target: svc-calendar
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: svc-calendar-serving-task-calendar
     spec:
       source: svc-calendar
       target: task-calendar
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: fn-calendar-access-data-calendar
@@ -744,35 +744,35 @@ spec:
       source: fn-calendar
       target: data-calendar
       accessMode: readWrite
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: data-calendar-realization-rec-calendar
     spec:
       source: data-calendar
       target: rec-calendar
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: role-gmail-assignment-task-gmail
     spec:
       source: role-gmail
       target: task-gmail
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: task-gmail-realization-cap-gmail
     spec:
       source: task-gmail
       target: cap-gmail
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-gmail-serving-area-workspace
     spec:
       source: cap-gmail
       target: area-workspace
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: task-gmail-access-rec-gmail
@@ -780,28 +780,28 @@ spec:
       source: task-gmail
       target: rec-gmail
       accessMode: write
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: gmail-assignment-fn-gmail
     spec:
       source: gmail
       target: fn-gmail
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: fn-gmail-realization-svc-gmail
     spec:
       source: fn-gmail
       target: svc-gmail
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: svc-gmail-serving-task-gmail
     spec:
       source: svc-gmail
       target: task-gmail
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: fn-gmail-access-data-gmail
@@ -809,35 +809,35 @@ spec:
       source: fn-gmail
       target: data-gmail
       accessMode: readWrite
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: data-gmail-realization-rec-gmail
     spec:
       source: data-gmail
       target: rec-gmail
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: role-chrome-assignment-task-chrome
     spec:
       source: role-chrome
       target: task-chrome
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: task-chrome-realization-cap-chrome
     spec:
       source: task-chrome
       target: cap-chrome
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-chrome-serving-area-experience
     spec:
       source: cap-chrome
       target: area-experience
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: task-chrome-access-rec-chrome
@@ -845,28 +845,28 @@ spec:
       source: task-chrome
       target: rec-chrome
       accessMode: write
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: chrome-assignment-fn-chrome
     spec:
       source: chrome
       target: fn-chrome
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: fn-chrome-realization-svc-chrome
     spec:
       source: fn-chrome
       target: svc-chrome
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: svc-chrome-serving-task-chrome
     spec:
       source: svc-chrome
       target: task-chrome
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: fn-chrome-access-data-chrome
@@ -876,35 +876,35 @@ spec:
       source: fn-chrome
       target: data-chrome
       accessMode: read
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: data-chrome-realization-rec-chrome
     spec:
       source: data-chrome
       target: rec-chrome
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: role-android-assignment-task-android
     spec:
       source: role-android
       target: task-android
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: task-android-realization-cap-android
     spec:
       source: task-android
       target: cap-android
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-android-serving-area-experience
     spec:
       source: cap-android
       target: area-experience
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: task-android-access-rec-android
@@ -912,28 +912,28 @@ spec:
       source: task-android
       target: rec-android
       accessMode: write
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: android-assignment-fn-android
     spec:
       source: android
       target: fn-android
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: fn-android-realization-svc-android
     spec:
       source: fn-android
       target: svc-android
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: svc-android-serving-task-android
     spec:
       source: svc-android
       target: task-android
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: fn-android-access-data-android
@@ -943,35 +943,35 @@ spec:
       source: fn-android
       target: data-android
       accessMode: read
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: data-android-realization-rec-android
     spec:
       source: data-android
       target: rec-android
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: role-play-assignment-task-play
     spec:
       source: role-play
       target: task-play
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: task-play-realization-cap-play
     spec:
       source: task-play
       target: cap-play
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-play-serving-area-experience
     spec:
       source: cap-play
       target: area-experience
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: task-play-access-rec-play
@@ -979,28 +979,28 @@ spec:
       source: task-play
       target: rec-play
       accessMode: write
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: play-assignment-fn-play
     spec:
       source: play
       target: fn-play
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: fn-play-realization-svc-play
     spec:
       source: fn-play
       target: svc-play
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: svc-play-serving-task-play
     spec:
       source: svc-play
       target: task-play
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: fn-play-access-data-play
@@ -1008,35 +1008,35 @@ spec:
       source: fn-play
       target: data-play
       accessMode: readWrite
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: data-play-realization-rec-play
     spec:
       source: data-play
       target: rec-play
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: role-gemini-assignment-task-gemini
     spec:
       source: role-gemini
       target: task-gemini
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: task-gemini-realization-cap-gemini
     spec:
       source: task-gemini
       target: cap-gemini
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-gemini-serving-area-experience
     spec:
       source: cap-gemini
       target: area-experience
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: task-gemini-access-rec-gemini
@@ -1044,28 +1044,28 @@ spec:
       source: task-gemini
       target: rec-gemini
       accessMode: write
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: gemini-assignment-fn-gemini
     spec:
       source: gemini
       target: fn-gemini
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: fn-gemini-realization-svc-gemini
     spec:
       source: fn-gemini
       target: svc-gemini
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: svc-gemini-serving-task-gemini
     spec:
       source: svc-gemini
       target: task-gemini
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: fn-gemini-access-data-gemini
@@ -1073,35 +1073,35 @@ spec:
       source: fn-gemini
       target: data-gemini
       accessMode: readWrite
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: data-gemini-realization-rec-gemini
     spec:
       source: data-gemini
       target: rec-gemini
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: role-run-assignment-task-run
     spec:
       source: role-run
       target: task-run
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: task-run-realization-cap-run
     spec:
       source: task-run
       target: cap-run
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-run-serving-area-cloud
     spec:
       source: cap-run
       target: area-cloud
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: task-run-access-rec-run
@@ -1109,28 +1109,28 @@ spec:
       source: task-run
       target: rec-run
       accessMode: write
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: run-assignment-fn-run
     spec:
       source: run
       target: fn-run
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: fn-run-realization-svc-run
     spec:
       source: fn-run
       target: svc-run
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: svc-run-serving-task-run
     spec:
       source: svc-run
       target: task-run
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: fn-run-access-data-run
@@ -1138,35 +1138,35 @@ spec:
       source: fn-run
       target: data-run
       accessMode: readWrite
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: data-run-realization-rec-run
     spec:
       source: data-run
       target: rec-run
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: role-sql-assignment-task-sql
     spec:
       source: role-sql
       target: task-sql
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: task-sql-realization-cap-sql
     spec:
       source: task-sql
       target: cap-sql
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-sql-serving-area-cloud
     spec:
       source: cap-sql
       target: area-cloud
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: task-sql-access-rec-sql
@@ -1174,28 +1174,28 @@ spec:
       source: task-sql
       target: rec-sql
       accessMode: write
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: sql-assignment-fn-sql
     spec:
       source: sql
       target: fn-sql
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: fn-sql-realization-svc-sql
     spec:
       source: fn-sql
       target: svc-sql
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: svc-sql-serving-task-sql
     spec:
       source: svc-sql
       target: task-sql
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: fn-sql-access-data-sql
@@ -1205,35 +1205,35 @@ spec:
       source: fn-sql
       target: data-sql
       accessMode: read
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: data-sql-realization-rec-sql
     spec:
       source: data-sql
       target: rec-sql
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: role-pubsub-assignment-task-pubsub
     spec:
       source: role-pubsub
       target: task-pubsub
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: task-pubsub-realization-cap-pubsub
     spec:
       source: task-pubsub
       target: cap-pubsub
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-pubsub-serving-area-cloud
     spec:
       source: cap-pubsub
       target: area-cloud
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: task-pubsub-access-rec-pubsub
@@ -1241,28 +1241,28 @@ spec:
       source: task-pubsub
       target: rec-pubsub
       accessMode: write
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: pubsub-assignment-fn-pubsub
     spec:
       source: pubsub
       target: fn-pubsub
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: fn-pubsub-realization-svc-pubsub
     spec:
       source: fn-pubsub
       target: svc-pubsub
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: svc-pubsub-serving-task-pubsub
     spec:
       source: svc-pubsub
       target: task-pubsub
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: fn-pubsub-access-data-pubsub
@@ -1270,35 +1270,35 @@ spec:
       source: fn-pubsub
       target: data-pubsub
       accessMode: readWrite
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: data-pubsub-realization-rec-pubsub
     spec:
       source: data-pubsub
       target: rec-pubsub
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: role-bigquery-assignment-task-bigquery
     spec:
       source: role-bigquery
       target: task-bigquery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: task-bigquery-realization-cap-bigquery
     spec:
       source: task-bigquery
       target: cap-bigquery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-bigquery-serving-area-cloud
     spec:
       source: cap-bigquery
       target: area-cloud
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: task-bigquery-access-rec-bigquery
@@ -1306,28 +1306,28 @@ spec:
       source: task-bigquery
       target: rec-bigquery
       accessMode: write
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: bigquery-assignment-fn-bigquery
     spec:
       source: bigquery
       target: fn-bigquery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: fn-bigquery-realization-svc-bigquery
     spec:
       source: fn-bigquery
       target: svc-bigquery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: svc-bigquery-serving-task-bigquery
     spec:
       source: svc-bigquery
       target: task-bigquery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: fn-bigquery-access-data-bigquery
@@ -1337,525 +1337,525 @@ spec:
       source: fn-bigquery
       target: data-bigquery
       accessMode: read
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: data-bigquery-realization-rec-bigquery
     spec:
       source: data-bigquery
       target: rec-bigquery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: reader-association-move
     spec:
       source: reader
       target: move
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Influence
     metadata:
       name: move-influence-goal
     spec:
       source: move
       target: goal
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: mission-realization-outcome
     spec:
       source: mission
       target: outcome
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: mission-association-trust
     spec:
       source: mission
       target: trust
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: outcome-realization-goal
     spec:
       source: outcome
       target: goal
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Influence
     metadata:
       name: rule-influence-goal
     spec:
       source: rule
       target: goal
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: privacy-realization-goal
     spec:
       source: privacy
       target: goal
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: accuracy-realization-goal
     spec:
       source: accuracy
       target: goal
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: capacity-realization-goal
     spec:
       source: capacity
       target: goal
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: dedup-realization-goal
     spec:
       source: dedup
       target: goal
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: catalog-assignment-cap-maps
     spec:
       source: catalog
       target: cap-maps
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: approach-serving-cap-run
     spec:
       source: approach
       target: cap-run
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: cap-maps-realization-goal
     spec:
       source: cap-maps
       target: goal
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: cap-run-realization-goal
     spec:
       source: cap-run
       target: goal
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: task-run-realization-accuracy
     spec:
       source: task-run
       target: accuracy
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: task-sql-realization-capacity
     spec:
       source: task-sql
       target: capacity
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: task-pubsub-realization-dedup
     spec:
       source: task-pubsub
       target: dedup
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: task-gmail-realization-dedup
     spec:
       source: task-gmail
       target: dedup
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: check-realization-accuracy
     spec:
       source: check
       target: accuracy
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Aggregation
     metadata:
       name: shop-aggregation-team
     spec:
       source: shop
       target: team
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: shop-assignment-role-sheets
     spec:
       source: shop
       target: role-sheets
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: shop-assignment-role-gmail
     spec:
       source: shop
       target: role-gmail
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: team-assignment-role-run
     spec:
       source: team
       target: role-run
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: team-assignment-role-sql
     spec:
       source: team
       target: role-sql
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: team-assignment-role-analytics
     spec:
       source: team
       target: role-analytics
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: team-assignment-editor
     spec:
       source: team
       target: editor
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: partner-assignment-host-role
     spec:
       source: partner
       target: host-role
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: host-role-association-rec-maps
     spec:
       source: host-role
       target: rec-maps
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: host-role-association-rec-sheets
     spec:
       source: host-role
       target: rec-sheets
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: editor-assignment-check
     spec:
       source: editor
       target: check
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Specialization
     metadata:
       name: role-gemini-specialization-editor
     spec:
       source: role-gemini
       target: editor
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Triggering
     metadata:
       name: incident-triggering-task-sheets
     spec:
       source: incident
       target: task-sheets
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Triggering
     metadata:
       name: check-triggering-task-ads
     spec:
       source: check
       target: task-ads
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: fresh-association-rec-run
     spec:
       source: fresh
       target: rec-run
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: fresh-association-rec-calendar
     spec:
       source: fresh
       target: rec-calendar
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: stale-association-rec-search
     spec:
       source: stale
       target: rec-search
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: stale-association-rec-console
     spec:
       source: stale
       target: rec-console
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: variance-association-rec-analytics
     spec:
       source: variance
       target: rec-analytics
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: variance-association-rec-sql
     spec:
       source: variance
       target: rec-sql
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: variance-association-rec-bigquery
     spec:
       source: variance
       target: rec-bigquery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: old-association-gap
     spec:
       source: old
       target: gap
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: gap-association-target
     spec:
       source: gap
       target: target
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Triggering
     metadata:
       name: old-triggering-build
     spec:
       source: old
       target: build
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Triggering
     metadata:
       name: build-triggering-trial
     spec:
       source: build
       target: trial
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Triggering
     metadata:
       name: trial-triggering-rollout
     spec:
       source: trial
       target: rollout
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: build-realization-bundle
     spec:
       source: build
       target: bundle
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: trial-realization-evidence
     spec:
       source: trial
       target: evidence
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: rollout-realization-target
     spec:
       source: rollout
       target: target
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Aggregation
     metadata:
       name: target-aggregation-web
     spec:
       source: target
       target: web
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Aggregation
     metadata:
       name: target-aggregation-notifier
     spec:
       source: target
       target: notifier
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Composition
     metadata:
       name: web-composition-page
     spec:
       source: web
       target: page
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Composition
     metadata:
       name: web-composition-booking
     spec:
       source: web
       target: booking
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Composition
     metadata:
       name: page-composition-public-url
     spec:
       source: page
       target: public-url
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Composition
     metadata:
       name: booking-composition-form
     spec:
       source: booking
       target: form
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Composition
     metadata:
       name: notifier-composition-feed
     spec:
       source: notifier
       target: feed
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: page-assignment-render
     spec:
       source: page
       target: render
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: booking-assignment-commit
     spec:
       source: booking
       target: commit
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: notifier-assignment-suppress
     spec:
       source: notifier
       target: suppress
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: public-url-assignment-details
     spec:
       source: public-url
       target: details
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: form-assignment-reserve
     spec:
       source: form
       target: reserve
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: feed-assignment-dispatch
     spec:
       source: feed
       target: dispatch
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: render-realization-details
     spec:
       source: render
       target: details
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: commit-realization-reserve
     spec:
       source: commit
       target: reserve
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: suppress-realization-dispatch
     spec:
       source: suppress
       target: dispatch
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: details-serving-check
     spec:
       source: details
       target: check
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: reserve-serving-task-sql
     spec:
       source: reserve
       target: task-sql
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: dispatch-serving-task-gmail
     spec:
       source: dispatch
       target: task-gmail
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: render-serving-readiness
     spec:
       source: render
       target: readiness
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: commit-serving-continuity
     spec:
       source: commit
       target: continuity
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: suppress-serving-outreach
     spec:
       source: suppress
       target: outreach
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: editor-assignment-readiness
     spec:
       source: editor
       target: readiness
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: role-sql-assignment-continuity
     spec:
       source: role-sql
       target: continuity
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: role-gmail-assignment-outreach
     spec:
       source: role-gmail
       target: outreach
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Flow
     metadata:
       name: page-flow-booking
@@ -1863,7 +1863,7 @@ spec:
     spec:
       source: page
       target: booking
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Flow
     metadata:
       name: booking-flow-notifier
@@ -1871,7 +1871,7 @@ spec:
     spec:
       source: booking
       target: notifier
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Flow
     metadata:
       name: sheets-flow-web
@@ -1879,7 +1879,7 @@ spec:
     spec:
       source: sheets
       target: web
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Flow
     metadata:
       name: pubsub-flow-notifier
@@ -1887,7 +1887,7 @@ spec:
     spec:
       source: pubsub
       target: notifier
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Flow
     metadata:
       name: notifier-flow-gmail
@@ -1895,7 +1895,7 @@ spec:
     spec:
       source: notifier
       target: gmail
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Flow
     metadata:
       name: notifier-flow-calendar
@@ -1903,7 +1903,7 @@ spec:
     spec:
       source: notifier
       target: calendar
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Flow
     metadata:
       name: web-flow-pubsub
@@ -1911,7 +1911,7 @@ spec:
     spec:
       source: web
       target: pubsub
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Flow
     metadata:
       name: page-flow-tags
@@ -1919,7 +1919,7 @@ spec:
     spec:
       source: page
       target: tags
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Flow
     metadata:
       name: tags-flow-analytics
@@ -1927,7 +1927,7 @@ spec:
     spec:
       source: tags
       target: analytics
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Flow
     metadata:
       name: analytics-flow-bigquery
@@ -1935,7 +1935,7 @@ spec:
     spec:
       source: analytics
       target: bigquery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Flow
     metadata:
       name: sql-flow-bigquery
@@ -1943,63 +1943,63 @@ spec:
     spec:
       source: sql
       target: bigquery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: revision-realization-rec-sheets
     spec:
       source: revision
       target: rec-sheets
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: notice-log-realization-rec-gmail
     spec:
       source: notice-log
       target: rec-gmail
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: revision-association-data-run
     spec:
       source: revision
       target: data-run
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: revision-association-data-sql
     spec:
       source: revision
       target: data-sql
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: revision-association-data-pubsub
     spec:
       source: revision
       target: data-pubsub
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: notice-log-association-data-gmail
     spec:
       source: notice-log
       target: data-gmail
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-bigquery-association-data-analytics
     spec:
       source: data-bigquery
       target: data-analytics
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-bigquery-association-data-sql
     spec:
       source: data-bigquery
       target: data-sql
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: check-access-rec-run
@@ -2007,7 +2007,7 @@ spec:
       source: check
       target: rec-run
       accessMode: read
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: check-access-rec-calendar
@@ -2015,7 +2015,7 @@ spec:
       source: check
       target: rec-calendar
       accessMode: read
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: check-access-rec-search
@@ -2023,7 +2023,7 @@ spec:
       source: check
       target: rec-search
       accessMode: read
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: check-access-rec-console
@@ -2031,7 +2031,7 @@ spec:
       source: check
       target: rec-console
       accessMode: read
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: task-gmail-access-rec-pubsub
@@ -2039,7 +2039,7 @@ spec:
       source: task-gmail
       target: rec-pubsub
       accessMode: read
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: task-gmail-access-rec-sql
@@ -2047,7 +2047,7 @@ spec:
       source: task-gmail
       target: rec-sql
       accessMode: read
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: task-bigquery-access-rec-sql
@@ -2055,7 +2055,7 @@ spec:
       source: task-bigquery
       target: rec-sql
       accessMode: read
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: task-bigquery-access-rec-analytics
@@ -2063,7 +2063,7 @@ spec:
       source: task-bigquery
       target: rec-analytics
       accessMode: read
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: task-run-access-rec-sheets
@@ -2071,7 +2071,7 @@ spec:
       source: task-run
       target: rec-sheets
       accessMode: read
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: task-maps-access-rec-run
@@ -2079,7 +2079,7 @@ spec:
       source: task-maps
       target: rec-run
       accessMode: read
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: task-console-access-rec-run
@@ -2087,7 +2087,7 @@ spec:
       source: task-console
       target: rec-run
       accessMode: read
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: task-calendar-access-rec-sheets
@@ -2095,7 +2095,7 @@ spec:
       source: task-calendar
       target: rec-sheets
       accessMode: read
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: task-ads-access-rec-run
@@ -2103,7 +2103,7 @@ spec:
       source: task-ads
       target: rec-run
       accessMode: read
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: render-access-revision
@@ -2111,7 +2111,7 @@ spec:
       source: render
       target: revision
       accessMode: read
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: render-access-data-run
@@ -2119,7 +2119,7 @@ spec:
       source: render
       target: data-run
       accessMode: write
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: commit-access-revision
@@ -2127,7 +2127,7 @@ spec:
       source: commit
       target: revision
       accessMode: read
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: commit-access-data-sql
@@ -2135,7 +2135,7 @@ spec:
       source: commit
       target: data-sql
       accessMode: readWrite
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: suppress-access-data-pubsub
@@ -2143,7 +2143,7 @@ spec:
       source: suppress
       target: data-pubsub
       accessMode: read
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: suppress-access-data-sql
@@ -2151,7 +2151,7 @@ spec:
       source: suppress
       target: data-sql
       accessMode: read
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: suppress-access-notice-log
@@ -2159,175 +2159,175 @@ spec:
       source: suppress
       target: notice-log
       accessMode: readWrite
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-sheets-serving-stage-sheets
     spec:
       source: cap-sheets
       target: stage-sheets
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Composition
     metadata:
       name: mission-composition-stage-sheets
     spec:
       source: mission
       target: stage-sheets
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-run-serving-stage-run
     spec:
       source: cap-run
       target: stage-run
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Composition
     metadata:
       name: mission-composition-stage-run
     spec:
       source: mission
       target: stage-run
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-search-serving-stage-search
     spec:
       source: cap-search
       target: stage-search
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Composition
     metadata:
       name: mission-composition-stage-search
     spec:
       source: mission
       target: stage-search
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-maps-serving-stage-maps
     spec:
       source: cap-maps
       target: stage-maps
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Composition
     metadata:
       name: mission-composition-stage-maps
     spec:
       source: mission
       target: stage-maps
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-sql-serving-stage-sql
     spec:
       source: cap-sql
       target: stage-sql
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Composition
     metadata:
       name: mission-composition-stage-sql
     spec:
       source: mission
       target: stage-sql
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-gmail-serving-stage-gmail
     spec:
       source: cap-gmail
       target: stage-gmail
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Composition
     metadata:
       name: mission-composition-stage-gmail
     spec:
       source: mission
       target: stage-gmail
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-analytics-serving-stage-analytics
     spec:
       source: cap-analytics
       target: stage-analytics
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Composition
     metadata:
       name: mission-composition-stage-analytics
     spec:
       source: mission
       target: stage-analytics
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: cap-bigquery-serving-stage-bigquery
     spec:
       source: cap-bigquery
       target: stage-bigquery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Composition
     metadata:
       name: mission-composition-stage-bigquery
     spec:
       source: mission
       target: stage-bigquery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Triggering
     metadata:
       name: stage-sheets-triggering-stage-run
     spec:
       source: stage-sheets
       target: stage-run
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Triggering
     metadata:
       name: stage-run-triggering-stage-search
     spec:
       source: stage-run
       target: stage-search
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Triggering
     metadata:
       name: stage-search-triggering-stage-maps
     spec:
       source: stage-search
       target: stage-maps
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Triggering
     metadata:
       name: stage-maps-triggering-stage-sql
     spec:
       source: stage-maps
       target: stage-sql
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Triggering
     metadata:
       name: stage-sql-triggering-stage-gmail
     spec:
       source: stage-sql
       target: stage-gmail
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Triggering
     metadata:
       name: stage-gmail-triggering-stage-analytics
     spec:
       source: stage-gmail
       target: stage-analytics
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Triggering
     metadata:
       name: stage-analytics-triggering-stage-bigquery
     spec:
       source: stage-analytics
       target: stage-bigquery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Triggering
     metadata:
       name: stage-bigquery-triggering-stage-sheets
     spec:
       source: stage-bigquery
       target: stage-sheets
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Flow
     metadata:
       name: task-sheets-flow-task-run
@@ -2335,7 +2335,7 @@ spec:
       source: task-sheets
       target: task-run
       label: Schedule
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Flow
     metadata:
       name: task-run-flow-task-search
@@ -2343,7 +2343,7 @@ spec:
       source: task-run
       target: task-search
       label: Page URL
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Flow
     metadata:
       name: task-search-flow-task-maps
@@ -2351,7 +2351,7 @@ spec:
       source: task-search
       target: task-maps
       label: Venue
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Flow
     metadata:
       name: task-maps-flow-task-sql
@@ -2359,7 +2359,7 @@ spec:
       source: task-maps
       target: task-sql
       label: Event ID
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Flow
     metadata:
       name: task-sql-flow-task-gmail
@@ -2367,7 +2367,7 @@ spec:
       source: task-sql
       target: task-gmail
       label: Bookings
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Flow
     metadata:
       name: task-gmail-flow-task-analytics
@@ -2377,7 +2377,7 @@ spec:
       source: task-gmail
       target: task-analytics
       label: Totals
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Flow
     metadata:
       name: task-analytics-flow-task-bigquery
@@ -2385,7 +2385,7 @@ spec:
       source: task-analytics
       target: task-bigquery
       label: Events
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Flow
     metadata:
       name: task-bigquery-flow-task-sheets
@@ -2393,63 +2393,63 @@ spec:
       source: task-bigquery
       target: task-sheets
       label: Findings
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: area-discovery-serving-mission
     spec:
       source: area-discovery
       target: mission
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: area-growth-serving-mission
     spec:
       source: area-growth
       target: mission
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: area-workspace-serving-mission
     spec:
       source: area-workspace
       target: mission
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: area-experience-serving-mission
     spec:
       source: area-experience
       target: mission
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: area-cloud-serving-mission
     spec:
       source: area-cloud
       target: mission
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: rec-search-association-rec-maps
     spec:
       source: rec-search
       target: rec-maps
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: rec-maps-association-rec-profile
     spec:
       source: rec-maps
       target: rec-profile
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: rec-profile-association-rec-youtube
     spec:
       source: rec-profile
       target: rec-youtube
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-search-association-data-maps
@@ -2457,7 +2457,7 @@ spec:
     spec:
       source: data-search
       target: data-maps
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-maps-association-data-profile
@@ -2465,7 +2465,7 @@ spec:
     spec:
       source: data-maps
       target: data-profile
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-profile-association-data-youtube
@@ -2473,28 +2473,28 @@ spec:
     spec:
       source: data-profile
       target: data-youtube
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: rec-ads-association-rec-tags
     spec:
       source: rec-ads
       target: rec-tags
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: rec-tags-association-rec-analytics
     spec:
       source: rec-tags
       target: rec-analytics
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: rec-analytics-association-rec-console
     spec:
       source: rec-analytics
       target: rec-console
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-ads-association-data-tags
@@ -2502,7 +2502,7 @@ spec:
     spec:
       source: data-ads
       target: data-tags
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-tags-association-data-analytics
@@ -2510,7 +2510,7 @@ spec:
     spec:
       source: data-tags
       target: data-analytics
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-analytics-association-data-console
@@ -2518,28 +2518,28 @@ spec:
     spec:
       source: data-analytics
       target: data-console
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: rec-sheets-association-rec-drive
     spec:
       source: rec-sheets
       target: rec-drive
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: rec-drive-association-rec-calendar
     spec:
       source: rec-drive
       target: rec-calendar
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: rec-calendar-association-rec-gmail
     spec:
       source: rec-calendar
       target: rec-gmail
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-sheets-association-data-drive
@@ -2547,7 +2547,7 @@ spec:
     spec:
       source: data-sheets
       target: data-drive
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-drive-association-data-calendar
@@ -2555,7 +2555,7 @@ spec:
     spec:
       source: data-drive
       target: data-calendar
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-calendar-association-data-gmail
@@ -2563,28 +2563,28 @@ spec:
     spec:
       source: data-calendar
       target: data-gmail
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: rec-chrome-association-rec-android
     spec:
       source: rec-chrome
       target: rec-android
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: rec-android-association-rec-play
     spec:
       source: rec-android
       target: rec-play
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: rec-play-association-rec-gemini
     spec:
       source: rec-play
       target: rec-gemini
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-chrome-association-data-android
@@ -2592,7 +2592,7 @@ spec:
     spec:
       source: data-chrome
       target: data-android
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-android-association-data-play
@@ -2600,7 +2600,7 @@ spec:
     spec:
       source: data-android
       target: data-play
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-play-association-data-gemini
@@ -2608,28 +2608,28 @@ spec:
     spec:
       source: data-play
       target: data-gemini
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: rec-run-association-rec-sql
     spec:
       source: rec-run
       target: rec-sql
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: rec-sql-association-rec-pubsub
     spec:
       source: rec-sql
       target: rec-pubsub
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: rec-pubsub-association-rec-bigquery
     spec:
       source: rec-pubsub
       target: rec-bigquery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-run-association-data-sql
@@ -2637,7 +2637,7 @@ spec:
     spec:
       source: data-run
       target: data-sql
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-sql-association-data-pubsub
@@ -2645,7 +2645,7 @@ spec:
     spec:
       source: data-sql
       target: data-pubsub
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-pubsub-association-data-bigquery
@@ -2653,35 +2653,35 @@ spec:
     spec:
       source: data-pubsub
       target: data-bigquery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: search-assignment-crawl
     spec:
       source: search
       target: crawl
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: search-assignment-index
     spec:
       source: search
       target: index
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: search-assignment-serve
     spec:
       source: search
       target: serve
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: serve-realization-svc-search
     spec:
       source: serve
       target: svc-search
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: crawl-access-data-run
@@ -2689,7 +2689,7 @@ spec:
       source: crawl
       target: data-run
       accessMode: read
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: serve-access-data-search
@@ -2697,14 +2697,14 @@ spec:
       source: serve
       target: data-search
       accessMode: write
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Triggering
     metadata:
       name: web-crawl-triggering-web-index
     spec:
       source: web-crawl
       target: web-index
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Triggering
     metadata:
       name: web-index-triggering-web-serve
@@ -2713,14 +2713,14 @@ spec:
     spec:
       source: web-index
       target: web-serve
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: web-serve-realization-cap-search
     spec:
       source: web-serve
       target: cap-search
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: web-crawl-access-rec-run
@@ -2728,7 +2728,7 @@ spec:
       source: web-crawl
       target: rec-run
       accessMode: read
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Access
     metadata:
       name: web-serve-access-rec-search
@@ -2736,665 +2736,665 @@ spec:
       source: web-serve
       target: rec-search
       accessMode: write
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Aggregation
     metadata:
       name: site-aggregation-node-runtime
     spec:
       source: site
       target: node-runtime
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Aggregation
     metadata:
       name: node-runtime-aggregation-platform-runtime
     spec:
       source: node-runtime
       target: platform-runtime
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: platform-runtime-assignment-ops-runtime
     spec:
       source: platform-runtime
       target: ops-runtime
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: ops-runtime-realization-tech-runtime
     spec:
       source: ops-runtime
       target: tech-runtime
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: tech-runtime-serving-web
     spec:
       source: tech-runtime
       target: web
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: node-runtime-assignment-file-runtime
     spec:
       source: node-runtime
       target: file-runtime
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Aggregation
     metadata:
       name: site-aggregation-node-ledger
     spec:
       source: site
       target: node-ledger
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Aggregation
     metadata:
       name: node-ledger-aggregation-platform-ledger
     spec:
       source: node-ledger
       target: platform-ledger
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: platform-ledger-assignment-ops-ledger
     spec:
       source: platform-ledger
       target: ops-ledger
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: ops-ledger-realization-tech-ledger
     spec:
       source: ops-ledger
       target: tech-ledger
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: tech-ledger-serving-booking
     spec:
       source: tech-ledger
       target: booking
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: node-ledger-assignment-file-ledger
     spec:
       source: node-ledger
       target: file-ledger
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Aggregation
     metadata:
       name: site-aggregation-node-queue
     spec:
       source: site
       target: node-queue
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Aggregation
     metadata:
       name: node-queue-aggregation-platform-queue
     spec:
       source: node-queue
       target: platform-queue
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: platform-queue-assignment-ops-queue
     spec:
       source: platform-queue
       target: ops-queue
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: ops-queue-realization-tech-queue
     spec:
       source: ops-queue
       target: tech-queue
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: tech-queue-serving-notifier
     spec:
       source: tech-queue
       target: notifier
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: node-queue-assignment-file-queue
     spec:
       source: node-queue
       target: file-queue
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Aggregation
     metadata:
       name: site-aggregation-node-warehouse
     spec:
       source: site
       target: node-warehouse
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Aggregation
     metadata:
       name: node-warehouse-aggregation-platform-warehouse
     spec:
       source: node-warehouse
       target: platform-warehouse
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: platform-warehouse-assignment-ops-warehouse
     spec:
       source: platform-warehouse
       target: ops-warehouse
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: ops-warehouse-realization-tech-warehouse
     spec:
       source: ops-warehouse
       target: tech-warehouse
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: tech-warehouse-serving-bigquery
     spec:
       source: tech-warehouse
       target: bigquery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: node-warehouse-assignment-file-warehouse
     spec:
       source: node-warehouse
       target: file-warehouse
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Aggregation
     metadata:
       name: site-aggregation-node-media
     spec:
       source: site
       target: node-media
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Aggregation
     metadata:
       name: node-media-aggregation-platform-media
     spec:
       source: node-media
       target: platform-media
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: platform-media-assignment-ops-media
     spec:
       source: platform-media
       target: ops-media
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: ops-media-realization-tech-media
     spec:
       source: ops-media
       target: tech-media
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: tech-media-serving-page
     spec:
       source: tech-media
       target: page
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: node-media-assignment-file-media
     spec:
       source: node-media
       target: file-media
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Aggregation
     metadata:
       name: site-aggregation-node-telemetry
     spec:
       source: site
       target: node-telemetry
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Aggregation
     metadata:
       name: node-telemetry-aggregation-platform-telemetry
     spec:
       source: node-telemetry
       target: platform-telemetry
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: platform-telemetry-assignment-ops-telemetry
     spec:
       source: platform-telemetry
       target: ops-telemetry
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: ops-telemetry-realization-tech-telemetry
     spec:
       source: ops-telemetry
       target: tech-telemetry
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: tech-telemetry-serving-web
     spec:
       source: tech-telemetry
       target: web
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: node-telemetry-assignment-file-telemetry
     spec:
       source: node-telemetry
       target: file-telemetry
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: bundle-realization-file-runtime
     spec:
       source: bundle
       target: file-runtime
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: file-runtime-realization-web
     spec:
       source: file-runtime
       target: web
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: file-ledger-realization-data-sql
     spec:
       source: file-ledger
       target: data-sql
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: file-warehouse-realization-data-bigquery
     spec:
       source: file-warehouse
       target: data-bigquery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: file-media-realization-data-drive
     spec:
       source: file-media
       target: data-drive
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: svc-sql-serving-booking
     spec:
       source: svc-sql
       target: booking
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: svc-pubsub-serving-notifier
     spec:
       source: svc-pubsub
       target: notifier
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: svc-run-serving-web
     spec:
       source: svc-run
       target: web
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: svc-gmail-serving-notifier
     spec:
       source: svc-gmail
       target: notifier
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: svc-calendar-serving-notifier
     spec:
       source: svc-calendar
       target: notifier
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: svc-sheets-serving-page
     spec:
       source: svc-sheets
       target: page
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: svc-gemini-serving-page
     spec:
       source: svc-gemini
       target: page
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: svc-maps-serving-page
     spec:
       source: svc-maps
       target: page
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: svc-tags-serving-page
     spec:
       source: svc-tags
       target: page
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: svc-analytics-serving-bigquery
     spec:
       source: svc-analytics
       target: bigquery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: tech-runtime-serving-notifier
     spec:
       source: tech-runtime
       target: notifier
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: tech-ledger-serving-notifier
     spec:
       source: tech-ledger
       target: notifier
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: tech-telemetry-serving-notifier
     spec:
       source: tech-telemetry
       target: notifier
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: tech-runtime-serving-run
     spec:
       source: tech-runtime
       target: run
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: tech-ledger-serving-sql
     spec:
       source: tech-ledger
       target: sql
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Serving
     metadata:
       name: tech-queue-serving-pubsub
     spec:
       source: tech-queue
       target: pubsub
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-sheets-association-revision
     spec:
       source: data-sheets
       target: revision
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: rec-sheets-association-rec-run
     spec:
       source: rec-sheets
       target: rec-run
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: rec-run-association-rec-search
     spec:
       source: rec-run
       target: rec-search
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: rec-run-association-rec-calendar
     spec:
       source: rec-run
       target: rec-calendar
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: rec-run-association-rec-maps
     spec:
       source: rec-run
       target: rec-maps
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: rec-sql-association-rec-gmail
     spec:
       source: rec-sql
       target: rec-gmail
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: rec-sql-association-rec-analytics
     spec:
       source: rec-sql
       target: rec-analytics
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: rec-analytics-association-rec-bigquery
     spec:
       source: rec-analytics
       target: rec-bigquery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: rec-console-association-rec-search
     spec:
       source: rec-console
       target: rec-search
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: rec-tags-association-rec-run
     spec:
       source: rec-tags
       target: rec-run
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: rec-gemini-association-rec-sheets
     spec:
       source: rec-gemini
       target: rec-sheets
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: rec-youtube-association-rec-run
     spec:
       source: rec-youtube
       target: rec-run
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: rec-ads-association-rec-run
     spec:
       source: rec-ads
       target: rec-run
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: rec-android-association-rec-run
     spec:
       source: rec-android
       target: rec-run
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: rec-play-association-rec-run
     spec:
       source: rec-play
       target: rec-run
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: rec-chrome-association-rec-run
     spec:
       source: rec-chrome
       target: rec-run
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-analytics-association-data-sql
     spec:
       source: data-analytics
       target: data-sql
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-search-association-data-console
     spec:
       source: data-search
       target: data-console
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-sheets-association-data-run
     spec:
       source: data-sheets
       target: data-run
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-run-association-data-search
     spec:
       source: data-run
       target: data-search
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-run-association-data-maps
     spec:
       source: data-run
       target: data-maps
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-run-association-data-calendar
     spec:
       source: data-run
       target: data-calendar
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-run-association-data-chrome
     spec:
       source: data-run
       target: data-chrome
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-run-association-data-android
     spec:
       source: data-run
       target: data-android
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-run-association-data-ads
     spec:
       source: data-run
       target: data-ads
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-run-association-data-youtube
     spec:
       source: data-run
       target: data-youtube
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-run-association-data-gemini
     spec:
       source: data-run
       target: data-gemini
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-run-association-data-tags
     spec:
       source: data-run
       target: data-tags
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: data-sql-association-notice-log
     spec:
       source: data-sql
       target: notice-log
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Aggregation
     metadata:
       name: alphabet-aggregation-google-company
     spec:
       source: alphabet
       target: google-company
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: google-company-assignment-consumer-provider
     spec:
       source: google-company
       target: consumer-provider
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Assignment
     metadata:
       name: google-company-assignment-cloud-provider
     spec:
       source: google-company
       target: cloud-provider
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: consumer-provider-association-services-model
     spec:
       source: consumer-provider
       target: services-model
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Association
     metadata:
       name: cloud-provider-association-cloud-model
     spec:
       source: cloud-provider
       target: cloud-model
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: consumer-provider-realization-area-discovery
     spec:
       source: consumer-provider
       target: area-discovery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: consumer-provider-realization-area-growth
     spec:
       source: consumer-provider
       target: area-growth
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: cloud-provider-realization-area-workspace
     spec:
       source: cloud-provider
       target: area-workspace
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: Realization
     metadata:
       name: cloud-provider-realization-area-cloud
@@ -3402,7 +3402,7 @@ spec:
       source: cloud-provider
       target: area-cloud
   views:
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: google-businesses
@@ -3435,7 +3435,7 @@ spec:
       - ref: consumer-provider-realization-area-growth
       - ref: cloud-provider-realization-area-workspace
       - ref: cloud-provider-realization-area-cloud
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: business-model
@@ -3472,7 +3472,7 @@ spec:
       - ref: cap-youtube-serving-area-discovery
       - ref: cap-run-serving-area-cloud
       - ref: cap-sql-serving-area-cloud
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: overview
@@ -3630,7 +3630,7 @@ spec:
       - ref: cap-gmail-serving-stage-gmail
       - ref: cap-analytics-serving-stage-analytics
       - ref: cap-bigquery-serving-stage-bigquery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: enterprise
@@ -3661,7 +3661,7 @@ spec:
       - ref: mission-association-trust
       - ref: mission-realization-outcome
       - ref: outcome-realization-goal
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: business-strategy
@@ -3694,7 +3694,7 @@ spec:
       - ref: outcome-realization-goal
       - ref: mission-realization-outcome
       - ref: mission-association-trust
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: business-capability-map
@@ -3729,7 +3729,7 @@ spec:
       - ref: cap-sheets-serving-area-workspace
       - ref: cap-android-serving-area-experience
       - ref: cap-run-serving-area-cloud
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: enterprise-value-streams
@@ -3849,7 +3849,7 @@ spec:
       - ref: mission-association-trust
       - ref: mission-realization-outcome
       - ref: outcome-realization-goal
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: strategic-objectives
@@ -3879,7 +3879,7 @@ spec:
       - ref: capacity-realization-goal
       - ref: dedup-realization-goal
       - ref: outcome-realization-goal
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: enterprise-landscape
@@ -3962,7 +3962,7 @@ spec:
       - ref: accuracy-realization-goal
       - ref: tech-runtime-serving-web
       - ref: editor-assignment-check
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: transformation-roadmap
@@ -4046,7 +4046,7 @@ spec:
       - ref: build-realization-bundle
       - ref: target-aggregation-web
       - ref: target-aggregation-notifier
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: decision
@@ -4079,7 +4079,7 @@ spec:
       - ref: check-realization-accuracy
       - ref: role-sheets-assignment-task-sheets
       - ref: task-sheets-access-rec-sheets
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: booking-promise
@@ -4116,7 +4116,7 @@ spec:
       - ref: role-sql-assignment-task-sql
       - ref: role-gmail-assignment-task-gmail
       - ref: role-run-assignment-task-run
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: data-choices
@@ -4145,7 +4145,7 @@ spec:
       - ref: task-sql-access-rec-sql
       - ref: task-analytics-access-rec-analytics
       - ref: task-bigquery-access-rec-bigquery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: launch
@@ -4178,7 +4178,7 @@ spec:
       - ref: mission-association-trust
       - ref: task-run-realization-cap-run
       - ref: task-maps-realization-cap-maps
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: channels
@@ -4209,7 +4209,7 @@ spec:
       - ref: cap-chrome-serving-area-experience
       - ref: area-discovery-serving-mission
       - ref: area-experience-serving-mission
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: responsibility
@@ -4246,7 +4246,7 @@ spec:
       - ref: editor-assignment-readiness
       - ref: role-sql-assignment-continuity
       - ref: role-gmail-assignment-outreach
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: discovery-roles
@@ -4285,7 +4285,7 @@ spec:
       - ref: role-youtube-assignment-task-youtube
       - ref: task-youtube-realization-cap-youtube
       - ref: cap-youtube-serving-area-discovery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: discovery-records
@@ -4330,7 +4330,7 @@ spec:
       - ref: svc-maps-serving-task-maps
       - ref: svc-profile-serving-task-profile
       - ref: svc-youtube-serving-task-youtube
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: growth-roles
@@ -4369,7 +4369,7 @@ spec:
       - ref: role-console-assignment-task-console
       - ref: task-console-realization-cap-console
       - ref: cap-console-serving-area-growth
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: growth-records
@@ -4415,7 +4415,7 @@ spec:
       - ref: svc-tags-serving-task-tags
       - ref: svc-analytics-serving-task-analytics
       - ref: svc-console-serving-task-console
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: workspace-roles
@@ -4453,7 +4453,7 @@ spec:
       - ref: role-gmail-assignment-task-gmail
       - ref: task-gmail-realization-cap-gmail
       - ref: cap-gmail-serving-area-workspace
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: workspace-records
@@ -4498,7 +4498,7 @@ spec:
       - ref: svc-drive-serving-task-drive
       - ref: svc-calendar-serving-task-calendar
       - ref: svc-gmail-serving-task-gmail
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: experience-roles
@@ -4536,7 +4536,7 @@ spec:
       - ref: role-gemini-assignment-task-gemini
       - ref: task-gemini-realization-cap-gemini
       - ref: cap-gemini-serving-area-experience
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: experience-records
@@ -4581,7 +4581,7 @@ spec:
       - ref: svc-android-serving-task-android
       - ref: svc-play-serving-task-play
       - ref: svc-gemini-serving-task-gemini
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: cloud-roles
@@ -4620,7 +4620,7 @@ spec:
       - ref: role-bigquery-assignment-task-bigquery
       - ref: task-bigquery-realization-cap-bigquery
       - ref: cap-bigquery-serving-area-cloud
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: cloud-records
@@ -4665,7 +4665,7 @@ spec:
       - ref: svc-sql-serving-task-sql
       - ref: svc-pubsub-serving-task-pubsub
       - ref: svc-bigquery-serving-task-bigquery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: domain
@@ -4698,7 +4698,7 @@ spec:
       - ref: task-calendar-access-rec-sheets
       - ref: task-run-access-rec-run
       - ref: task-calendar-access-rec-calendar
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: domain-capability-map
@@ -4733,7 +4733,7 @@ spec:
       - ref: cap-bigquery-serving-area-cloud
       - ref: area-workspace-serving-mission
       - ref: area-cloud-serving-mission
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: domain-business-processes
@@ -4859,7 +4859,7 @@ spec:
       - ref: role-gmail-assignment-task-gmail
       - ref: role-analytics-assignment-task-analytics
       - ref: role-bigquery-assignment-task-bigquery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: domain-application-landscape
@@ -4894,7 +4894,7 @@ spec:
       - ref: tags-flow-analytics
       - ref: analytics-flow-bigquery
       - ref: sql-flow-bigquery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: domain-information-model
@@ -4924,7 +4924,7 @@ spec:
       - ref: rec-ads-association-rec-run
       - ref: rec-console-association-rec-search
       - ref: rec-gemini-association-rec-sheets
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: domain-services
@@ -4969,7 +4969,7 @@ spec:
       - ref: render-serving-readiness
       - ref: commit-serving-continuity
       - ref: suppress-serving-outreach
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: domain-target-architecture
@@ -5010,7 +5010,7 @@ spec:
       - ref: role-gmail-assignment-task-gmail
       - ref: tech-runtime-serving-web
       - ref: tech-queue-serving-notifier
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: search-lifecycle
@@ -5038,7 +5038,7 @@ spec:
       - ref: web-serve-realization-cap-search
       - ref: task-search-realization-cap-search
       - ref: task-search-access-rec-search
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: venue-handoff
@@ -5079,7 +5079,7 @@ spec:
       - ref: role-run-assignment-task-run
       - ref: task-run-access-rec-run
       - ref: incident-triggering-task-sheets
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: editorial
@@ -5109,7 +5109,7 @@ spec:
       - ref: rec-sheets-association-rec-run
       - ref: task-gemini-access-rec-gemini
       - ref: role-gemini-assignment-task-gemini
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: guest-care
@@ -5149,7 +5149,7 @@ spec:
       - ref: role-sql-assignment-task-sql
       - ref: task-sql-access-rec-sql
       - ref: rec-sql-association-rec-gmail
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: outcomes
@@ -5185,7 +5185,7 @@ spec:
       - ref: task-sql-access-rec-sql
       - ref: role-bigquery-assignment-task-bigquery
       - ref: task-bigquery-access-rec-bigquery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: mobile-review
@@ -5222,7 +5222,7 @@ spec:
       - ref: task-play-access-rec-play
       - ref: role-run-assignment-task-run
       - ref: task-run-access-rec-run
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: visibility
@@ -5261,7 +5261,7 @@ spec:
       - ref: stale-association-rec-search
       - ref: fresh-association-rec-run
       - ref: rec-tags-association-rec-run
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: search-observations
@@ -5297,7 +5297,7 @@ spec:
       - ref: search-assignment-serve
       - ref: data-run-realization-rec-run
       - ref: data-search-realization-rec-search
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: discovery-services
@@ -5352,7 +5352,7 @@ spec:
       - ref: svc-youtube-serving-task-youtube
       - ref: task-youtube-realization-cap-youtube
       - ref: cap-youtube-serving-area-discovery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: growth-services
@@ -5407,7 +5407,7 @@ spec:
       - ref: svc-console-serving-task-console
       - ref: task-console-realization-cap-console
       - ref: cap-console-serving-area-growth
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: workspace-services
@@ -5462,7 +5462,7 @@ spec:
       - ref: svc-gmail-serving-task-gmail
       - ref: task-gmail-realization-cap-gmail
       - ref: cap-gmail-serving-area-workspace
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: experience-services
@@ -5517,7 +5517,7 @@ spec:
       - ref: svc-gemini-serving-task-gemini
       - ref: task-gemini-realization-cap-gemini
       - ref: cap-gemini-serving-area-experience
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: cloud-services
@@ -5572,7 +5572,7 @@ spec:
       - ref: svc-bigquery-serving-task-bigquery
       - ref: task-bigquery-realization-cap-bigquery
       - ref: cap-bigquery-serving-area-cloud
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: solution
@@ -5690,7 +5690,7 @@ spec:
       - ref: calendar-assignment-fn-calendar
       - ref: fn-calendar-realization-svc-calendar
       - ref: svc-calendar-serving-task-calendar
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: solution-context
@@ -5723,7 +5723,7 @@ spec:
       - ref: svc-calendar-serving-notifier
       - ref: svc-sheets-serving-page
       - ref: svc-maps-serving-page
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: requirements-traceability
@@ -5758,7 +5758,7 @@ spec:
       - ref: check-access-rec-calendar
       - ref: task-sql-access-rec-sql
       - ref: task-pubsub-access-rec-pubsub
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: business-to-application-mapping
@@ -5797,7 +5797,7 @@ spec:
       - ref: web-composition-page
       - ref: web-composition-booking
       - ref: booking-flow-notifier
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: application-integration
@@ -5831,7 +5831,7 @@ spec:
       - ref: booking-flow-notifier
       - ref: web-composition-booking
       - ref: svc-pubsub-serving-notifier
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: solution-data-model
@@ -5868,7 +5868,7 @@ spec:
       - ref: data-run-realization-rec-run
       - ref: data-sql-realization-rec-sql
       - ref: data-pubsub-realization-rec-pubsub
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: infrastructure-dependencies
@@ -5902,7 +5902,7 @@ spec:
       - ref: tech-runtime-serving-notifier
       - ref: tech-ledger-serving-notifier
       - ref: tech-telemetry-serving-notifier
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: solution-migration
@@ -5979,7 +5979,7 @@ spec:
       - ref: file-runtime-realization-web
       - ref: web-composition-booking
       - ref: booking-flow-notifier
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: search-lag
@@ -6006,7 +6006,7 @@ spec:
       - ref: rec-run-association-rec-search
       - ref: rec-console-association-rec-search
       - ref: rec-run-association-rec-calendar
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: app-entry
@@ -6045,7 +6045,7 @@ spec:
       - ref: fn-chrome-access-data-chrome
       - ref: fn-android-access-data-android
       - ref: data-android-association-data-play
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: choice
@@ -6081,7 +6081,7 @@ spec:
       - ref: fn-sql-access-data-sql
       - ref: analytics-assignment-fn-analytics
       - ref: fn-analytics-access-data-analytics
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: retry
@@ -6166,7 +6166,7 @@ spec:
       - ref: fn-gmail-access-data-gmail
       - ref: pubsub-assignment-fn-pubsub
       - ref: fn-pubsub-access-data-pubsub
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: release
@@ -6198,7 +6198,7 @@ spec:
       - ref: build-realization-bundle
       - ref: bundle-realization-file-runtime
       - ref: file-runtime-realization-web
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: announcement
@@ -6238,7 +6238,7 @@ spec:
       - ref: task-gemini-access-rec-gemini
       - ref: fn-gemini-realization-svc-gemini
       - ref: svc-gemini-serving-task-gemini
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: channel-audit
@@ -6277,7 +6277,7 @@ spec:
       - ref: fresh-association-rec-run
       - ref: stale-association-rec-search
       - ref: rec-run-association-rec-search
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: discovery-data
@@ -6403,7 +6403,7 @@ spec:
       - ref: data-search-association-data-maps
       - ref: data-maps-association-data-profile
       - ref: data-profile-association-data-youtube
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: growth-data
@@ -6529,7 +6529,7 @@ spec:
       - ref: data-ads-association-data-tags
       - ref: data-tags-association-data-analytics
       - ref: data-analytics-association-data-console
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: workspace-data
@@ -6654,7 +6654,7 @@ spec:
       - ref: data-sheets-association-data-drive
       - ref: data-drive-association-data-calendar
       - ref: data-calendar-association-data-gmail
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: experience-data
@@ -6779,7 +6779,7 @@ spec:
       - ref: data-chrome-association-data-android
       - ref: data-android-association-data-play
       - ref: data-play-association-data-gemini
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: cloud-data
@@ -6904,7 +6904,7 @@ spec:
       - ref: data-run-association-data-sql
       - ref: data-sql-association-data-pubsub
       - ref: data-pubsub-association-data-bigquery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: system
@@ -6938,7 +6938,7 @@ spec:
       - ref: tech-ledger-serving-booking
       - ref: tech-media-serving-page
       - ref: tech-telemetry-serving-web
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: internal-component-architecture
@@ -6972,7 +6972,7 @@ spec:
       - ref: render-realization-details
       - ref: commit-realization-reserve
       - ref: suppress-realization-dispatch
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: system-interfaces
@@ -7005,7 +7005,7 @@ spec:
       - ref: public-url-assignment-details
       - ref: form-assignment-reserve
       - ref: feed-assignment-dispatch
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: system-data-structure
@@ -7040,7 +7040,7 @@ spec:
       - ref: data-sheets-realization-rec-sheets
       - ref: data-gmail-realization-rec-gmail
       - ref: data-sql-realization-rec-sql
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: infrastructure-architecture
@@ -7079,7 +7079,7 @@ spec:
       - ref: node-media-aggregation-platform-media
       - ref: site-aggregation-node-telemetry
       - ref: node-telemetry-aggregation-platform-telemetry
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: deployment-architecture
@@ -7125,7 +7125,7 @@ spec:
       - ref: file-ledger-realization-data-sql
       - ref: file-media-realization-data-drive
       - ref: file-warehouse-realization-data-bigquery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: technical-service-dependencies
@@ -7164,7 +7164,7 @@ spec:
       - ref: booking-flow-notifier
       - ref: tech-runtime-serving-notifier
       - ref: tech-ledger-serving-notifier
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: search-engine
@@ -7198,7 +7198,7 @@ spec:
       - ref: data-search-association-data-console
       - ref: fn-console-access-data-console
       - ref: console-assignment-fn-console
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: reader-interfaces
@@ -7233,7 +7233,7 @@ spec:
       - ref: commit-access-revision
       - ref: suppress-access-data-sql
       - ref: revision-association-data-sql
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: cloud-products
@@ -7288,7 +7288,7 @@ spec:
       - ref: ops-warehouse-realization-tech-warehouse
       - ref: tech-warehouse-serving-bigquery
       - ref: sql-flow-bigquery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: revision-path
@@ -7325,7 +7325,7 @@ spec:
       - ref: data-calendar-realization-rec-calendar
       - ref: data-search-realization-rec-search
       - ref: data-gemini-realization-rec-gemini
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: audit-data
@@ -7360,7 +7360,7 @@ spec:
       - ref: data-bigquery-realization-rec-bigquery
       - ref: data-analytics-realization-rec-analytics
       - ref: data-sql-realization-rec-sql
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: runtime-resources
@@ -7406,7 +7406,7 @@ spec:
       - ref: web-composition-booking
       - ref: booking-assignment-commit
       - ref: commit-access-data-sql
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: queue-resources
@@ -7449,7 +7449,7 @@ spec:
       - ref: tech-telemetry-serving-notifier
       - ref: notifier-assignment-suppress
       - ref: suppress-access-notice-log
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: media-resources
@@ -7491,7 +7491,7 @@ spec:
       - ref: node-warehouse-assignment-file-warehouse
       - ref: file-media-realization-data-drive
       - ref: file-warehouse-realization-data-bigquery
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: rollbacks
@@ -7531,7 +7531,7 @@ spec:
       - ref: platform-telemetry-assignment-ops-telemetry
       - ref: ops-telemetry-realization-tech-telemetry
       - ref: node-telemetry-assignment-file-telemetry
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: delivery-chain
@@ -7564,7 +7564,7 @@ spec:
       - ref: fn-gmail-access-data-gmail
       - ref: calendar-assignment-fn-calendar
       - ref: fn-calendar-access-data-calendar
-  - apiVersion: archyaml/v1
+  - apiVersion: archiyaml/v1
     kind: View
     metadata:
       name: asset-review

@@ -4,15 +4,15 @@
 def decisions(model, ident):
     return [
         d
-        for d in model["model"].get("properties", {}).get("archyaml.decisions", [])
+        for d in model["model"].get("properties", {}).get("archiyaml.decisions", [])
         if ident in d["refs"]
     ]
 
 
 def check_decisions(model, report):
     records = {e["id"] for e in model["elements"] + model["relationships"]}
-    items = model["model"].get("properties", {}).get("archyaml.decisions", [])
-    path = "$.model.properties.archyaml.decisions"
+    items = model["model"].get("properties", {}).get("archiyaml.decisions", [])
+    path = "$.model.properties.archiyaml.decisions"
     if not isinstance(items, list):
         report(path, model["model"]["id"], "Provide an array of decisions")
         return

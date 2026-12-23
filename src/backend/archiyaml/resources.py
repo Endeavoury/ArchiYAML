@@ -5,7 +5,7 @@ from copy import deepcopy
 
 from .kinds import describe_kind, kind_uri
 
-API_VERSION = "archyaml/v1"
+API_VERSION = "archiyaml/v1"
 CATALOG_FIELDS = ("owner", "lifecycle", "system")
 
 
@@ -15,10 +15,10 @@ def unpack(resource):
         return resource
     kind = resource["kind"]
     metadata = resource["metadata"].copy()
-    ref = metadata.get("annotations", {}).get("archyaml.io/kind-ref")
+    ref = metadata.get("annotations", {}).get("archiyaml.io/kind-ref")
     if ref is not None and ref != describe_kind(kind)["uri"]:
         raise ValueError(
-            f"{metadata['name']}: metadata.annotations.archyaml.io/kind-ref must match {kind}. Use {describe_kind(kind)['uri']} or omit the annotation"
+            f"{metadata['name']}: metadata.annotations.archiyaml.io/kind-ref must match {kind}. Use {describe_kind(kind)['uri']} or omit the annotation"
         )
     spec = resource["spec"].copy()
     item = {"id": metadata.pop("name")}
@@ -69,7 +69,7 @@ def template(catalog, kind):
                 properties=deepcopy(defaults["properties"][kind]),
             )
             metadata = deepcopy(defaults["metadata"])
-            metadata.setdefault("annotations", {})["archyaml.io/kind-ref"] = kind_uri(
+            metadata.setdefault("annotations", {})["archiyaml.io/kind-ref"] = kind_uri(
                 kind, catalog["version"]
             )
             metadata["tags"].append(group.replace("_", "-"))
@@ -84,4 +84,4 @@ def template(catalog, kind):
                 },
                 "spec": spec,
             }
-    raise ValueError(f"Unknown kind {kind!r}. Choose a type from archyaml types")
+    raise ValueError(f"Unknown kind {kind!r}. Choose a type from archiyaml types")

@@ -29,8 +29,8 @@ To work from the command line, use Python 3.11+ in a virtual environment.
 
 ```sh
 python -m pip install .
-archyaml validate example/google/google.yaml --strict
-archyaml view example/google/google.yaml overview --json
+archiyaml validate example/google/google.yaml --strict
+archiyaml view example/google/google.yaml overview --json
 ```
 
 ## Explore both examples
