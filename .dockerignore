@@ -5,3 +5,9 @@
 !src/contract/*.yaml
 !src/backend/archyaml/*.py
 !src/backend/api/*.py
+!gh-pages/main.js
+!gh-pages/styles.css
+!gh-pages/media/inter-latin-wght-normal.woff2
+!gh-pages/brand.svg
+!gh-pages/3rdpartylicenses.txt
+!gh-pages/fonts/LICENSE

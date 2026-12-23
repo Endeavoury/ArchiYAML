@@ -4,6 +4,13 @@ This history follows published tags. See [security status by release](SECURITY.m
 
 ## Unreleased
 
+## [1.1.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v1.1.0)
+
+- Browse models in a full-screen [terminal interface](docs/cli.md) and create, edit, rename, clone and delete YAML records and views.
+- Explore relationships, query metadata, generate views, inspect model quality and preview changes in a local browser.
+- Add validated editor drafts, local undo and redo, named snapshots, project contexts and shell completion. Commands default to `architecture.yaml`.
+- The CLI now stores edit history outside the project. See [history and privacy](docs/cli.md#quality-and-history) before editing sensitive models.
+
 ## [1.0.1](https://github.com/Endeavoury/ArchiYAML/releases/tag/v1.0.1)
 
 - Choose SVG, PNG or PDF from a single Export button in the viewer.

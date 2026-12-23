@@ -1,6 +1,6 @@
 # Create your first ArchiYAML model
 
-[Install the CLI](#install-the-cli) · [Build from templates](#build-from-templates) · [Use an agent](#create-diagrams-from-a-prompt) · [Troubleshooting](#troubleshooting)
+[Install the CLI](#install-the-cli) · [Edit YAML](#edit-yaml-from-the-cli) · [Build from templates](#build-from-templates) · [Use an agent](#create-diagrams-from-a-prompt) · [Troubleshooting](#troubleshooting)
 
 ## Install the CLI
 
@@ -21,6 +21,53 @@ cp -n tests/fixtures/orders.yaml first/architecture.yaml
 archyaml validate first/architecture.yaml --strict
 archyaml view first/architecture.yaml overview --json > first.json
 ```
+
+## Edit YAML from the CLI
+
+Use the copy in `first/` from the previous step. Commands default to `architecture.yaml` in the current directory. For a different file, specify its path before the ID, as in `archyaml edit object orders.yaml tracking --title "Shipment tracking"`. An object is an element, and a relation connects two IDs. Use `archyaml types` to find kinds and `archyaml describe Serving` to check the direction of a relationship.
+
+```sh
+cd first
+archyaml
+archyaml list object
+archyaml list relation
+archyaml add object alerts --kind ApplicationService --title "Order alerts" --view overview
+archyaml edit object alerts --owner logistics --description "Notify customers about delivery changes"
+archyaml add relation notifies --kind Serving --source alerts --target fulfill --view overview
+archyaml edit relation notifies --title "Send delivery updates"
+archyaml validate --strict
+```
+
+Run `archyaml` in a terminal to see project counts and common commands. Lists adjust to the terminal width. Set `NO_COLOR=1` for monochrome output. Pipes and redirected files receive plain text, and `--json` produces unstyled JSON.
+
+The commands also accept `element` and `relationship`. Editing a title keeps the ID and filename. Use `--view` once for each existing view that should show the record. A view must include both endpoints before it can show a relationship. Omitting `--view` leaves view membership unchanged.
+
+Preview a deletion with `--dry-run`. By default, deletion stops when a relationship or view still references the ID. Use `--cascade` to remove dependent relationships and their view entries as well. The following preview shows what deleting the object would affect. The last two commands remove the records individually.
+
+```sh
+archyaml delete object alerts --cascade --dry-run
+archyaml delete relation notifies --cascade
+archyaml delete object alerts --cascade
+cd ..
+```
+
+All changes are validated before writing. Add `--strict` to reject unchecked relationship rules. The CLI works with single-file models and projects with separate element files. It retains comments where possible, but YAML formatting can change. Run `archyaml edit --help` for field options.
+
+### Open YAML in vi
+
+From a project directory, run `archyaml edit` to open `architecture.yaml` in `vi`. Supply a filename to edit a different model. To focus on one object or relationship, give its ID and omit the field flags.
+
+```sh
+cd first
+archyaml edit
+archyaml edit object tracking
+archyaml edit relation supports
+cd ..
+```
+
+Press `i` to insert text, then press `Esc` and type `:wq` followed by Enter to save and exit. Use `:q!` to discard unsaved changes. The CLI opens a temporary copy, validates the resulting model and checks for concurrent changes before replacing the original. If validation fails, it prints the path to a recovery draft. When editing a single record, keep its ID unchanged.
+
+The default editor requires `vi` on your `PATH`. To select another editor, use `archyaml config set editor nvim`. See the [terminal guide](cli.md) for interactive browsing, views, snapshots and undo. Field flags such as `--title` or `--owner` still apply updates directly. Use `--dry-run` to validate an edit without applying it.
 
 ## Build from templates
 

@@ -15,10 +15,11 @@ Each element lives in its own YAML file. Relationships use stable IDs and views 
 
 The Python library and CLI validate models and export JSON. The web viewer renders interactive diagrams. Applications can query the REST API, and AI agents can explore the same model through read-only MCP tools.
 
-## Explore 1.0
+## Explore 1.1
 
 | Goal | Start here |
 | --- | --- |
+| Edit YAML, explore dependencies and undo changes | [Terminal UI and CLI guide](docs/cli.md) · [Local browser preview](docs/cli.md#local-browser-preview) |
 | Generate YAML and trace business impact | [Claude Code and Codex walkthrough](docs/demo/README.md) · [Cross-layer queries](docs/mcp.md#cross-layer-analysis) |
 | Review changes in Git | [Semantic diff and pull request example](docs/mcp.md#review-two-revisions) · [Decision template](docs/decision-template.md) |
 | Check standards and exchange diagrams | [Policy, quality dashboard, PNG, PDF and XML](docs/governance.md) |
@@ -42,6 +43,8 @@ archyaml validate example/google/google.yaml --strict
 archyaml view example/google/google.yaml overview --json
 archyaml impact docs/demo/orders.yaml runtime --target reliable
 ```
+
+Run `archyaml` in your project directory for an overview. Commands use `./architecture.yaml` by default. Run [`archyaml edit`](docs/getting-started.md#open-yaml-in-vi) to open the model in `vi`. To specify another model, use a command such as `archyaml list object example/google/google.yaml`. The [CLI editing walkthrough](docs/getting-started.md#edit-yaml-from-the-cli) shows how to add, edit and delete objects and relationships in a copy of a project.
 
 ## Explore both examples
 

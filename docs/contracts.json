@@ -1,5 +1,140 @@
 {
   "cli": {
+    "add": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "resource"
+      ],
+      [
+        "file"
+      ],
+      [
+        "id"
+      ],
+      [
+        "--dry-run"
+      ],
+      [
+        "--strict"
+      ],
+      [
+        "--kind",
+        "--type"
+      ],
+      [
+        "--title",
+        "--name"
+      ],
+      [
+        "--direction"
+      ],
+      [
+        "--objects"
+      ],
+      [
+        "--description"
+      ],
+      [
+        "--owner"
+      ],
+      [
+        "--lifecycle"
+      ],
+      [
+        "--system"
+      ],
+      [
+        "--source"
+      ],
+      [
+        "--target"
+      ],
+      [
+        "--label"
+      ],
+      [
+        "--access-mode"
+      ],
+      [
+        "--strength"
+      ],
+      [
+        "--directed",
+        "--no-directed"
+      ],
+      [
+        "--view"
+      ],
+      [
+        "--file"
+      ]
+    ],
+    "clone": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "--dry-run"
+      ],
+      [
+        "--strict"
+      ],
+      [
+        "resource"
+      ],
+      [
+        "id"
+      ],
+      [
+        "new"
+      ]
+    ],
+    "completion": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "shell"
+      ]
+    ],
+    "config": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "operation"
+      ],
+      [
+        "key"
+      ],
+      [
+        "value"
+      ]
+    ],
+    "context": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "operation"
+      ],
+      [
+        "name"
+      ],
+      [
+        "path"
+      ]
+    ],
     "db-export": [
       [
         "-h",
@@ -51,6 +186,57 @@
         "--expected"
       ]
     ],
+    "delete": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "resource"
+      ],
+      [
+        "file"
+      ],
+      [
+        "id"
+      ],
+      [
+        "--dry-run"
+      ],
+      [
+        "--strict"
+      ],
+      [
+        "--cascade"
+      ],
+      [
+        "--file"
+      ]
+    ],
+    "dependencies": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "id"
+      ],
+      [
+        "--depth"
+      ],
+      [
+        "--limit"
+      ],
+      [
+        "--direction"
+      ],
+      [
+        "--json"
+      ]
+    ],
     "describe": [
       [
         "-h",
@@ -58,6 +244,16 @@
       ],
       [
         "kind"
+      ],
+      [
+        "id"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "--format",
+        "-o"
       ]
     ],
     "diff": [
@@ -88,6 +284,93 @@
       ],
       [
         "--output"
+      ]
+    ],
+    "doctor": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "--json"
+      ]
+    ],
+    "duplicates": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "--json"
+      ]
+    ],
+    "edit": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "targets"
+      ],
+      [
+        "--dry-run"
+      ],
+      [
+        "--strict"
+      ],
+      [
+        "--kind",
+        "--type"
+      ],
+      [
+        "--title",
+        "--name"
+      ],
+      [
+        "--direction"
+      ],
+      [
+        "--description"
+      ],
+      [
+        "--owner"
+      ],
+      [
+        "--lifecycle"
+      ],
+      [
+        "--system"
+      ],
+      [
+        "--source"
+      ],
+      [
+        "--target"
+      ],
+      [
+        "--label"
+      ],
+      [
+        "--access-mode"
+      ],
+      [
+        "--strength"
+      ],
+      [
+        "--directed",
+        "--no-directed"
+      ],
+      [
+        "--view"
+      ],
+      [
+        "--file"
       ]
     ],
     "editor": [
@@ -127,6 +410,34 @@
       ],
       [
         "output"
+      ]
+    ],
+    "get": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "resource"
+      ],
+      [
+        "id"
+      ],
+      [
+        "--format",
+        "-o"
+      ]
+    ],
+    "history": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
       ]
     ],
     "impact": [
@@ -177,6 +488,209 @@
         "file"
       ]
     ],
+    "label": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "--dry-run"
+      ],
+      [
+        "--strict"
+      ],
+      [
+        "id"
+      ],
+      [
+        "field"
+      ]
+    ],
+    "lint": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "--json"
+      ]
+    ],
+    "list": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "resource"
+      ],
+      [
+        "file"
+      ],
+      [
+        "--kind"
+      ],
+      [
+        "--group"
+      ],
+      [
+        "--owner"
+      ],
+      [
+        "--source"
+      ],
+      [
+        "--target"
+      ],
+      [
+        "--unused"
+      ],
+      [
+        "--format",
+        "-o"
+      ],
+      [
+        "--file"
+      ]
+    ],
+    "move": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "--dry-run"
+      ],
+      [
+        "--strict"
+      ],
+      [
+        "resource"
+      ],
+      [
+        "id"
+      ],
+      [
+        "--group"
+      ],
+      [
+        "--kind"
+      ]
+    ],
+    "neighbors": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "id"
+      ],
+      [
+        "--format",
+        "-o"
+      ]
+    ],
+    "open": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "--port"
+      ],
+      [
+        "--view"
+      ],
+      [
+        "--browser"
+      ]
+    ],
+    "orphans": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "--json"
+      ]
+    ],
+    "path": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "id"
+      ],
+      [
+        "target"
+      ],
+      [
+        "--depth"
+      ],
+      [
+        "--limit"
+      ],
+      [
+        "--direction"
+      ],
+      [
+        "--json"
+      ]
+    ],
+    "redo": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ]
+    ],
+    "rename": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "--dry-run"
+      ],
+      [
+        "--strict"
+      ],
+      [
+        "resource"
+      ],
+      [
+        "id"
+      ],
+      [
+        "new"
+      ]
+    ],
     "scaffold": [
       [
         "-h",
@@ -187,6 +701,133 @@
       ],
       [
         "output"
+      ]
+    ],
+    "search": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "query"
+      ],
+      [
+        "--kind"
+      ],
+      [
+        "--group"
+      ],
+      [
+        "--owner"
+      ],
+      [
+        "--source"
+      ],
+      [
+        "--target"
+      ],
+      [
+        "--unused"
+      ],
+      [
+        "--format",
+        "-o"
+      ]
+    ],
+    "serve": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "--port"
+      ],
+      [
+        "--view"
+      ],
+      [
+        "--browser"
+      ]
+    ],
+    "set": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "--dry-run"
+      ],
+      [
+        "--strict"
+      ],
+      [
+        "id"
+      ],
+      [
+        "field"
+      ],
+      [
+        "value"
+      ],
+      [
+        "--json-value"
+      ]
+    ],
+    "snapshot": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "operation"
+      ],
+      [
+        "name"
+      ]
+    ],
+    "stats": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "--json"
+      ]
+    ],
+    "tag": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "--dry-run"
+      ],
+      [
+        "--strict"
+      ],
+      [
+        "id"
+      ],
+      [
+        "field"
       ]
     ],
     "template": [
@@ -222,10 +863,73 @@
         "--output"
       ]
     ],
+    "tree": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "id"
+      ],
+      [
+        "--depth"
+      ],
+      [
+        "--limit"
+      ],
+      [
+        "--direction"
+      ],
+      [
+        "--json"
+      ]
+    ],
     "types": [
       [
         "-h",
         "--help"
+      ]
+    ],
+    "ui": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ]
+    ],
+    "undo": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ]
+    ],
+    "unset": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "--dry-run"
+      ],
+      [
+        "--strict"
+      ],
+      [
+        "id"
+      ],
+      [
+        "field"
       ]
     ],
     "validate": [
@@ -238,6 +942,9 @@
       ],
       [
         "--strict"
+      ],
+      [
+        "--fix"
       ],
       [
         "--policy"
@@ -265,6 +972,51 @@
       ],
       [
         "--json"
+      ]
+    ],
+    "view-action": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "--dry-run"
+      ],
+      [
+        "--strict"
+      ],
+      [
+        "id"
+      ],
+      [
+        "operation"
+      ],
+      [
+        "members"
+      ],
+      [
+        "--direction"
+      ]
+    ],
+    "watch": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "--port"
+      ],
+      [
+        "--view"
+      ],
+      [
+        "--browser"
       ]
     ]
   },

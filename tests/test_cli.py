@@ -226,3 +226,302 @@ def test_policy_diagnostics_and_xml(tmp_path):
         )
         == []
     )
+
+
+def test_edit_project_records(tmp_path):
+    path = tmp_path / "model.yaml"
+
+    def run(*args):
+        result = cli(*args)
+        assert not result.returncode, result.stderr
+        return result.stdout
+
+    run("init", path)
+    for ident, kind in (
+        ("tracking", "ApplicationService"),
+        ("fulfill", "BusinessProcess"),
+    ):
+        run("add", "object", path, ident, "--kind", kind)
+    element = tmp_path / "elements/tracking.yaml"
+    element.write_text("# Keep this comment\n" + element.read_text())
+    run("edit", "element", path, "tracking", "--title", "Tracking", "--owner", "Orders")
+    assert element.read_text().startswith("# Keep this comment")
+    assert "tracking  ApplicationService  Tracking" in run("list", "object", path)
+    run(
+        "add",
+        "relation",
+        path,
+        "supports",
+        "--kind",
+        "Serving",
+        "--source",
+        "tracking",
+        "--target",
+        "fulfill",
+        "--strict",
+    )
+    run(
+        "edit",
+        "relationship",
+        path,
+        "supports",
+        "--description",
+        "Supports fulfillment",
+    )
+    assert "tracking -> fulfill" in run("list", "relation", path)
+    model = json.loads(run("export", path, "--strict"))
+    assert model["relationships"][0]["description"] == "Supports fulfillment"
+    assert model["elements"][1]["metadata"]["owner"] == "Orders"
+    run("delete", "relation", path, "supports")
+    run("delete", "object", path, "tracking")
+    assert not element.exists()
+    assert not run("list", "relation", path)
+
+
+def test_edit_views_and_protect_references(tmp_path):
+    path = tmp_path / "orders.yaml"
+    shutil.copy("tests/fixtures/orders.yaml", path)
+    folder = tmp_path / "orders-elements"
+    shutil.copytree("tests/fixtures/orders-elements", folder)
+    original = path.read_bytes()
+    tracking = (folder / "tracking.yaml").read_bytes()
+    for args in (
+        ("add", "object", path, "tracking", "--kind", "Node"),
+        ("add", "object", path, "../invalid", "--kind", "Node"),
+        ("add", "object", path, "extra", "--kind", "Serving"),
+        ("add", "object", path, "extra", "--kind", "Node", "--view", "missing"),
+        ("edit", "relation", path, "supports", "--source", "missing"),
+        ("edit", "object", path, "missing", "--title", "New"),
+        ("delete", "object", path, "tracking"),
+        ("delete", "relation", path, "supports"),
+    ):
+        result = cli(*args)
+        assert result.returncode == 1 and "Traceback" not in result.stderr
+    dry = cli("delete", "object", path, "tracking", "--cascade", "--dry-run")
+    assert not dry.returncode and "supports" in dry.stdout and "overview" in dry.stdout
+    assert path.read_bytes() == original
+    assert (folder / "tracking.yaml").read_bytes() == tracking
+    assert not (folder / "extra.yaml").exists()
+    assert not cli(
+        "add",
+        "object",
+        path,
+        "extra",
+        "--kind",
+        "ApplicationService",
+        "--view",
+        "overview",
+    ).returncode
+    assert not cli("edit", "relation", path, "supports", "--source", "extra").returncode
+    assert not cli("delete", "object", path, "extra", "--cascade").returncode
+    data = json.loads(cli("export", path, "--strict").stdout)
+    assert not data["relationships"] and not data["views"][0]["edges"]
+    assert not (folder / "extra.yaml").exists()
+    assert (folder / "tracking.yaml").read_bytes() == tracking
+
+
+def test_edit_inline_and_transitive_links(tmp_path):
+    path = tmp_path / "inline.yaml"
+    shutil.copy("src/contract/starter.yaml", path)
+    assert not cli(
+        "add",
+        "relation",
+        path,
+        "related",
+        "--kind",
+        "Association",
+        "--source",
+        "reliable",
+        "--target",
+        "supports",
+    ).returncode
+    result = cli("delete", "object", path, "tracking", "--cascade")
+    assert not result.returncode, result.stderr
+    assert "related" in result.stdout and "supports" in result.stdout
+    model = json.loads(cli("export", path, "--strict").stdout)
+    assert "tracking" not in {e["id"] for e in model["elements"]}
+    assert {r["id"] for r in model["relationships"]} == {"implements", "achieves"}
+
+
+def test_edit_resource_views_and_quoted_values(tmp_path):
+    path = tmp_path / "model.yaml"
+    assert not cli("init", path).returncode
+    path.write_text(
+        path.read_text().replace(
+            "views: []",
+            """views:
+  - apiVersion: archyaml/v1
+    kind: View
+    metadata: {name: overview, title: Overview}
+    spec: {direction: TB, nodes: [], edges: []}""",
+        )
+    )
+    for ident, kind in (
+        ("alerts", "ApplicationService"),
+        ("fulfill", "BusinessProcess"),
+    ):
+        result = cli(
+            "add",
+            "object",
+            path,
+            ident,
+            "--kind",
+            kind,
+            "--title",
+            "Yes",
+            "--view",
+            "overview",
+        )
+        assert not result.returncode, result.stderr
+    result = cli(
+        "add",
+        "relation",
+        path,
+        "serves",
+        "--kind",
+        "Serving",
+        "--source",
+        "alerts",
+        "--target",
+        "fulfill",
+        "--view",
+        "overview",
+    )
+    assert not result.returncode, result.stderr
+    model = json.loads(cli("view", path, "overview", "--strict").stdout)
+    assert model["elements"][0]["name"] == "Yes"
+    assert model["relationships"][0]["id"] == "serves"
+    assert not cli("delete", "object", path, "alerts", "--cascade").returncode
+    assert not cli("validate", path, "--strict").returncode
+
+
+def test_default_model_cli(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    assert "architecture.yaml" in cli("--help").stdout
+    assert "archyaml init" in cli("validate").stderr
+    assert not cli("init").returncode
+    path = tmp_path / "architecture.yaml"
+    assert path.is_file()
+    assert cli("init").returncode
+    for ident, kind in (("app", "ApplicationService"), ("work", "BusinessProcess")):
+        result = cli("add", "object", ident, "--kind", kind)
+        assert not result.returncode, result.stderr
+    assert not cli(
+        "add",
+        "relation",
+        "supports",
+        "--kind",
+        "Serving",
+        "--source",
+        "app",
+        "--target",
+        "work",
+    ).returncode
+    assert not cli("edit", "object", "app", "--title", "Tracking").returncode
+    assert "Tracking" in cli("list", "object").stdout
+    assert "app -> work" in cli("list", "relation").stdout
+    assert cli("export").stdout == cli("export", path, "--json").stdout
+    assert json.loads(cli("validate", "--json").stdout) == []
+    assert not cli("delete", "relation", "supports").returncode
+    assert not cli("delete", "object", "work").returncode
+    assert not cli("validate", "--strict").returncode
+
+
+def test_optional_model_precedes_required_arguments():
+    from archyaml.cli import command_parser
+
+    parser = command_parser()
+    for command, args in (
+        ("view", ["overview"]),
+        ("impact", ["tracking"]),
+        ("diff", ["new.yaml"]),
+        ("export-xml", ["out.xml"]),
+        ("discover-aws", []),
+    ):
+        default = parser.parse_args([command, *args])
+        explicit = parser.parse_args([command, "architecture.yaml", *args])
+        assert default == explicit
+    assert parser.parse_args(["db-init", "test.db"]).file == Path("architecture.yaml")
+
+
+def test_terminal_output(monkeypatch, capsys):
+    from archyaml import terminal
+
+    monkeypatch.setattr(terminal, "interactive", lambda stream: True)
+    monkeypatch.setenv("NO_COLOR", "1")
+    monkeypatch.setenv("COLUMNS", "48")
+    terminal.home()
+    terminal.records(
+        "architecture.yaml",
+        [
+            {
+                "id": "supports",
+                "type": "Serving",
+                "source": "app",
+                "target": "work",
+                "name": "[blue]Label[/blue]",
+            }
+        ],
+        True,
+    )
+    terminal.status("Would edit supports", ["architecture.yaml"], preview=True)
+    terminal.diagnostic("Error", "Invalid model")
+    out, err = capsys.readouterr()
+    assert "ArchiYAML" in out and "app → work" in out
+    assert "[blue]Label[/blue]" in out and "Would edit supports" in out
+    assert "Invalid model" in err and "\x1b" not in out + err
+
+
+def test_vi_edits_and_recovery(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("TMPDIR", str(tmp_path))
+    monkeypatch.setenv("PATH", str(tmp_path) + os.pathsep + os.environ["PATH"])
+    editor = tmp_path / "vi"
+    editor.write_text(
+        f"#!{sys.executable}\n"
+        "import os, sys\n"
+        "from pathlib import Path\n"
+        "draft = Path(sys.argv[1])\n"
+        "text = draft.read_text()\n"
+        "assert draft.suffix == '.yaml'\n"
+        "assert os.environ['OLD'] in text\n"
+        "draft.write_text(text.replace(os.environ['OLD'], os.environ['NEW']))\n"
+    )
+    editor.chmod(0o700)
+
+    def edit(old, new, *args):
+        monkeypatch.setenv("OLD", old)
+        monkeypatch.setenv("NEW", new)
+        return cli("edit", *args)
+
+    assert not cli("scaffold", "service", "demo").returncode
+    path = tmp_path / "demo/architecture.yaml"
+    result = edit("Order tracking", "Shipping", path)
+    assert not result.returncode, result.stderr
+    monkeypatch.chdir(path.parent)
+    assert not edit("Shipping", "Orders").returncode
+    assert not edit("Order tracking", "Tracking API", "object", "tracking").returncode
+    result = edit(
+        "source: tracking", "source: tracking\n  owner: team", "relation", "supports"
+    )
+    assert not result.returncode, result.stderr
+    data = json.loads(cli("export", "--strict").stdout)
+    assert data["model"]["name"] == "Orders"
+    assert data["elements"][0]["name"] == "Tracking API"
+    assert data["relationships"][0]["metadata"]["owner"] == "team"
+
+    original = path.read_bytes()
+    assert not edit("Orders", "Orders").returncode
+    assert not edit("Orders", "Preview", "--dry-run").returncode
+    for result in (
+        edit("name: supports", "name: renamed", "relation", "supports"),
+        edit("target: fulfill", "target: missing", "relation", "supports"),
+        edit("Orders", "[invalid"),
+    ):
+        assert result.returncode == 1, result.stderr
+        recovery = Path(result.stderr.split("Draft saved at ")[1].strip())
+        assert recovery.is_file()
+    assert path.read_bytes() == original
+    editor.write_text("#!/bin/sh\nexit 1\n")
+    assert cli("edit").returncode == 1
+    assert path.read_bytes() == original
