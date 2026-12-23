@@ -1,4 +1,4 @@
-apiVersion: archyaml/v1
+apiVersion: archiyaml/v1
 kind: TechnologyEvent
 metadata:
   name: technology-event
@@ -9,7 +9,7 @@ metadata:
     portfolio: delivery
   annotations:
     example.org/review-cycle: quarterly
-    archyaml.io/kind-ref: archyaml://catalog/archimate/3.2/TechnologyEvent
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/TechnologyEvent
   tags:
   - orders
   - technology

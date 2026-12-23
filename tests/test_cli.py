@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def cli(*args):
     return subprocess.run(
-        ["archyaml", *args], check=False, capture_output=True, text=True
+        ["archiyaml", *args], check=False, capture_output=True, text=True
     )
 
 
@@ -149,7 +149,7 @@ def test_template_command(tmp_path):
     data["spec"]["relationships"] = json.loads(link.stdout)
     data["spec"]["views"] = [
         {
-            "apiVersion": "archyaml/v1",
+            "apiVersion": "archiyaml/v1",
             "kind": "View",
             "metadata": {"name": "support", "title": "Support"},
             "spec": {

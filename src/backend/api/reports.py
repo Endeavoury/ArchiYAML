@@ -4,12 +4,12 @@ import os
 
 from werkzeug.exceptions import ServiceUnavailable
 
-from archyaml.io import load
-from archyaml.quality import quality
+from archiyaml.io import load
+from archiyaml.quality import quality
 
 
 def report(model, warnings):
-    path = os.getenv("ARCHYAML_POLICY")
+    path = os.getenv("ARCHIYAML_POLICY")
     try:
         return quality(model, warnings, load(path) if path else None)
     except (ValueError, OSError) as exc:

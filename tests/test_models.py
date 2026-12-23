@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 from jsonschema import Draft202012Validator
 
-import archyaml as api
+import archiyaml as api
 
 
 @pytest.fixture

@@ -6,7 +6,7 @@ from pathlib import Path
 
 from mcp import Client
 
-from archyaml.cli import command_parser
+from archiyaml.cli import command_parser
 from backend.api.context import create_server
 from backend.api.server import app
 

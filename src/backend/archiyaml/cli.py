@@ -51,7 +51,7 @@ def create_template(args):
 
 
 def command_parser():
-    parser = argparse.ArgumentParser(prog="archyaml")
+    parser = argparse.ArgumentParser(prog="archiyaml")
     commands = parser.add_subparsers(dest="command", required=True)
     starter = commands.add_parser("scaffold")
     starter.add_argument("starter", choices=["service", "layered"])
@@ -153,7 +153,7 @@ def main():
                 from .editor import editor
             except ImportError as exc:
                 raise ValueError(
-                    "Install archyaml[api] to run the stdio editor"
+                    "Install archiyaml[api] to run the stdio editor"
                 ) from exc
             store.read(args.database)
             editor(args.database).run()

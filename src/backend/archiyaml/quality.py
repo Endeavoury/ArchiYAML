@@ -8,11 +8,11 @@ from .diagnostics import diagnostics
 def check_policy(model, policy):
     if (
         not isinstance(policy, dict)
-        or policy.get("apiVersion") != "archyaml/v1"
+        or policy.get("apiVersion") != "archiyaml/v1"
         or policy.get("kind") != "Policy"
         or not isinstance(policy.get("spec"), dict)
     ):
-        raise ValueError("Expected an archyaml/v1 Policy with spec.rules")
+        raise ValueError("Expected an archiyaml/v1 Policy with spec.rules")
     rules = policy["spec"].get("rules")
     if not isinstance(rules, list) or not rules:
         raise ValueError("Provide a non-empty spec.rules array")

@@ -31,7 +31,7 @@ flowchart LR
 | Network to service | [Compose](../compose.yaml) publishes both ports on loopback. MCP validates allowed hosts and origins. | Keep access restricted. Host and origin checks do not authenticate users. |
 | Server to workspace | The [reader](../src/backend/api/workspace.py) limits directory depth, rejects symlinks and reads regular files. | Mount a dedicated read-only directory. Everyone with service access can inspect its models. |
 | Upload to API | The [handler](../src/backend/api/server.py) limits requests to 8 MiB and 1,000 YAML files. References resolve in memory. | Select only the intended project folder. Even temporary uploads transmit file contents to the server. |
-| YAML to model | [Parsing](../src/backend/archyaml/io.py) rejects aliases, explicit tags and duplicate keys. The API also limits nesting. | Review untrusted text and external links. Schema checks cannot establish whether a claim is true. |
+| YAML to model | [Parsing](../src/backend/archiyaml/io.py) rejects aliases, explicit tags and duplicate keys. The API also limits nesting. | Review untrusted text and external links. Schema checks cannot establish whether a claim is true. |
 | Export to static site | The browser reads the full JSON snapshot without server-side filtering. | Inspect properties, annotations, links and off-diagram records before publishing. |
 | Agent to model | The [MCP interface](mcp.md) exposes read-only tools. | Treat retrieved descriptions as data. Keep agent permissions separate from model content. |
 

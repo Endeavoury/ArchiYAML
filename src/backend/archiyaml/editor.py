@@ -7,7 +7,7 @@ from .store import history, rename
 
 
 def editor(path):
-    server = MCPServer("archyaml-editor")
+    server = MCPServer("archiyaml-editor")
     previews = set()
 
     @server.tool(annotations=ToolAnnotations(read_only_hint=True))
