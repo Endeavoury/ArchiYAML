@@ -113,3 +113,25 @@ archiyaml watch --browser --view services
 ```
 
 The wheel includes the viewer assets. The preview binds to `127.0.0.1:8081`, serves the selected model and reloads the page when project YAML changes. Choose another port with `--port`. Use `serve` for a static session or `open --view services` to start the server and open the browser without live reload. Stop each session with Ctrl+C. The preview exposes the selected model to local clients. Use Docker Compose for the REST API, uploads and MCP.
+
+## Project tools and architecture intelligence
+
+In a fresh directory, run `archiyaml wizard` for guided setup or choose a starter. The five templates model a deployment, application service and business process with three views. They describe examples, never provision infrastructure.
+
+```sh
+archiyaml templates list
+archiyaml init --template kubernetes
+archiyaml search componet --fuzzy
+archiyaml explain component
+archiyaml cycles --format json
+archiyaml bulk edit runtime component --field owner --value Platform --dry-run
+archiyaml bulk edit runtime component --field owner --value Platform
+archiyaml format --dry-run
+archiyaml watch --validate --strict
+```
+
+Choose `microservices`, `aws`, `azure`, `enterprise` or `kubernetes`. Use `--file PATH` on analysis and maintenance commands. Stop the watcher with Ctrl+C. Plain `watch` still serves the browser preview. In `archiyaml explore`, Enter follows a connection, `b` returns and `y` displays highlighted YAML. Run `archiyaml bulk edit` without arguments for interactive field selection.
+
+`cycles` groups mutually reachable records, excluding undirected associations. It also reports records whose removal would split a connected component. These are candidates for review, not proof of an outage.
+
+On a copy of an older project, use `archiyaml migrate --dry-run` then `archiyaml migrate` to update resource versions, kind references and decision keys. `upgrade` is an alias for project migration. Use version control to roll back to the old namespace. `format` normalizes YAML while preserving comments. `lint --fix` removes identical duplicate view entries and returns a failing status if other quality findings remain.

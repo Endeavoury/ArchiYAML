@@ -175,6 +175,10 @@ jobs:
               echo "[Read the migration guide](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/docs/migration.md#rename-the-cli-and-resource-namespace) before upgrading."
               echo
             fi
+            if [[ "$VERSION" == "2.1.0" ]]; then
+              echo 'Project tools and architecture intelligence. Create a model from five validated templates, navigate dependencies, find cycles and bottlenecks, migrate YAML, edit multiple objects and watch validation results.'
+              echo
+            fi
             echo "This release uses the [ArchiYAML Source-Available License 1.0](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/LICENSE.md). Internal use and contributions are permitted. Separate products and third-party hosting require prior written permission."
             echo
             echo "Helm chart: oci://$registry/charts/archiyaml --version $VERSION"

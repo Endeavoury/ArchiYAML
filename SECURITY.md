@@ -16,6 +16,7 @@ The audit column records npm and Python checks at the original release date. The
 
 | Release | Dependency audits | Browser uploads | Recommendation |
 | --- | --- | --- | --- |
+| [2.1.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.1.0) | [Check tag audit](https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av2.1.0) | In memory | Review the [release notes](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.1.0) before deploying. |
 | [2.0.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.0.0) | [Passed](https://github.com/Endeavoury/ArchiYAML/actions/runs/51450694731) | In memory | Review renamed environment variables and validate a copy of each [migrated project](docs/migration.md#rename-the-cli-and-resource-namespace). |
 | [1.1.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v1.1.0) | [Passed](https://github.com/Endeavoury/ArchiYAML/actions/runs/51327013150) | In memory | Keep local CLI history and snapshot storage private. |
 | [1.0.1](https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v1.0.1) | [Check tag audit](https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av1.0.1) | In memory | Choose SVG, PNG or PDF from a single Export button in the viewer. |

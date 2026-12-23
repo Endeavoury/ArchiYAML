@@ -216,4 +216,6 @@ def register(commands):
         commands.choices[name].add_argument(
             "--file", dest="explicit", type=Path, help="Explicit manifest path"
         )
+    from .workbench import register as tools
+    tools(new,commands)
     complete(commands)

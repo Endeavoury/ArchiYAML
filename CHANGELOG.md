@@ -4,6 +4,10 @@ Historical downloads through 1.1.0 are [reissued builds](docs/releases.md#histor
 
 ## Unreleased
 
+## [2.1.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.1.0)
+
+Project tools and architecture intelligence. Create a model from five validated templates, navigate dependencies, find cycles and bottlenecks, migrate YAML, edit multiple objects and watch validation results.
+
 ## [2.0.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.0.0)
 
 **The rename makes this a major release.** Scripts using the previous CLI name and YAML resources using the previous namespace will fail until updated.

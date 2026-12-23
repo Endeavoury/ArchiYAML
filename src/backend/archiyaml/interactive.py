@@ -93,6 +93,7 @@ def ui(args):
             ("relationships", "relation"),
             ("views", "view"),
         ]
+        trail = []
         tab = index = 0
         query = ""
         while True:
@@ -161,11 +162,11 @@ def ui(args):
                         n["ref"] for n in current["nodes"] + current["edges"]
                     )
                 for y, value in enumerate(details[: max(0, h - 5)], 3):
-                    line(y, split, value)
+                    line(y, split, value, accent if y == 4 or "  " in value else 0)
             line(
                 h - 1,
                 0,
-                "↑↓ Move  Tab Switch  / Search  a Add  e Edit  d Delete  u Undo  q Quit",
+                "↑↓ Move  ↵ Follow  b Back  y YAML  Tab Switch  / Search  a Add  e Edit  d Delete  u Undo  q Quit",
                 accent,
             )
             screen.refresh()
@@ -176,10 +177,44 @@ def ui(args):
                 index -= 1
             elif key in (curses.KEY_DOWN, ord("j")):
                 index += 1
+            elif key == ord("b") and trail:
+                tab, index, query = trail.pop()
+            elif key in (10, 13, curses.KEY_ENTER) and current:
+                if kind == "object":
+                    links = [n["ref"] for n in get_neighbors(model, current["id"])]
+                elif kind == "relation":
+                    links = [current["source"], current["target"]]
+                else:
+                    links = [n["ref"] for n in current["nodes"] + current["edges"]]
+                if links:
+                    with shell(screen):
+                        target = choose("Follow", links)
+                    for i, (name, _) in enumerate(tabs):
+                        ids = [r["id"] for r in rows(model, name, "")]
+                        if target in ids:
+                            trail.append((tab, index, query))
+                            tab, index, query = i, ids.index(target), ""
+                            break
             elif key == 9:
                 tab = (tab + 1) % len(tabs)
                 index = 0
                 query = ""
+            elif key == ord("y") and current:
+                with shell(screen):
+                    import yaml
+                    from rich.console import Console
+                    from rich.syntax import Syntax
+
+                    Console().print(
+                        Syntax(
+                            yaml.safe_dump(
+                                current, sort_keys=False, allow_unicode=True
+                            ),
+                            "yaml",
+                            line_numbers=True,
+                        )
+                    )
+                    ask("Enter to return")
             elif key in map(ord, "/aedu"):
                 with shell(screen):
                     if key == ord("/"):

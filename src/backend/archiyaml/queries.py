@@ -4,6 +4,7 @@ import csv
 import json
 import sys
 from collections import defaultdict
+from difflib import SequenceMatcher
 
 import yaml
 from rich.text import Text
@@ -118,6 +119,20 @@ def listing(args, model):
                 args.command == "search"
                 and args.query.casefold()
                 not in json.dumps(item, ensure_ascii=False).casefold()
+                and not (
+                    getattr(args, "fuzzy", False)
+                    and any(
+                        SequenceMatcher(
+                            None, args.query.casefold(), s.casefold()
+                        ).ratio()
+                        >= 0.68
+                        for s in [
+                            item["id"],
+                            item.get("name", ""),
+                            *item.get("name", "").split(),
+                        ]
+                    )
+                )
             ):
                 continue
             rows.append(item)

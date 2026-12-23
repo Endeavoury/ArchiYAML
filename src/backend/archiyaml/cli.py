@@ -242,6 +242,17 @@ def main(argv=None):
             return queries.inspect(args)
         if args.command == "validate" and args.fix:
             operations.fix(args)
+        if args.command == "init" and args.template:
+            from .maintenance import initialize
+
+            return initialize(args)
+        if args.command == "watch" and args.validate:
+            from .maintenance import watch
+
+            return watch(args)
+        if args.command == "lint" and args.fix:
+            args.strict = False
+            operations.fix(args)
         if hasattr(args, "handler"):
             return args.handler(args)
         if args.command == "db-init":

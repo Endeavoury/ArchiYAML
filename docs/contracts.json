@@ -72,6 +72,33 @@
         "--file"
       ]
     ],
+    "bulk": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "--dry-run"
+      ],
+      [
+        "--strict"
+      ],
+      [
+        "operation"
+      ],
+      [
+        "ids"
+      ],
+      [
+        "--field"
+      ],
+      [
+        "--value"
+      ]
+    ],
     "clone": [
       [
         "-h",
@@ -133,6 +160,18 @@
       ],
       [
         "path"
+      ]
+    ],
+    "cycles": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "--format"
       ]
     ],
     "db-export": [
@@ -382,6 +421,27 @@
         "database"
       ]
     ],
+    "explain": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "id"
+      ]
+    ],
+    "explore": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ]
+    ],
     "export": [
       [
         "-h",
@@ -410,6 +470,21 @@
       ],
       [
         "output"
+      ]
+    ],
+    "format": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "--dry-run"
+      ],
+      [
+        "--strict"
       ]
     ],
     "get": [
@@ -486,6 +561,9 @@
       ],
       [
         "file"
+      ],
+      [
+        "--template"
       ]
     ],
     "label": [
@@ -519,6 +597,9 @@
       ],
       [
         "--json"
+      ],
+      [
+        "--fix"
       ]
     ],
     "list": [
@@ -556,6 +637,21 @@
       ],
       [
         "--file"
+      ]
+    ],
+    "migrate": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "--dry-run"
+      ],
+      [
+        "--strict"
       ]
     ],
     "move": [
@@ -735,6 +831,9 @@
       [
         "--format",
         "-o"
+      ],
+      [
+        "--fuzzy"
       ]
     ],
     "serve": [
@@ -863,6 +962,15 @@
         "--output"
       ]
     ],
+    "templates": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "operation"
+      ]
+    ],
     "tree": [
       [
         "-h",
@@ -930,6 +1038,21 @@
       ],
       [
         "field"
+      ]
+    ],
+    "upgrade": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "--dry-run"
+      ],
+      [
+        "--strict"
       ]
     ],
     "validate": [
@@ -1017,6 +1140,21 @@
       ],
       [
         "--browser"
+      ],
+      [
+        "--validate"
+      ],
+      [
+        "--strict"
+      ]
+    ],
+    "wizard": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "--file"
       ]
     ]
   },
