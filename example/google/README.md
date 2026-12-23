@@ -82,11 +82,11 @@ Use Python 3.11+, Node.js 22+ and the repository root. The [pytest suite](test_g
 python -m pip install . pytest
 npm ci --prefix src/frontend
 demo="$PWD/example/google"
-archyaml validate "$demo/google.yaml" --strict
-archyaml export "$demo/google.yaml" --strict --json > "$demo/exports/google.json"
-archyaml view "$demo/google.yaml" overview --json > "$demo/exports/overview.json"
+archiyaml validate "$demo/google.yaml" --strict
+archiyaml export "$demo/google.yaml" --strict --json > "$demo/exports/google.json"
+archiyaml view "$demo/google.yaml" overview --json > "$demo/exports/overview.json"
 python -m pytest -q "$demo"
-ARCHYAML_TEST_MODEL="$demo/exports/google.json" npm test --prefix src/frontend
+ARCHIYAML_TEST_MODEL="$demo/exports/google.json" npm test --prefix src/frontend
 npm run preview --prefix src/frontend -- "$demo/google.yaml" overview "$demo/google.svg"
 npm run preview --prefix src/frontend -- "$demo/google.yaml" retry "$demo/retry.svg"
 ```

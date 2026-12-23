@@ -8,7 +8,7 @@ from .io import DATA, load
 
 
 def kind_uri(kind, version):
-    return f"archyaml://catalog/archimate/{version}/{kind}"
+    return f"archiyaml://catalog/archimate/{version}/{kind}"
 
 
 def build_index(catalog):
@@ -76,7 +76,7 @@ def build_index(catalog):
             "category": "resource",
             "language": "ArchiYAML",
             "version": "v1",
-            "uri": f"archyaml://catalog/archyaml/v1/{kind}",
+            "uri": f"archiyaml://catalog/archiyaml/v1/{kind}",
             **info,
         }
     for kind, item in index.items():
@@ -101,7 +101,7 @@ def describe_kind(kind):
         return deepcopy(entry)
     except KeyError:
         raise ValueError(
-            f"Unknown kind {kind!r}. Choose a kind from archyaml types"
+            f"Unknown kind {kind!r}. Choose a kind from archiyaml types"
         ) from None
 
 

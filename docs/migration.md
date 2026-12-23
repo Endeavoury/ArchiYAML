@@ -9,9 +9,9 @@ Record the current image tags or digests, Helm values, CLI version and project r
 For a reproducible rehearsal, use this bundled project with the old CLI, then run the same commands with the new CLI in a separate environment.
 
 ```sh
-archyaml validate tests/fixtures/orders.yaml --strict
-archyaml view tests/fixtures/orders.yaml overview --json
-archyaml export tests/fixtures/orders.yaml
+archiyaml validate tests/fixtures/orders.yaml --strict
+archiyaml view tests/fixtures/orders.yaml overview --json
+archiyaml export tests/fixtures/orders.yaml
 ```
 
 Compare model IDs, relationship endpoints, view membership and warnings. Repeat with a copy of your own project and its view ID. Keep the original YAML under version control.

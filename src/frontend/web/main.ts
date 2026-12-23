@@ -186,7 +186,7 @@ class Viewer {
       item,
       links,
       decisions: (
-        (this.data()?.model.properties?.["archyaml.decisions"] ?? []) as {
+        (this.data()?.model.properties?.["archiyaml.decisions"] ?? []) as {
           refs: string[];
           id: string;
           title: string;

@@ -22,7 +22,7 @@ Use Python 3.11 or newer. From a checkout in a POSIX shell, run the following.
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install .
-archyaml validate tests/fixtures/orders.yaml --strict
+archiyaml validate tests/fixtures/orders.yaml --strict
 ```
 
 A successful validation exits with status zero. On Windows, activate the environment with `.\.venv\Scripts\Activate.ps1` in PowerShell. For an installed release, follow the [wheel download and verification steps](releases.md#download-a-version) and [wheel installation](releases.md#install-the-skills).
