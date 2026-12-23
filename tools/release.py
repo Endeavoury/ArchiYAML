@@ -16,7 +16,7 @@ def release_version(tag=None):
         raise ValueError("Expected a stable MAJOR.MINOR.PATCH version")
     if tag is not None and tag != f"v{version}":
         raise ValueError(f"Expected tag v{version}, got {tag}")
-    chart = yaml.safe_load(Path("charts/archyaml/Chart.yaml").read_text())
+    chart = yaml.safe_load(Path("charts/archiyaml/Chart.yaml").read_text())
     if not chart["version"] == chart["appVersion"] == version:
         raise ValueError("Align Helm version and appVersion with pyproject.toml")
     return version
@@ -26,15 +26,15 @@ def package_skills(output, version):
     output.mkdir(parents=True, exist_ok=True)
     endpoint = "http://127.0.0.1:8000/mcp"
     for client, folder in (("codex", ".agents"), ("claude", ".claude")):
-        path = output / f"archyaml-{client}-skills-{version}.zip"
+        path = output / f"archiyaml-{client}-skills-{version}.zip"
         with ZipFile(path, "w", ZIP_DEFLATED) as archive:
-            for name in ("archyaml", "archyaml-context"):
+            for name in ("archiyaml", "archiyaml-context"):
                 src = Path("src/skill") / name
                 dest = f"{folder}/skills/{name}"
                 archive.write("LICENSE.md", f"{dest}/LICENSE")
                 text = (src / "SKILL.md").read_text()
-                if name == "archyaml":
-                    text = text.replace(".agents/skills/archyaml", dest)
+                if name == "archiyaml":
+                    text = text.replace(".agents/skills/archiyaml", dest)
                     archive.write(
                         src / "scripts/create.py", f"{dest}/scripts/create.py"
                     )
@@ -48,14 +48,14 @@ def package_skills(output, version):
                     )
             if client == "codex":
                 archive.writestr(
-                    "archyaml-mcp.example.toml",
-                    f'[mcp_servers.archyaml]\nurl = "{endpoint}"\n',
+                    "archiyaml-mcp.example.toml",
+                    f'[mcp_servers.archiyaml]\nurl = "{endpoint}"\n',
                 )
             else:
                 server = {"type": "http", "url": endpoint}
                 archive.writestr(
-                    "archyaml-mcp.example.json",
-                    json.dumps({"mcpServers": {"archyaml": server}}, indent=2) + "\n",
+                    "archiyaml-mcp.example.json",
+                    json.dumps({"mcpServers": {"archiyaml": server}}, indent=2) + "\n",
                 )
 
 

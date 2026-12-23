@@ -1,5 +1,5 @@
-from archyaml.kinds import build_index
-from archyaml.resources import API_VERSION, CATALOG_FIELDS
+from archiyaml.kinds import build_index
+from archiyaml.resources import API_VERSION, CATALOG_FIELDS
 
 DRAFT = "https://json-schema.org/draft/2020-12/schema"
 text = {"type": "string", "pattern": r"\S"}
@@ -214,7 +214,7 @@ def kind_choices(c, names):
                 "const": name,
                 "title": info["label"],
                 "description": info["definition"] + " " + info["question"],
-                "x-archyaml-kind": info["uri"],
+                "x-archiyaml-kind": info["uri"],
             }
         )
     return {"oneOf": options}
