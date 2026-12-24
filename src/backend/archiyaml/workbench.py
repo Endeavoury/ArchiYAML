@@ -2,10 +2,38 @@
 
 from pathlib import Path
 
-from . import insights, interactive, maintenance, revisions
+from . import insights, interactive, maintenance, revisions, scanner
 
 
 def register(new, commands):
+    scan = new(
+        "scan",
+        "Generate application and technology views from local projects",
+        scanner.run,
+        model=False,
+    )
+    scan.add_argument(
+        "source",
+        type=Path,
+        nargs="?",
+        default=Path("."),
+        help="Source tree (default current directory)",
+    )
+    scan.add_argument(
+        "-o",
+        "--output",
+        type=Path,
+        default=Path("architecture"),
+        help="New project directory (default architecture)",
+    )
+    scan.add_argument(
+        "--local-only", action="store_true", help="Omit external package components"
+    )
+    scan.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Show the validated model as JSON without writing files",
+    )
     commands.choices["init"].add_argument(
         "--template", choices=list(maintenance.BLUEPRINTS)
     )

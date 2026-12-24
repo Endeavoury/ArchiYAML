@@ -10,10 +10,10 @@ Review the [source-available license](../LICENSE.md) for this revision before de
 
 The CLI and YAML namespace rename makes 2.0.0 a major release. [Migrate existing projects](migration.md#rename-the-cli-and-resource-namespace) before upgrading.
 
-Download [2.5.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.5.0) into an empty directory with the GitHub CLI.
+Download [2.6.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.0) into an empty directory with the GitHub CLI.
 
 ```sh
-version=2.5.0
+version=2.6.0
 gh release download "v$version" --repo Endeavoury/ArchiYAML
 sha256sum -c SHA256SUMS
 ```

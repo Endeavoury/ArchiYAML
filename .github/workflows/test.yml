@@ -256,6 +256,10 @@ jobs:
               echo 'Shared workspaces and distribution. Collaborate with individual edit tokens, live revision updates, conflict detection and activity history. Download standalone CLI builds for Linux, macOS and Windows.'
               echo
             fi
+            if [[ "$VERSION" == "2.6.0" ]]; then
+              echo 'Scan .NET, Java, Python, Go, Node.js, React and Angular projects with `archiyaml scan`. Generate editable application, technology and combined views with local and external dependency relationships.'
+              echo
+            fi
             echo "This release uses the [ArchiYAML Source-Available License 1.0](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/LICENSE.md). Internal use and contributions are permitted. Separate products and third-party hosting require prior written permission."
             echo
             echo "Helm chart: oci://$registry/charts/archiyaml --version $VERSION"

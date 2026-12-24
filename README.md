@@ -17,7 +17,9 @@ Each element lives in its own YAML file. Relationships use stable IDs and views 
 
 The Python library and CLI validate models and export JSON. The web viewer renders interactive diagrams. Applications can query the REST API, and AI agents can explore the same model through read-only MCP tools.
 
-## Explore 2.5
+## Explore 2.6
+
+Run [`archiyaml scan`](docs/cli.md#scan-a-codebase) in a .NET, Java, Python, Go, Node.js, React or Angular repository to generate application, technology and combined views in `architecture/architecture.yaml`. Preview the model with `archiyaml scan --dry-run`.
 
 Start with `archiyaml wizard` or `archiyaml init --template microservices`. Try `archiyaml explore`, `archiyaml diagram --viewpoint overview` and `archiyaml score`. See [shared editing](docs/workspace.md#individual-editors), [desktop downloads](docs/installation.md#desktop-downloads), [VS Code](docs/installation.md#vs-code-and-yaml-language-server) and [Git review](docs/governance.md#git-review).
 

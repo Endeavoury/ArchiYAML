@@ -16,6 +16,7 @@ The audit column records npm and Python checks at the original release date. The
 
 | Release | Dependency audits | Browser uploads | Recommendation |
 | --- | --- | --- | --- |
+| [2.6.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.0) | [Check tag audit](https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av2.6.0) | In memory | Review the [release notes](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.0) before deploying. |
 | [2.5.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.5.0) | [Check tag audit](https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av2.5.0) | In memory | Review the [release notes](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.5.0) before deploying. |
 | [2.4.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.4.0) | [Check tag audit](https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av2.4.0) | In memory | Review the [release notes](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.4.0) before deploying. |
 | [2.3.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.3.0) | [Check tag audit](https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av2.3.0) | In memory | Review the [release notes](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.3.0) before deploying. |

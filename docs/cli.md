@@ -11,6 +11,49 @@ archiyaml ui
 
 In the full-screen interface, use the arrows or `j` and `k` to navigate. Press Tab for relationships and views, `/` to search, `a` to create, `e` to edit YAML, `d` to delete, `u` to undo or `q` to quit. The interface requires a terminal with Python curses support.
 
+## Scan a codebase
+
+Run `archiyaml scan` from the source directory to generate `architecture/architecture.yaml` and reusable YAML files in `architecture/elements/`. The scanner works offline and never installs dependencies, imports application code or runs build scripts. It requires a new output directory to protect your edits.
+
+### Example
+
+From the ArchiYAML repository root, try the following commands.
+
+```sh
+archiyaml scan . --dry-run
+archiyaml scan . --local-only -o architecture
+cd architecture
+archiyaml validate --strict
+archiyaml view architecture.yaml application --json
+archiyaml view architecture.yaml technology --json
+archiyaml view architecture.yaml overview --json
+archiyaml explore
+```
+
+Pass a different source directory with `archiyaml scan ../my-repo -o my-model`. The output path is relative to the current directory. Use `--dry-run` for validated JSON on stdout. Use `--local-only` for a smaller diagram that omits external packages.
+
+### What the views show
+
+- **Application** shows projects and direct packages as application components. A Serving arrow runs from a dependency to its consumer. For example, if `checkout` depends on `cart`, the arrow points from `cart` to `checkout`. A standalone project without dependencies can appear alone.
+- **Technology** groups shared system software, functions and services. Assignment connects software to a function, and Realization connects the function to its service. The Go toolchain represents build support.
+- **Overview** adds Serving arrows from technology services to the components they support. Each view references the same element files.
+
+### Detection and limits
+
+| Project | Evidence |
+| --- | --- |
+| .NET | `.csproj`, `.fsproj`, `.vbproj`, project references and package references |
+| Java | Maven `pom.xml`, Gradle `build.gradle` and `build.gradle.kts` with literal dependency declarations |
+| Python | `pyproject.toml` including Poetry, `requirements.txt`, or the presence of `setup.cfg` or `setup.py` |
+| Go | `go.mod` module name and direct requirements |
+| Node.js | `package.json` dependencies and peer dependencies |
+| React | React, React DOM or React Native in the package manifest |
+| Angular | `angular.json` or `@angular/core` in the package manifest |
+
+Discovery recurses through a repository and skips symlinks, hidden directories, common dependency directories and build outputs. Parsed files are limited to 2 MB each. If no manifests are found anywhere, the scanner estimates one project per language from source extensions, including JSX and TSX for React. Scan a subdirectory separately to isolate a source-only project.
+
+Review the model before publishing it. Package names and relative paths appear in the output. Local matches use unique package names within an ecosystem or explicit .NET project paths. Ambiguous matches are skipped. The scanner infers platform support and dependencies from static declarations. It cannot confirm live traffic, deployment locations, dynamically computed dependencies or actual runtime versions.
+
 ## Inspect and query
 
 The default model is `architecture.yaml` in the current directory. Use `--file path/to/model.yaml` with the workbench commands below to override it. The original positional paths still work for `list`, `add`, `edit`, `delete`, `validate`, `export`, `view` and `impact`. Short forms include `ls`, `rm`, `obj` and `rel`.

@@ -4,6 +4,10 @@ Historical downloads through 1.1.0 are [reissued builds](docs/releases.md#histor
 
 ## Unreleased
 
+## [2.6.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.0)
+
+Scan .NET, Java, Python, Go, Node.js, React and Angular projects with `archiyaml scan`. Generate editable application, technology and combined views with local and external dependency relationships.
+
 ## [2.5.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.5.0)
 
 Shared workspaces and distribution. Collaborate with individual edit tokens, live revision updates, conflict detection and activity history. Download standalone CLI builds for Linux, macOS and Windows.

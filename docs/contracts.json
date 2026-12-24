@@ -922,6 +922,25 @@
         "output"
       ]
     ],
+    "scan": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "source"
+      ],
+      [
+        "-o",
+        "--output"
+      ],
+      [
+        "--local-only"
+      ],
+      [
+        "--dry-run"
+      ]
+    ],
     "score": [
       [
         "-h",
