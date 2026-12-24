@@ -70,11 +70,17 @@ def complete(text, position, buffers):
                 obj = parse_yaml(source.encode(), "editor")
             except ValueError:
                 continue
-            if isinstance(obj, dict) and obj.get("kind") in names:
+            if (
+                isinstance(obj, dict)
+                and isinstance(obj.get("kind"), str)
+                and obj["kind"] in names
+            ):
                 meta = obj.get("metadata")
                 if isinstance(meta, dict) and isinstance(meta.get("name"), str):
                     ids.add(meta["name"])
         return [{"label": i, "kind": 6} for i in sorted(ids)]
+    if re.search(r"\bapiVersion:", line):
+        return [{"label": "archiyaml/v1", "kind": 12}]
     if not re.search(r"\b(kind|type):", line):
         return [
             {"label": k, "insertText": k + ": ", "kind": 10}
@@ -103,11 +109,19 @@ def complete(text, position, buffers):
         if not isinstance(doc, dict):
             continue
         meta = doc.get("metadata")
-        if isinstance(meta, dict) and isinstance(meta.get("name"), str):
+        if (
+            isinstance(meta, dict)
+            and isinstance(meta.get("name"), str)
+            and isinstance(doc.get("kind"), str)
+        ):
             types[meta["name"]] = doc.get("kind")
         if isinstance(doc.get("elements"), list):
             for e in doc["elements"]:
-                if isinstance(e, dict) and isinstance(e.get("id"), str):
+                if (
+                    isinstance(e, dict)
+                    and isinstance(e.get("id"), str)
+                    and isinstance(e.get("type"), str)
+                ):
                     types[e["id"]] = e.get("type")
     block = []
     for row in lines[position["line"] :]:

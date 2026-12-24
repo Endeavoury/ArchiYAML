@@ -50,3 +50,10 @@ def test_language_server():
     assert messages[1]["params"]["diagnostics"]
     assert "Node" in messages[2]["result"]["contents"]["value"]
     assert messages[3]["result"] is None
+
+
+def test_incomplete_documents_do_not_break_completion():
+    buffers = ["kind: []\nmetadata: {name: api}", "elements: [{id: work, type: {}}]"]
+    assert complete("source: ", {"line": 0}, buffers) == []
+    assert complete("apiVersion: ", {"line": 0}, buffers)[0]["label"] == "archiyaml/v1"
+    assert complete("kind: \nsource: api\ntarget: work", {"line": 0}, buffers)
