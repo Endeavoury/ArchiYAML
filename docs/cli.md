@@ -13,7 +13,7 @@ In the full-screen interface, use the arrows or `j` and `k` to navigate. Press T
 
 ## Scan a codebase
 
-Run `archiyaml scan` from your source directory. Open the **Application Structure Viewpoint** in the generated project to see what the applications do, which data they handle and which services a UI calls. This behavior is available in the development build after 2.6.0.
+Run `archiyaml scan` from your source directory. Open the **Application Structure Viewpoint** in the generated project to see what the applications do, which data they handle and which services a UI calls. This is the default starting in 2.6.1.
 
 ### Example
 

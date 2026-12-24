@@ -256,6 +256,10 @@ jobs:
               echo 'Shared workspaces and distribution. Collaborate with individual edit tokens, live revision updates, conflict detection and activity history. Download standalone CLI builds for Linux, macOS and Windows.'
               echo
             fi
+            if [[ "$VERSION" == "2.6.1" ]]; then
+              echo 'Generate a compact Application Structure viewpoint with `archiyaml scan`. The scanner writes `architecture.yaml` and `elements/` directly in the scanned project root by default. Inspect API resources, UI consumers, worker functions and data objects. Use `--packages` for the previous dependency inventory.'
+              echo
+            fi
             if [[ "$VERSION" == "2.6.0" ]]; then
               echo 'Scan .NET, Java, Python, Go, Node.js, React and Angular projects with `archiyaml scan`. Generate editable application, technology and combined views with local and external dependency relationships.'
               echo
