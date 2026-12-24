@@ -101,6 +101,120 @@ def blueprint(name):
             ("service-map", "Service delivery", ids[2:]),
         ]
     ]
+
+    # Add the architecture decisions particular to each deployment.
+    def extend(ident, group, kind, title, relation, peer, *, provides=False, view=2):
+        model["elements"].append(
+            {"id": ident, "group": group, "type": kind, "name": title}
+        )
+        source, target = (ident, peer) if provides else (peer, ident)
+        edge = "uses-" + ident
+        model["relationships"].append(
+            {"id": edge, "type": relation, "source": source, "target": target}
+        )
+        for v in (model["views"][0], model["views"][view]):
+            v["nodes"].append({"ref": ident})
+            v["edges"].append({"ref": edge})
+
+    if name == "enterprise":
+        extend(
+            "lender",
+            "business",
+            "BusinessRole",
+            "Credit officer",
+            "Assignment",
+            "process",
+            provides=True,
+        )
+        extend(
+            "underwriting",
+            "strategy",
+            "Capability",
+            "Credit underwriting",
+            "Realization",
+            "process",
+        )
+        extend(
+            "risk",
+            "motivation",
+            "Goal",
+            "Reduce default risk",
+            "Realization",
+            "underwriting",
+        )
+    elif name == "microservices":
+        extend(
+            "inventory",
+            "application",
+            "ApplicationComponent",
+            "Inventory service",
+            "Flow",
+            "component",
+        )
+        extend(
+            "billing",
+            "application",
+            "ApplicationComponent",
+            "Billing service",
+            "Flow",
+            "component",
+        )
+        extend(
+            "shipping",
+            "application",
+            "ApplicationComponent",
+            "Shipment worker",
+            "Flow",
+            "inventory",
+        )
+    elif name == "kubernetes":
+        extend(
+            "kubelet",
+            "technology",
+            "SystemSoftware",
+            "Kubelet",
+            "Composition",
+            "runtime",
+            view=1,
+        )
+        extend(
+            "ingress",
+            "technology",
+            "TechnologyService",
+            "Ingress routing",
+            "Serving",
+            "component",
+            provides=True,
+            view=1,
+        )
+        extend(
+            "stock", "application", "DataObject", "Stock balance", "Access", "function"
+        )
+    else:
+        storage, identity, record = {
+            "aws": ("DynamoDB storage", "Amazon Cognito", "Shopping cart"),
+            "azure": ("Azure SQL Database", "Microsoft Entra ID", "Customer profile"),
+        }[name]
+        extend(
+            "storage",
+            "technology",
+            "TechnologyService",
+            storage,
+            "Serving",
+            "component",
+            provides=True,
+            view=1,
+        )
+        extend(
+            "identity",
+            "application",
+            "ApplicationService",
+            identity,
+            "Serving",
+            "component",
+            provides=True,
+        )
+        extend("record", "application", "DataObject", record, "Access", "function")
     return model
 
 

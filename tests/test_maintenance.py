@@ -12,7 +12,17 @@ from archiyaml.maintenance import BLUEPRINTS
 def test_templates(tmp_path, name):
     f = tmp_path / "architecture.yaml"
     assert main(["init", str(f), "--template", name]) == 0
-    assert not validate(load(f), strict=True)["errors"]
+    model = load(f)
+    assert not validate(model, strict=True)["errors"]
+    required = {
+        "microservices": "billing",
+        "enterprise": "underwriting",
+        "aws": "storage",
+        "azure": "record",
+        "kubernetes": "ingress",
+    }
+    assert required[name] in {item["id"] for item in model["elements"]}
+    assert len(model["views"]) == 3
     assert main(["init", str(f), "--template", name]) == 1
 
 
@@ -79,3 +89,26 @@ def test_diagram(capsys):
     graph = json.loads(capsys.readouterr().out)
     assert len(graph["elements"]) == 1 and not graph["relationships"]
     assert main(["diagram", "--viewpoint", "unknown", *file]) == 1
+
+
+def test_migration_preserves_free_text_and_rejects_collisions():
+    from archiyaml.maintenance import migrate_record
+
+    item = {
+        "apiVersion": "archyaml/v1",
+        "metadata": {
+            "annotations": {
+                "archyaml.io/kind-ref": "archyaml://catalog/archimate/3.2/Node"
+            },
+            "description": "Previous archyaml/v1 project",
+        },
+    }
+    assert migrate_record(item) == 3
+    assert (
+        item["metadata"]["annotations"]["archiyaml.io/kind-ref"]
+        == "archiyaml://catalog/archimate/3.2/Node"
+    )
+    assert item["metadata"]["description"] == "Previous archyaml/v1 project"
+    assert migrate_record(item) == 0
+    with pytest.raises(ValueError):
+        migrate_record({"archyaml.decisions": [], "archiyaml.decisions": []})

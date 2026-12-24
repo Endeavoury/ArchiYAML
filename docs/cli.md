@@ -116,7 +116,7 @@ The wheel includes the viewer assets. The preview binds to `127.0.0.1:8081`, ser
 
 ## Project tools and architecture intelligence
 
-In a fresh directory, run `archiyaml wizard` for guided setup or choose a starter. The five templates model a deployment, application service and business process with three views. They describe examples, never provision infrastructure.
+In a fresh directory, run `archiyaml wizard` for guided setup or choose a starter. Each starter includes three views. The enterprise template traces lending to a risk goal. The microservices template follows orders across billing, inventory and shipping. The cloud templates add identity and storage services, while the Kubernetes template models ingress and the node runtime. They describe examples, never provision infrastructure.
 
 ```sh
 archiyaml templates list
