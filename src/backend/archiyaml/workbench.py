@@ -8,7 +8,7 @@ from . import insights, interactive, maintenance, revisions, scanner
 def register(new, commands):
     scan = new(
         "scan",
-        "Generate application and technology views from local projects",
+        "Infer application structure, API consumers, workers and data from local source",
         scanner.run,
         model=False,
     )
@@ -26,8 +26,16 @@ def register(new, commands):
         default=Path("architecture"),
         help="New project directory (default architecture)",
     )
-    scan.add_argument(
-        "--local-only", action="store_true", help="Omit external package components"
+    inventory = scan.add_mutually_exclusive_group()
+    inventory.add_argument(
+        "--packages",
+        action="store_true",
+        help="Show the package inventory including external dependencies",
+    )
+    inventory.add_argument(
+        "--local-only",
+        action="store_true",
+        help="Show the inventory of local project dependencies",
     )
     scan.add_argument(
         "--dry-run",

@@ -935,6 +935,9 @@
         "--output"
       ],
       [
+        "--packages"
+      ],
+      [
         "--local-only"
       ],
       [

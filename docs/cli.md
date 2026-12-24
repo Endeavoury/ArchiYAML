@@ -13,46 +13,57 @@ In the full-screen interface, use the arrows or `j` and `k` to navigate. Press T
 
 ## Scan a codebase
 
-Run `archiyaml scan` from the source directory to generate `architecture/architecture.yaml` and reusable YAML files in `architecture/elements/`. The scanner works offline and never installs dependencies, imports application code or runs build scripts. It requires a new output directory to protect your edits.
+Run `archiyaml scan` from your source directory. Open the **Application Structure Viewpoint** in the generated project to see what the applications do, which data they handle and which services a UI calls. This behavior is available in the development build after 2.6.0.
 
 ### Example
 
-From the ArchiYAML repository root, try the following commands.
-
 ```sh
 archiyaml scan . --dry-run
-archiyaml scan . --local-only -o architecture
+archiyaml scan . -o architecture
 cd architecture
 archiyaml validate --strict
-archiyaml view architecture.yaml application --json
-archiyaml view architecture.yaml technology --json
-archiyaml view architecture.yaml overview --json
+archiyaml diagram --viewpoint application
 archiyaml explore
 ```
 
-Pass a different source directory with `archiyaml scan ../my-repo -o my-model`. The output path is relative to the current directory. Use `--dry-run` for validated JSON on stdout. Use `--local-only` for a smaller diagram that omits external packages.
+The default output is `architecture/architecture.yaml` and reusable YAML files in `architecture/elements/`. Choose a new directory on each run to protect hand edits. For example, run `archiyaml scan ../my-repo -o my-model`. Use `--dry-run` for validated JSON without writing files.
+
+Suppose a storefront calls `GET /api/orders/42` and an orders controller declares `GET /api/orders/{id}` returning `OrderDto`. The scanner can infer these relationships.
+
+| Source | Relationship | Target |
+| --- | --- | --- |
+| Orders component | Composition | Orders HTTP API interface |
+| Orders component | Assignment | Retrieve orders function |
+| Orders HTTP API interface | Assignment | Orders service |
+| Retrieve orders function | Realization | Orders service |
+| Retrieve orders function | Access | OrderDto data object |
+| Orders service | Serving | Storefront component |
+
+Serving points from the provider to its consumer. The scanner compares HTTP methods and path patterns across projects. It skips ambiguous matches and removes query strings. Host names are ignored, so review matched routes when a client uses third-party APIs. A route-derived data object is an estimate when a response type is unclear. Inspect the descriptions for route examples.
 
 ### What the views show
 
-- **Application** shows projects and direct packages as application components. A Serving arrow runs from a dependency to its consumer. For example, if `checkout` depends on `cart`, the arrow points from `cart` to `checkout`. A standalone project without dependencies can appear alone.
-- **Technology** groups shared system software, functions and services. Assignment connects software to a function, and Realization connects the function to its service. The Go toolchain represents build support.
-- **Overview** adds Serving arrows from technology services to the components they support. Each view references the same element files.
+- **Application** (`application`) uses the Application Structure viewpoint. It groups API routes by resource, identifies UI entry points and summarizes background jobs. A worker hosted with an API appears as a separate component within it. A recognized message type can appear as a data object accessed by the worker function.
+- **Technology** (`technology`) shows platforms, functions and services for the selected projects.
+- **Overview** (`overview`) connects these technology services to the application components they support.
+
+The default scan omits packages. For the original dependency inventory, use `archiyaml scan --packages` or `archiyaml scan --local-only` for local project references only.
 
 ### Detection and limits
 
-| Project | Evidence |
+| Project | Examples of evidence |
 | --- | --- |
-| .NET | `.csproj`, `.fsproj`, `.vbproj`, project references and package references |
-| Java | Maven `pom.xml`, Gradle `build.gradle` and `build.gradle.kts` with literal dependency declarations |
-| Python | `pyproject.toml` including Poetry, `requirements.txt`, or the presence of `setup.cfg` or `setup.py` |
-| Go | `go.mod` module name and direct requirements |
-| Node.js | `package.json` dependencies and peer dependencies |
-| React | React, React DOM or React Native in the package manifest |
-| Angular | `angular.json` or `@angular/core` in the package manifest |
+| .NET | Project files, ASP.NET controller attributes, minimal API routes, background services and consumers |
+| Java | Maven or Gradle projects, Spring request mappings, listeners and scheduled methods |
+| Python | Python manifests, Flask and FastAPI decorators, Celery tasks |
+| Go | Go modules, HTTP handlers, worker functions |
+| Node.js | Package manifests, Express-style routes, queue handlers |
+| React | React dependencies, JSX or TSX, fetch and Axios calls |
+| Angular | Angular workspace or package declarations and HttpClient calls |
 
-Discovery recurses through a repository and skips symlinks, hidden directories, common dependency directories and build outputs. Parsed files are limited to 2 MB each. If no manifests are found anywhere, the scanner estimates one project per language from source extensions, including JSX and TSX for React. Scan a subdirectory separately to isolate a source-only project.
+The scanner works offline and never executes application code. It uses static patterns and cannot confirm runtime traffic, infer every custom framework or resolve arbitrary URL expressions. It skips symlinks, common build folders and dependencies. Source analysis ignores common test and generated files, non-UTF-8 files and files over 2 MB. Without manifests it estimates projects by language.
 
-Review the model before publishing it. Package names and relative paths appear in the output. Local matches use unique package names within an ecosystem or explicit .NET project paths. Ambiguous matches are skipped. The scanner infers platform support and dependencies from static declarations. It cannot confirm live traffic, deployment locations, dynamically computed dependencies or actual runtime versions.
+The scanner favors projects with observable behavior and falls back to project components when none is detected. It details up to eight projects, prioritizing connected systems and a mix of roles. It summarizes additional active projects in one component. Each API or worker boundary has at most three responsibility groups, with fewer groups in larger workspaces. Scan a subdirectory to see more detail. Review names, paths and inferred relationships before sharing a model.
 
 ## Inspect and query
 

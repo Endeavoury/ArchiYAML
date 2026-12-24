@@ -10,6 +10,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from . import structure
 from .scaffold import check, create
 
 IGNORE = {
@@ -213,7 +214,7 @@ def parse(path, files):
     return python_project(path, files)
 
 
-def discover(root):
+def discover(root, source_files=None):
     if not root.is_dir():
         raise ValueError(f"Expected a project directory at {root}")
     projects = []
@@ -266,13 +267,12 @@ def discover(root):
                 ) from error
         for n in sorted(names):
             kind = SOURCES.get(Path(n).suffix)
-            if (
-                kind
-                and kind not in sources
-                and not (base / n).is_symlink()
-                and (base / n).is_file()
-            ):
-                sources[kind] = base / n
+            if kind and not (base / n).is_symlink() and (base / n).is_file():
+                sources.setdefault(kind, base / n)
+                if source_files is not None and not structure.excluded(
+                    (base / n).relative_to(root)
+                ):
+                    source_files.append((base / n, kind))
     if not projects:
         if "React" in sources:
             sources.pop("Node.js", None)
@@ -297,14 +297,24 @@ def package_key(ecosystem, name):
     return ecosystem, name
 
 
-def scan(root, local_only=False):
+def scan(root, local_only=False, *, include_packages=False):
     root = root.resolve()
-    projects = discover(root)
+    source_files = []
+    inventory = include_packages or local_only
+    projects = discover(root, None if inventory else source_files)
+    if not inventory:
+        signals = structure.evidence(root, projects, source_files, read, SOURCES)
+        connections = structure.connections(signals)
+        projects, hidden = structure.focus(projects, signals, connections)
     elements = {}
     relations = {}
 
     def add(ref, kind, name, description):
-        group = "application" if kind == "ApplicationComponent" else "technology"
+        group = (
+            "application"
+            if kind.startswith("Application") or kind == "DataObject"
+            else "technology"
+        )
         elements[ref] = {
             "id": ref,
             "group": group,
@@ -349,27 +359,38 @@ def scan(root, local_only=False):
             link("Realization", function, service)
             link("Serving", service, ref)
 
-    for p in projects:
-        consumer = paths[p.path]
-        for path in sorted(p.references):
-            if path in paths:
-                link("Serving", paths[path], consumer)
-        for dep in sorted(p.dependencies):
-            if not re.fullmatch(r"@?[\w./:+-]+", dep) or "://" in dep:
-                continue
-            key = package_key(p.ecosystem, dep)
-            matches = packages[key]
-            if len(matches) == 1:
-                link("Serving", matches[0], consumer)
-            elif not local_only and not matches:
-                ref = identifier("dependency", "-".join(key))
-                add(
-                    ref,
-                    "ApplicationComponent",
-                    dep,
-                    f"External {p.ecosystem} package dependency",
-                )
-                link("Serving", ref, consumer)
+    if not inventory:
+        structure.build(projects, paths, signals, connections, identifier, add, link)
+        if hidden:
+            add(
+                "additional-applications",
+                "ApplicationComponent",
+                f"{len(hidden)} additional applications",
+                "Scan a subdirectory for more detail. Includes "
+                + ", ".join(p.name for p in hidden[:12]),
+            )
+    else:
+        for p in projects:
+            consumer = paths[p.path]
+            for path in sorted(p.references):
+                if path in paths:
+                    link("Serving", paths[path], consumer)
+            for dep in sorted(p.dependencies):
+                if not re.fullmatch(r"@?[\w./:+-]+", dep) or "://" in dep:
+                    continue
+                key = package_key(p.ecosystem, dep)
+                matches = packages[key]
+                if len(matches) == 1:
+                    link("Serving", matches[0], consumer)
+                elif not local_only and not matches:
+                    ref = identifier("dependency", "-".join(key))
+                    add(
+                        ref,
+                        "ApplicationComponent",
+                        dep,
+                        f"External {p.ecosystem} package dependency",
+                    )
+                    link("Serving", ref, consumer)
 
     views = []
     for view, title, level in (
@@ -394,6 +415,10 @@ def scan(root, local_only=False):
                 "edges": edges,
             }
         )
+    if not inventory:
+        views[0].update(
+            name="Application Structure Viewpoint", viewpoint="Application Structure"
+        )
     return {
         "format": "architecture/v1",
         "archimate": "3.2",
@@ -409,7 +434,7 @@ def run(args):
         raise ValueError(
             f"{args.output} already exists. Choose a new directory with --output."
         )
-    model = scan(args.source, args.local_only)
+    model = scan(args.source, args.local_only, include_packages=args.packages)
     if args.dry_run:
         check(model, True, "scan")
         print(json.dumps(model, indent=2))

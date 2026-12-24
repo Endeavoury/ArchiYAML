@@ -34,13 +34,13 @@ def test_scan_monorepo(tmp_path, monkeypatch, capsys):
         ".venv/setup.py": "raise Exception",
     }.items():
         write(tmp_path, path, text)
-    assert main(["scan", "--dry-run"]) == 0
+    assert main(["scan", "--packages", "--dry-run"]) == 0
     data = capsys.readouterr().out
     assert "secret.example" not in data and "unused" not in data
     assert not (tmp_path / "architecture").exists()
     model = json.loads(data)
-    assert model == scan(tmp_path)
-    assert main(["scan"]) == 0
+    assert model == scan(tmp_path, include_packages=True)
+    assert main(["scan", "--packages"]) == 0
     saved = load(tmp_path / "architecture/architecture.yaml")
     assert not validate(saved, strict=True)["errors"]
     for view in ["application", "technology", "overview"]:
@@ -71,7 +71,7 @@ def test_scan_monorepo(tmp_path, monkeypatch, capsys):
         ("example/core", "example/cli"),
         ("React support", "web"),
     } <= links
-    assert main(["scan"]) == 1
+    assert main(["scan", "--packages"]) == 1
     assert load(tmp_path / "architecture/architecture.yaml") == saved
     assert all(
         not e["id"].startswith("dependency-") for e in scan(tmp_path, True)["elements"]
@@ -102,7 +102,7 @@ def test_scan_gradle(tmp_path):
         'implementation(project(":b"))\napi("org:lib:1")',
     )
     write(tmp_path, "b/build.gradle", "")
-    model = scan(tmp_path)
+    model = scan(tmp_path, include_packages=True)
     assert len(model["views"][0]["edges"]) == 2
 
 
@@ -119,3 +119,162 @@ def test_scan_invalid(tmp_path, capsys):
     assert main(args) == 1
     assert "pom.xml" in capsys.readouterr().err
     assert not dest.exists()
+
+
+def links(model):
+    names = {e["id"]: e["name"] for e in model["elements"]}
+    return {
+        (names[r["source"]], r["type"], names[r["target"]])
+        for r in model["relationships"]
+    }
+
+
+def test_application_structure(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    write(
+        tmp_path,
+        "backend/Orders.csproj",
+        '<Project><PackageReference Include="Dapper"/></Project>',
+    )
+    write(
+        tmp_path,
+        "backend/OrdersController.cs",
+        """
+    [Route("api/[controller]")]
+    public class OrdersController : ControllerBase {
+        [HttpGet("{id:int}")]
+        public ActionResult<OrderDto> Get(int id) { }
+        [HttpPost]
+        public IActionResult Create(Order input) { }
+    }""",
+    )
+    write(
+        tmp_path,
+        "backend/Billing.cs",
+        "public class BillingWorker : BackgroundService { void Process(InvoiceMessage message) {} }",
+    )
+    write(
+        tmp_path,
+        "web/package.json",
+        '{"name":"storefront","dependencies":{"react":"18","axios":"1"}}',
+    )
+    write(tmp_path, "web/app.tsx", "fetch(`/api/orders/${id}?token=private`)")
+    write(tmp_path, "unused/package.json", '{"name":"unused"}')
+    assert main(["scan"]) == 0
+    model = load(tmp_path / "architecture/architecture.yaml")
+    assert not validate(model, strict=True)["errors"]
+    view = model["views"][0]
+    assert view["viewpoint"] == "Application Structure"
+    assert {e["type"] for e in model["elements"] if e["group"] == "application"} == {
+        "ApplicationComponent",
+        "ApplicationInterface",
+        "ApplicationService",
+        "ApplicationFunction",
+        "DataObject",
+    }
+    assert not any(
+        word in json.dumps(model) for word in ("Dapper", "axios", "private", "unused")
+    )
+    assert {
+        ("Orders", "Composition", "Orders HTTP API"),
+        ("Orders HTTP API", "Assignment", "Orders service"),
+        ("Orders", "Assignment", "Manage orders"),
+        ("Manage orders", "Realization", "Orders service"),
+        ("Manage orders", "Access", "OrderDto"),
+        ("Orders service", "Serving", "storefront"),
+        ("storefront", "Assignment", "Present orders"),
+        ("Orders workers", "Assignment", "Process billing jobs"),
+        ("Process billing jobs", "Access", "InvoiceMessage"),
+    } <= links(model)
+
+
+@pytest.mark.parametrize(
+    "manifest,content,source,code,data",
+    [
+        (
+            "pom.xml",
+            "<project/>",
+            "Controller.java",
+            '@RequestMapping("/api") class C { @GetMapping("/orders") public ResponseEntity<List<OrderDto>> list() {} }',
+            "OrderDto",
+        ),
+        (
+            "go.mod",
+            "module orders",
+            "main.go",
+            'http.HandleFunc("GET /api/orders", list)',
+            "Orders",
+        ),
+        (
+            "requirements.txt",
+            "fastapi",
+            "main.py",
+            '@app.get("/api/orders", response_model=list[OrderResponse])\ndef orders(): pass',
+            "OrderResponse",
+        ),
+        ("package.json", "{}", "server.js", 'app.get("/api/orders", list)', "Orders"),
+        (
+            "Orders.csproj",
+            "<Project/>",
+            "Program.cs",
+            'app.MapGet("/api/orders", ListOrders);',
+            "Orders",
+        ),
+    ],
+)
+def test_clients(tmp_path, manifest, content, source, code, data):
+    write(tmp_path, "api/" + manifest, content)
+    write(tmp_path, "api/" + source, code)
+    write(tmp_path, "ui/angular.json", "{}")
+    write(tmp_path, "ui/app.ts", "this.http.get<Order[]>('/api/orders')")
+    write(tmp_path, "ui/tests/fixture.ts", "app.post('/api/fake', create)")
+    model = scan(tmp_path)
+    assert ("Orders service", "Serving", "ui") in links(model)
+    assert ("Retrieve orders", "Access", data) in links(model)
+    assert "fake" not in json.dumps(model)
+
+
+def test_compact_ambiguous_routes(tmp_path):
+    for name in ("alpha", "beta"):
+        write(tmp_path, name + "/package.json", "{}")
+        write(
+            tmp_path,
+            name + "/server.js",
+            "\n".join(f'app.get("/api/items{i}", handler)' for i in range(300)),
+        )
+    write(tmp_path, "client/package.json", '{"dependencies":{"react":"18"}}')
+    write(tmp_path, "client/app.tsx", "axios.get('/api/items99')")
+    model = scan(tmp_path)
+    assert len(model["views"][0]["nodes"]) <= 26
+    assert not any(
+        dst == "client" and src.endswith("service") for src, _, dst in links(model)
+    )
+    assert not validate(model, strict=True)["errors"]
+
+
+def test_focus_on_connected_systems(tmp_path):
+    for i in range(50):
+        write(tmp_path, f"api{i}/package.json", "{}")
+        write(tmp_path, f"api{i}/index.js", f'app.get("/api/orders{i}", handler)')
+    write(tmp_path, "web/package.json", '{"dependencies":{"react":"18"}}')
+    write(tmp_path, "web/app.tsx", "fetch('/api/orders49')")
+    model = scan(tmp_path)
+    assert ("Orders49 service", "Serving", "web") in links(model)
+    assert len(model["views"][0]["nodes"]) <= 41
+    assert any(e["name"] == "43 additional applications" for e in model["elements"])
+
+
+def test_matching_worker_and_ui(tmp_path):
+    write(tmp_path, "orders/requirements.txt", "celery")
+    write(
+        tmp_path,
+        "orders/tasks.py",
+        "@shared_task\ndef deliver_order(message: OrderEvent): pass",
+    )
+    write(tmp_path, "api/go.mod", "module example/api")
+    write(tmp_path, "api/server.go", 'http.HandleFunc("POST /api/orders", create)')
+    write(tmp_path, "web/package.json", '{"dependencies":{"react":"18"}}')
+    write(tmp_path, "web/app.tsx", "fetch('/api/orders')")
+    model = scan(tmp_path)
+    assert ("Deliver order", "Access", "OrderEvent") in links(model)
+    assert ("Orders service", "Serving", "web") not in links(model)
