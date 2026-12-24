@@ -56,7 +56,13 @@ def check(model, strict, origin):
     return result["warnings"]
 
 
-def create(model, output, strict):
+def create(model, output, strict, *, existing_root=False):
+    if existing_root:
+        for path in (output / "architecture.yaml", output / "elements"):
+            if path.exists() or path.is_symlink():
+                raise ValueError(
+                    f"{path} already exists. Choose a new directory with --output."
+                )
     warnings = check(model, strict, "stdin")
     project = resource(model["model"], "Architecture")
     project["spec"].update(
@@ -65,8 +71,9 @@ def create(model, output, strict):
         relationships=[resource(r) for r in model["relationships"]],
         views=[resource(v, "View") for v in model["views"]],
     )
-    output.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=output.parent) as tmp:
+    if not existing_root:
+        output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=output if existing_root else output.parent) as tmp:
         folder = Path(tmp)
         elements = folder / "elements"
         elements.mkdir()
@@ -79,9 +86,21 @@ def create(model, output, strict):
         for view in model["views"]:
             if resolve_view(saved, view["id"]) != resolve_view(model, view["id"]):
                 raise ValueError(f"View {view['id']} changed during conversion")
-        output.mkdir()
-        elements.rename(output / elements.name)
-        manifest.rename(output / manifest.name)
+        if not existing_root:
+            output.mkdir()
+        destination = output / elements.name
+        elements.rename(destination)
+        try:
+            if existing_root:
+                # A concurrent scan or editor must never lose its manifest.
+                data = manifest.read_bytes()
+                with (output / manifest.name).open("xb") as stream:
+                    stream.write(data)
+            else:
+                manifest.rename(output / manifest.name)
+        except OSError:
+            destination.rename(elements)
+            raise
     for warning in warnings:
         print(warning, file=sys.stderr)
     return output / manifest.name

@@ -19,14 +19,13 @@ Run `archiyaml scan` from your source directory. Open the **Application Structur
 
 ```sh
 archiyaml scan . --dry-run
-archiyaml scan . -o architecture
-cd architecture
+archiyaml scan
 archiyaml validate --strict
 archiyaml diagram --viewpoint application
 archiyaml explore
 ```
 
-The default output is `architecture/architecture.yaml` and reusable YAML files in `architecture/elements/`. Choose a new directory on each run to protect hand edits. For example, run `archiyaml scan ../my-repo -o my-model`. Use `--dry-run` for validated JSON without writing files.
+The scanner writes `architecture.yaml` and `elements/` directly in the scanned project root. For example, `archiyaml scan ../my-repo` creates `../my-repo/architecture.yaml`. If either output already exists, the scan stops to protect your edits. Use `archiyaml scan ../my-repo -o my-model` to write a separate copy in a new directory. Use `--dry-run` for validated JSON without writing files.
 
 Suppose a storefront calls `GET /api/orders/42` and an orders controller declares `GET /api/orders/{id}` returning `OrderDto`. The scanner can infer these relationships.
 

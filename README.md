@@ -19,7 +19,7 @@ The Python library and CLI validate models and export JSON. The web viewer rende
 
 ## Explore 2.6
 
-Run [`archiyaml scan`](docs/cli.md#scan-a-codebase) in a .NET, Java, Python, Go, Node.js, React or Angular repository to generate an Application Structure viewpoint, a technology view and a combined overview in `architecture/architecture.yaml`. The development build groups API operations, UI connections, background jobs and data objects. Preview with `archiyaml scan --dry-run` or request a dependency inventory with `archiyaml scan --packages`.
+Run [`archiyaml scan`](docs/cli.md#scan-a-codebase) in a .NET, Java, Python, Go, Node.js, React or Angular repository to generate an Application Structure viewpoint, a technology view and a combined overview in `architecture.yaml` at the scanned project root. The development build groups API operations, UI connections, background jobs and data objects. Preview with `archiyaml scan --dry-run` or request a dependency inventory with `archiyaml scan --packages`.
 
 Start with `archiyaml wizard` or `archiyaml init --template microservices`. Try `archiyaml explore`, `archiyaml diagram --viewpoint overview` and `archiyaml score`. See [shared editing](docs/workspace.md#individual-editors), [desktop downloads](docs/installation.md#desktop-downloads), [VS Code](docs/installation.md#vs-code-and-yaml-language-server) and [Git review](docs/governance.md#git-review).
 

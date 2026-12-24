@@ -4,7 +4,7 @@ Historical downloads through 1.1.0 are [reissued builds](docs/releases.md#histor
 
 ## Unreleased
 
-Generate a compact Application Structure viewpoint with `archiyaml scan`. Inspect API resources, UI consumers, worker functions and data objects. Use `--packages` for the previous dependency inventory.
+Generate a compact Application Structure viewpoint with `archiyaml scan`. The scanner writes `architecture.yaml` and `elements/` directly in the scanned project root by default. Inspect API resources, UI consumers, worker functions and data objects. Use `--packages` for the previous dependency inventory.
 
 ## [2.6.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.0)
 

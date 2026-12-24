@@ -23,8 +23,7 @@ def register(new, commands):
         "-o",
         "--output",
         type=Path,
-        default=Path("architecture"),
-        help="New project directory (default architecture)",
+        help="New output directory (defaults to the scanned project root)",
     )
     inventory = scan.add_mutually_exclusive_group()
     inventory.add_argument(

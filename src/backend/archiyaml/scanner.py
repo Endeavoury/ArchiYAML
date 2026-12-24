@@ -430,7 +430,7 @@ def scan(root, local_only=False, *, include_packages=False):
 
 
 def run(args):
-    if not args.dry_run and args.output.exists():
+    if not args.dry_run and args.output is not None and args.output.exists():
         raise ValueError(
             f"{args.output} already exists. Choose a new directory with --output."
         )
@@ -439,7 +439,9 @@ def run(args):
         check(model, True, "scan")
         print(json.dumps(model, indent=2))
     else:
-        manifest = create(model, args.output, True)
+        manifest = create(
+            model, args.output or args.source, True, existing_root=args.output is None
+        )
         print(
             f"Created {manifest} with {len(model['elements'])} elements, {len(model['relationships'])} relationships and 3 views."
         )

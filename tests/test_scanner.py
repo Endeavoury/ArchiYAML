@@ -37,11 +37,12 @@ def test_scan_monorepo(tmp_path, monkeypatch, capsys):
     assert main(["scan", "--packages", "--dry-run"]) == 0
     data = capsys.readouterr().out
     assert "secret.example" not in data and "unused" not in data
-    assert not (tmp_path / "architecture").exists()
+    assert not (tmp_path / "architecture.yaml").exists()
+    assert not (tmp_path / "elements").exists()
     model = json.loads(data)
     assert model == scan(tmp_path, include_packages=True)
     assert main(["scan", "--packages"]) == 0
-    saved = load(tmp_path / "architecture/architecture.yaml")
+    saved = load(tmp_path / "architecture.yaml")
     assert not validate(saved, strict=True)["errors"]
     for view in ["application", "technology", "overview"]:
         assert resolve_view(saved, view) == resolve_view(model, view)
@@ -72,7 +73,7 @@ def test_scan_monorepo(tmp_path, monkeypatch, capsys):
         ("React support", "web"),
     } <= links
     assert main(["scan", "--packages"]) == 1
-    assert load(tmp_path / "architecture/architecture.yaml") == saved
+    assert load(tmp_path / "architecture.yaml") == saved
     assert all(
         not e["id"].startswith("dependency-") for e in scan(tmp_path, True)["elements"]
     )
@@ -161,7 +162,7 @@ def test_application_structure(tmp_path, monkeypatch):
     write(tmp_path, "web/app.tsx", "fetch(`/api/orders/${id}?token=private`)")
     write(tmp_path, "unused/package.json", '{"name":"unused"}')
     assert main(["scan"]) == 0
-    model = load(tmp_path / "architecture/architecture.yaml")
+    model = load(tmp_path / "architecture.yaml")
     assert not validate(model, strict=True)["errors"]
     view = model["views"][0]
     assert view["viewpoint"] == "Application Structure"
@@ -278,3 +279,27 @@ def test_matching_worker_and_ui(tmp_path):
     model = scan(tmp_path)
     assert ("Deliver order", "Access", "OrderEvent") in links(model)
     assert ("Orders service", "Serving", "web") not in links(model)
+
+
+def test_scan_defaults_to_source_root(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    write(tmp_path, "service/main.py", '@app.get("/orders")')
+    assert main(["scan", "service"]) == 0
+    assert (tmp_path / "service/elements").is_dir()
+    assert not (tmp_path / "architecture.yaml").exists()
+    assert not (tmp_path / "service/architecture").exists()
+    manifest = tmp_path / "service/architecture.yaml"
+    assert main(["scan", "service", "-o", "separate"]) == 0
+    assert load(manifest) == load(tmp_path / "separate/architecture.yaml")
+    monkeypatch.chdir(tmp_path / "service")
+    assert main(["validate", "--strict"]) == 0
+
+
+@pytest.mark.parametrize("existing", ["architecture.yaml", "elements/custom.yaml"])
+def test_scan_protects_existing_root_files(tmp_path, existing):
+    write(tmp_path, "main.py", "pass")
+    write(tmp_path, existing, "user edits")
+    before = list(tmp_path.iterdir())
+    assert main(["scan", str(tmp_path)]) == 1
+    assert set(tmp_path.iterdir()) == set(before)
+    assert (tmp_path / existing).read_text() == "user edits"
