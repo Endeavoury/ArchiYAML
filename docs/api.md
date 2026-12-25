@@ -72,7 +72,7 @@ The response has the same structure as a full project request. The API resolves 
 
 ## Access and errors
 
-Both ports bind to loopback by default. There is no authentication. Mount a dedicated directory containing only models intended for readers. Do not expose either service publicly without access controls.
+Both ports bind to loopback by default. Model reads and temporary uploads require no credentials. With SQLite enabled, record edits, layout changes and activity history require a bearer edit token. Revision checks and the event stream remain readable without a token. Mount a dedicated directory containing only models intended for readers. Do not expose either service publicly without access controls.
 
 Errors use a JSON object with an `error` message. Check the HTTP status before reading `data`. Invalid uploads return 400, missing resources 404, oversized requests 413, unsupported content types 415 and invalid models 422. An unavailable model directory returns 503. Unchecked relationship triples produce warnings in successful responses. Use the CLI's strict mode for release checks.
 

@@ -1,6 +1,6 @@
 # ArchiYAML terminal guide
 
-Install the [CLI](installation.md#install-the-cli) and start in a fresh directory. The following example creates an order service, a business process and a view connecting them.
+Browse the [command reference](commands.md) for all commands. Install the [CLI](installation.md#install-the-cli) and start in a fresh directory. The following example creates an order service, a business process and a view connecting them.
 
 ```sh
 archiyaml scaffold service orders
@@ -13,7 +13,7 @@ In the full-screen interface, use the arrows or `j` and `k` to navigate. Press T
 
 ## Scan a codebase
 
-Run `archiyaml scan` from your source directory. Open the **Application Structure Viewpoint** in the generated project to see what the applications do, which data they handle and which services a UI calls. This is the default starting in 2.6.1.
+Run `archiyaml scan` from your source directory. Open the **Application Structure Viewpoint** in the generated project to see what the applications do, which data they handle and which services a UI calls. This is the default starting in 2.6.1. See the [project scanner](scanner.md) for a runnable example and diagram.
 
 ### Example
 

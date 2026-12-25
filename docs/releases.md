@@ -18,7 +18,7 @@ gh release download "v$version" --repo Endeavoury/ArchiYAML
 sha256sum -c SHA256SUMS
 ```
 
-Each release includes two Docker archives, the Helm chart, the Python CLI wheel, separate Codex and Claude Code skill ZIPs, image digest references in `images.txt`, and SHA-256 checksums. No example or private model data is bundled.
+The current release includes the [VS Code extension and desktop downloads](installation.md#desktop-downloads), two Docker archives, the Helm chart, the Python CLI wheel, separate Codex and Claude Code skill ZIPs, image digest references in `images.txt`, and SHA-256 checksums. No example or private model data is bundled.
 
 ## Historical builds
 
@@ -69,7 +69,7 @@ kubectl port-forward svc/archiyaml-web 8080:8080
 kubectl port-forward svc/archiyaml-api 8000:8000
 ```
 
-The API has no built-in authentication. Restrict network access to trusted clients. An MCP client in the same namespace can use `http://archiyaml-api:8000/mcp` for this release name. The chart sets `ARCHIYAML_MCP_HOST` to the exact API service host and port.
+Model reads require no credentials. [Workspace edits](workspace.md#individual-editors) require a bearer token when enabled. Restrict network access to trusted clients. An MCP client in the same namespace can use `http://archiyaml-api:8000/mcp` for this release name. The chart sets `ARCHIYAML_MCP_HOST` to the exact API service host and port.
 
 ## Install the skills
 
@@ -94,13 +94,23 @@ Try “Which processes depend on Order tracking? Cite the relationship IDs and v
 
 ## Publish a release
 
-1. Set the same stable version in [pyproject.toml](../pyproject.toml) and both `version` and `appVersion` in [Chart.yaml](../charts/archiyaml/Chart.yaml). Add a row to the [security status table](../SECURITY.md#security-status-by-release) with the audit result and any upgrade guidance. Commit the changes and wait for branch CI to pass.
-2. Run the preflight below from the repository root with PyYAML and Helm installed. Use **Actions → CI and release → Run workflow** to test packaging without publication.
-3. Tag the tested commit and push that tag to publish. Verify the dependency audit on the tag and link its workflow run from the security status table.
+1. Set the same stable version in [pyproject.toml](../pyproject.toml) and both `version` and `appVersion` in [Chart.yaml](../charts/archiyaml/Chart.yaml).
+2. In `src/vscode/`, run `npm version X.Y.Z --no-git-tag-version` with the target version. Check the [extension manifest](../src/vscode/package.json) and both the top-level and root package versions in the [lockfile](../src/vscode/package-lock.json).
+3. Update the changelog, installation examples, release links and workflow release notes. Add a row to the [security status table](../SECURITY.md#security-status-by-release) with the audit result and upgrade guidance.
+4. Run the preflight below from the repository root with the [development dependencies](CONTRIBUTING.md#development-setup) and Helm installed. The release script checks Python and Helm versions. The documentation tests also check the VS Code versions.
+
+```sh
+python tools/release.py
+python -m pytest -q tests/test_documentation.py tests/test_release.py
+helm lint --strict charts/archiyaml
+```
+
+Commit and push the changes. Wait for branch CI to pass. Use **Actions → CI and release → Run workflow** to test packaging without publication.
+
+Tag the tested commit and push that tag to publish. Verify the dependency audit on the tag and link its workflow run from the security status table.
 
 ```sh
 version=$(python tools/release.py)
-helm lint --strict charts/archiyaml
 git tag -a "v$version" -m "Release ArchiYAML $version"
 git push origin "v$version"
 ```
@@ -119,7 +129,7 @@ If Pages serves the root of `master`, `index.html` and `intelligence/index.html`
 
 Only `gh-pages/` is uploaded as a [Pages artifact](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages). The refresh job needs `contents: write`. Deployment needs `pages: write` and `id-token: write`. The deployment runs from `master`, so the `github-pages` environment can stay restricted to that branch.
 
-To rebuild and deploy without republishing packages, run **Actions → Release demo → Run workflow** on `master`. Check [the deployed version](https://endeavoury.github.io/ArchiYAML/version.txt) against the release tag and [the site revision](https://endeavoury.github.io/ArchiYAML/revision.txt) against the commit that supplied the files.
+To rebuild without republishing packages, run **Actions → Release demo → Run workflow** on `master`. Check the [deployed version for branch hosting](https://endeavoury.github.io/ArchiYAML/gh-pages/version.txt) against the release tag. For this mode, use the [site commit history](https://github.com/Endeavoury/ArchiYAML/commits/master/gh-pages/) to identify the source revision. For Actions hosting, check `version.txt` and `revision.txt` relative to the deployment URL shown in the successful workflow run. Only the Actions artifact contains `revision.txt`.
 
 ## Release candidates
 

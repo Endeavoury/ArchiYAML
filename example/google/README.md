@@ -76,7 +76,7 @@ All 265 elements appear in at least two of the 84 views. The 465 relationships u
 
 ## Edit and verify
 
-Use Python 3.11+, Node.js 22+ and the repository root. The [pytest suite](test_google.py) follows the `test_*.py` convention. It checks sources, connectivity, record access, exports, shared viewpoints and individual view loading. The frontend test renders every diagram. The preview commands use the same renderer as the viewer.
+Use Python 3.11+, [Node.js 22.22.3+, 24.15.0+ or 26+](../../docs/compatibility.md#runtimes-and-delivery) and the repository root. The [pytest suite](test_google.py) follows the `test_*.py` convention. It checks sources, connectivity, record access, exports, shared viewpoints and individual view loading. The frontend test renders every diagram. The preview commands use the same renderer as the viewer.
 
 ```sh
 python -m pip install . pytest

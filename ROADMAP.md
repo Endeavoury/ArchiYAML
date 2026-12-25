@@ -1,17 +1,23 @@
-# ArchiYAML roadmap to 1.0.0
+# ArchiYAML roadmap
 
-The goal for 1.0.0 is to let a team author a model in YAML, trace a business dependency, review a proposed change in Git and share the result with colleagues and AI assistants.
+## Delivered in 2.x
 
-This roadmap tracks the 18 features delivered through 1.0.0. See the [changelog](CHANGELOG.md), [verification notes](docs/verification.md#10-release-evidence) and [migration guide](docs/migration.md).
+| Release | What changed |
+| --- | --- |
+| 2.6.1 | [Application Structure scans](docs/scanner.md) infer UI connections, API resources, workers and data. [Scanner migration](docs/migration.md#upgrade-the-scanner-from-260-to-261) explains the new output location. |
+| 2.6.0 | Dependency inventory for .NET, Java, Python, Go, Node.js, React and Angular projects |
+| 2.5.0 | [Shared SQLite editing](docs/workspace.md) and [native CLI downloads](docs/installation.md#desktop-downloads) |
+| 2.4.0 | [Governance, policy checks and Git review](docs/governance.md) |
+| 2.3.0 | [VS Code and YAML language server](docs/installation.md#vs-code-and-yaml-language-server) |
+| 2.2.0 | [Interactive diagrams and Mermaid export](docs/viewer.md) |
+| 2.1.0 | [Templates, migration, bulk edits and graph analysis](docs/cli.md#project-tools-and-architecture-intelligence) |
+| 2.0.0 | [CLI and YAML namespace rename](docs/migration.md#rename-the-cli-and-resource-namespace) |
 
-| Release | What users can do | Required features |
-| --- | --- | --- |
-| 0.6.0 | Start a project and correct modeling errors | Project scaffolding, relationship validation, actionable diagnostics |
-| 0.7.0 | Investigate dependencies across views | Impact analysis, multi-hop MCP queries |
-| 0.8.0 | Review architecture changes and their rationale | Semantic diff, linked decision records |
-| 0.9.0 | Enforce team standards and share models | Policy as code, quality dashboard, diagram export, ArchiMate exchange |
-| 1.0.0-rc.1 | Rehearse an upgrade with existing projects and integrations | Stable schema and API contracts |
-| 1.0.0 | Install the verified release | Six additional requirements below and all release checks |
+See the [changelog](CHANGELOG.md) for individual releases, including 1.1.0 and its terminal UI. [Propose a change](#propose-a-change) to suggest future work.
+
+## Historical milestones through 1.0.0
+
+The original roadmap tracked 18 features. The [verification notes](docs/verification.md#10-release-evidence) record the release checks.
 
 ## 0.6.0 — Create and validate a project
 

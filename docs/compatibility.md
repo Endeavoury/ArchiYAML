@@ -11,7 +11,7 @@ This page records the source tree's declared requirements and the versions exerc
 | Viewer development | Node.js 22.22.3+, 24.15.0+ or 26+ on the documented lines. CI uses 22. | [Viewer setup](viewer.md#development) |
 | Viewer build | Angular 22.3, TypeScript 6.0.x and the committed npm lockfile. The Docker build uses Node 26 and Caddy 2.11. | [Package manifest](../src/frontend/package.json) and [web image](../src/frontend/Dockerfile) |
 | Compose | Docker Compose with support for `--wait`. The two-project setup also requires `!override`. | [Override file](../compose.examples.yaml) |
-| Release downloads | Linux AMD64 image archives, Python wheel, Helm chart and client skill ZIPs. CI packages the chart with Helm 3.19.0. | [Release guide](releases.md) |
+| Release downloads | Linux AMD64 images, wheel, Helm chart, skill ZIPs, VSIX, native Linux x64, Windows x64 and macOS arm64 builds, Homebrew formula, WinGet manifest, digests and checksums. CI packages the chart with Helm 3.19.0. | [Release guide](releases.md) |
 
 Use `npm ci` with the lockfile. When upgrading Angular, check the TypeScript peer ranges of both the build package and compiler before changing the [Dependabot settings](../.github/dependabot.yml).
 
@@ -31,6 +31,6 @@ The 2.0.0 [namespace change](migration.md#rename-the-cli-and-resource-namespace)
 
 The [interface snapshot](contracts.json) lists CLI arguments, REST routes and read-only HTTP MCP input schemas. See the [API response guide](api.md), [MCP tools](mcp.md), [resource mapping](resources.md) and [normalized JSON schema](../src/contract/model.schema.json). The CLI returns 0 on success, 1 for failed operations or validation errors and 2 for invalid argument syntax. JSON consumers should ignore unrecognized fields.
 
-Within 2.x, existing documented fields, tool names, CLI options and routes retain their meaning. New optional fields and commands may appear. Deprecations are announced in the changelog with migration instructions before removal in a major release. Verified relationship checks may expand. Review validation changes before upgrading CI. Experimental workspace features, AI provider responses and visual layout coordinates can evolve independently.
+Within 2.x, existing documented fields, tool names, CLI options and routes retain their meaning. Command defaults can change. In particular, [2.6.1 changes the scanner output and destination](migration.md#upgrade-the-scanner-from-260-to-261). New optional fields and commands may appear. Deprecations are announced in the changelog with migration instructions before removal in a major release. Verified relationship checks may expand. Review validation changes before upgrading CI. Experimental workspace features, AI provider responses and visual layout coordinates can evolve independently.
 
 Maintainers regenerate the snapshot with `PYTHONPATH=src:src/backend python tools/contracts.py` after reviewing intentional changes. Run `python -m pytest -q tests/test_workspace.py` to check the snapshot and all three input formats.

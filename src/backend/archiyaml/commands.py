@@ -217,5 +217,6 @@ def register(commands):
             "--file", dest="explicit", type=Path, help="Explicit manifest path"
         )
     from .workbench import register as tools
-    tools(new,commands)
+
+    tools(new, commands)
     complete(commands)

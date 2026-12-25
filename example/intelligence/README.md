@@ -203,7 +203,7 @@ python -m pytest -q "$demo"
 
 ## Build the public viewer
 
-With Node.js 22+ and the CLI installed, use the same renderer to generate the [preview](intelligence.svg) and [static website](../../docs/viewer.md#github-pages).
+With [Node.js 22.22.3+, 24.15.0+ or 26+](../../docs/compatibility.md#runtimes-and-delivery) and the CLI installed, use the same renderer to generate the [preview](intelligence.svg) and [static website](../../docs/viewer.md#github-pages).
 
 ```sh
 demo="$PWD/example/intelligence"

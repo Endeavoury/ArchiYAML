@@ -26,7 +26,7 @@ Select a record and expand **Impact analysis** to follow a path or open **Qualit
 
 ## Independent images
 
-The Compose services use separate build contexts. Only the API has access to YAML files. Start either the API alone or both services.
+Both Compose builds use the repository root as their context, with separate Dockerfiles. Only the API mounts the model directory at runtime. Start either the API alone or both services.
 
 ```sh
 docker compose up -d --build --wait api
@@ -46,7 +46,7 @@ docker run -d --name web --network archiyaml -p 127.0.0.1:8080:8080 archiyaml-we
 
 Set `ARCHIYAML_PORT` and `ARCHIYAML_API_PORT` to change the host ports in Compose. For a separately hosted API, set `API_UPSTREAM` in the web container to a reachable backend address such as `api.internal:8000`. The default is `api:8000`.
 
-The HTTP service has no authentication. Keep the port local. Every visitor can read the models in the mounted directory. The viewer bundles scripts, icons and the Inter font locally and requires no CDN.
+Readers need no credentials. The optional SQLite workspace requires a token for edits and activity history. Keep the port local. Every visitor can read the models in the mounted directory. The viewer bundles scripts, icons and the Inter font locally and requires no CDN.
 
 ## Explore the diagram
 

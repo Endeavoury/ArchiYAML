@@ -33,7 +33,7 @@ For clients using an HTTP entry in `mcpServers`, use the following configuration
 }
 ```
 
-Use the API port directly. A client on the same Compose network can use `http://api:8000/mcp`. Loopback addresses refer to the client's own machine. Remote agents need a route to the API. This installation has no authentication and is intended for trusted local access. Keep it off the public internet.
+Use the API port directly. A client on the same Compose network can use `http://api:8000/mcp`. Loopback addresses refer to the client's own machine. Remote agents need a route to the API. The HTTP MCP endpoint requires no credentials and is intended for trusted local access. Keep it off the public internet.
 
 ## Example investigation
 
@@ -81,7 +81,7 @@ The following URIs are available through MCP `resources/read`. The last four are
 
 ## Data access and errors
 
-Only mounted projects are visible to agents. Browser uploads are temporary and unavailable through MCP. The service has no tools to modify files, execute commands or fetch URLs. Use a dedicated read-only model directory. Anyone with access can read included metadata and properties.
+Agents can read mounted projects and, when `ARCHIYAML_DB` is set, the current SQLite model as `workspace.yaml`. Reserve that filename when using the [shared workspace](workspace.md). Browser uploads are temporary and unavailable through MCP. The HTTP tools cannot edit projects. The [local editor](workspace.md#edit-through-mcp) runs separately over stdio. Use a dedicated read-only model directory. Anyone with access can read included metadata and properties.
 
 The API accepts top-level regular YAML files and their immediate element directories. It opens files relative to the workspace without following symlinks. Each snapshot is limited to 1,000 files, 8 MiB of YAML and 64 nesting levels. The Docker API runs on Linux.
 

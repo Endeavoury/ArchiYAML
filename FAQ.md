@@ -22,7 +22,7 @@ A mounted project is readable by clients with access to the service. An upload e
 
 ## Can an AI assistant edit a model?
 
-The authoring skill can write local YAML when its client has workspace permission. The MCP tools provide read-only access to mounted projects. See [AI integration](docs/ai-integration.md).
+The authoring skill can write local YAML when its client has workspace permission. The HTTP MCP server provides read-only access to mounted projects and the optional SQLite workspace. A separate [local MCP editor](docs/workspace.md#edit-through-mcp) can preview and apply a confirmed rename in SQLite. See [AI integration](docs/ai-integration.md).
 
 ## Can I use ArchiYAML for client work?
 

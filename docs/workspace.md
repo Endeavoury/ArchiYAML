@@ -23,7 +23,7 @@ python -m uvicorn --app-dir src/backend api.local:app --host 127.0.0.1 --port 80
 
 Open [the viewer](http://127.0.0.1:8000/viewer/) in two windows and select `workspace.yaml`. Choose an element, expand **Edit workspace**, enter the token and move the element. The viewer pins the displayed positions and saves the layout. Visible clients follow revision events and check every two seconds as a fallback. Close the editing panel to resume updates. A stale write returns HTTP 409. Reload before reapplying your move.
 
-The virtual project reserves the filename `workspace.yaml`. All connected readers can see it, including HTTP MCP clients. Layout writes, record edits and activity history require an edit token. Keep the service on loopback or use authenticated private infrastructure with TLS. Leave the token unset to disable browser writes. Keep the database on local storage and back it up. Each revision stores a full snapshot of up to 8 MiB.
+The virtual project reserves the filename `workspace.yaml`. All connected readers can see it, including HTTP MCP clients. Layout writes, record edits and activity history require an edit token. Keep the service on loopback or use authenticated private infrastructure with TLS. Unset both `ARCHIYAML_EDIT_TOKEN` and `ARCHIYAML_EDITORS` to disable browser writes. Keep the database on local storage and back it up. Each revision stores a full snapshot of up to 8 MiB.
 
 ## Review and undo
 

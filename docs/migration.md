@@ -2,6 +2,12 @@
 
 Choose a target from the [changelog](../CHANGELOG.md). Check its [security status](../SECURITY.md#security-status-by-release), license and [runtime requirements](compatibility.md) before changing an installation.
 
+## Upgrade the scanner from 2.6.0 to 2.6.1
+
+In 2.6.0, `archiyaml scan` generated a dependency inventory in `./architecture/` relative to the working directory. In 2.6.1 the default is an [Application Structure view](scanner.md) in the source directory. The scanner creates `architecture.yaml` and `elements/` there and stops if either already exists.
+
+To keep the previous behavior in a script, use `archiyaml scan . --packages -o architecture` from the project root with a fresh destination. For just local dependencies use `--local-only -o architecture`. To try the new view alongside an existing model, run `archiyaml scan . -o structure-review`, then `archiyaml validate structure-review/architecture.yaml --strict`. Review the generated files before merging hand edits. Existing YAML needs no conversion.
+
 ## Before changing versions
 
 Record the current image tags or digests, Helm values, CLI version and project revision. Keep a separate copy of the complete project directory, including element files. Record the IDs of a representative view and a relationship readers use.

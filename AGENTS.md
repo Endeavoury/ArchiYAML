@@ -2,11 +2,11 @@
 
 ## Project Structure
 
-ArchiYAML currently contains a root `README.md` with the project name and this contributor guide. There are no source, test, or asset directories yet. Keep the project overview and getting-started instructions in `README.md`. When adding the first implementation, document its entry point, directory layout, and prerequisites there.
+The CLI entry point is `archiyaml.cli:main` in `src/backend/archiyaml/`. REST and MCP live in `src/backend/api/`, the Angular viewer in `src/frontend/` and the editor extension in `src/vscode/`. See the [repository layout](docs/CONTRIBUTING.md#repository-layout) for contracts, skills and examples. Keep setup and entry points current in `README.md`.
 
 ## Local Development and Checks
 
-Run these commands from the repository root. The project has no build scripts, application entry point, or automated test suite yet.
+Use Python 3.11+ in a virtual environment. From the repository root, install with `python -m pip install -e '.[test,api]'` and run `python -m pytest -q`. See [testing](docs/testing.md) for example, frontend and release checks.
 
 - `git status --short` lists modified and untracked files.
 - `git diff` shows unstaged edits to tracked files.
@@ -17,7 +17,7 @@ When introducing a build or test tool, add the commands to install dependencies,
 
 ## Style and Naming
 
-Use Markdown headings in logical order, with one top-level title per document. Put commands, paths, and filenames in backticks. Use fenced code blocks for multiline examples and label them with the relevant language. No formatter, linter, or language-specific indentation standard is configured.
+Use Markdown headings in logical order, with one top-level title per document. Put commands, paths, and filenames in backticks. Use fenced code blocks for multiline examples and label them with the relevant language. Check Python with `ruff check src tools tests` and `ruff format --check src tools tests`.
 
 ## Testing Guidelines
 
@@ -25,6 +25,6 @@ Preview changed Markdown and follow any new instructions from the repository roo
 
 ## Commits and Pull Requests
 
-The only commit, `first commit`, establishes no recurring message convention. Use a short imperative subject that names the change, such as `Document local setup in README`.
+Use a short imperative subject that names the change, such as `Document local setup in README`.
 
 In each pull request, explain the change, why it is useful, and how you verified it. Link related issues when available. Include a rendered preview if formatting is central to the change.

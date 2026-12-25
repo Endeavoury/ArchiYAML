@@ -25,6 +25,7 @@ Start with `archiyaml wizard` or `archiyaml init --template microservices`. Try 
 
 | Goal | Start here |
 | --- | --- |
+| Scan a codebase or look up a command | [Project scanner](docs/scanner.md) · [CLI command reference](docs/commands.md) |
 | Edit YAML, explore dependencies and undo changes | [Terminal UI and CLI guide](docs/cli.md) · [Local browser preview](docs/cli.md#local-browser-preview) |
 | Generate YAML and trace business impact | [Claude Code and Codex walkthrough](docs/demo/README.md) · [Cross-layer queries](docs/mcp.md#cross-layer-analysis) |
 | Review changes in Git | [Semantic diff and pull request example](docs/mcp.md#review-two-revisions) · [Decision template](docs/decision-template.md) |
@@ -87,11 +88,13 @@ Open [Google](http://127.0.0.1:8080/?project=google.yaml#view/overview) or [US I
 
 See the [repository layout](docs/CONTRIBUTING.md#repository-layout) and [development setup](docs/CONTRIBUTING.md#development-setup) for the backend, frontend, YAML contract and agent skills.
 
+Run `python -m pytest -q tests/test_documentation.py` after installing the [development dependencies](docs/CONTRIBUTING.md#development-setup) to check links, CLI examples and reference coverage.
+
 Use the [testing guide](docs/testing.md) to choose a suite and the [release checklist](docs/verification.md) to verify packages.
 
 ## Contribute
 
-[Get support](SUPPORT.md) · [Roadmap to 1.0.0](ROADMAP.md) · [Contributing guide](docs/CONTRIBUTING.md) · [Open a pull request](https://github.com/Endeavoury/ArchiYAML/compare)
+[Get support](SUPPORT.md) · [Roadmap](ROADMAP.md) · [Contributing guide](docs/CONTRIBUTING.md) · [Open a pull request](https://github.com/Endeavoury/ArchiYAML/compare)
 
 [Governance](GOVERNANCE.md) · [Maintainers](MAINTAINERS.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Acknowledgements](ACKNOWLEDGEMENTS.md)
 
