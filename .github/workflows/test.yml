@@ -279,6 +279,12 @@ jobs:
               echo 'Shared workspaces and distribution. Collaborate with individual edit tokens, live revision updates, conflict detection and activity history. Download standalone CLI builds for Linux, macOS and Windows.'
               echo
             fi
+            if [[ "$VERSION" == "2.6.2" ]]; then
+              echo "The [accessibility guide](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/ACCESSIBILITY.md) covers keyboard navigation, text alternatives for diagrams and reporting barriers."
+              echo
+              echo 'This patch raises four Python dependency minimums, adds daily audits for VS Code extension tools, pins GitHub Actions and retries failed native uploads.'
+              echo
+            fi
             if [[ "$VERSION" == "2.6.1" ]]; then
               echo 'Generate a compact Application Structure viewpoint with `archiyaml scan`. The scanner writes `architecture.yaml` and `elements/` directly in the scanned project root by default. Inspect API resources, UI consumers, worker functions and data objects. Use `--packages` for the previous dependency inventory.'
               echo

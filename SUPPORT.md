@@ -4,6 +4,7 @@ Start with the [FAQ](FAQ.md) and [troubleshooting guide](docs/troubleshooting.md
 
 | Need | Where to go |
 | --- | --- |
+| Accessibility barrier | [Keyboard navigation, text alternatives and reporting](ACCESSIBILITY.md) |
 | Unexpected behavior | [Report a bug](https://github.com/Endeavoury/ArchiYAML/issues/new?template=bug_report.md) |
 | Missing capability | [Propose a feature](https://github.com/Endeavoury/ArchiYAML/issues/new?template=feature_request.md) |
 | Incorrect instructions or source | [Suggest a documentation correction](https://github.com/Endeavoury/ArchiYAML/issues/new?template=documentation.md) |

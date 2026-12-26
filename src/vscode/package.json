@@ -2,7 +2,7 @@
   "name": "archiyaml",
   "displayName": "ArchiYAML",
   "description": "ArchiMate YAML completions, diagnostics, hover documentation and live diagram preview",
-  "version": "2.6.1",
+  "version": "2.6.2",
   "publisher": "Endeavoury",
   "repository": "https://github.com/Endeavoury/ArchiYAML",
   "license": "SEE LICENSE IN LICENSE.md",

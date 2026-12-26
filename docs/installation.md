@@ -42,7 +42,7 @@ Review the [security boundaries](security-architecture.md) before granting other
 Install the CLI on your PATH, then install the VSIX from the matching GitHub release. Reload VS Code and open a trusted workspace. The extension activates for `architecture.yaml`, `*.archiyaml.yaml` and YAML files under `elements/`. Run **ArchiYAML: Open Live Diagram** from the Command Palette for a browser preview that refreshes on save.
 
 ```sh
-code --install-extension archiyaml-2.6.1.vsix
+code --install-extension archiyaml-2.6.2.vsix
 ```
 
 Hover over a kind for its definition. Complete a `kind:` value to see documented kinds. Open both endpoint files, put `source` and `target` below the relationship kind and invoke completion again to see locally verified relationships. Diagnostics check the current buffer. Run `archiyaml validate --strict` for cross-file checks.
@@ -53,11 +53,11 @@ To build the extension from the repository root, run `npm ci --prefix src/vscode
 
 ## Desktop downloads
 
-Download the assets for [2.6.1](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.1) into an empty directory and follow the [checksum instructions](releases.md#download-a-version). Choose the CPU and operating system matching your computer. The standalone CLI includes the local viewer and templates. Use the Python package with API dependencies for the MCP workspace editor.
+Download the assets for [2.6.2](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.2) into an empty directory and follow the [checksum instructions](releases.md#download-a-version). Choose the CPU and operating system matching your computer. The standalone CLI includes the local viewer and templates. Use the Python package with API dependencies for the MCP workspace editor.
 
 - On Linux x86-64 or macOS with Apple silicon, extract the corresponding native `.tar.gz` archive. Place the executable `archiyaml` on your PATH.
 - On Windows x64, download the standalone executable and rename it to `archiyaml.exe` in a directory on your PATH. Alternatively, with local manifests enabled, use `winget install --manifest .\Endeavoury.ArchiYAML.yaml`.
-- For pipx, run `pipx install ./archiyaml-2.6.1-py3-none-any.whl` with Python 3.11 or newer.
+- For pipx, run `pipx install ./archiyaml-2.6.2-py3-none-any.whl` with Python 3.11 or newer.
 - For Homebrew, copy the verified formula to a local tap. The example creates the tap once.
 
 ```sh

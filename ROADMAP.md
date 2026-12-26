@@ -4,6 +4,7 @@
 
 | Release | What changed |
 | --- | --- |
+| 2.6.2 | [Accessibility guide](ACCESSIBILITY.md), expanded dependency audits and more reliable native builds |
 | 2.6.1 | [Application Structure scans](docs/scanner.md) infer UI connections, API resources, workers and data. [Scanner migration](docs/migration.md#upgrade-the-scanner-from-260-to-261) explains the new output location. |
 | 2.6.0 | Dependency inventory for .NET, Java, Python, Go, Node.js, React and Angular projects |
 | 2.5.0 | [Shared SQLite editing](docs/workspace.md) and [native CLI downloads](docs/installation.md#desktop-downloads) |

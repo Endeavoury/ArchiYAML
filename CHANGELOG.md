@@ -4,6 +4,12 @@ Historical downloads through 1.1.0 are [reissued builds](docs/releases.md#histor
 
 ## Unreleased
 
+## [2.6.2](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.2)
+
+- Use the [accessibility guide](ACCESSIBILITY.md) to navigate the viewer with a keyboard, read connections as text and report barriers.
+- Raise the minimum versions of ruamel.yaml, argcomplete, Rich and rich-argparse. Daily dependency audits now cover the VS Code extension tools.
+- Pin GitHub Actions to commits, limit checkout credentials and retry failed native uploads. Routine macOS checks use Intel runners. Release builds still target Apple Silicon.
+
 ## [2.6.1](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.1)
 
 Generate a compact Application Structure viewpoint with `archiyaml scan`. The scanner writes `architecture.yaml` and `elements/` directly in the scanned project root by default. Inspect API resources, UI consumers, worker functions and data objects. Use `--packages` for the previous dependency inventory.
