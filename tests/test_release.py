@@ -122,28 +122,29 @@ def test_helm_services(claim):
             assert "emptyDir" in volume
 
 
-def test_native_installer_manifests(tmp_path):
+@pytest.mark.parametrize(("machine", "cpu"), [("arm64", "arm"), ("x86_64", "intel")])
+def test_native_installer_manifests(tmp_path, machine, cpu):
     import hashlib
     import tarfile
 
     from tools.installers import generate
 
     (tmp_path / "LICENSE").write_text("License")
-    for platform in ("linux-x86_64", "darwin-arm64"):
+    for platform in ("linux-x86_64", f"darwin-{machine}"):
         (tmp_path / f"archiyaml-2.5.0-{platform}").write_bytes(b"native")
     with pytest.raises(ValueError):
         generate(tmp_path, "2.5.0")
     (tmp_path / "archiyaml-2.5.0-windows-x86_64.exe").write_bytes(b"test")
     generate(tmp_path, "2.5.0")
+    formula = (tmp_path / "archiyaml.rb").read_text()
+    assert f"on_macos do\n    on_{cpu} do" in formula
+    assert f"archiyaml-2.5.0-darwin-{machine}.tar.gz" in formula
     manifest = yaml.safe_load((tmp_path / "Endeavoury.ArchiYAML.yaml").read_text())
     assert (
         manifest["Installers"][0]["InstallerSha256"]
         == hashlib.sha256(b"test").hexdigest().upper()
     )
     for path in tmp_path.glob("*.tar.gz"):
-        assert (
-            hashlib.sha256(path.read_bytes()).hexdigest()
-            in (tmp_path / "archiyaml.rb").read_text()
-        )
+        assert hashlib.sha256(path.read_bytes()).hexdigest() in formula
         with tarfile.open(path) as archive:
             assert archive.getmember("archiyaml").mode == 0o755
