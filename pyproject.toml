@@ -12,7 +12,7 @@ dependencies = [
     "PyYAML>=6.0.5,<7",
     "jsonschema>=4.26.0,<5",
     "ruamel.yaml>=0.19.1,<0.20",
-    "argcomplete>=3.5,<4",
+    "argcomplete>=3.9.3,<4",
     "rich>=13.9,<16",
     "rich-argparse>=1.6,<2",
 ]
