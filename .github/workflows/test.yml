@@ -129,10 +129,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Avoid the congested ARM pool on routine runs. Keep release builds on ARM.
+        # The ARM pool could not start the 2.6.3 release build. Use the tested Intel runner for 2.6.4.
         os:
           - ubuntu-22.04
-          - ${{ (github.ref_type == 'tag' || github.event_name == 'workflow_dispatch') && 'macos-latest' || 'macos-26-intel' }}
+          - ${{ ((github.ref_type == 'tag' && github.ref_name != 'v2.6.4') || github.event_name == 'workflow_dispatch') && 'macos-latest' || 'macos-26-intel' }}
           - windows-2025
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -279,7 +279,13 @@ jobs:
               echo 'Shared workspaces and distribution. Collaborate with individual edit tokens, live revision updates, conflict detection and activity history. Download standalone CLI builds for Linux, macOS and Windows.'
               echo
             fi
-            if [[ "$VERSION" == "2.6.3" ]]; then
+            if [[ "$VERSION" == "2.6.4" ]]; then
+              echo 'Visit the [ArchiYAML website](https://endeavoury.github.io/ArchiYAML/) for a walkthrough of four architecture levels and live [Google](https://endeavoury.github.io/ArchiYAML/google/) and [US Intelligence](https://endeavoury.github.io/ArchiYAML/intelligence/) examples.'
+              echo
+              echo 'The standalone macOS build and Homebrew formula target Intel for this release. On Apple silicon, install the Python wheel with pipx.'
+              echo
+            fi
+            if [[ "$VERSION" == "2.6.3" || "$VERSION" == "2.6.4" ]]; then
               echo 'The API container now uses Python 3.15 slim and the minimum MCP version is 2.4.1 (#22, #25). The viewer updates Angular CDK to 22.3.5 and Lucide to 1.96.0 (#24, #26, #27). The VS Code extension updates vscode-languageclient to 12.0.0 (#23).'
               echo
             fi

@@ -7,11 +7,11 @@ This page records the source tree's declared requirements and the versions exerc
 | Component | Baseline | Evidence |
 | --- | --- | --- |
 | Python library and CLI | Python 3.11 or newer. CI exercises 3.11 and 3.14. | [Package metadata](../pyproject.toml) and [CI](../.github/workflows/test.yml) |
-| API container | Python 3.12 on Linux. The workspace reader uses Linux filesystem flags. | [API image](../src/backend/api/Dockerfile) |
+| API container | Python 3.15 on Linux. The workspace reader uses Linux filesystem flags. | [API image](../src/backend/api/Dockerfile) |
 | Viewer development | Node.js 22.22.3+, 24.15.0+ or 26+ on the documented lines. CI uses 22. | [Viewer setup](viewer.md#development) |
 | Viewer build | Angular 22.3, TypeScript 6.0.x and the committed npm lockfile. The Docker build uses Node 26 and Caddy 2.11. | [Package manifest](../src/frontend/package.json) and [web image](../src/frontend/Dockerfile) |
 | Compose | Docker Compose with support for `--wait`. The two-project setup also requires `!override`. | [Override file](../compose.examples.yaml) |
-| Release downloads | Linux AMD64 images, wheel, Helm chart, skill ZIPs, VSIX, native Linux x64, Windows x64 and macOS arm64 builds, Homebrew formula, WinGet manifest, digests and checksums. CI packages the chart with Helm 3.19.0. | [Release guide](releases.md) |
+| Release downloads | Linux AMD64 images, wheel, Helm chart, skill ZIPs, VSIX, native Linux x64, Windows x64 and Intel macOS builds for 2.6.4 (use the wheel on Apple silicon), Homebrew formula, WinGet manifest, digests and checksums. CI packages the chart with Helm 3.19.0. | [Release guide](releases.md) |
 
 Use `npm ci` with the lockfile. When upgrading Angular, check the TypeScript peer ranges of both the build package and compiler before changing the [Dependabot settings](../.github/dependabot.yml).
 

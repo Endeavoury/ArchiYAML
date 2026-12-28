@@ -4,7 +4,15 @@ Historical downloads through 1.1.0 are [reissued builds](docs/releases.md#histor
 
 ## Unreleased
 
-## [2.6.3](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.3)
+## [2.6.4](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.4)
+
+- The [product homepage](https://endeavoury.github.io/ArchiYAML/) explains the features and shows how a YAML relationship maps to a diagram across four architecture levels.
+- Open [Google](https://endeavoury.github.io/ArchiYAML/google/) or [US Intelligence](https://endeavoury.github.io/ArchiYAML/intelligence/) from the homepage. Old Google diagram links still work. Select the ArchiYAML logo in either example to return home.
+- This release includes the dependency updates below. The standalone Mac download and Homebrew formula target Intel for 2.6.4. On Apple silicon, [install the wheel](docs/installation.md#desktop-downloads).
+
+## [2.6.3](https://github.com/Endeavoury/ArchiYAML/tree/v2.6.3) (source tag only)
+
+The macOS runner was unavailable during publication. Use 2.6.4 for downloads.
 
 - The API container now uses `python:3.15-slim`. The MCP dependency requires version 2.4.1 or later within the 2.x series (#22, #25).
 - The viewer now uses Angular CDK 22.3.5 and Lucide 1.96.0 (#24, #26, #27).
