@@ -1,6 +1,6 @@
 # ArchiYAML terminal guide
 
-Browse the [command reference](commands.md) for all commands. Install the [CLI](installation.md#install-the-cli) and start in a fresh directory. The following example creates an order service, a business process and a view connecting them.
+Try the [CLI examples](https://archiyaml.com/cli/) or browse the [command reference](commands.md) for all commands. Install the [CLI](installation.md#install-the-cli) and start in a fresh directory. The following example creates an order service, a business process and a view connecting them.
 
 ```sh
 archiyaml scaffold service orders

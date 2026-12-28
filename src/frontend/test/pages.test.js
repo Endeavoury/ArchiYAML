@@ -156,12 +156,12 @@ function common(window, folder = output) {
   });
 }
 
-test("Demos is a standalone copy of the two homepage projects", () => {
+test("Demos expands the two homepage projects with live view links", () => {
   const { document } = home();
   const demos = page("demos").document;
   assert.equal(demos.querySelectorAll("main > *").length, 1);
   assert.equal(demos.querySelector("main .story"), null);
-  assert.equal(demos.querySelectorAll("main a").length, 2);
+  assert.equal(demos.querySelectorAll(".projects article").length, 2);
   assert.equal(demos.querySelector("nav [aria-current]").textContent, "Demos");
   for (const selector of ["nav a[href='demos/']", ".secondary"]) {
     assert.equal(document.querySelector(selector).href, demos.URL);
@@ -172,11 +172,70 @@ test("Demos is a standalone copy of the two homepage projects", () => {
   }
   const projects = (doc) =>
     [...doc.querySelectorAll(".projects article")].map((article) => ({
-      text: article.textContent.trim().replace(/\s+/g, " "),
+      text: article.querySelector("p").textContent.trim().replace(/\s+/g, " "),
       target: article.querySelector("a").href,
       image: article.querySelector("img").src,
     }));
   assert.deepEqual(projects(demos), projects(document));
+  for (const card of demos.querySelectorAll(".projects article")) {
+    const id = card.querySelector(".button").pathname.split("/").at(-2);
+    const model = JSON.parse(
+      readFileSync(output + id + "/model.json", "utf8"),
+    ).data;
+    assert.deepEqual(
+      [...card.querySelectorAll(".metrics strong")].map((node) =>
+        Number(node.textContent),
+      ),
+      [model.elements.length, model.relationships.length, model.views.length],
+    );
+    const links = [...card.querySelectorAll(".view-links a")];
+    assert.equal(links.length, 3);
+    for (const link of links) {
+      assert.equal(link.pathname, card.querySelector(".button").pathname);
+      assert.ok(
+        model.views.some(
+          (view) =>
+            link.hash === "#view/" + view.id &&
+            link.querySelector("small").textContent === view.name,
+        ),
+      );
+    }
+  }
+});
+
+test("Features covers seven layers and the full type catalog, with CLI examples outside the header", () => {
+  const features = page("features").document;
+  for (const doc of [
+    home().document,
+    features,
+    page("demos").document,
+    page("documentation").document,
+    page("cli").document,
+  ])
+    assert.equal(doc.querySelector('header a[href$="cli/"]'), null);
+  const links = [...features.querySelectorAll(".coverage ol a")];
+  const walkthrough = page("how-it-works").document;
+  assert.deepEqual(
+    links.map((a) => a.hash),
+    [...walkthrough.querySelectorAll(".layers a")].map((a) => a.hash),
+  );
+  assert.equal(links.length, 7);
+  assert.equal(features.querySelector(".facts strong").textContent, "7");
+  assert.match(
+    features.querySelector(".facts").textContent,
+    /All types available/,
+  );
+  const types = Object.values(
+    JSON.parse(readFileSync("../contract/kinds.json", "utf8")),
+  ).filter((kind) => kind.category !== "resource");
+  assert.equal(
+    Number(features.querySelector(".facts li:nth-child(2) strong").textContent),
+    types.length,
+  );
+  assert.match(
+    readFileSync(output + "documentation/docs/cli.html", "utf8"),
+    /https:\/\/archiyaml.com\/cli\//,
+  );
 });
 
 function tour(hash = "") {

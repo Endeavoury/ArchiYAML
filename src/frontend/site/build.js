@@ -147,6 +147,49 @@ function demos(home) {
     title.textContent = heading.textContent;
     heading.replaceWith(title);
   }
+  section
+    .querySelector("h1")
+    .insertAdjacentHTML(
+      "afterend",
+      '<p class="intro-text">Open a model in your browser or jump straight to a question. Select an element to inspect its connections, then follow it into another view. Both scenarios are fictional and use public sources.</p>',
+    );
+  const questions = {
+    google: [
+      ["search-lag", "Why does Search still show the old venue?"],
+      ["retry", "How can the bookshop avoid duplicate notices?"],
+      ["outcomes", "Why do 48 bookings produce only 35 measured events?"],
+    ],
+    intelligence: [
+      ["intelligence-tools", "How do analysts map access to a berth?"],
+      [
+        "evidence-check",
+        "Can the ship enter the channel but still fail to unload?",
+      ],
+      ["follow-up", "Where do unanswered questions go after the briefing?"],
+    ],
+  };
+  for (const card of section.querySelectorAll(".projects article")) {
+    const launch = card.querySelector("a");
+    const id = launch.getAttribute("href").split("/")[1];
+    const model = JSON.parse(read(`../../example/${id}/exports/${id}.json`));
+    const metrics = ["elements", "relationships", "views"].map(
+      (key) => `<li><strong>${model[key].length}</strong> ${key}</li>`,
+    );
+    const links = questions[id].map(([viewId, question]) => {
+      const view = model.views.find((v) => v.id === viewId);
+      if (!view) throw Error(`Missing demo view ${id}/${viewId}`);
+      return `<li><a href="../${id}/#view/${view.id}"><span><small>${escape(view.name)}</small>${escape(question)}</span><svg aria-hidden="true"><use href="../site/icons.svg#arrow"/></svg></a></li>`;
+    });
+    launch.className = "button";
+    launch.insertAdjacentHTML(
+      "beforebegin",
+      `<ul class="metrics">${metrics.join("")}</ul>`,
+    );
+    card.insertAdjacentHTML(
+      "beforeend",
+      `<section class="view-links"><h3>Explore by question</h3><ul>${links.join("")}</ul></section>`,
+    );
+  }
   return section.outerHTML;
 }
 

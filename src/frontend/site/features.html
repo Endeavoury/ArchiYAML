@@ -1,15 +1,64 @@
-<section class="wrap block">
-  <p class="eyebrow">Features</p>
-  <h1>From the first scan to code review.</h1>
-  <p class="intro-text">
-    Keep a single model in your repository. Use it to answer design questions,
-    agree on standards and share diagrams with everyone who depends on your
-    systems.
-  </p>
+<section class="feature-intro">
+  <div class="wrap block">
+    <div>
+      <p class="eyebrow">Features</p>
+      <h1>One model.<br /><span>Connected views.</span></h1>
+      <p class="intro-text">
+        If the tracking runtime fails, can staff still fulfill orders? Follow
+        the links from infrastructure to software to business processes, then
+        inspect the YAML behind each connection.
+      </p>
+      <a class="button" href="../how-it-works/#technology"
+        >Inspect the YAML
+        <svg aria-hidden="true"><use href="site/icons.svg#arrow" /></svg
+      ></a>
+    </div>
+    <div
+      class="diagram dependency"
+      role="group"
+      aria-label="Order tracking dependencies"
+    >
+      <a class="node technology" href="../how-it-works/#technology"
+        ><small>Node</small><strong>Tracking runtime</strong></a
+      >
+      <span>Realization</span>
+      <a class="node" href="../how-it-works/#application"
+        ><small>ApplicationService</small><strong>Order tracking</strong></a
+      >
+      <span>Serving</span>
+      <a class="node business" href="../how-it-works/#business"
+        ><small>BusinessProcess</small><strong>Fulfill order</strong></a
+      >
+    </div>
+  </div>
+</section>
+<ul class="wrap facts" aria-label="Modeling coverage">
+  <li>
+    <svg aria-hidden="true"><use href="site/icons.svg#layers" /></svg
+    ><strong>7</strong><span>Architecture layers</span>
+  </li>
+  <li>
+    <svg aria-hidden="true"><use href="site/icons.svg#box" /></svg
+    ><strong>73</strong
+    ><span>ArchiMate® types<small>All types available</small></span>
+  </li>
+  <li>
+    <svg aria-hidden="true"><use href="site/icons.svg#view" /></svg
+    ><strong>25</strong><span>Recommended views</span>
+  </li>
+  <li>
+    <svg aria-hidden="true"><use href="site/icons.svg#code" /></svg
+    ><strong>7</strong><span>Supported stacks</span>
+  </li>
+</ul>
+
+<section class="wrap block workflow">
+  <p class="eyebrow">Workflow</p>
+  <h2>From the first scan to code review.</h2>
   <div class="features">
     <article>
       <svg aria-hidden="true"><use href="site/icons.svg#scan" /></svg>
-      <h2>Map a codebase</h2>
+      <h3>Map a codebase</h3>
       <p>
         Find API routes, UI calls and background jobs in .NET, Java, Python, Go,
         Node.js, React and Angular projects. Preview the inferred connections
@@ -19,7 +68,7 @@
     </article>
     <article>
       <svg aria-hidden="true"><use href="site/icons.svg#code" /></svg>
-      <h2>Write a model in your editor</h2>
+      <h3>Write a model in your editor</h3>
       <p>
         Give each element a stable ID and reuse it across views. Get completions
         and diagnostics in VS Code, then save to refresh a local diagram.
@@ -31,7 +80,7 @@
     </article>
     <article>
       <svg aria-hidden="true"><use href="site/icons.svg#check" /></svg>
-      <h2>Validate in CI</h2>
+      <h3>Validate in CI</h3>
       <p>
         Check references and relationships against rules drawn from ArchiMate
         3.2. Add team policies for service ownership, lifecycle or
@@ -41,7 +90,7 @@
     </article>
     <article>
       <svg aria-hidden="true"><use href="site/icons.svg#diff" /></svg>
-      <h2>Review what changed</h2>
+      <h3>Review what changed</h3>
       <p>
         Compare two Git revisions by element, relationship and view. Trace the
         impact of a changed service through the processes that depend on it.
@@ -52,7 +101,7 @@
     </article>
     <article>
       <svg aria-hidden="true"><use href="site/icons.svg#team" /></svg>
-      <h2>Share a workspace</h2>
+      <h3>Share a workspace</h3>
       <p>
         Invite editors with individual tokens, follow live revisions and inspect
         activity history. Present a diagram or export the whole view as SVG, PNG
@@ -62,7 +111,7 @@
     </article>
     <article>
       <svg aria-hidden="true"><use href="site/icons.svg#share" /></svg>
-      <h2>Connect your tools</h2>
+      <h3>Connect your tools</h3>
       <p>
         Query the same model through Python, REST or MCP. Ask Codex or Claude
         Code to explain a dependency with the IDs and views that support its
@@ -74,21 +123,59 @@
     </article>
   </div>
 </section>
-<ul class="wrap facts" aria-label="Modeling coverage">
-  <li>
-    <svg aria-hidden="true"><use href="site/icons.svg#layers" /></svg
-    ><strong>4</strong><span>Architecture levels</span>
-  </li>
-  <li>
-    <svg aria-hidden="true"><use href="site/icons.svg#box" /></svg
-    ><strong>73</strong><span>ArchiMate® types</span>
-  </li>
-  <li>
-    <svg aria-hidden="true"><use href="site/icons.svg#view" /></svg
-    ><strong>25</strong><span>Recommended views</span>
-  </li>
-  <li>
-    <svg aria-hidden="true"><use href="site/icons.svg#code" /></svg
-    ><strong>7</strong><span>Supported stacks</span>
-  </li>
-</ul>
+
+<section class="coverage">
+  <div class="wrap block">
+    <div>
+      <p class="eyebrow">Modeling coverage</p>
+      <h2>Seven layers, from motivation to the physical world.</h2>
+      <p class="intro-text">
+        All 73 ArchiMate® 3.2 types are available. Choose from 60 element types,
+        2 junction variants and 11 relationship types. Each has a definition,
+        modeling guidance and a worked YAML example.
+      </p>
+      <a class="inspect" href="../documentation/docs/kinds/README.html"
+        >Browse all 73 types
+        <svg aria-hidden="true"><use href="site/icons.svg#arrow" /></svg
+      ></a>
+    </div>
+    <ol aria-label="Explore the seven layers">
+      <li>
+        <a href="../how-it-works/#motivation"
+          >Motivation <span>Driver → Goal</span></a
+        >
+      </li>
+      <li>
+        <a href="../how-it-works/#strategy"
+          >Strategy <span>Capability → Goal</span></a
+        >
+      </li>
+      <li>
+        <a href="../how-it-works/#migration"
+          >Implementation &amp; Migration
+          <span>Work package → Deliverable</span></a
+        >
+      </li>
+      <li>
+        <a href="../how-it-works/#business"
+          >Business <span>Process → Capability</span></a
+        >
+      </li>
+      <li>
+        <a href="../how-it-works/#application"
+          >Application <span>Service → Process</span></a
+        >
+      </li>
+      <li>
+        <a href="../how-it-works/#technology"
+          >Technology <span>Node → Service</span></a
+        >
+      </li>
+      <li>
+        <a href="../how-it-works/#physical"
+          >Physical <span>Facility → Node</span></a
+        >
+      </li>
+    </ol>
+  </div>
+</section>
