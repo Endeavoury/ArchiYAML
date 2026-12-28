@@ -279,6 +279,10 @@ jobs:
               echo 'Shared workspaces and distribution. Collaborate with individual edit tokens, live revision updates, conflict detection and activity history. Download standalone CLI builds for Linux, macOS and Windows.'
               echo
             fi
+            if [[ "$VERSION" == "2.6.3" ]]; then
+              echo 'The API container now uses Python 3.15 slim and the minimum MCP version is 2.4.1 (#22, #25). The viewer updates Angular CDK to 22.3.5 and Lucide to 1.96.0 (#24, #26, #27). The VS Code extension updates vscode-languageclient to 12.0.0 (#23).'
+              echo
+            fi
             if [[ "$VERSION" == "2.6.2" ]]; then
               echo "The [accessibility guide](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/ACCESSIBILITY.md) covers keyboard navigation, text alternatives for diagrams and reporting barriers."
               echo

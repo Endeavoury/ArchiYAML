@@ -4,6 +4,12 @@ Historical downloads through 1.1.0 are [reissued builds](docs/releases.md#histor
 
 ## Unreleased
 
+## [2.6.3](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.3)
+
+- The API container now uses `python:3.15-slim`. The MCP dependency requires version 2.4.1 or later within the 2.x series (#22, #25).
+- The viewer now uses Angular CDK 22.3.5 and Lucide 1.96.0 (#24, #26, #27).
+- The VS Code extension now uses vscode-languageclient 12.0.0 (#23).
+
 ## [2.6.2](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.2)
 
 - Use the [accessibility guide](ACCESSIBILITY.md) to navigate the viewer with a keyboard, read connections as text and report barriers.
