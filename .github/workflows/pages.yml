@@ -12,7 +12,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: release-demo
+  # A branch CI completion skips all jobs. Keep it out of the deployment queue.
+  group: ${{ github.event_name == 'workflow_run' && !startsWith(github.event.workflow_run.head_branch, 'v') && github.run_id || 'release-demo' }}
   cancel-in-progress: false
 
 jobs:
@@ -128,12 +129,17 @@ jobs:
     if: ${{ !cancelled() && needs.package.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ needs.package.outputs.revision }}
+          persist-credentials: false
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
         id: deployment
       - name: Verify the deployed commit
@@ -141,18 +147,28 @@ jobs:
           SITE: ${{ steps.deployment.outputs.page_url }}
           REVISION: ${{ needs.package.outputs.revision }}
         run: |
+          matches() {
+            curl -fsSL --max-time 15 "${SITE%/}/$1?run=$GITHUB_RUN_ID-$attempt" -o "$RUNNER_TEMP/page" || return 1
+            cmp "$RUNNER_TEMP/page" "$2"
+          }
           check_site() {
-            local page
-            [[ "$(curl -fsSL --max-time 10 "${SITE%/}/revision.txt?run=$GITHUB_RUN_ID-$attempt")" == "$REVISION" ]] || return 1
-            curl -fsSL --max-time 15 "${SITE%/}/?revision=$REVISION" -o "$RUNNER_TEMP/home.html" || return 1
-            grep -q 'id="examples"' "$RUNNER_TEMP/home.html" || return 1
-            for page in features how-it-works cli documentation; do
-              curl -fsSL --max-time 15 "${SITE%/}/$page/?revision=$REVISION" -o "$RUNNER_TEMP/section.html" || return 1
-              grep -q '<main id="main"' "$RUNNER_TEMP/section.html" || return 1
-            done
-            for page in google/index.html intelligence/index.html; do
-              curl -fsSL --max-time 15 "${SITE%/}/$page?revision=$REVISION" -o "$RUNNER_TEMP/demo.html" || return 1
-              grep -q 'data-project=' "$RUNNER_TEMP/demo.html" || return 1
+            local page prefix="" revision
+            if revision=$(curl -fsL --max-time 10 "${SITE%/}/revision.txt?run=$GITHUB_RUN_ID-$attempt"); then
+              [[ "$revision" == "$REVISION" ]] || return 1
+            else
+              # Branch hosting serves the checkout, including the entry points.
+              prefix="gh-pages/"
+              for page in index.html site/forward.js site/home.css site/common.js site/home.js site/architecture.svg; do
+                matches "$page" "$page" || return 1
+              done
+              for page in features how-it-works cli documentation google intelligence; do
+                matches "$page/index.html" "$page/index.html" || return 1
+              done
+            fi
+            for page in index.html version.txt site/home.css site/common.js site/home.js site/architecture.svg \
+                features/index.html how-it-works/index.html cli/index.html documentation/index.html \
+                documentation/README.html google/index.html intelligence/index.html google/model.json intelligence/model.json; do
+              matches "$prefix$page" "gh-pages/$page" || return 1
             done
           }
           for attempt in {1..30}; do
