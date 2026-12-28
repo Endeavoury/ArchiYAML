@@ -474,3 +474,122 @@ test("documentation follows the model catalog and preserves expanded topics whil
   assert.deepEqual(open(), before);
   assert.equal(library.querySelectorAll("details[hidden]").length, 0);
 });
+
+test("the viewer keeps the full sidebar while switching between related and distant documents", async () => {
+  const window = page("documentation");
+  const { document } = window;
+  const root = window.location.href;
+  window.scrollTo = () => {};
+  const requests = [];
+  window.fetch = async (url) => {
+    requests.push(url.href);
+    const path = url.pathname.split("/documentation/")[1] || "index.html";
+    return {
+      ok: true,
+      text: async () => readFileSync(output + "documentation/" + path, "utf8"),
+    };
+  };
+  common(window);
+  const tree = document.querySelector(".shelves");
+  const active = () => tree.querySelector('[aria-current="page"]');
+  assert.equal(active().href, root + "docs/getting-started.html");
+  const open = async (file) => {
+    tree.querySelector(`a[href="${root + file}"]`).click();
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(window.location.href, root + file);
+    assert.equal(active().href, root + file);
+    assert.equal(document.querySelector(".shelves"), tree);
+    assert.equal(
+      document.querySelector("nav a").href,
+      new URL("../features/", root).href,
+    );
+    assert.ok(active().closest("details").open);
+    assert.ok(document.querySelector(".markdown h1"));
+  };
+  await open("docs/kinds/Serving/README.html");
+  assert.equal(active().closest("details").dataset.topic, "relationships");
+  assert.ok(
+    active().closest("details").querySelector('a[href$="Flow/README.html"]'),
+  );
+  assert.equal(
+    document.querySelector(".parents a:last-child").href,
+    root + "docs/kinds/README.html",
+  );
+  assert.match(document.querySelector(".source").href, /Serving\/README.md$/);
+  assert.equal(
+    document.querySelector(".outline a").href,
+    window.location.href + "#when-to-use-it",
+  );
+  await open("docs/kinds/Flow/README.html");
+  await open("LICENSE.html");
+  assert.equal(requests.length, 3);
+  assert.equal(document.querySelectorAll(".catalog [aria-current]").length, 1);
+  const back = new Promise((resolve) =>
+    window.addEventListener("popstate", resolve, { once: true }),
+  );
+  window.history.back();
+  await back;
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(active().href, root + "docs/kinds/Flow/README.html");
+  assert.equal(document.querySelector(".markdown h1").textContent, "Flow");
+});
+
+test("mobile documentation keeps the parent and siblings accessible without fetching", () => {
+  const window = new JSDOM(
+    readFileSync(output + "documentation/docs/kinds/Node/README.html", "utf8"),
+  ).window;
+  window.matchMedia = () => ({ matches: true, addEventListener() {} });
+  common(window);
+  const browse = window.document.querySelector(".browse");
+  assert.equal(browse.open, false);
+  browse.querySelector("summary").click();
+  assert.ok(browse.open);
+  const topic = browse
+    .querySelector(".catalog [aria-current]")
+    .closest("details");
+  assert.equal(topic.dataset.topic, "technology");
+  assert.ok(topic.open);
+  assert.ok(topic.querySelector('a[href$="Device/README.html"]'));
+  assert.ok(browse.querySelector('.parents a[href$="kinds/README.html"]'));
+  browse.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape" }));
+  assert.equal(browse.open, false);
+});
+
+test("a slow document cannot overwrite a more recent selection", async () => {
+  const window = page("documentation");
+  const { document } = window;
+  window.scrollTo = () => {};
+  let finish;
+  const slow = new Promise((resolve) => {
+    finish = resolve;
+  });
+  window.fetch = async (url) => ({
+    ok: true,
+    text: async () => {
+      if (url.pathname.endsWith("/FAQ.html")) await slow;
+      return readFileSync(
+        output + "documentation/" + url.pathname.split("/documentation/")[1],
+        "utf8",
+      );
+    },
+  });
+  common(window);
+  const tree = document.querySelector(".shelves");
+  tree.querySelector('[href$="/FAQ.html"]').click();
+  tree.querySelector('[href$="/docs/viewer.html"]').click();
+  await new Promise((resolve) => setImmediate(resolve));
+  finish();
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(
+    document.querySelector(".filepath").textContent,
+    "docs/viewer.md",
+  );
+  assert.match(window.location.href, /docs\/viewer.html$/);
+  document.querySelector(".parents a").click();
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(
+    document.querySelector(".filepath").textContent,
+    "docs/getting-started.md",
+  );
+  assert.equal(document.querySelector(".shelves"), tree);
+});

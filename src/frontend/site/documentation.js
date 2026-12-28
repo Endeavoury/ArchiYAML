@@ -140,31 +140,71 @@ function documentTopics() {
 
 const topicId = (topic) => slug(topic.replaceAll(" & ", " "));
 
-function topicList(topic, docs) {
+function topicList(topic, docs, current) {
   if (!docs.length) return "";
   const links = docs.map(
     ({ title, file }) =>
-      `<a href="${route(file)}"><strong>${escape(title)}</strong><small>${escape(file)}</small></a>`,
+      `<a href="${current.up + route(file)}"${file === current.file ? ' aria-current="page"' : ""}><strong>${escape(title)}</strong><small>${escape(file)}</small></a>`,
   );
-  return `<details id="${topicId(topic)}"${topic === "Getting started" ? " open" : ""}>
+  const id = topicId(topic);
+  return `<details data-topic="${id}"${current.index ? ` id="${id}"` : ""}${topic === current.topic ? " open" : ""}>
     <summary><span>${escape(topic)}</span><small>${docs.length}</small></summary>
-    <div class="catalog">${links.join("")}</div>
+    <div class="catalog">${links.join("\n")}</div>
   </details>`;
 }
 
-function linkTo(href, file, files) {
+function viewer(current, groups, count) {
+  const { up, file, topic, toc, article } = current;
+  const parent =
+    file.startsWith("docs/kinds/") && file !== "docs/kinds/README.md"
+      ? ["docs/kinds/README.html", "ArchiMate examples"]
+      : ["README.html", "ArchiYAML overview"];
+  const tree = groups.map(
+    ({ title, icon, lists }) =>
+      `<section><h2><svg aria-hidden="true"><use href="${up}../site/icons.svg#${icon}"/></svg>${title}</h2>${lists.map(([topic, docs]) => topicList(topic, docs, current)).join("")}</section>`,
+  );
+  return `<div class="wrap reader">
+    <aside aria-label="Documentation navigation">
+      <details class="browse" open>
+        <summary>Browse documentation</summary>
+        <div class="library" role="navigation" aria-label="Documentation">
+          <div class="search-bar">
+            <label hidden><svg aria-hidden="true"><use href="${up}../site/icons.svg#search"/></svg><input type="search" aria-label="Search by topic, title or file path" placeholder="Search documentation" /></label>
+            <p role="status">${count} documents</p>
+          </div>
+          <div class="parents">
+            <a href="${up}index.html">Documentation</a>
+            ${file === "README.md" ? "" : `<a href="${up + parent[0]}">${parent[1]}</a>`}
+          </div>
+          <div class="shelves">${tree.join("")}</div>
+        </div>
+      </details>
+    </aside>
+    <div class="reading" tabindex="-1">
+      <div class="doc-meta">
+        <a href="${up}index.html#${topicId(topic)}">${escape(topic)}</a>
+        <a class="source" href="${source(file)}">View on GitHub ↗</a>
+      </div>
+      ${toc.length ? '<details class="outline"><summary>On this page</summary>' + toc.join("") + "</details>" : ""}
+      <article class="markdown"><p class="filepath">${escape(file)}</p>${article}</article>
+    </div>
+  </div>`.replace(/[ \t]+$/gm, "");
+}
+
+function linkTo(href, file, files, dest) {
   if (/^(?:[a-z]+:|[/#])/i.test(href)) return href;
   const [ref, suffix = ""] = href.split(/([?#].*)/);
   const target = path.join(path.dirname(file), decodeURIComponent(ref));
   if (files.has(target) && /\.md$/i.test(target))
-    return path.relative(path.dirname(route(file)), route(target)) + suffix;
+    return path.relative(path.dirname(dest), route(target)) + suffix;
   const directory = statSync("../../" + target, {
     throwIfNoEntry: false,
   })?.isDirectory();
   return `${github}/${directory ? "tree" : "blob"}/master/${encodeURI(target)}${suffix}`;
 }
 
-function render(file, files, assets, topic) {
+function render(file, files, assets, topic, index = false) {
+  const dest = index ? "index.html" : route(file);
   const slugger = new GithubSlugger();
   const toc = [];
   const text = readFileSync("../../" + file, "utf8")
@@ -182,7 +222,7 @@ function render(file, files, assets, topic) {
     }
     for (const child of token.children ?? []) {
       if (child.type === "link_open")
-        child.attrSet("href", linkTo(child.attrGet("href"), file, files));
+        child.attrSet("href", linkTo(child.attrGet("href"), file, files, dest));
       if (child.type === "image") {
         const src = child.attrGet("src");
         if (/^https?:/i.test(src)) continue;
@@ -193,12 +233,12 @@ function render(file, files, assets, topic) {
         cpSync("../../" + target, assets + "/" + name);
         child.attrSet(
           "src",
-          path.relative(path.dirname(route(file)), "images/" + name),
+          path.relative(path.dirname(dest), "images/" + name),
         );
       }
     }
   }
-  const up = "../".repeat(route(file).split("/").length - 1);
+  const up = "../".repeat(dest.split("/").length - 1);
   const article = md.renderer
     .render(tokens, md.options, {
       assets,
@@ -206,17 +246,7 @@ function render(file, files, assets, topic) {
       name: route(file).replaceAll("/", "-"),
     })
     .replace(/[ \t]+$/gm, "");
-  return {
-    file,
-    title,
-    body: `<div class="wrap reader">
-    <aside><a href="${up}index.html#${topicId(topic)}">← ${escape(topic)}</a>
-      <a class="source" href="${source(file)}">View on GitHub ↗</a>
-${toc.length ? "<h2>On this page</h2>" + toc.join("") : ""}
-    </aside>
-    <article class="markdown"><p class="filepath">${escape(file)}</p>${article}</article>
-  </div>`,
-  };
+  return { file, title, up, toc, topic, article, index };
 }
 
 const fence = md.renderer.rules.fence;
@@ -252,9 +282,7 @@ export function documentation(out, page) {
   for (const file of files) {
     if (!/\.md$/i.test(file)) continue;
     const topic = topics.get(file) ?? "Other files";
-    const { title, body } = render(file, files, assets, topic);
-    page("documentation/" + route(file), title, body);
-    pages.push({ title, file, topic });
+    pages.push(render(file, files, assets, topic));
   }
   const groups = sections.map(({ title, icon, topics }) => {
     const lists = Object.entries(topics).map(([topic, members]) => {
@@ -265,20 +293,17 @@ export function documentation(out, page) {
       } else {
         docs.sort((a, b) => a.title.localeCompare(b.title, "en"));
       }
-      return topicList(topic, docs);
+      return [topic, docs];
     });
-    return `<section><h2><svg aria-hidden="true"><use href="../site/icons.svg#${icon}"/></svg>${title}</h2>${lists.join("")}</section>`;
+    return { title, icon, lists };
   });
-  page(
-    "documentation/index.html",
-    "Documentation",
-    `<div class="wrap block library">
-    <h1>Documentation</h1>
-    <p class="intro-text">Start with <a href="docs/getting-started.html">your first diagram</a>, look up a <a href="docs/commands.html">command</a> or browse the <a href="docs/kinds/README.html">ArchiMate reference</a>.</p>
-    <div class="search-bar">
-      <label hidden><svg aria-hidden="true"><use href="../site/icons.svg#search"/></svg><input type="search" aria-label="Search by topic, title or file path" placeholder="Search topics, titles and files…" /></label>
-      <p role="status">${pages.length} documents</p>
-    </div>
-    <div class="shelves">${groups.join("")}</div></div>`,
-  );
+  const first = "docs/getting-started.md";
+  const index = render(first, files, assets, topics.get(first), true);
+  for (const doc of [index, ...pages]) {
+    page(
+      "documentation/" + (doc.index ? "index.html" : route(doc.file)),
+      doc.index ? "Documentation" : doc.title,
+      viewer(doc, groups, pages.length),
+    );
+  }
 }
