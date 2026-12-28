@@ -88,6 +88,9 @@ nav,
   display: flex;
   align-items: center;
 }
+#menu {
+  display: none;
+}
 header {
   border-bottom: 1px solid var(--line);
   background: white;
@@ -598,6 +601,7 @@ footer p {
     padding: 10px 0;
   }
   #menu {
+    display: inline-flex;
     color: var(--ink);
     order: 3;
     font-size: 1.3rem;

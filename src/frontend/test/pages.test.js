@@ -86,7 +86,16 @@ test("both hosting modes open a product page with two live examples", () => {
       ).split("#")[0];
       assert.ok(readFileSync(folder + file).length, file);
     }
+    const style = document.createElement("style");
+    style.textContent = readFileSync(folder + "site/home.css", "utf8");
+    document.head.append(style);
     const button = document.getElementById("menu");
+    const { getComputedStyle } = document.defaultView;
+    assert.equal(getComputedStyle(button).display, "none");
+    assert.equal(
+      getComputedStyle(document.querySelector("nav")).display,
+      "flex",
+    );
     button.click();
     assert.equal(button.getAttribute("aria-expanded"), "true");
     document.querySelector("nav a").click();
