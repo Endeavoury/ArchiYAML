@@ -341,11 +341,8 @@
                   <use href="#art-guide" x="80" y="406"/><use href="#art-guide" x="560" y="406"/>
                   <use href="#art-guide" x="320" y="502"/>
                 </g>
-                <g id="art-base">
-                  <use href="#art-paper"/>
-                  <ellipse cx="320" cy="391" rx="280" ry="118" fill="url(#art-shade)" stroke="none"/>
-                  <use href="#art-sheet" y="346" x="320" opacity=".46"/>
-                  <use href="#art-sheet" y="318" x="320" opacity=".8"/>
+                <g id="art-floor">
+                  <ellipse cy="211" rx="263" ry="134" fill="url(#art-shade)" stroke="none"/>
                 </g>
               </defs>
           </svg>
@@ -373,21 +370,20 @@
                 </div>
               </div>
               <svg class="atlas" viewBox="0 0 640 560" aria-hidden="true">
+                <use class="underlay" href="#art-paper" />
                 <!-- prettier-ignore -->
-                <g>
-                  <use href="#art-paper"/>
-                  <g transform="translate(320 212) scale(.93)" class="stack">
-                    <ellipse cy="211" rx="263" ry="134" fill="url(#art-shade)" stroke="none"/>
-                    <g stroke="#738fe0" stroke-dasharray="4 4">
-                      <path d="M-194-87v234m388-234v234m-336-256v314m284-314v314"/>
-                    </g>
+                <g class="stack" transform="translate(320 212) scale(.93)">
+                  <g class="underlay">
+                    <use href="#art-floor"/>
                     <use href="#art-sheet" y="168"/>
                     <use href="#art-sheet" y="140"/>
                     <use href="#art-sheet" y="112"/>
                     <use href="#art-sheet" y="84"/>
                     <use href="#art-sheet" y="56"/>
                     <use href="#art-sheet" y="28"/>
-                    <use href="#art-office"/>
+                  </g>
+                  <use class="scene" href="#art-office" y="0"/>
+                  <g class="wiring">
                     <g stroke="#4068f9" stroke-width="1.5">
                       <path d="M-215 40l-61 28v53l-29 13M194 108l73 33v49l32 14M-208 180l-67 30v27m480-217 78 35"/>
                       <path d="M-147-33v-54l-63-28M142-46v-63l51-23" stroke-dasharray="4 4"/>
@@ -420,8 +416,20 @@
                 ></a>
               </div>
               <svg class="atlas" viewBox="0 0 640 560" aria-hidden="true">
-                <use href="#art-base" />
-                <use class="scene" href="#art-goal" x="320" y="290" />
+                <use class="underlay" href="#art-paper" />
+                <!-- prettier-ignore -->
+                <g class="stack" transform="translate(320 212) scale(.93)">
+                  <g class="underlay">
+                    <use href="#art-floor"/>
+                    <use href="#art-sheet" y="168"/>
+                    <use href="#art-sheet" y="140"/>
+                    <use href="#art-sheet" y="112"/>
+                    <use href="#art-sheet" y="84"/>
+                    <use href="#art-sheet" y="56"/>
+                    <use href="#art-sheet" y="28"/>
+                  </g>
+                  <use class="scene" href="#art-goal" y="0"/>
+                </g>
               </svg>
             </article>
 
@@ -442,8 +450,19 @@
                 ></a>
               </div>
               <svg class="atlas" viewBox="0 0 640 560" aria-hidden="true">
-                <use href="#art-base" />
-                <use class="scene" href="#art-route" x="320" y="290" />
+                <use class="underlay" href="#art-paper" />
+                <!-- prettier-ignore -->
+                <g class="stack" transform="translate(320 212) scale(.93)">
+                  <g class="underlay">
+                    <use href="#art-floor"/>
+                    <use href="#art-sheet" y="168"/>
+                    <use href="#art-sheet" y="140"/>
+                    <use href="#art-sheet" y="112"/>
+                    <use href="#art-sheet" y="84"/>
+                    <use href="#art-sheet" y="56"/>
+                  </g>
+                  <use class="scene" href="#art-route" y="28"/>
+                </g>
               </svg>
             </article>
 
@@ -465,8 +484,18 @@
                 ></a>
               </div>
               <svg class="atlas" viewBox="0 0 640 560" aria-hidden="true">
-                <use href="#art-base" />
-                <use class="scene" href="#art-bridge" x="320" y="290" />
+                <use class="underlay" href="#art-paper" />
+                <!-- prettier-ignore -->
+                <g class="stack" transform="translate(320 212) scale(.93)">
+                  <g class="underlay">
+                    <use href="#art-floor"/>
+                    <use href="#art-sheet" y="168"/>
+                    <use href="#art-sheet" y="140"/>
+                    <use href="#art-sheet" y="112"/>
+                    <use href="#art-sheet" y="84"/>
+                  </g>
+                  <use class="scene" href="#art-bridge" y="56"/>
+                </g>
               </svg>
             </article>
 
@@ -490,8 +519,17 @@
                 ></a>
               </div>
               <svg class="atlas" viewBox="0 0 640 560" aria-hidden="true">
-                <use href="#art-base" />
-                <use class="scene" href="#art-office" x="320" y="290" />
+                <use class="underlay" href="#art-paper" />
+                <!-- prettier-ignore -->
+                <g class="stack" transform="translate(320 212) scale(.93)">
+                  <g class="underlay">
+                    <use href="#art-floor"/>
+                    <use href="#art-sheet" y="168"/>
+                    <use href="#art-sheet" y="140"/>
+                    <use href="#art-sheet" y="112"/>
+                  </g>
+                  <use class="scene" href="#art-office" y="84"/>
+                </g>
               </svg>
             </article>
 
@@ -515,8 +553,16 @@
                 ></a>
               </div>
               <svg class="atlas" viewBox="0 0 640 560" aria-hidden="true">
-                <use href="#art-base" />
-                <use class="scene" href="#art-app" x="320" y="290" />
+                <use class="underlay" href="#art-paper" />
+                <!-- prettier-ignore -->
+                <g class="stack" transform="translate(320 212) scale(.93)">
+                  <g class="underlay">
+                    <use href="#art-floor"/>
+                    <use href="#art-sheet" y="168"/>
+                    <use href="#art-sheet" y="140"/>
+                  </g>
+                  <use class="scene" href="#art-app" y="112"/>
+                </g>
               </svg>
             </article>
 
@@ -538,8 +584,15 @@
                 ></a>
               </div>
               <svg class="atlas" viewBox="0 0 640 560" aria-hidden="true">
-                <use href="#art-base" />
-                <use class="scene" href="#art-server" x="320" y="290" />
+                <use class="underlay" href="#art-paper" />
+                <!-- prettier-ignore -->
+                <g class="stack" transform="translate(320 212) scale(.93)">
+                  <g class="underlay">
+                    <use href="#art-floor"/>
+                    <use href="#art-sheet" y="168"/>
+                  </g>
+                  <use class="scene" href="#art-server" y="140"/>
+                </g>
               </svg>
             </article>
 
@@ -561,8 +614,14 @@
                 ></a>
               </div>
               <svg class="atlas" viewBox="0 0 640 560" aria-hidden="true">
-                <use href="#art-base" />
-                <use class="scene" href="#art-depot" x="320" y="290" />
+                <use class="underlay" href="#art-paper" />
+                <!-- prettier-ignore -->
+                <g class="stack" transform="translate(320 212) scale(.93)">
+                  <g class="underlay">
+                    <use href="#art-floor"/>
+                  </g>
+                  <use class="scene" href="#art-depot" y="168"/>
+                </g>
               </svg>
             </article>
           </div>

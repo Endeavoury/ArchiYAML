@@ -231,7 +231,9 @@ test("scrolling, reversing and skipping layers always settle on a complete scene
   );
   assert.equal(
     new Set(
-      [...story.querySelectorAll(".scene")].map((s) => s.getAttribute("href")),
+      [...story.querySelectorAll("article .scene")].map((s) =>
+        s.getAttribute("href"),
+      ),
     ).size,
     7,
   );
@@ -260,6 +262,24 @@ test("scrolling, reversing and skipping layers always settle on a complete scene
       );
       assert.ok(current[0].querySelector(".scene"));
     } else assert.ok(current[0].querySelector(".stack"));
+  }
+});
+
+test("the stack loses one plate per layer and rebuilds on reverse scroll", () => {
+  const { story, state, fire } = tour();
+  for (const step of [0, 1, 2, 3, 4, 5, 6, 7, 6, 5, 4, 3, 2, 1, 0]) {
+    state.position = step;
+    fire("scroll");
+    const stack = story.querySelector(".current .stack");
+    const top = stack.querySelector(".scene");
+    const art = story.querySelector(top.getAttribute("href"));
+    assert.equal(art.querySelectorAll('use[href="#art-plane"]').length, 1);
+    const sheets = [...stack.querySelectorAll('use[href="#art-sheet"]'), top];
+    assert.equal(sheets.length, 8 - Math.max(1, step));
+    assert.deepEqual(
+      sheets.map((sheet) => Number(sheet.getAttribute("y"))),
+      [168, 140, 112, 84, 56, 28, 0].slice(0, sheets.length),
+    );
   }
 });
 
