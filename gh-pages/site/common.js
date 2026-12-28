@@ -36,22 +36,47 @@ for (const copy of document.querySelectorAll(".copy")) {
 const library = document.querySelector(".library");
 if (library) {
   const search = library.querySelector("input");
+  const groups = [...library.querySelectorAll("details")];
+  const expanded = new Set();
   search.closest("label").hidden = false;
+
+  function openTopic() {
+    const linked = groups.find((group) => "#" + group.id === location.hash);
+    if (linked) linked.open = true;
+  }
+  openTopic();
+  window.addEventListener("hashchange", openTopic);
+
   function filter() {
-    const terms = search.value.toLowerCase().trim().split(/\s+/);
-    let count = 0;
-    for (const section of library.querySelectorAll("section")) {
-      const previous = count;
-      for (const card of section.querySelectorAll(".catalog a")) {
-        const text = card.textContent.toLowerCase();
-        card.hidden = !terms.every((term) => text.includes(term));
-        if (!card.hidden) count++;
-      }
-      section.hidden = previous === count;
+    const query = search.value.toLowerCase().trim();
+    const terms = query.split(/\s+/);
+    const searching = library.classList.contains("searching");
+    library.classList.toggle("searching", !!query);
+    if (query && !searching) {
+      expanded.clear();
+      for (const group of groups) if (group.open) expanded.add(group);
     }
+    let count = 0;
+    for (const group of groups) {
+      const topic = group.querySelector("summary span").textContent;
+      const section = group.closest("section").querySelector("h2").textContent;
+      let matches = 0;
+      for (const link of group.querySelectorAll(".catalog a")) {
+        const text = [section, topic, link.textContent].join(" ").toLowerCase();
+        link.hidden = !terms.every((term) => text.includes(term));
+        if (!link.hidden) matches++;
+      }
+      count += matches;
+      group.querySelector("summary small").textContent = matches;
+      group.hidden = !matches;
+      if (query) group.open = !!matches;
+      else if (searching) group.open = expanded.has(group);
+    }
+    for (const section of library.querySelectorAll("section"))
+      section.hidden = !section.querySelector("details:not([hidden])");
     library.querySelector('[role="status"]').textContent = count
       ? count + (count === 1 ? " document" : " documents")
-      : "No results. Try a different title or file path.";
+      : "No results. Try a different topic, title or path.";
   }
   search.addEventListener("input", filter);
   filter();

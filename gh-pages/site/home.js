@@ -20,93 +20,97 @@ followBookmark();
 window.addEventListener("hashchange", followBookmark);
 
 const story = document.querySelector(".story");
-const atlas = story.querySelector(".atlas");
+const pin = story.querySelector(".pin");
 const chapters = [...story.querySelectorAll(".chapter")];
 const links = [...story.querySelectorAll(".timeline a")];
+const stops = document.createElement("div");
+stops.className = "stops";
+for (const chapter of chapters.slice(1)) {
+  stops.append(document.createElement("div"));
+}
 
-function play() {
-  const art = atlas.contentDocument;
-  const stack = art?.getElementById("plates");
-  if (!stack || story.classList.contains("playing")) return;
-  if (!window.matchMedia || window.matchMedia("(max-height: 570px)").matches)
-    return;
-
-  // SVG paints the front (top) layer last. Read in narrative order instead.
-  const plates = [...stack.children].reverse();
-  if (plates.length !== links.length) return;
-  const labels = art.getElementById("labels");
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const pin = story.querySelector(".pin");
-  const stops = document.createElement("div");
-  stops.className = "stops";
-  for (const chapter of chapters.slice(1)) {
-    const anchor = document.createElement("div");
-    anchor.id = chapter.id;
-    chapter.removeAttribute("id");
-    stops.append(anchor);
+// Native anchors and normal page scrolling also work before the script loads.
+// In the pinned layout each anchor marks the centre of a chapter's scroll range.
+function setPinned(enabled) {
+  if (enabled === stops.isConnected) return;
+  for (const [i, stop] of [...stops.children].entries()) {
+    const chapter = chapters[i + 1];
+    const [from, to] = enabled ? [chapter, stop] : [stop, chapter];
+    to.id = from.id;
+    from.removeAttribute("id");
   }
-  story.append(stops);
+  if (enabled) story.append(stops);
+  else {
+    stops.remove();
+    for (const chapter of chapters) chapter.inert = false;
+  }
+}
+
+let current = -1;
+let queued = false;
+function paint() {
+  queued = false;
+  if (!stops.isConnected) return;
+  const distance =
+    pin.getBoundingClientRect().top - story.getBoundingClientRect().top;
+  const last = chapters.length - 1;
+  if (!stops.offsetHeight) return;
+  const index = Math.min(
+    last,
+    Math.max(0, Math.round((distance * last) / stops.offsetHeight)),
+  );
+  if (current === index) return;
+
+  // Animate to a complete scene even when scrolling stops between two anchors.
+  if (current !== -1) story.classList.add("ready");
+  chapters.forEach((chapter, i) => {
+    chapter.inert = i !== index;
+    chapter.classList.toggle("current", i === index);
+    chapter.classList.toggle("past", i < index);
+    if (i === index) links[i].setAttribute("aria-current", "step");
+    else links[i].removeAttribute("aria-current");
+  });
+  current = index;
+}
+
+function schedule() {
+  if (queued || !stops.isConnected) return;
+  queued = true;
+  window.requestAnimationFrame(paint);
+}
+
+function layout() {
+  const wasPinned = stops.isConnected;
+  const inStory = story.getBoundingClientRect().bottom > pin.clientHeight / 2;
   story.classList.add("playing");
-
-  const clamp = (n) => Math.min(1, Math.max(0, n));
-  let previous = -1;
-  let queued = false;
-  function paint() {
-    queued = false;
-    const distance =
-      pin.getBoundingClientRect().top - story.getBoundingClientRect().top;
-    const position = clamp(distance / stops.offsetHeight) * plates.length;
-    const start = Math.floor(position);
-    // Pause on each illustration before the next sheet moves into place.
-    const t = clamp((position - start - 0.13) / 0.74);
-    const step = reduced.matches
-      ? Math.round(position)
-      : start + t * t * (3 - 2 * t);
-    const current = Math.round(step);
-    // Keep the text legible even when a trackpad stops mid-transition.
-    if (previous === step) return;
-    previous = step;
-    const open = clamp(step);
-    labels.setAttribute("opacity", 1 - open);
-    plates.forEach((plate, i) => {
-      const offset = i - Math.max(0, step - 1);
-      const focus = clamp(1 - Math.abs(offset));
-      const size = 0.88 + 0.39 * focus;
-      const x = 310 + 50 * open;
-      const y = (119 + i * 77) * (1 - open) + (372 + 355 * offset) * open;
-      const sx = (i ? 0.94 : 0.87) * (1 - open) + size * open;
-      const sy = (i ? 0.59 : 0.56) * (1 - open) + size * open;
-      plate.setAttribute(
-        "transform",
-        `translate(${x} ${y}) scale(${sx} ${sy})`,
-      );
-      plate.setAttribute("opacity", 1 - open * (1 - focus) * 0.89);
-      const link = links[i];
-      if (current === i + 1) link.setAttribute("aria-current", "step");
-      else link.removeAttribute("aria-current");
-      link.style.setProperty("--progress", clamp(position - i) * 100 + "%");
-    });
-    chapters.forEach((chapter, i) => {
-      chapter.inert = i !== current;
-      chapter.style.visibility = i === current ? "visible" : "hidden";
-      chapter.style.opacity = 1 - clamp(Math.abs(step - i)) * 0.75;
-      chapter.style.transform = `translateY(${(i - step) * 70}px)`;
-    });
+  // Check real typography after zoom, rotation and font loading. Keep a normal,
+  // illustrated article on short screens or when larger text needs more room.
+  const fits = chapters.every((chapter) => {
+    const text = chapter.querySelector(".narrative");
+    const art = chapter.querySelector(".atlas");
+    return (
+      text.offsetHeight <= chapter.clientHeight &&
+      text.scrollWidth <= text.clientWidth + 1 &&
+      art.clientHeight >= 145
+    );
+  });
+  story.classList.toggle("playing", fits);
+  setPinned(fits);
+  if (wasPinned !== fits) {
+    story.classList.remove("ready");
+    const target = current > 0 ? links[current].hash : location.hash;
+    if (target && inStory)
+      document
+        .getElementById(target.slice(1))
+        ?.scrollIntoView({ behavior: "instant" });
+    current = -1;
   }
-  function schedule() {
-    if (queued) return;
-    queued = true;
-    window.requestAnimationFrame(paint);
-  }
-  window.addEventListener("scroll", schedule, { passive: true });
-  window.addEventListener("resize", schedule);
-  reduced.addEventListener("change", schedule);
-  // A direct chapter link may have been resolved before the SVG was ready.
-  if (location.hash)
-    document
-      .getElementById(location.hash.slice(1))
-      ?.scrollIntoView({ behavior: "instant" });
   paint();
 }
-atlas.addEventListener("load", play);
-play();
+
+if (window.CSS?.supports("height", "100svh")) {
+  layout();
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", layout);
+  document.fonts?.ready.then(layout);
+}

@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
+import { JSDOM } from "jsdom";
 import { parse, stringify } from "yaml";
 import { documentation } from "./documentation.js";
 
@@ -133,6 +134,22 @@ function walkthrough() {
   </section>`;
 }
 
+function demos(home) {
+  const section = JSDOM.fragment(home).querySelector("#examples");
+  for (const link of section.querySelectorAll("[href], [src]")) {
+    const attr = link.hasAttribute("href") ? "href" : "src";
+    link.setAttribute(attr, "../" + link.getAttribute(attr));
+  }
+  for (const heading of section.querySelectorAll("h2, h3")) {
+    const title = section.ownerDocument.createElement(
+      heading.localName === "h2" ? "h1" : "h2",
+    );
+    title.textContent = heading.textContent;
+    heading.replaceWith(title);
+  }
+  return section.outerHTML;
+}
+
 export function buildSite(out) {
   cpSync("../../site", out + "/site", { recursive: true });
   // Branch hosting also serves index.html from the repository root.
@@ -142,13 +159,14 @@ export function buildSite(out) {
   const after = rest.slice(rest.indexOf("</main>"));
   function page(file, title, body) {
     const up = "../".repeat(file.split("/").length - 1);
+    const section = file.split("/")[0];
     function shell(html) {
       return html
         .replace(/(src|href)="(?!https?:|#main)([^"]+)"/g, `$1="${up}$2"`)
         .replace('url("media/', `url("${up}media/`)
         .replace(
           /<title>.*?<\/title>/,
-          `<title>${escape(title)} · ArchiYAML${file.startsWith("documentation/") ? " documentation" : ""}</title>`,
+          `<title>${escape(title)} · ArchiYAML${section === "documentation" && title !== "Documentation" ? " documentation" : ""}</title>`,
         )
         .replace(/ *<script defer src="[^"]*site\/home.js"><\/script>\n/, "")
         .replaceAll(up + "./", up);
@@ -157,7 +175,13 @@ export function buildSite(out) {
     mkdirSync(dirname(target), { recursive: true });
     writeFileSync(
       target,
-      shell(before) + '<main id="main" class="inside">' + body + shell(after),
+      shell(before).replace(
+        `href="${up}${section}/"`,
+        `aria-current="${file === section + "/index.html" ? "page" : "location"}" href="${up}${section}/"`,
+      ) +
+        '<main id="main" class="inside">' +
+        body +
+        shell(after),
     );
   }
   const start = read("site/start.html");
@@ -170,6 +194,7 @@ export function buildSite(out) {
     ),
   );
   page("cli/index.html", "CLI examples", cliExamples());
+  page("demos/index.html", "Demos", demos(home));
   execFileSync("archiyaml", ["validate", "../../" + manifest, "--strict"]);
   page("how-it-works/index.html", "How it works", walkthrough());
   documentation(out, page);

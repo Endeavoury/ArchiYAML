@@ -1,9 +1,9 @@
 name: Example project
 on:
   push:
-    paths: ['example/**', 'compose.yaml', 'compose.examples.yaml', 'src/frontend/pages.js', 'src/frontend/site/**', 'docs/demo/delivery/**', '**.md', 'site/**', 'index.html', 'google/index.html', 'intelligence/index.html', '.github/workflows/example.yml']
+    paths: ['example/**', 'compose.yaml', 'compose.examples.yaml', 'src/frontend/pages.js', 'src/frontend/site/**', 'docs/demo/delivery/**', '**.md', 'site/**', 'index.html', 'demos/index.html', 'google/index.html', 'intelligence/index.html', '.github/workflows/example.yml']
   pull_request:
-    paths: ['example/**', 'compose.yaml', 'compose.examples.yaml', 'src/frontend/pages.js', 'src/frontend/site/**', 'docs/demo/delivery/**', '**.md', 'site/**', 'index.html', 'google/index.html', 'intelligence/index.html', '.github/workflows/example.yml']
+    paths: ['example/**', 'compose.yaml', 'compose.examples.yaml', 'src/frontend/pages.js', 'src/frontend/site/**', 'docs/demo/delivery/**', '**.md', 'site/**', 'index.html', 'demos/index.html', 'google/index.html', 'intelligence/index.html', '.github/workflows/example.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -34,7 +34,7 @@ jobs:
           if [ "$PROJECT" = google ]; then
             npm run pages --prefix src/frontend
             grep -q 'id="examples"' src/frontend/dist/pages/index.html
-            for page in features how-it-works documentation cli; do
+            for page in features how-it-works demos documentation cli; do
               test -s "src/frontend/dist/pages/$page/index.html"
             done
             cd src/frontend/dist/pages/google

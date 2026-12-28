@@ -9,6 +9,7 @@ import { execFileSync } from "node:child_process";
 for (const [path, project] of [
   ["google/", "google"],
   ["intelligence/", "intelligence"],
+  ["demos/"],
   ["features/"],
   ["how-it-works/"],
   ["documentation/"],
@@ -62,13 +63,14 @@ for (const [path, project] of [
   });
 }
 
-function home(hash = "", folder = "../../") {
+function home(hash = "", folder = "../../", setup) {
   const url = new URL("https://example.org/ArchiYAML/?lang=en" + hash);
   const { window } = new JSDOM(readFileSync(folder + "index.html", "utf8"), {
     url: url.href,
   });
   let destination;
   common(window, folder);
+  setup?.(window);
   runInNewContext(readFileSync(folder + "site/home.js", "utf8"), {
     window,
     document: window.document,
@@ -101,7 +103,10 @@ test("both hosting modes open a product page with two live examples", () => {
       const file = (
         asset.getAttribute("src") || asset.getAttribute("href")
       ).split("#")[0];
-      assert.ok(readFileSync(folder + file).length, file);
+      if (!file) {
+        const id = asset.getAttribute("href").slice(1);
+        assert.ok(document.getElementById(id), id);
+      } else assert.ok(readFileSync(folder + file).length, file);
     }
     const style = document.createElement("style");
     style.textContent = readFileSync(folder + "site/home.css", "utf8");
@@ -115,7 +120,9 @@ test("both hosting modes open a product page with two live examples", () => {
     );
     button.click();
     assert.equal(button.getAttribute("aria-expanded"), "true");
-    document.querySelector('nav a[href="#examples"]').click();
+    const demos = document.querySelector('nav a[href="demos/"]');
+    demos.addEventListener("click", (event) => event.preventDefault());
+    demos.click();
     assert.equal(button.getAttribute("aria-expanded"), "false");
   }
 });
@@ -149,27 +156,33 @@ function common(window, folder = output) {
   });
 }
 
-test("scrolling and reversing bring the corresponding illustration and chapter into focus", () => {
+test("Demos is a standalone copy of the two homepage projects", () => {
   const { document } = home();
-  const window = document.defaultView;
-  const story = document.querySelector(".story");
-  const atlas = story.querySelector(".atlas");
-  const svg = new JSDOM(readFileSync("../../site/architecture.svg", "utf8"), {
-    contentType: "image/svg+xml",
-  }).window.document;
-  Object.defineProperty(atlas, "contentDocument", { value: svg });
-  const media = { matches: false, addEventListener() {} };
-  window.matchMedia = () => media;
-  window.requestAnimationFrame = (fn) => fn();
-  let step = 0;
-  story.getBoundingClientRect = () => ({ top: -100 * step });
-  Object.defineProperty(window.HTMLElement.prototype, "offsetHeight", {
-    get: () => 700,
-  });
-  atlas.dispatchEvent(new window.Event("load"));
-  const plates = [...svg.getElementById("plates").children].reverse();
-  assert.equal(plates.length, 7);
+  const demos = page("demos").document;
+  assert.equal(demos.querySelectorAll("main > *").length, 1);
+  assert.equal(demos.querySelector("main .story"), null);
+  assert.equal(demos.querySelectorAll("main a").length, 2);
+  assert.equal(demos.querySelector("nav [aria-current]").textContent, "Demos");
+  for (const selector of ["nav a[href='demos/']", ".secondary"]) {
+    assert.equal(document.querySelector(selector).href, demos.URL);
+  }
+  for (const name of ["features", "how-it-works", "cli", "documentation"]) {
+    const link = page(name).document.querySelector("nav a[href='../demos/']");
+    assert.equal(link.href, demos.URL);
+  }
+  const projects = (doc) =>
+    [...doc.querySelectorAll(".projects article")].map((article) => ({
+      text: article.textContent.trim().replace(/\s+/g, " "),
+      target: article.querySelector("a").href,
+      image: article.querySelector("img").src,
+    }));
+  assert.deepEqual(projects(demos), projects(document));
+});
+
+function tour(hash = "") {
+  const state = { position: 0, height: 480, artHeight: 420, target: "" };
   const names = [
+    "main",
     "motivation",
     "strategy",
     "migration",
@@ -178,37 +191,108 @@ test("scrolling and reversing bring the corresponding illustration and chapter i
     "technology",
     "physical",
   ];
+  const { document } = home(hash, output, (window) => {
+    window.CSS = { supports: () => true };
+    window.requestAnimationFrame = (fn) => fn();
+    const story = window.document.querySelector(".story");
+    story.getBoundingClientRect = () => ({
+      top: -100 * state.position,
+      bottom: 1160 - 100 * state.position,
+    });
+    window.HTMLElement.prototype.scrollIntoView = function () {
+      state.target = this.id;
+      state.position = names.indexOf(this.id);
+    };
+    Object.defineProperty(window.HTMLElement.prototype, "offsetHeight", {
+      get() {
+        return this.classList.contains("stops") ? 700 : 320;
+      },
+    });
+    Object.defineProperty(window.HTMLElement.prototype, "clientHeight", {
+      get: () => state.height,
+    });
+    Object.defineProperty(window.SVGElement.prototype, "clientHeight", {
+      get: () => state.artHeight,
+    });
+  });
+  const window = document.defaultView;
+  const story = document.querySelector(".story");
+  function fire(event) {
+    window.dispatchEvent(new window.Event(event));
+  }
+  return { document, state, story, names, fire };
+}
+
+test("scrolling, reversing and skipping layers always settle on a complete scene", () => {
+  const { story, state, names, fire } = tour();
   assert.deepEqual(
     [...story.querySelectorAll(".stops div")].map((e) => e.id),
-    names,
+    names.slice(1),
   );
-  for (step of [1, 2, 3, 4, 5, 6, 7, 3, 1]) {
-    window.dispatchEvent(new window.Event("scroll"));
+  assert.equal(
+    new Set(
+      [...story.querySelectorAll(".scene")].map((s) => s.getAttribute("href")),
+    ).size,
+    7,
+  );
+  for (const step of [0, 0.3, 0.7, 1, 2.4, 2.51, 3, 4, 5, 6, 7, 10, 3, 1, 0]) {
+    state.position = step;
+    fire("scroll");
+    const index = Math.min(7, Math.round(step));
+    assert.equal(story.querySelectorAll("[aria-current]").length, 1);
     assert.equal(
       story.querySelector("[aria-current]").hash,
-      "#" + names[step - 1],
+      "#" + names[index],
     );
     const current = [...story.querySelectorAll(".chapter")].filter(
       (c) => !c.inert,
     );
     assert.equal(current.length, 1);
+    assert.ok(current[0].matches(".current"));
     assert.equal(
-      current[0].querySelector(".inspect").hash,
-      "#" + names[step - 1],
+      current[0].querySelector(".atlas").getAttribute("viewBox"),
+      "0 0 640 560",
     );
-    assert.match(
-      plates[step - 1].getAttribute("transform"),
-      /translate\(360 372\)/,
-    );
-    assert.equal(plates[step - 1].getAttribute("opacity"), "1");
+    if (index) {
+      assert.equal(
+        current[0].querySelector(".inspect").hash,
+        "#" + names[index],
+      );
+      assert.ok(current[0].querySelector(".scene"));
+    } else assert.ok(current[0].querySelector(".stack"));
   }
-  media.matches = true;
-  step = 2.4;
-  window.dispatchEvent(new window.Event("scroll"));
-  assert.match(plates[1].getAttribute("transform"), /translate\(360 372\)/);
-  step = 0;
-  window.dispatchEvent(new window.Event("scroll"));
-  assert.equal(svg.getElementById("labels").getAttribute("opacity"), "1");
+});
+
+test("deep links survive a resize and all chapters remain readable without enough space to pin", () => {
+  const { story, state, names, fire } = tour("#migration");
+  assert.equal(state.target, "migration");
+  assert.equal(
+    story.querySelector(".current h2").textContent,
+    "Implementation & Migration",
+  );
+  for (const [height, artHeight] of [
+    [290, 420],
+    [480, 90],
+  ]) {
+    state.height = height;
+    state.artHeight = artHeight;
+    fire("resize");
+    assert.ok(!story.classList.contains("playing"));
+    assert.equal(story.querySelector(".stops"), null);
+    assert.deepEqual(
+      [...story.querySelectorAll("article")].map((c) => c.id),
+      names.slice(1),
+    );
+    for (const chapter of story.querySelectorAll(".chapter")) {
+      assert.equal(chapter.inert, false);
+      assert.ok(chapter.querySelector(".atlas"));
+    }
+    state.artHeight = 420;
+    state.height = 480;
+    fire("resize");
+    assert.ok(story.classList.contains("playing"));
+    assert.equal(story.querySelector(".current .inspect").hash, "#migration");
+  }
 });
 
 function page(name, hash = "") {
@@ -314,4 +398,59 @@ test("documentation indexes all tracked Markdown and links each page back to Git
     input.dispatchEvent(new window.Event("input"));
     assert.equal(cards.filter((a) => !a.hidden).length, count);
   }
+});
+
+test("documentation follows the model catalog and preserves expanded topics while searching", () => {
+  const window = page("documentation", "#relationships");
+  common(window);
+  const { document } = window;
+  const library = document.querySelector(".library");
+  assert.deepEqual(
+    [...library.querySelectorAll("section h2")].map((h) => h.textContent),
+    ["Guides", "ArchiMate reference", "Project"],
+  );
+  assert.ok(library.querySelector("#relationships").open);
+  const kinds = JSON.parse(readFileSync("../contract/kinds.json", "utf8"));
+  for (const [name, kind] of Object.entries(kinds)) {
+    if (kind.category === "resource") continue;
+    const topic =
+      kind.category === "relationship"
+        ? "relationships"
+        : kind.category === "connector"
+          ? "junctions"
+          : kind.group.replaceAll("_", "-");
+    const doc = library.querySelector(
+      `.catalog a[href="docs/kinds/${name}/README.html"]`,
+    );
+    assert.equal(doc.closest("details").id, topic, name);
+    const file = output + "documentation/" + doc.getAttribute("href");
+    assert.ok(readFileSync(file, "utf8").includes("index.html#" + topic));
+  }
+  const input = library.querySelector("input");
+  function search(query) {
+    input.value = query;
+    input.dispatchEvent(new window.Event("input"));
+  }
+  const open = () =>
+    [...library.querySelectorAll("details[open]")].map((t) => t.id);
+  library.querySelector("#business").open = true;
+  const before = open();
+  search("relationships serving");
+  assert.deepEqual(open(), ["relationships"]);
+  assert.equal(
+    library.querySelector("#relationships summary small").textContent,
+    "1",
+  );
+  assert.equal(library.querySelectorAll("section:not([hidden])").length, 1);
+  search("Modeling in YAML");
+  assert.deepEqual(open(), ["modeling-in-yaml"]);
+  search("no-such-category");
+  assert.deepEqual(open(), []);
+  assert.match(
+    library.querySelector('[role="status"]').textContent,
+    /No results/,
+  );
+  search("");
+  assert.deepEqual(open(), before);
+  assert.equal(library.querySelectorAll("details[hidden]").length, 0);
 });

@@ -121,9 +121,9 @@ The [release workflow](releases.md#publish-the-pages-demos) updates the product 
 
 Hosting the interactive viewer for third parties requires [prior written permission](../LICENSE.md). You may share your own exported diagrams and model data.
 
-The [homepage](https://archiyaml.com/) follows an order through seven layers. Scroll or choose a layer, then select **Inspect the YAML** to compare both elements with the relationship and view in the [delivery manifest](demo/delivery/architecture.yaml). The [documentation library](https://archiyaml.com/documentation/) lists all tracked Markdown files. Each page has a **View on GitHub** link.
+The [homepage](https://archiyaml.com/) follows an order through seven layers. Scroll or choose a layer, then select **Inspect the YAML** to compare both elements with the relationship and view in the [delivery manifest](demo/delivery/architecture.yaml). The [documentation library](https://archiyaml.com/documentation/) groups all tracked Markdown files by topic. Search by topic, title or path to expand matching groups. Each page has a **View on GitHub** link.
 
-Choose **View demos** to open Google at `google/` or US Intelligence at `intelligence/`. Old Google diagram bookmarks at the site root still work. Select the project name in the header to switch to **US Intelligence** or back to **Google**. To build just one project without the selector, append `-- "$PWD/example/intelligence/intelligence.yaml"` to the build command. Use an absolute path because npm runs the script inside `src/frontend/`. Optionally append a public HTTPS URL to show a **View YAML** button.
+Choose [View demos](https://archiyaml.com/demos/) or scroll past the seven layers to open Google at `google/` or US Intelligence at `intelligence/`. Old Google diagram bookmarks at the site root still work. Select the project name in the header to switch to **US Intelligence** or back to **Google**. To build just one project without the selector, append `-- "$PWD/example/intelligence/intelligence.yaml"` to the build command. Use an absolute path because npm runs the script inside `src/frontend/`. Optionally append a public HTTPS URL to show a **View YAML** button.
 
 ```sh
 python -m pip install -e .

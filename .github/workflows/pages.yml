@@ -79,7 +79,7 @@ jobs:
           TAG: ${{ steps.release.outputs.tag }}
         run: |
           rsync -a --checksum --delete --exclude=/CNAME src/frontend/dist/pages/ published/gh-pages/
-          for file in version.txt index.html google/index.html intelligence/index.html; do
+          for file in version.txt index.html demos/index.html google/index.html intelligence/index.html; do
             cmp "src/frontend/dist/pages/$file" "published/gh-pages/$file"
           done
           cd published
@@ -108,10 +108,10 @@ jobs:
       - name: Verify the site and identify the deployed commit
         id: verify
         run: |
-          for file in version.txt index.html site/home.css site/home.js site/common.js site/architecture.svg main.js styles.css; do
+          for file in version.txt index.html site/home.css site/home.js site/common.js site/icons.svg main.js styles.css; do
             test -s "gh-pages/$file"
           done
-          for page in features how-it-works cli documentation; do
+          for page in features how-it-works cli demos documentation; do
             test -s "gh-pages/$page/index.html"
           done
           for folder in gh-pages/google gh-pages/intelligence; do
@@ -158,15 +158,15 @@ jobs:
             else
               # Branch hosting serves the checkout, including the entry points.
               prefix="gh-pages/"
-              for page in index.html site/forward.js site/home.css site/common.js site/home.js site/architecture.svg; do
+              for page in index.html site/forward.js site/home.css site/common.js site/home.js site/icons.svg; do
                 matches "$page" "$page" || return 1
               done
-              for page in features how-it-works cli documentation google intelligence; do
+              for page in features how-it-works cli demos documentation google intelligence; do
                 matches "$page/index.html" "$page/index.html" || return 1
               done
             fi
-            for page in index.html version.txt site/home.css site/common.js site/home.js site/architecture.svg \
-                features/index.html how-it-works/index.html cli/index.html documentation/index.html \
+            for page in index.html version.txt site/home.css site/common.js site/home.js site/icons.svg \
+                features/index.html how-it-works/index.html cli/index.html demos/index.html documentation/index.html \
                 documentation/README.html google/index.html intelligence/index.html google/model.json intelligence/model.json; do
               matches "$prefix$page" "gh-pages/$page" || return 1
             done

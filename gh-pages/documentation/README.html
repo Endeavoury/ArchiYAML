@@ -45,8 +45,8 @@
           <a href="../features/">Features</a>
           <a href="../how-it-works/">How it works</a>
           <a href="../cli/">CLI examples</a>
-          <a href="../#examples">Demos</a>
-          <a href="../documentation/">Documentation</a>
+          <a href="../demos/">Demos</a>
+          <a aria-current="location" href="../documentation/">Documentation</a>
           <a
             class="github"
             href="https://github.com/Endeavoury/ArchiYAML"
@@ -63,7 +63,7 @@
       </div>
     </header>
     <main id="main" class="inside"><div class="wrap reader">
-    <aside><a href="index.html">← All documentation</a>
+    <aside><a href="index.html#getting-started">← Getting started</a>
       <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/README.md">View on GitHub ↗</a>
 <h2>On this page</h2><a href="#how-it-works">How it works</a><a href="#explore-26">Explore 2.6</a><a href="#quick-start">Quick start</a><a href="#example">Example</a><a href="#explore-both-examples">Explore both examples</a><a href="#documentation">Documentation</a><a href="#development">Development</a><a href="#contribute">Contribute</a><a href="#license">License</a>
     </aside>
@@ -73,7 +73,7 @@
 <a href="https://github.com/Endeavoury/ArchiYAML/actions/workflows/github-code-scanning/codeql"><img src="https://github.com/Endeavoury/ArchiYAML/actions/workflows/github-code-scanning/codeql/badge.svg?branch=master" alt="CodeQL"></a>
 <a href="SECURITY.html#github-security-checks"><img src="https://img.shields.io/github/check-runs/Endeavoury/ArchiYAML/master?nameFilter=security%20%2F%20audit&amp;label=Security" alt="Security"></a></p>
 <p><strong>Architecture as code in YAML.</strong> Define elements in YAML, review changes in Git and explore the same model across enterprise, domain, solution and system views.</p>
-<p><a href="https://archiyaml.com/">Product website</a> · <a href="https://archiyaml.com/how-it-works/">How it works</a> · <a href="https://archiyaml.com/cli/">CLI examples</a> · <a href="https://archiyaml.com/documentation/">Documentation</a> · <a href="https://endeavoury.github.io/ArchiYAML/google/">Google demo</a> · <a href="https://endeavoury.github.io/ArchiYAML/intelligence/">US Intelligence demo</a> · <a href="docs/getting-started.html">Getting started</a> · <a href="docs/reference.html">Type reference</a> · <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a> · <a href="#contribute">Contribute</a></p>
+<p><a href="https://archiyaml.com/">Product website</a> · <a href="https://archiyaml.com/how-it-works/">How it works</a> · <a href="https://archiyaml.com/cli/">CLI examples</a> · <a href="https://archiyaml.com/demos/">Demos</a> · <a href="https://archiyaml.com/documentation/">Documentation</a> · <a href="https://endeavoury.github.io/ArchiYAML/google/">Google demo</a> · <a href="https://endeavoury.github.io/ArchiYAML/intelligence/">US Intelligence demo</a> · <a href="docs/getting-started.html">Getting started</a> · <a href="docs/reference.html">Type reference</a> · <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a> · <a href="#contribute">Contribute</a></p>
 <p><strong>2.0.0 is a major release because the CLI and YAML namespace changed.</strong> Use <code>archiyaml</code> and <code>apiVersion: archiyaml/v1</code>. If your project uses the original pre-2.0 namespace, see the <a href="docs/migration.html#rename-the-cli-and-resource-namespace">migration guide</a>.</p>
 <h2 id="how-it-works">How it works</h2>
 <p>Each element lives in its own YAML file. Relationships use stable IDs and views select files by name. Rename a service once and every diagram that uses it updates. Layout and styling stay in the view.</p>
@@ -180,7 +180,7 @@ archiyaml impact docs/demo/orders.yaml runtime --target reliable
 </tbody>
 </table>
 <h2 id="development">Development</h2>
-<p>Edit the homepage in <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/index.html"><code>index.html</code></a> and <a href="https://github.com/Endeavoury/ArchiYAML/tree/master/site/"><code>site/</code></a>. The <a href="https://github.com/Endeavoury/ArchiYAML/tree/master/src/frontend/site/">site builder</a> generates the features, CLI, walkthrough and documentation pages. It reads the <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/demo/delivery/architecture.yaml">delivery model</a> and every Markdown file tracked by Git. Stage new guides before building.</p>
+<p>Edit the homepage in <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/index.html"><code>index.html</code></a> and <a href="https://github.com/Endeavoury/ArchiYAML/tree/master/site/"><code>site/</code></a>. The <a href="https://github.com/Endeavoury/ArchiYAML/tree/master/src/frontend/site/">site builder</a> generates the features, CLI, demos, walkthrough and documentation pages. The <a href="https://archiyaml.com/demos/">demos page</a> reuses the two homepage cards. To group a new guide by topic, add its path to <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/frontend/site/documentation.js">the documentation index</a>. The build reads the <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/demo/delivery/architecture.yaml">delivery model</a> and every Markdown file tracked by Git. Stage new guides before building.</p>
 <p>With the CLI installed, run <code>npm ci --prefix src/frontend</code> to install the Markdown, Mermaid and YAML renderers. Run <code>npm run pages --prefix src/frontend</code> to build the site and <code>npm test --prefix src/frontend</code> to run the Node and jsdom tests in <code>src/frontend/test/*.test.js</code>. <a href="docs/viewer.html#github-pages">Preview the generated site</a> to check the tour, documentation and demos.</p>
 <p>See the <a href="docs/CONTRIBUTING.html#repository-layout">repository layout</a> and <a href="docs/CONTRIBUTING.html#development-setup">development setup</a> for the backend, frontend, YAML contract and agent skills.</p>
 <p>Run <code>python -m pytest -q tests/test_documentation.py</code> after installing the <a href="docs/CONTRIBUTING.html#development-setup">development dependencies</a> to check links, CLI examples and reference coverage.</p>

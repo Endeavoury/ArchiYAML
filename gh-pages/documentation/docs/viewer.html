@@ -45,8 +45,8 @@
           <a href="../../features/">Features</a>
           <a href="../../how-it-works/">How it works</a>
           <a href="../../cli/">CLI examples</a>
-          <a href="../../#examples">Demos</a>
-          <a href="../../documentation/">Documentation</a>
+          <a href="../../demos/">Demos</a>
+          <a aria-current="location" href="../../documentation/">Documentation</a>
           <a
             class="github"
             href="https://github.com/Endeavoury/ArchiYAML"
@@ -63,7 +63,7 @@
       </div>
     </header>
     <main id="main" class="inside"><div class="wrap reader">
-    <aside><a href="../index.html">← All documentation</a>
+    <aside><a href="../index.html#viewer-workspace">← Viewer &amp; workspace</a>
       <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/viewer.md">View on GitHub ↗</a>
 <h2>On this page</h2><a href="#open-your-project">Open your project</a><a href="#explore-a-running-project">Explore a running project</a><a href="#independent-images">Independent images</a><a href="#explore-the-diagram">Explore the diagram</a><a href="#share-a-diagram-or-selection">Share a diagram or selection</a><a href="#architecture-levels">Architecture levels</a><a href="#styling">Styling</a><a href="#development">Development</a><a href="#github-pages">GitHub Pages</a><a href="#interactive-diagrams">Interactive diagrams</a>
     </aside>
@@ -146,8 +146,8 @@ ARCHIYAML_MODELS=&quot;$PWD/tests/fixtures&quot; python -m uvicorn --app-dir src
 <h2 id="github-pages">GitHub Pages</h2>
 <p>The <a href="releases.html#publish-the-pages-demos">release workflow</a> updates the product homepage and both public demos on each stable release. The following commands build a standalone local preview.</p>
 <p>Hosting the interactive viewer for third parties requires <a href="../LICENSE.html">prior written permission</a>. You may share your own exported diagrams and model data.</p>
-<p>The <a href="https://archiyaml.com/">homepage</a> follows an order through seven layers. Scroll or choose a layer, then select <strong>Inspect the YAML</strong> to compare both elements with the relationship and view in the <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/demo/delivery/architecture.yaml">delivery manifest</a>. The <a href="https://archiyaml.com/documentation/">documentation library</a> lists all tracked Markdown files. Each page has a <strong>View on GitHub</strong> link.</p>
-<p>Choose <strong>View demos</strong> to open Google at <code>google/</code> or US Intelligence at <code>intelligence/</code>. Old Google diagram bookmarks at the site root still work. Select the project name in the header to switch to <strong>US Intelligence</strong> or back to <strong>Google</strong>. To build just one project without the selector, append <code>-- &quot;$PWD/example/intelligence/intelligence.yaml&quot;</code> to the build command. Use an absolute path because npm runs the script inside <code>src/frontend/</code>. Optionally append a public HTTPS URL to show a <strong>View YAML</strong> button.</p>
+<p>The <a href="https://archiyaml.com/">homepage</a> follows an order through seven layers. Scroll or choose a layer, then select <strong>Inspect the YAML</strong> to compare both elements with the relationship and view in the <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/demo/delivery/architecture.yaml">delivery manifest</a>. The <a href="https://archiyaml.com/documentation/">documentation library</a> groups all tracked Markdown files by topic. Search by topic, title or path to expand matching groups. Each page has a <strong>View on GitHub</strong> link.</p>
+<p>Choose <a href="https://archiyaml.com/demos/">View demos</a> or scroll past the seven layers to open Google at <code>google/</code> or US Intelligence at <code>intelligence/</code>. Old Google diagram bookmarks at the site root still work. Select the project name in the header to switch to <strong>US Intelligence</strong> or back to <strong>Google</strong>. To build just one project without the selector, append <code>-- &quot;$PWD/example/intelligence/intelligence.yaml&quot;</code> to the build command. Use an absolute path because npm runs the script inside <code>src/frontend/</code>. Optionally append a public HTTPS URL to show a <strong>View YAML</strong> button.</p>
 <pre><code class="language-sh">python -m pip install -e .
 npm ci --prefix src/frontend
 npm run pages --prefix src/frontend

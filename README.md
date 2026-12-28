@@ -7,7 +7,7 @@
 
 **Architecture as code in YAML.** Define elements in YAML, review changes in Git and explore the same model across enterprise, domain, solution and system views.
 
-[Product website](https://archiyaml.com/) · [How it works](https://archiyaml.com/how-it-works/) · [CLI examples](https://archiyaml.com/cli/) · [Documentation](https://archiyaml.com/documentation/) · [Google demo](https://endeavoury.github.io/ArchiYAML/google/) · [US Intelligence demo](https://endeavoury.github.io/ArchiYAML/intelligence/) · [Getting started](docs/getting-started.md) · [Type reference](docs/reference.md) · [Releases](https://github.com/Endeavoury/ArchiYAML/releases) · [Contribute](#contribute)
+[Product website](https://archiyaml.com/) · [How it works](https://archiyaml.com/how-it-works/) · [CLI examples](https://archiyaml.com/cli/) · [Demos](https://archiyaml.com/demos/) · [Documentation](https://archiyaml.com/documentation/) · [Google demo](https://endeavoury.github.io/ArchiYAML/google/) · [US Intelligence demo](https://endeavoury.github.io/ArchiYAML/intelligence/) · [Getting started](docs/getting-started.md) · [Type reference](docs/reference.md) · [Releases](https://github.com/Endeavoury/ArchiYAML/releases) · [Contribute](#contribute)
 
 **2.0.0 is a major release because the CLI and YAML namespace changed.** Use `archiyaml` and `apiVersion: archiyaml/v1`. If your project uses the original pre-2.0 namespace, see the [migration guide](docs/migration.md#rename-the-cli-and-resource-namespace).
 
@@ -86,7 +86,7 @@ Open [Google](http://127.0.0.1:8080/?project=google.yaml#view/overview) or [US I
 
 ## Development
 
-Edit the homepage in [`index.html`](index.html) and [`site/`](site/). The [site builder](src/frontend/site/) generates the features, CLI, walkthrough and documentation pages. It reads the [delivery model](docs/demo/delivery/architecture.yaml) and every Markdown file tracked by Git. Stage new guides before building.
+Edit the homepage in [`index.html`](index.html) and [`site/`](site/). The [site builder](src/frontend/site/) generates the features, CLI, demos, walkthrough and documentation pages. The [demos page](https://archiyaml.com/demos/) reuses the two homepage cards. To group a new guide by topic, add its path to [the documentation index](src/frontend/site/documentation.js). The build reads the [delivery model](docs/demo/delivery/architecture.yaml) and every Markdown file tracked by Git. Stage new guides before building.
 
 With the CLI installed, run `npm ci --prefix src/frontend` to install the Markdown, Mermaid and YAML renderers. Run `npm run pages --prefix src/frontend` to build the site and `npm test --prefix src/frontend` to run the Node and jsdom tests in `src/frontend/test/*.test.js`. [Preview the generated site](docs/viewer.md#github-pages) to check the tour, documentation and demos.
 
