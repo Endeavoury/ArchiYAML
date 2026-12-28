@@ -16,7 +16,7 @@ The audit column records npm and Python checks at the original release date. The
 
 | Release | Dependency audits | Browser uploads | Recommendation |
 | --- | --- | --- | --- |
-| [2.6.3](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.3) | [Check tag audit](https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av2.6.3) | In memory | Update pinned MCP installations to 2.4.1 or later within the 2.x series. |
+| [2.6.3](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.3) | [Passed](https://github.com/Endeavoury/ArchiYAML/actions/runs/52314632534) | In memory | Update pinned MCP installations to 2.4.1 or later within the 2.x series. |
 | [2.6.2](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.2) | [Passed](https://github.com/Endeavoury/ArchiYAML/actions/runs/51881949251) | In memory | Refresh pinned Python dependencies to meet the [updated minimum versions](CHANGELOG.md#262). |
 | [2.6.1](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.1) | [Check tag audit](https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av2.6.1) | In memory | Review the [release notes](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.1) before deploying. |
 | [2.6.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.0) | [Check tag audit](https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av2.6.0) | In memory | Review the [release notes](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.0) before deploying. |
