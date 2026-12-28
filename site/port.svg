@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 540 180" stroke="#2850c1" fill="#f5faff" stroke-linejoin="round">
+  <defs>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" stroke="#afcafc" fill="none"/></pattern>
+    <pattern id="metal" width="5" height="10" patternUnits="userSpaceOnUse"><path d="M1 0v10" stroke="#6688e8"/></pattern>
+    <g id="container"><path d="M0 0h38v16H0Z" fill="inherit"/><path d="M2 2h34v12H2Z" fill="url(#metal)" stroke="none"/></g>
+    <g id="crane">
+      <path d="M0 134 16 21h5l18 113h-6L18 60 6 134Z" fill="#92b6ff"/>
+      <path d="M-32 58 16 21l101 37m-149 0 48-20 73 20M9 104h19" fill="none"/>
+      <path d="M-34 58h155v6H-34Z" fill="#5884fa"/>
+      <path d="M-30 65h24v10h-24ZM35 64h12v10H35Z"/>
+      <path d="M95 64v14m9-14v14m-18 7 9-7h9l10 7" fill="none"/>
+      <use xlink:href="#container" x="81" y="85"/>
+    </g>
+    <path id="ripple" d="M0 0h58m6 0h8m43 0h45m20 0h88m8 0h23m42 0h40m20 0h87m6 0h50" fill="none"/>
+  </defs>
+  <rect width="540" height="180" fill="url(#grid)" stroke="none"/>
+  <g opacity=".44">
+    <path d="M0 140V85h50V53h21v56h53V76h31v22h16v-9h49v24h64V69h23v38h50V87h55v25h28V71h72v24h28v45" fill="#c6daff"/>
+    <use xlink:href="#crane" x="88" y="2"/>
+    <use xlink:href="#crane" transform="translate(476 26) scale(-.84 .84)"/>
+  </g>
+  <use xlink:href="#crane" x="177" y="-4"/>
+  <path d="M0 128h218v12H0m540-12H415v12h125" fill="#6d92ef"/>
+  <path d="M0 138h540v42H0" fill="#c6dbff" stroke="none"/>
+  <use xlink:href="#ripple" y="138"/><use xlink:href="#ripple" y="150" x="44" opacity=".58"/>
+  <use xlink:href="#ripple" y="161" x="-63" opacity=".35"/><use xlink:href="#ripple" y="171" x="78" opacity=".45"/>
+  <path d="M166 122V85h41v37m-29-37V73h20v12m-13-12V45m-8 9h16M161 84h52v5h-52Z"/>
+  <path d="M170 95h32m-32 8h32m-32 8h32" stroke-width="4" stroke-dasharray="5 4"/>
+  <use xlink:href="#container" x="213" y="105" fill="#638ef8"/><use xlink:href="#container" x="253" y="105"/>
+  <use xlink:href="#container" x="293" y="105" fill="#a4c0ff"/><use xlink:href="#container" x="333" y="105"/>
+  <use xlink:href="#container" x="293" y="88"/><use xlink:href="#container" x="333" y="88" fill="#698fff"/>
+  <path d="m140 116 25 5h198l23-9h30l-25 34H161Z" fill="#335dda"/>
+  <path d="M160 136h232m-220-7h22m196-9h8" stroke="white"/>
+  <path d="M118 146h301m-25 5h39M92 150h105" stroke="white" stroke-width="2"/>
+</svg>

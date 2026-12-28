@@ -2,7 +2,7 @@
 
 ## Can I try the viewer without installing anything?
 
-Yes. Open the [Google demo](https://endeavoury.github.io/ArchiYAML/) and use the header picker to switch to [US Intelligence](https://endeavoury.github.io/ArchiYAML/intelligence/). The public viewer uses prebuilt snapshots. To open your own YAML, use the [local installation](docs/installation.md).
+Yes. Open the [Google demo](https://endeavoury.github.io/ArchiYAML/google/) and use the header picker to switch to [US Intelligence](https://endeavoury.github.io/ArchiYAML/intelligence/). The public viewer uses prebuilt snapshots. To open your own YAML, use the [local installation](docs/installation.md).
 
 ## Where do I start a new model?
 

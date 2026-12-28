@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 660" fill="none" stroke="#2950cd" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="glass" x2="0.8" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#d4e4ff"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#c1d5ff"/><stop offset="1" stop-color="#769aff"/>
+    </linearGradient>
+    <linearGradient id="blue" x2="1" y2="1">
+      <stop stop-color="#6188ff"/><stop offset="1" stop-color="#163ed0"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="21.6" patternUnits="userSpaceOnUse">
+      <path d="M0 0 48 21.6M48 0 0 21.6" stroke="#7499ec" stroke-width=".6"/>
+    </pattern>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 5 5 0" stroke="#658cf6" stroke-width=".75"/>
+    </pattern>
+    <radialGradient id="fade"><stop stop-color="white"/><stop offset=".64" stop-color="white"/><stop offset="1"/></radialGradient>
+    <mask id="vignette"><ellipse cx="330" cy="350" rx="348" ry="325" fill="url(#fade)"/></mask>
+    <path id="tile" d="M-240 0 0-108 240 0 0 108Z"/>
+    <g id="plane">
+      <use xlink:href="#tile" y="23" fill="#6383ec" opacity=".11" stroke="none"/>
+      <path d="M-240 0v12L0 120v-12Z" fill="#e1edff"/>
+      <path d="M0 108v12L240 12V0Z" fill="url(#edge)"/>
+      <use xlink:href="#tile" fill="url(#glass)"/>
+      <use xlink:href="#tile" fill="url(#grid)" opacity=".42"/>
+      <use xlink:href="#tile" transform="scale(.947)" stroke="#7195f2" stroke-width=".8"/>
+      <path d="M-226 11l23 10m7 3 7 3M187 32l34-15" stroke-width="1.7"/>
+    </g>
+    <g id="pin">
+      <ellipse rx="9" ry="4" fill="white"/><ellipse rx="4" ry="1.8" fill="#2450ff"/>
+    </g>
+    <g id="traces">
+      <path d="M-176 0l82 37 34-15 76 34 137-62M-133-18l85 38 116-52 90 40M-46 67l56-25-37-17 72-32" stroke="#446eff" stroke-width="2.4"/>
+      <path d="M-122 12l-22 10 92 41 96-43 44 20 57-26" stroke-width=".9"/>
+      <use xlink:href="#pin" x="-94" y="37"/><use xlink:href="#pin" x="16" y="56"/><use xlink:href="#pin" x="88" y="40"/><use xlink:href="#pin" x="-46" y="67"/>
+    </g>
+    <g id="rack">
+      <path fill="#2851d7" d="M0 0 40-18v-62L0-62Z"/>
+      <path fill="url(#glass)" d="M0 0-53-24v-62L0-62Z"/>
+      <path fill="#fff" d="M0-62-53-86l40-18 53 24Z"/>
+      <path fill="url(#hatch)" stroke="none" d="M-7-73-34-85l23-10 27 12Z"/>
+      <path d="M7-11v-45m6 42v-45m6 42v-45m6 42v-45m6 42v-45" stroke="#a8c8ff"/>
+      <g transform="matrix(1 .45 0 1 -47 -77)">
+        <g id="slot"><path fill="#c4d9ff" d="M0 0h41v9H0Z"/><path d="M5 4h15"/><circle cx="35" cy="4" r="1.6" fill="#1544ff"/></g>
+        <use xlink:href="#slot" y="13"/><use xlink:href="#slot" y="26"/><use xlink:href="#slot" y="39"/>
+      </g>
+    </g>
+    <g id="disk">
+      <path d="M-33 0a33 15 0 0 0 66 0v-15h-66Z" fill="url(#glass)"/>
+      <path d="M8 14q18-2 23-10v-14L8-4Z" fill="url(#edge)" stroke="none"/>
+      <ellipse cy="-15" rx="33" ry="15" fill="white"/>
+      <circle cx="-18" cy="4" r="1.6" fill="#2352ed"/>
+    </g>
+    <g id="window">
+      <path d="M0 0l9-4v-75l-100-45-9 4" fill="#fff"/>
+      <path d="M9-4v-75l-9 4V0Z" fill="#5683ff"/>
+      <g transform="matrix(1 .45 0 1 -100 -120)">
+        <rect width="100" height="75" fill="white"/>
+        <path d="M0 0h100v13H0Z" fill="#426eff"/>
+        <path d="M7 6h1m6 0h1m6 0h1" stroke="white" stroke-width="3"/>
+        <rect x="8" y="21" width="32" height="45" fill="url(#glass)"/>
+        <path d="M49 24h41M49 32h32M49 40h36M49 48h25" stroke-width="2"/>
+        <path d="M49 56h18v9H49Z" fill="#456dff"/>
+        <path d="m15 46 7-11 5 7 6-10" stroke="#3965fe" stroke-width="2.5"/>
+      </g>
+    </g>
+    <g id="cube">
+      <path fill="#fff" d="M0-60l-33 15L0-30l33-15Z"/>
+      <path fill="#d2e3ff" d="M-33-45v30L0 0v-30Z"/>
+      <path fill="url(#blue)" d="M0-30v30l33-15v-30Z"/>
+      <path d="M-24-36v14m4-12v14m5-12v14"/>
+    </g>
+    <g id="tree">
+      <ellipse cx="5" rx="12" ry="4" fill="#3766ee" opacity=".2" stroke="none"/>
+      <path d="M0 0v-14" stroke-width="1.5"/>
+      <path d="M0-6c-17 0-5-30 0-30S17-6 0-6Z" fill="#f3f8ff"/>
+      <path d="M0-7c9 0 7-13 3-20L0-7" fill="#6990ff" stroke="none"/>
+      <path d="M0-6v-14m0 7-3-4"/>
+    </g>
+    <g id="tower">
+      <path d="M0 0l-64-29v-128L0-128Z" fill="url(#glass)"/>
+      <path d="M0 0l57-26v-128L0-128Z" fill="url(#blue)"/>
+      <path d="M0-128l-64-29 57-26 64 29Z" fill="white"/>
+      <path d="M-1-134l-49-23 42-19 50 22Z" fill="#d9e8ff"/>
+      <g transform="matrix(1 .45 0 1 -64 -157)">
+        <path d="M7 3v122M17 3v122M27 3v122M37 3v122M47 3v122M57 3v122" stroke-width="2.2"/>
+        <path id="floors" d="M0 10h64M0 21h64M0 32h64M0 43h64M0 54h64M0 65h64M0 76h64M0 87h64M0 98h64M0 109h64M0 120h64" opacity=".6"/>
+      </g>
+      <g transform="matrix(.89 -.406 0 1 0 -128)" stroke="#d3e6ff">
+        <path d="M7 3v122M17 3v122M27 3v122M37 3v122M47 3v122M57 3v122" stroke-width="1.6"/>
+        <use xlink:href="#floors"/>
+      </g>
+    </g>
+    <g id="guide" stroke="#6084ed">
+      <path d="M-6 0H6M0-6V6"/>
+    </g>
+    <g id="callout">
+      <path d="M0 0l48-42h69" stroke-width="1.1"/>
+      <circle r="8" fill="#eff5ff" fill-opacity=".85" stroke="#84a1ff"/>
+      <circle r="4" fill="#2c5aff"/>
+      <circle cx="117" cy="-42" r="2" fill="#2950cd"/>
+    </g>
+  </defs>
+
+  <path d="M0 0h720v660H0Z" fill="url(#grid)" mask="url(#vignette)" opacity=".34" stroke="none"/>
+  <g stroke="#7092eb" stroke-width=".85" opacity=".65">
+    <path d="M75 132v410M315 30v611M555 102v469M24 176l558 251M31 341l548 247M31 510l530-239M31 208 392 46M69 612l563-253" stroke-dasharray="4 5"/>
+    <path d="M116 132v400M514 142v382M191 62v478M439 48v500" stroke-dasharray="2 6"/>
+  </g>
+  <use xlink:href="#guide" x="75" y="154"/><use xlink:href="#guide" x="555" y="102"/>
+  <use xlink:href="#guide" x="75" y="529"/><use xlink:href="#guide" x="315" y="641"/>
+  <use xlink:href="#guide" x="439" y="48"/><use xlink:href="#guide" x="191" y="62"/>
+  <g transform="translate(315 494)">
+    <use xlink:href="#tile" y="38" fill="#99b8ff" stroke="none" opacity=".13"/>
+    <use xlink:href="#plane"/>
+    <use xlink:href="#traces"/>
+    <use xlink:href="#rack" x="-128" y="7"/>
+    <use xlink:href="#rack" x="-65" y="35"/>
+    <use xlink:href="#rack" x="-2" y="64"/>
+    <g transform="translate(129 -3)">
+      <use xlink:href="#disk"/><use xlink:href="#disk" y="-19"/><use xlink:href="#disk" y="-38"/>
+    </g>
+    <g transform="translate(71 25)">
+      <use xlink:href="#disk"/><use xlink:href="#disk" y="-19"/><use xlink:href="#disk" y="-38"/>
+    </g>
+  </g>
+  <path d="M117 348v146m359-146v146M332 397v154M222 378v151" stroke="#3560ff" stroke-width="1.5" stroke-dasharray="4 5"/>
+  <g transform="translate(315 345)">
+    <use xlink:href="#plane"/>
+    <use xlink:href="#traces"/>
+    <use xlink:href="#window" transform="translate(-60 19) scale(.96)"/>
+    <use xlink:href="#cube" x="124" y="3"/>
+    <use xlink:href="#cube" x="124" y="-35"/>
+    <use xlink:href="#cube" x="64" y="31"/>
+    <use xlink:href="#cube" x="-9" y="65"/>
+    <path d="M-85 28v-48l73 33v48Z" fill="url(#blue)"/>
+    <path d="m-65 3-8 4 8 12m32-2 8 12-8 5m-11-27-10 25" stroke="white" stroke-width="3"/>
+  </g>
+  <path d="M117 199v146m359-146v146M332 248v154M222 229v151" stroke="#3560ff" stroke-width="1.5" stroke-dasharray="4 5"/>
+  <g transform="translate(315 196)">
+    <use xlink:href="#plane"/>
+    <path d="M-197 0l161 72 185-83-161-72Z" fill="#c1d6ff" stroke="none"/>
+    <path d="M-158 22l174-78 147 66-174 79Z" fill="#eff6ff"/>
+    <path d="M-121 46 69-40m-41 125 155-70m-133 51-192-86" stroke-width="6" stroke="#b6ceff"/>
+    <path d="M-121 46 69-40m-41 125 155-70m-133 51-192-86" stroke-dasharray="5 6" stroke="white"/>
+    <use xlink:href="#tower" transform="translate(-92 15) scale(.77 .5)"/>
+    <use xlink:href="#tower" transform="translate(87 16) scale(.95 .75)"/>
+    <use xlink:href="#tower" x="-14" y="23"/>
+    <use xlink:href="#tower" transform="translate(-18 -122) scale(.39 .09)"/>
+    <path d="M-24-139v-39m6 35v-22"/>
+    <path d="M-40 48v-27L0 3l70 31v27L30 79Z" fill="#fff"/>
+    <path d="M-40 21 30 52l40-18M30 52v27"/>
+    <path d="M-35 33 25 60v10l-60-27zm70 26 30-14v10L35 69Z" fill="#3760ec"/>
+    <path d="M-22 21 1 11l50 23-23 10Z" fill="url(#hatch)"/>
+    <use xlink:href="#tree" x="-173" y="5"/><use xlink:href="#tree" x="-149" y="16"/>
+    <use xlink:href="#tree" x="-81" y="44"/><use xlink:href="#tree" x="-62" y="53"/>
+    <use xlink:href="#tree" x="125" y="28"/><use xlink:href="#tree" x="145" y="19"/>
+    <use xlink:href="#tree" x="166" y="9"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#193577" stroke="none">
+    <text x="568" y="146">Business</text>
+    <text x="568" y="295">Application</text>
+    <text x="568" y="444">Technology</text>
+  </g>
+  <g stroke="#2950cd">
+    <use xlink:href="#callout" x="445" y="201"/>
+    <use xlink:href="#callout" x="445" y="350"/>
+    <use xlink:href="#callout" x="445" y="499"/>
+  </g>
+</svg>

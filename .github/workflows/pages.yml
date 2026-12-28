@@ -49,7 +49,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '22'
-      - name: Build and verify both static examples
+      - name: Build the product site and verify both static examples
         env:
           TAG: ${{ steps.release.outputs.tag }}
         run: |
@@ -66,7 +66,7 @@ jobs:
           TAG: ${{ steps.release.outputs.tag }}
         run: |
           rsync -a --checksum --delete --exclude=/CNAME src/frontend/dist/pages/ published/gh-pages/
-          for file in version.txt index.html intelligence/index.html; do
+          for file in version.txt index.html google/index.html intelligence/index.html; do
             cmp "src/frontend/dist/pages/$file" "published/gh-pages/$file"
           done
           cd published
@@ -74,7 +74,7 @@ jobs:
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m "Publish ArchiYAML $TAG demos"
+            git commit -m "Publish ArchiYAML $TAG site and demos"
             git push origin HEAD:master
           fi
 
@@ -95,12 +95,13 @@ jobs:
       - name: Verify the site and identify the deployed commit
         id: verify
         run: |
-          for folder in gh-pages gh-pages/intelligence; do
-            for file in index.html model.json main.js styles.css; do
-              test -s "$folder/$file"
-            done
+          for file in version.txt index.html site/home.css site/home.js site/architecture.svg main.js styles.css; do
+            test -s "gh-pages/$file"
           done
-          test -s gh-pages/version.txt
+          for folder in gh-pages/google gh-pages/intelligence; do
+            test -s "$folder/index.html"
+            test -s "$folder/model.json"
+          done
           git rev-parse HEAD > gh-pages/revision.txt
           echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
@@ -128,7 +129,9 @@ jobs:
           check_site() {
             local page
             [[ "$(curl -fsSL --max-time 10 "${SITE%/}/revision.txt?run=$GITHUB_RUN_ID-$attempt")" == "$REVISION" ]] || return 1
-            for page in index.html intelligence/index.html; do
+            curl -fsSL --max-time 15 "${SITE%/}/?revision=$REVISION" -o "$RUNNER_TEMP/home.html" || return 1
+            grep -q 'id="examples"' "$RUNNER_TEMP/home.html" || return 1
+            for page in google/index.html intelligence/index.html; do
               curl -fsSL --max-time 15 "${SITE%/}/$page?revision=$REVISION" -o "$RUNNER_TEMP/demo.html" || return 1
               grep -q 'data-project=' "$RUNNER_TEMP/demo.html" || return 1
             done

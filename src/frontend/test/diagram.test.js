@@ -229,6 +229,10 @@ test("the published example picker selects the current model and follows the oth
       examples,
     });
     const picker = $('#projects[aria-label="Switch example"]');
+    assert.equal(
+      $('a[aria-label="ArchiYAML home"]').getAttribute("href"),
+      "../",
+    );
     assert.equal(picker.value, examples[current].file);
     assert.deepEqual(
       [...picker.options].map((option) => option.textContent.trim()),
@@ -246,6 +250,7 @@ test("published views navigate between architecture levels without an API", asyn
   const data = layeredModel();
   const { window, document, $, settle } = await mount(t, data, true);
   assert.equal($("#projects"), null);
+  assert.equal($('a[aria-label="ArchiYAML home"]'), null);
   assert.deepEqual(
     [...document.querySelectorAll("#views .summary span")].map(
       (e) => e.textContent,

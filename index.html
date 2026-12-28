@@ -2,15 +2,391 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Google · ArchiYAML</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ArchiYAML — Enterprise architecture in YAML</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scan a codebase, validate relationships in CI and explore interactive ArchiMate diagrams. Try two live examples."
+    />
+    <link rel="icon" href="gh-pages/brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("gh-pages/media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="site/home.css" />
+    <script defer src="site/home.js"></script>
   </head>
   <body>
-    <a href="gh-pages/">Open the Google demo</a>
-    <script>
-      const demo = new URL(document.querySelector("a").href);
-      demo.search = location.search;
-      demo.hash = location.hash;
-      location.replace(demo.href);
-    </script>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="./"
+          ><img
+            src="gh-pages/brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="#features">Features</a>
+          <a href="#examples">Examples</a>
+          <a href="https://github.com/Endeavoury/ArchiYAML#documentation"
+            >Documentation
+            <svg aria-hidden="true"><use href="site/icons.svg#external" /></svg
+          ></a>
+          <a href="https://github.com/Endeavoury/ArchiYAML/releases"
+            >Releases</a
+          >
+          <a class="github" href="https://github.com/Endeavoury/ArchiYAML"
+            ><svg aria-hidden="true"><use href="site/icons.svg#github" /></svg
+            >GitHub</a
+          >
+        </nav>
+        <a class="button small" href="#start"
+          >Get started
+          <svg aria-hidden="true"><use href="site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero">
+        <div class="wrap intro">
+          <div>
+            <p class="eyebrow">Architecture as code</p>
+            <h1>Enterprise<br />architecture<br /><span>in YAML.</span></h1>
+            <p class="lead">
+              ArchiYAML turns plain text into interactive architecture diagrams.
+              Model your systems, review changes in Git and trace dependencies
+              across every layer.
+            </p>
+            <div class="actions">
+              <a class="button" href="#examples"
+                >Explore examples
+                <svg aria-hidden="true"><use href="site/icons.svg#arrow" /></svg
+              ></a>
+              <a
+                class="button secondary"
+                href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/getting-started.md"
+                >Read the guide
+                <svg aria-hidden="true">
+                  <use href="site/icons.svg#external" /></svg
+              ></a>
+            </div>
+          </div>
+          <img
+            class="blueprint"
+            src="site/architecture.svg"
+            width="720"
+            height="660"
+            alt="Business buildings, application components and technology infrastructure stacked in three connected layers."
+          />
+        </div>
+      </section>
+      <ul class="wrap facts" aria-label="Modeling coverage">
+        <li>
+          <svg aria-hidden="true"><use href="site/icons.svg#layers" /></svg
+          ><strong>4</strong><span>Architecture levels</span>
+        </li>
+        <li>
+          <svg aria-hidden="true"><use href="site/icons.svg#box" /></svg
+          ><strong>73</strong><span>ArchiMate® types</span>
+        </li>
+        <li>
+          <svg aria-hidden="true"><use href="site/icons.svg#view" /></svg
+          ><strong>25</strong><span>Recommended views</span>
+        </li>
+        <li>
+          <svg aria-hidden="true"><use href="site/icons.svg#code" /></svg
+          ><strong>7</strong><span>Supported stacks</span>
+        </li>
+      </ul>
+      <section class="tour" id="features">
+        <div class="wrap">
+          <p class="eyebrow">How it works</p>
+          <h2>One model, four perspectives.</h2>
+          <p class="intro-text">
+            If the tracking server goes down, which delivery goal is at risk?
+            Follow a single order from the business objective to the
+            infrastructure that supports it.
+          </p>
+          <div
+            class="switch"
+            aria-label="Architecture level"
+            role="group"
+            hidden
+          >
+            <button aria-pressed="false">Enterprise</button>
+            <button aria-pressed="false">Domain</button>
+            <button aria-pressed="true">Solution</button>
+            <button aria-pressed="false">System</button>
+          </div>
+          <div class="demo">
+            <div class="editor">
+              <div class="caption">
+                <svg aria-hidden="true"><use href="site/icons.svg#code" /></svg>
+                orders.yaml <span>Excerpt</span>
+              </div>
+              <pre><code><b>relationships:</b>
+  - <b>id:</b> <span>supports</span>
+    <b>type:</b> <span>Serving</span>
+    <b>source:</b> <span>tracking</span>
+    <b>target:</b> <span>fulfill</span></code></pre>
+            </div>
+            <div class="diagram" aria-live="polite">
+              <div class="node application">
+                <small>ApplicationService</small><strong>Order tracking</strong>
+              </div>
+              <div class="connector">Serving</div>
+              <div class="node business">
+                <small>BusinessProcess</small><strong>Fulfill order</strong>
+              </div>
+            </div>
+          </div>
+          <div class="explanation">
+            <p id="description">
+              The fulfillment process uses the tracking service to follow an
+              order.
+            </p>
+            <a
+              href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/demo/orders.yaml"
+              >View full YAML
+              <svg aria-hidden="true">
+                <use href="site/icons.svg#external" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+      <section class="wrap block">
+        <p class="eyebrow">Features</p>
+        <h2>From the first scan to code review.</h2>
+        <div class="features">
+          <article>
+            <svg aria-hidden="true"><use href="site/icons.svg#scan" /></svg>
+            <h3>Map a codebase</h3>
+            <p>
+              Find API routes, UI calls and background jobs in .NET, Java,
+              Python, Go, Node.js, React and Angular projects. Preview the
+              inferred connections before writing YAML.
+            </p>
+            <a
+              href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/scanner.md"
+              >Explore the scanner</a
+            >
+          </article>
+          <article>
+            <svg aria-hidden="true"><use href="site/icons.svg#code" /></svg>
+            <h3>Write a model in your editor</h3>
+            <p>
+              Give each element a stable ID and reuse it across views. Get
+              completions and diagnostics in VS Code, then save to refresh a
+              local diagram.
+            </p>
+            <a
+              href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/installation.md#vs-code-and-yaml-language-server"
+              >Set up VS Code</a
+            >
+          </article>
+          <article>
+            <svg aria-hidden="true"><use href="site/icons.svg#check" /></svg>
+            <h3>Validate in CI</h3>
+            <p>
+              Check references and relationships against rules drawn from
+              ArchiMate 3.2. Add team policies for service ownership, lifecycle
+              or documentation.
+            </p>
+            <a
+              href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/governance.md"
+              >Define a policy</a
+            >
+          </article>
+          <article>
+            <svg aria-hidden="true"><use href="site/icons.svg#diff" /></svg>
+            <h3>Review what changed</h3>
+            <p>
+              Compare two Git revisions by element, relationship and view. Trace
+              the impact of a changed service through the processes that depend
+              on it.
+            </p>
+            <a
+              href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/mcp.md#review-two-revisions"
+              >See a semantic diff</a
+            >
+          </article>
+          <article>
+            <svg aria-hidden="true"><use href="site/icons.svg#team" /></svg>
+            <h3>Share a workspace</h3>
+            <p>
+              Invite editors with individual tokens, follow live revisions and
+              inspect activity history. Present a diagram or export the whole
+              view as SVG, PNG or PDF.
+            </p>
+            <a
+              href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/workspace.md"
+              >Configure collaboration</a
+            >
+          </article>
+          <article>
+            <svg aria-hidden="true"><use href="site/icons.svg#share" /></svg>
+            <h3>Connect your tools</h3>
+            <p>
+              Query the same model through Python, REST or MCP. Ask Codex or
+              Claude Code to explain a dependency with the IDs and views that
+              support its answer.
+            </p>
+            <a
+              href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/demo/README.md"
+              >Try the MCP walkthrough</a
+            >
+          </article>
+        </div>
+      </section>
+      <section class="examples" id="examples">
+        <div class="wrap">
+          <p class="eyebrow">Live examples</p>
+          <h2>Explore the diagrams yourself.</h2>
+          <p class="intro-text">
+            Open a model in your browser. Select any element to inspect its
+            connections, then follow it into another view. Both scenarios are
+            illustrative and use public information.
+          </p>
+          <div class="projects">
+            <article>
+              <img
+                src="site/bookshop.svg"
+                alt=""
+                width="540"
+                height="180"
+                loading="lazy"
+              />
+              <div>
+                <h3>Google</h3>
+                <p>
+                  A bookshop changes its event venue. Trace the update through
+                  Search, Maps and a booking application on Google Cloud to see
+                  why readers might still find the old address.
+                </p>
+                <a class="button" href="google/#view/overview"
+                  >Explore Google
+                  <svg aria-hidden="true">
+                    <use href="site/icons.svg#arrow" /></svg
+                ></a>
+              </div>
+            </article>
+            <article>
+              <img
+                src="site/port.svg"
+                alt=""
+                width="540"
+                height="180"
+                loading="lazy"
+              />
+              <div>
+                <h3>US Intelligence</h3>
+                <p>
+                  Can a ship unload at a storm-damaged port within 72 hours?
+                  Follow observations from collection through analysis to a
+                  briefing, and inspect the evidence behind each judgment.
+                </p>
+                <a class="button" href="intelligence/#view/overview"
+                  >Explore US Intelligence
+                  <svg aria-hidden="true">
+                    <use href="site/icons.svg#arrow" /></svg
+                ></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="start" id="start">
+        <div class="wrap">
+          <div>
+            <p class="eyebrow">Get started</p>
+            <h2>Run ArchiYAML locally.</h2>
+            <p>
+              With Git and Docker Compose installed, start the viewer and API
+              with the Google model. Open
+              <a href="http://127.0.0.1:8080/">localhost:8080</a> once the
+              services are ready.
+            </p>
+            <div class="actions">
+              <a
+                class="button"
+                href="https://github.com/Endeavoury/ArchiYAML/releases/latest"
+                >Download CLI
+                <svg aria-hidden="true">
+                  <use href="site/icons.svg#external" /></svg
+              ></a>
+              <a
+                href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/installation.md"
+                >Installation guide
+                <svg aria-hidden="true"><use href="site/icons.svg#arrow" /></svg
+              ></a>
+            </div>
+          </div>
+          <div class="terminal">
+            <div class="caption">
+              Terminal
+              <button id="copy" hidden>
+                <svg aria-hidden="true"><use href="site/icons.svg#copy" /></svg
+                ><span aria-live="polite">Copy</span>
+              </button>
+            </div>
+            <pre><code>git clone https://github.com/Endeavoury/ArchiYAML.git
+cd ArchiYAML
+docker compose up --build -d --wait</code></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="./"
+          ><img
+            src="gh-pages/brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="https://github.com/Endeavoury/ArchiYAML#documentation"
+          >Documentation</a
+        >
+        <a
+          href="https://github.com/Endeavoury/ArchiYAML/blob/master/ACCESSIBILITY.md"
+          >Accessibility</a
+        >
+        <a
+          href="https://github.com/Endeavoury/ArchiYAML/blob/master/SECURITY.md"
+          >Security</a
+        >
+        <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/LICENSE.md"
+          >License</a
+        >
+        <a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
   </body>
 </html>

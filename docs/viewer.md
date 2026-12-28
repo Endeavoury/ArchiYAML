@@ -117,11 +117,11 @@ The development API serves REST and [MCP](mcp.md). Use Compose to run the websit
 
 ## GitHub Pages
 
-The [release workflow](releases.md#publish-the-pages-demos) updates both public demos on each stable release. The following commands build a standalone local preview.
+The [release workflow](releases.md#publish-the-pages-demos) updates the product homepage and both public demos on each stable release. The following commands build a standalone local preview.
 
 Hosting the interactive viewer for third parties requires [prior written permission](../LICENSE.md). You may share your own exported diagrams and model data.
 
-With the CLI installed, the static build opens Google by default. Select the project name in the header to switch to **US Intelligence** or back to **Google**. To build just one project without the selector, append `-- "$PWD/example/intelligence/intelligence.yaml"` to the build command. Use an absolute path because npm runs the script inside `src/frontend/`. Optionally append a public HTTPS URL to show a **View YAML** button.
+With the CLI installed, the static build opens the [product homepage](https://endeavoury.github.io/ArchiYAML/). Choose **Explore examples** to open Google at `google/` or US Intelligence at `intelligence/`. Old Google diagram bookmarks at the site root still work. Select the project name in the header to switch to **US Intelligence** or back to **Google**. To build just one project without the selector, append `-- "$PWD/example/intelligence/intelligence.yaml"` to the build command. Use an absolute path because npm runs the script inside `src/frontend/`. Optionally append a public HTTPS URL to show a **View YAML** button.
 
 ```sh
 python -m pip install -e .

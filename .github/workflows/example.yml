@@ -1,9 +1,9 @@
 name: Example project
 on:
   push:
-    paths: ['example/**', 'compose.yaml', 'compose.examples.yaml', 'src/frontend/pages.js', '.github/workflows/example.yml']
+    paths: ['example/**', 'compose.yaml', 'compose.examples.yaml', 'src/frontend/pages.js', 'site/**', 'index.html', 'google/index.html', 'intelligence/index.html', '.github/workflows/example.yml']
   pull_request:
-    paths: ['example/**', 'compose.yaml', 'compose.examples.yaml', 'src/frontend/pages.js', '.github/workflows/example.yml']
+    paths: ['example/**', 'compose.yaml', 'compose.examples.yaml', 'src/frontend/pages.js', 'site/**', 'index.html', 'google/index.html', 'intelligence/index.html', '.github/workflows/example.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,11 +29,14 @@ jobs:
       - run: python -m pytest -q "example/$PROJECT"
       - run: npm ci --prefix src/frontend
       - run: ARCHIYAML_TEST_MODEL="$PWD/example/$PROJECT/exports/$PROJECT.json" npm test --prefix src/frontend
-      - name: Verify the default Google demo and explicit project builds
+      - name: Verify the product site, demos and explicit project builds
         run: |
           if [ "$PROJECT" = google ]; then
             npm run pages --prefix src/frontend
+            grep -q 'id="examples"' src/frontend/dist/pages/index.html
+            cd src/frontend/dist/pages/google
           else
             npm run pages --prefix src/frontend -- "$PWD/example/$PROJECT/$PROJECT.yaml"
+            cd src/frontend/dist/pages
           fi
-          node -e 'const {data} = require("./src/frontend/dist/pages/model.json"); if (data.model.id !== process.env.PROJECT) process.exit(1)'
+          node -e 'const {data} = require("./model.json"); if (data.model.id !== process.env.PROJECT) process.exit(1)'

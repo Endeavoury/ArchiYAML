@@ -121,11 +121,11 @@ The publishing job has write access to contents and packages. It uses GitHub's b
 
 ## Publish the Pages demos
 
-After a successful stable tag run of **CI and release**, the [Release demo workflow](../.github/workflows/pages.yml) builds both examples from the latest stable tag and checks them against the exported models. It publishes [Google](https://endeavoury.github.io/ArchiYAML/) at the site root and [US Intelligence](https://endeavoury.github.io/ArchiYAML/intelligence/) under `intelligence/`. Each **View YAML** link points to that release tag.
+After a successful stable tag run of **CI and release**, the [Release demo workflow](../.github/workflows/pages.yml) builds both examples from the latest stable tag and checks them against the exported models. It publishes the [product homepage](https://endeavoury.github.io/ArchiYAML/) with actions for [Google](https://endeavoury.github.io/ArchiYAML/google/) and [US Intelligence](https://endeavoury.github.io/ArchiYAML/intelligence/). Each **View YAML** link points to that release tag.
 
-In **Settings → Pages**, choose **GitHub Actions** as the source. The workflow stores generated files in [`gh-pages/`](../gh-pages/) on `master`. A stable release refreshes that directory and preserves `CNAME`. Edit the viewer or example sources because the next build replaces generated files. Pushes to the site directory on `master` deploy the committed snapshot directly.
+In **Settings → Pages**, choose **GitHub Actions** as the source. The workflow stores generated files in [`gh-pages/`](../gh-pages/) on `master`. A stable release refreshes that directory and preserves `CNAME`. Edit the root [`index.html`](../index.html), [`site/`](../site/), viewer or example sources because the next build replaces generated files. Pushes to the site directory on `master` deploy the committed snapshot directly.
 
-If Pages serves the root of `master`, `index.html` and `intelligence/index.html` forward visitors to the corresponding demos in `gh-pages/`, preserving query parameters and view links. Use GitHub Actions for release deployments so only the demo files are public on Pages and the deployment includes `revision.txt`.
+If Pages serves the root of `master`, the same homepage opens there. The files `google/index.html` and `intelligence/index.html` forward visitors to the corresponding demos in `gh-pages/`, preserving query parameters and view links. Use GitHub Actions for release deployments so only the demo files are public on Pages and the deployment includes `revision.txt`.
 
 Only `gh-pages/` is uploaded as a [Pages artifact](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages). The refresh job needs `contents: write`. Deployment needs `pages: write` and `id-token: write`. The deployment runs from `master`, so the `github-pages` environment can stay restricted to that branch.
 

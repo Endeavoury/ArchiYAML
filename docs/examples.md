@@ -11,7 +11,7 @@ Counts come from the [Google export](../example/google/exports/google.json) and 
 
 ## Try a reader journey
 
-1. Open the [Google reader journey](https://endeavoury.github.io/ArchiYAML/#view/overview). Follow the venue change into [Duplicate change rehearsal](https://endeavoury.github.io/ArchiYAML/#view/retry). Select **Check notice history** and follow a connection.
+1. Open the [Google reader journey](https://endeavoury.github.io/ArchiYAML/google/#view/overview). Follow the venue change into [Duplicate change rehearsal](https://endeavoury.github.io/ArchiYAML/google/#view/retry). Select **Check notice history** and follow a connection.
 2. Use the project picker to switch to **US Intelligence**. In [Intelligence software](https://endeavoury.github.io/ArchiYAML/intelligence/#view/intelligence-tools), follow **Esri ArcGIS** to **Map berth access**. Inspect the sources and compare the evidence for entering the channel with the evidence for unloading.
 3. Use **Other views** to inspect the same record in another diagram. Compare what changes with the viewpoint and what stays attached to the record.
 
