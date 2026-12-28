@@ -1,7 +1,15 @@
-// The former root viewer accepted both #view/id and bare #id bookmarks.
+// Preserve bookmarks from the earlier single-demo and single-page sites.
 function followBookmark() {
   const hash = location.hash;
-  if (hash && !document.getElementById(hash.slice(1))) {
+  if (!hash || document.getElementById(hash.slice(1))) return;
+  const legacy = {
+    "#features": "features/",
+    "#start": "documentation/docs/getting-started.html",
+  };
+  if (legacy[hash]) {
+    const link = document.querySelector(`header a[href$="${legacy[hash]}"]`);
+    location.replace(link.href);
+  } else {
     const demo = new URL("google/", location.href);
     demo.search = location.search;
     demo.hash = hash;
@@ -11,98 +19,94 @@ function followBookmark() {
 followBookmark();
 window.addEventListener("hashchange", followBookmark);
 
-const menu = document.getElementById("menu");
-menu.hidden = false;
-menu.addEventListener("click", () => {
-  menu.setAttribute(
-    "aria-expanded",
-    menu.getAttribute("aria-expanded") !== "true",
-  );
-});
-document
-  .querySelector("nav")
-  .addEventListener("click", () => menu.setAttribute("aria-expanded", "false"));
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
-    menu.setAttribute("aria-expanded", "false");
-    menu.focus();
+const story = document.querySelector(".story");
+const atlas = story.querySelector(".atlas");
+const chapters = [...story.querySelectorAll(".chapter")];
+const links = [...story.querySelectorAll(".timeline a")];
+
+function play() {
+  const art = atlas.contentDocument;
+  const stack = art?.getElementById("plates");
+  if (!stack || story.classList.contains("playing")) return;
+  if (!window.matchMedia || window.matchMedia("(max-height: 570px)").matches)
+    return;
+
+  // SVG paints the front (top) layer last. Read in narrative order instead.
+  const plates = [...stack.children].reverse();
+  if (plates.length !== links.length) return;
+  const labels = art.getElementById("labels");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const pin = story.querySelector(".pin");
+  const stops = document.createElement("div");
+  stops.className = "stops";
+  for (const chapter of chapters.slice(1)) {
+    const anchor = document.createElement("div");
+    anchor.id = chapter.id;
+    chapter.removeAttribute("id");
+    stops.append(anchor);
   }
-});
+  story.append(stops);
+  story.classList.add("playing");
 
-// Each step follows one relationship in docs/demo/orders.yaml.
-const elements = {
-  reliable: ["motivation", "Goal", "Reliable deliveries"],
-  delivery: ["strategy", "Capability", "Delivery management"],
-  fulfill: ["business", "BusinessProcess", "Fulfill order"],
-  tracking: ["application", "ApplicationService", "Order tracking"],
-  runtime: ["technology", "Node", "Tracking runtime"],
-};
-const steps = [
-  [
-    "achieves",
-    "Realization",
-    "delivery",
-    "reliable",
-    "Managing deliveries helps the business meet its goal of reliable deliveries.",
-  ],
-  [
-    "implements",
-    "Realization",
-    "fulfill",
-    "delivery",
-    "Fulfilling orders puts the delivery management capability into practice.",
-  ],
-  [
-    "supports",
-    "Serving",
-    "tracking",
-    "fulfill",
-    "The fulfillment process uses the tracking service to follow an order.",
-  ],
-  [
-    "hosts",
-    "Realization",
-    "runtime",
-    "tracking",
-    "The tracking service depends on its runtime. An outage here can affect fulfillment.",
-  ],
-];
-const levels = document.querySelectorAll(".switch button");
-const nodes = document.querySelectorAll(".node");
-levels.forEach((button, index) => {
-  button.addEventListener("click", () => {
-    levels.forEach((level) =>
-      level.setAttribute("aria-pressed", level === button),
-    );
-    const [, type, source, target, description] = steps[index];
-    document.querySelectorAll(".editor code span").forEach((value, i) => {
-      value.textContent = steps[index][i];
+  const clamp = (n) => Math.min(1, Math.max(0, n));
+  let previous = -1;
+  let queued = false;
+  function paint() {
+    queued = false;
+    const distance =
+      pin.getBoundingClientRect().top - story.getBoundingClientRect().top;
+    const position = clamp(distance / stops.offsetHeight) * plates.length;
+    const start = Math.floor(position);
+    // Pause on each illustration before the next sheet moves into place.
+    const t = clamp((position - start - 0.13) / 0.74);
+    const step = reduced.matches
+      ? Math.round(position)
+      : start + t * t * (3 - 2 * t);
+    const current = Math.round(step);
+    // Keep the text legible even when a trackpad stops mid-transition.
+    if (previous === step) return;
+    previous = step;
+    const open = clamp(step);
+    labels.setAttribute("opacity", 1 - open);
+    plates.forEach((plate, i) => {
+      const offset = i - Math.max(0, step - 1);
+      const focus = clamp(1 - Math.abs(offset));
+      const size = 0.88 + 0.39 * focus;
+      const x = 310 + 50 * open;
+      const y = (119 + i * 77) * (1 - open) + (372 + 355 * offset) * open;
+      const sx = (i ? 0.94 : 0.87) * (1 - open) + size * open;
+      const sy = (i ? 0.59 : 0.56) * (1 - open) + size * open;
+      plate.setAttribute(
+        "transform",
+        `translate(${x} ${y}) scale(${sx} ${sy})`,
+      );
+      plate.setAttribute("opacity", 1 - open * (1 - focus) * 0.89);
+      const link = links[i];
+      if (current === i + 1) link.setAttribute("aria-current", "step");
+      else link.removeAttribute("aria-current");
+      link.style.setProperty("--progress", clamp(position - i) * 100 + "%");
     });
-    [source, target].forEach((ref, i) => {
-      const [group, kind, name] = elements[ref];
-      nodes[i].className = "node " + group;
-      nodes[i].querySelector("small").textContent = kind;
-      nodes[i].querySelector("strong").textContent = name;
+    chapters.forEach((chapter, i) => {
+      chapter.inert = i !== current;
+      chapter.style.visibility = i === current ? "visible" : "hidden";
+      chapter.style.opacity = 1 - clamp(Math.abs(step - i)) * 0.75;
+      chapter.style.transform = `translateY(${(i - step) * 70}px)`;
     });
-    document.querySelector(".connector").textContent = type;
-    document.getElementById("description").textContent = description;
-  });
-});
-document.querySelector(".switch").hidden = false;
-
-const copy = document.getElementById("copy");
-if (navigator.clipboard) {
-  copy.hidden = false;
-  copy.addEventListener("click", async () => {
-    const code = document.querySelector(".terminal code");
-    const label = copy.querySelector("span");
-    try {
-      await navigator.clipboard.writeText(code.textContent);
-      label.textContent = "Copied";
-    } catch {
-      window.getSelection().selectAllChildren(code);
-      label.textContent = "Select and copy";
-    }
-    setTimeout(() => (label.textContent = "Copy"), 2500);
-  });
+  }
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    window.requestAnimationFrame(paint);
+  }
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  reduced.addEventListener("change", schedule);
+  // A direct chapter link may have been resolved before the SVG was ready.
+  if (location.hash)
+    document
+      .getElementById(location.hash.slice(1))
+      ?.scrollIntoView({ behavior: "instant" });
+  paint();
 }
+atlas.addEventListener("load", play);
+play();

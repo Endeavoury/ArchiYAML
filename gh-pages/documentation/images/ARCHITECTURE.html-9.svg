@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1378.938 246.70000000000002" width="1378.938" height="246.70000000000002" style="--bg:#f5f8ff;--fg:#0c1935;--accent:#264ee7;background:var(--bg)">
+<style>
+
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="M" data-to="L" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="232.37299999999993,59.9875 256.37299999999993,59.9875 256.37299999999993,90.89999999999999 280.37299999999993,90.89999999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E" data-to="L" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="153.827,124.8875 256.37299999999993,124.8875 256.37299999999993,90.89999999999999 280.37299999999993,90.89999999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="L" data-to="V" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="404.57399999999996,90.89999999999999 428.57399999999996,90.89999999999999 428.57399999999996,123.35 452.57399999999996,123.35" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="V" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="404.57399999999996,155.8 428.57399999999996,155.8 428.57399999999996,123.35 452.57399999999996,123.35" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="V" data-to="Q" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="578.257,123.35 626.257,123.35" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Q" data-to="J" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="807.5149999999999,123.35 830.3315,123.35 830.3315,58.44999999999999 853.148,58.44999999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Q" data-to="R" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="807.5149999999999,123.35 830.3315,123.35 830.3315,123.35 853.148,123.35" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Q" data-to="T" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="807.5149999999999,123.35 830.3315,123.35 830.3315,188.25 853.148,188.25" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="J" data-to="W" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="971.421,58.44999999999999 1015.8705,58.44999999999999 1015.8705,92.43749999999999 1041.054,92.43749999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="R" data-to="W" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="990.687,123.35 1015.8705,123.35 1015.8705,92.43749999999999 1041.054,92.43749999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="W" data-to="S" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1172.665,92.43749999999999 1220.665,92.43749999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="node" data-id="M" data-label="Project manifest" data-shape="rectangle">
+  <rect x="97.79799999999992" y="41.537499999999994" width="134.57500000000002" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="165.0854999999999" y="59.9875" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Project manifest</text>
+</g>
+<g class="node" data-id="L" data-label="Python loader" data-shape="rectangle">
+  <rect x="280.37299999999993" y="72.44999999999999" width="124.20100000000001" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="342.47349999999994" y="90.89999999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Python loader</text>
+</g>
+<g class="node" data-id="E" data-label="Element files" data-shape="rectangle">
+  <rect x="40" y="106.4375" width="113.827" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="96.9135" y="124.8875" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Element files</text>
+</g>
+<g class="node" data-id="V" data-label="Validate model" data-shape="rectangle">
+  <rect x="452.57399999999996" y="104.89999999999999" width="125.68299999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="515.4155" y="123.35" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Validate model</text>
+</g>
+<g class="node" data-id="C" data-label="Catalog, schemas and rules" data-shape="rectangle">
+  <rect x="201.827" y="137.35" width="202.74699999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="303.2005" y="155.8" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Catalog, schemas and rules</text>
+</g>
+<g class="node" data-id="Q" data-label="Query or resolve a view" data-shape="rectangle">
+  <rect x="626.257" y="104.89999999999999" width="181.25799999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="716.886" y="123.35" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Query or resolve a view</text>
+</g>
+<g class="node" data-id="J" data-label="JSON export" data-shape="rectangle">
+  <rect x="853.148" y="39.999999999999986" width="118.273" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="912.2845" y="58.44999999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">JSON export</text>
+</g>
+<g class="node" data-id="R" data-label="REST response" data-shape="rectangle">
+  <rect x="853.148" y="104.89999999999999" width="137.539" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="921.9175" y="123.35" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">REST response</text>
+</g>
+<g class="node" data-id="T" data-label="MCP tools" data-shape="rectangle">
+  <rect x="853.148" y="169.79999999999998" width="101.22999999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="903.763" y="188.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">MCP tools</text>
+</g>
+<g class="node" data-id="W" data-label="Angular viewer" data-shape="rectangle">
+  <rect x="1041.054" y="73.98749999999998" width="131.611" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1106.8595" y="92.43749999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Angular viewer</text>
+</g>
+<g class="node" data-id="S" data-label="SVG diagram" data-shape="rectangle">
+  <rect x="1220.665" y="73.98749999999998" width="118.27299999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1279.8015" y="92.43749999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">SVG diagram</text>
+</g>
+</svg>

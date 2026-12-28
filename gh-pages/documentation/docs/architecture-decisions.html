@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Architecture decision records · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../../site/home.css" />
+    <script defer src="../../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../../features/">Features</a>
+          <a href="../../how-it-works/">How it works</a>
+          <a href="../../cli/">CLI examples</a>
+          <a href="../../#examples">Demos</a>
+          <a href="../../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="../index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/architecture-decisions.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#adr-001--share-elements-across-views">ADR 001 — Share elements across views</a><a href="#adr-002--separate-rule-coverage-from-validity">ADR 002 — Separate rule coverage from validity</a><a href="#adr-003--isolate-uploads-from-the-workspace">ADR 003 — Isolate uploads from the workspace</a><a href="#adr-004--publish-static-snapshots">ADR 004 — Publish static snapshots</a><a href="#proposing-a-decision">Proposing a decision</a>
+    </aside>
+    <article class="markdown"><p class="filepath">docs/architecture-decisions.md</p><h1 id="architecture-decision-records">Architecture decision records</h1>
+<p>These records describe choices visible in the implementation. They are retrospective summaries. Use the <a href="../ARCHITECTURE.html">architecture overview</a> for the runtime diagrams.</p>
+<h2 id="adr-001--share-elements-across-views">ADR 001 — Share elements across views</h2>
+<p><strong>Implemented.</strong> A service can appear in both a business process diagram and a deployment diagram. Duplicating the service would make renames and relationship changes difficult to reconcile.</p>
+<p>Keep identity and ownership in one element file. Store layout and visibility in each view. A title can change independently of the ID. Changing an ID requires updating filenames, references and saved links. See the <a href="resources.html">resource format</a>.</p>
+<h2 id="adr-002--separate-rule-coverage-from-validity">ADR 002 — Separate rule coverage from validity</h2>
+<p><strong>Implemented.</strong> The available relationship evidence covers a subset of possible combinations. The <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/backend/archiyaml/validation.py">validator</a> warns about unchecked triples in ordinary mode and rejects them in strict mode. Explicitly denied triples fail in both modes.</p>
+<p>This lets teams explore a new combination while keeping published examples within the <a href="sources.html#relationship-evidence">verified subset</a>. A new allow rule needs evidence and regression tests.</p>
+<h2 id="adr-003--isolate-uploads-from-the-workspace">ADR 003 — Isolate uploads from the workspace</h2>
+<p><strong>Implemented in 0.4.1.</strong> Browser users need to inspect local projects without publishing them to other readers. The <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/backend/api/workspace.py">upload reader</a> resolves names against the request's file map in memory. Mounted projects continue to use a separate filesystem reader.</p>
+<p>This removes uploader-controlled filesystem writes. The trade-off is that an uploaded project must fit in one request and be reopened after changes.</p>
+<h2 id="adr-004--publish-static-snapshots">ADR 004 — Publish static snapshots</h2>
+<p><strong>Implemented.</strong> The <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/frontend/pages.js">Pages build</a> bundles the viewer with model JSON. Readers can navigate without a running API. The build compares both examples with their checked-in exports. A published snapshot exposes the full exported data and stays unchanged until rebuilt.</p>
+<h2 id="proposing-a-decision">Proposing a decision</h2>
+<p>Add a numbered section with a short title, status, problem, alternatives, decision, consequences and a verification link. If a later decision replaces one, link the two records and preserve the original rationale.</p>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../../documentation/">Documentation</a>
+        <a href="../../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../../documentation/SECURITY.html">Security</a>
+        <a href="../../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

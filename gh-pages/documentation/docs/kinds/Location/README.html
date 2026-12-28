@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Location · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../../../../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../../../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../../../../site/home.css" />
+    <script defer src="../../../../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../../../../"
+          ><img
+            src="../../../../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../../../../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../../../../features/">Features</a>
+          <a href="../../../../how-it-works/">How it works</a>
+          <a href="../../../../cli/">CLI examples</a>
+          <a href="../../../../#examples">Demos</a>
+          <a href="../../../../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../../../../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../../../../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../../../../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="../../../index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/kinds/Location/README.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#when-to-use-it">When to use it</a><a href="#example">Example</a><a href="#adapt-the-template">Adapt the template</a>
+    </aside>
+    <article class="markdown"><p class="filepath">docs/kinds/Location/README.md</p><h1 id="location">Location</h1>
+<p><a href="../README.html">All kinds</a> · <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/contract/templates/composite/Location.yaml">YAML template</a> · <a href="../../resources.html">Resource fields</a></p>
+<p><strong>Location</strong> · ArchiMate 3.2 element · <code>composite</code></p>
+<p>A conceptual or physical position where structures are situated or behavior occurs.</p>
+<h2 id="when-to-use-it">When to use it</h2>
+<p>Where is the concept situated or the activity performed?</p>
+<p><strong>Related kind</strong> · <a href="../Facility/README.html">Facility</a> — A physical structure or environment in which resources or activities can be situated.</p>
+<h2 id="example">Example</h2>
+<p>Amsterdam identifies where depot activity takes place. The city supplies geographic context for several facilities.</p>
+<p>Save this resource as <code>location.yaml</code> in the directory named by <code>spec.elements</code>. Add <code>location.yaml</code> to a view’s <code>nodes</code> and use <code>location</code> as the ID in relationships.</p>
+<pre><code class="language-yaml">apiVersion: archiyaml/v1
+kind: Location
+metadata:
+  name: location
+  title: Amsterdam
+  description: A conceptual or physical position where structures are situated or
+    behavior occurs.
+  labels:
+    domain: logistics
+    portfolio: delivery
+  annotations:
+    example.org/review-cycle: quarterly
+    archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Location
+  tags:
+  - orders
+  - composite
+  links:
+  - title: Architecture handbook
+    url: https://example.org/docs/fulfillment
+spec:
+  group: composite
+  owner: enterprise-architecture
+  system: order-fulfillment
+  lifecycle: production
+  properties:
+    country: NL
+    timezone: Europe/Amsterdam
+</code></pre>
+<h2 id="adapt-the-template">Adapt the template</h2>
+<p>Choose a unique <code>metadata.name</code> and a descriptive <code>metadata.title</code>. Replace the sample owner, labels, links and <code>spec.properties</code> with project data or remove the optional fields.</p>
+<pre><code class="language-sh">archiyaml describe Location
+archiyaml template Location --output location.yaml
+</code></pre>
+<p>Run the commands in a scratch directory with the <a href="../../installation.html#install-the-cli">CLI installed</a>. The template command creates a new file and refuses to overwrite an existing one.</p>
+<p><a href="../../sources.html#kind-definitions-and-provenance">Vocabulary source</a> · The Open Group, N221, p. 13.</p>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../../../../"
+          ><img
+            src="../../../../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../../../../documentation/">Documentation</a>
+        <a href="../../../../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../../../../documentation/SECURITY.html">Security</a>
+        <a href="../../../../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ArchiYAML · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../site/home.css" />
+    <script defer src="../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../"
+          ><img
+            src="../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../features/">Features</a>
+          <a href="../how-it-works/">How it works</a>
+          <a href="../cli/">CLI examples</a>
+          <a href="../#examples">Demos</a>
+          <a href="../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/README.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#how-it-works">How it works</a><a href="#explore-26">Explore 2.6</a><a href="#quick-start">Quick start</a><a href="#example">Example</a><a href="#explore-both-examples">Explore both examples</a><a href="#documentation">Documentation</a><a href="#development">Development</a><a href="#contribute">Contribute</a><a href="#license">License</a>
+    </aside>
+    <article class="markdown"><p class="filepath">README.md</p><h1 id="archiyaml">ArchiYAML</h1>
+<p><a href="https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml"><img src="https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml/badge.svg?branch=master" alt="CI/CD"></a>
+<a href="https://github.com/Endeavoury/ArchiYAML/releases/latest"><img src="https://img.shields.io/github/v/release/Endeavoury/ArchiYAML" alt="Latest release"></a>
+<a href="https://github.com/Endeavoury/ArchiYAML/actions/workflows/github-code-scanning/codeql"><img src="https://github.com/Endeavoury/ArchiYAML/actions/workflows/github-code-scanning/codeql/badge.svg?branch=master" alt="CodeQL"></a>
+<a href="SECURITY.html#github-security-checks"><img src="https://img.shields.io/github/check-runs/Endeavoury/ArchiYAML/master?nameFilter=security%20%2F%20audit&amp;label=Security" alt="Security"></a></p>
+<p><strong>Architecture as code in YAML.</strong> Define elements in YAML, review changes in Git and explore the same model across enterprise, domain, solution and system views.</p>
+<p><a href="https://archiyaml.com/">Product website</a> · <a href="https://archiyaml.com/how-it-works/">How it works</a> · <a href="https://archiyaml.com/cli/">CLI examples</a> · <a href="https://archiyaml.com/documentation/">Documentation</a> · <a href="https://endeavoury.github.io/ArchiYAML/google/">Google demo</a> · <a href="https://endeavoury.github.io/ArchiYAML/intelligence/">US Intelligence demo</a> · <a href="docs/getting-started.html">Getting started</a> · <a href="docs/reference.html">Type reference</a> · <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a> · <a href="#contribute">Contribute</a></p>
+<p><strong>2.0.0 is a major release because the CLI and YAML namespace changed.</strong> Use <code>archiyaml</code> and <code>apiVersion: archiyaml/v1</code>. If your project uses the original pre-2.0 namespace, see the <a href="docs/migration.html#rename-the-cli-and-resource-namespace">migration guide</a>.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>Each element lives in its own YAML file. Relationships use stable IDs and views select files by name. Rename a service once and every diagram that uses it updates. Layout and styling stay in the view.</p>
+<p>The Python library and CLI validate models and export JSON. The web viewer renders interactive diagrams. Applications can query the REST API, and AI agents can explore the same model through read-only MCP tools.</p>
+<h2 id="explore-26">Explore 2.6</h2>
+<p>Run <a href="docs/cli.html#scan-a-codebase"><code>archiyaml scan</code></a> in a .NET, Java, Python, Go, Node.js, React or Angular repository to generate an Application Structure viewpoint, a technology view and a combined overview in <code>architecture.yaml</code> at the scanned project root. The scanner groups API operations, UI connections, background jobs and data objects. Preview with <code>archiyaml scan --dry-run</code> or request a dependency inventory with <code>archiyaml scan --packages</code>.</p>
+<p>Start with <code>archiyaml wizard</code> or <code>archiyaml init --template microservices</code>. Try <code>archiyaml explore</code>, <code>archiyaml diagram --viewpoint overview</code> and <code>archiyaml score</code>. See <a href="docs/workspace.html#individual-editors">shared editing</a>, <a href="docs/installation.html#desktop-downloads">desktop downloads</a>, <a href="docs/installation.html#vs-code-and-yaml-language-server">VS Code</a> and <a href="docs/governance.html#git-review">Git review</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Start here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scan a codebase or look up a command</td>
+<td><a href="docs/scanner.html">Project scanner</a> · <a href="docs/commands.html">CLI command reference</a></td>
+</tr>
+<tr>
+<td>Edit YAML, explore dependencies and undo changes</td>
+<td><a href="docs/cli.html">Terminal UI and CLI guide</a> · <a href="docs/cli.html#local-browser-preview">Local browser preview</a></td>
+</tr>
+<tr>
+<td>Generate YAML and trace business impact</td>
+<td><a href="docs/demo/README.html">Claude Code and Codex walkthrough</a> · <a href="docs/mcp.html#cross-layer-analysis">Cross-layer queries</a></td>
+</tr>
+<tr>
+<td>Review changes in Git</td>
+<td><a href="docs/mcp.html#review-two-revisions">Semantic diff and pull request example</a> · <a href="docs/decision-template.html">Decision template</a></td>
+</tr>
+<tr>
+<td>Check standards and exchange diagrams</td>
+<td><a href="docs/governance.html">Policy, quality dashboard, PNG, PDF and XML</a></td>
+</tr>
+<tr>
+<td>Collaborate on a shared model</td>
+<td><a href="docs/workspace.html">SQLite workspace, layout edits, local MCP writer, AI chat and EC2 inventory</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="quick-start">Quick start</h2>
+<p>Docker Compose opens the <a href="example/google/README.html">Google example</a> by default. From the repository root, start the viewer.</p>
+<pre><code class="language-sh">docker compose up --build -d --wait
+</code></pre>
+<p>Open <a href="http://127.0.0.1:8080/">the local viewer</a> to see Google businesses, then follow the <a href="http://127.0.0.1:8080/?project=google.yaml#view/overview">reader journey</a>. In <a href="http://127.0.0.1:8080/?project=google.yaml#view/retry">Duplicate change rehearsal</a>, select <strong>Check notice history</strong> and use <strong>Connections</strong> to see how the bookshop avoids sending a second notice. Stop the services with <code>docker compose down</code>.</p>
+<p>To work from the command line, use Python 3.11+ in a virtual environment.</p>
+<pre><code class="language-sh">python -m pip install .
+archiyaml validate example/google/google.yaml --strict
+archiyaml view example/google/google.yaml overview --json
+archiyaml impact docs/demo/orders.yaml runtime --target reliable
+</code></pre>
+<p>Run <code>archiyaml</code> in your project directory for an overview. Commands use <code>./architecture.yaml</code> by default. Run <a href="docs/getting-started.html#open-yaml-in-vi"><code>archiyaml edit</code></a> to open the model in <code>vi</code>. To specify another model, use a command such as <code>archiyaml list object example/google/google.yaml</code>. The <a href="docs/getting-started.html#edit-yaml-from-the-cli">CLI editing walkthrough</a> shows how to add, edit and delete objects and relationships in a copy of a project.</p>
+<h2 id="example">Example</h2>
+<p><a href="docs/kinds/ApplicationService/README.html#example">Order tracking</a> provides a service to <a href="docs/kinds/BusinessProcess/README.html#example">Fulfill order</a>. The <a href="docs/kinds/Serving/README.html#example">Serving relationship</a> points from the provider to the process that uses it.</p>
+<p>Browse <a href="docs/kinds/README.html">all 73 ArchiMate guides and YAML examples</a> or go directly to <a href="docs/kinds/README.html#junctions">junctions</a> and <a href="docs/kinds/README.html#relationships">relationships</a>.</p>
+<h2 id="explore-both-examples">Explore both examples</h2>
+<p>The <a href="example/google/README.html">Google example</a> follows a bookstore event across Google products and a fictional booking application. The <a href="example/intelligence/README.html">Intelligence Cycle</a> follows an assessment of a storm-damaged port. Both use the same four architecture levels and 25 recommended viewpoints.</p>
+<p>Use the examples override with a recent Docker Compose installation to load both projects in the same viewer.</p>
+<pre><code class="language-sh">docker compose -f compose.yaml -f compose.examples.yaml up --build -d --wait
+</code></pre>
+<p>Open <a href="http://127.0.0.1:8080/?project=google.yaml#view/overview">Google</a> or <a href="http://127.0.0.1:8080/?project=intelligence.yaml#view/overview">US Intelligence</a>. Use the project picker to switch between them.</p>
+<h2 id="documentation">Documentation</h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Guides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Get started</td>
+<td><a href="docs/installation.html">Installation</a> · <a href="docs/getting-started.html">First diagram</a> · <a href="FAQ.html">FAQ</a> · <a href="docs/glossary.html">Glossary</a></td>
+</tr>
+<tr>
+<td>Create a model</td>
+<td><a href="docs/modeling-guidelines.html">Modeling guidelines</a> · <a href="docs/resources.html">YAML resources</a> · <a href="docs/reference.html">73 templates</a></td>
+</tr>
+<tr>
+<td>Check a model</td>
+<td><a href="docs/archimate-compliance.html">ArchiMate coverage</a> · <a href="docs/sources.html">Validation evidence</a> · <a href="docs/troubleshooting.html">Troubleshooting</a></td>
+</tr>
+<tr>
+<td>Explore diagrams</td>
+<td><a href="docs/viewer.html">Viewer</a> · <a href="docs/governance.html">Policies, quality and export</a> · <a href="docs/examples.html">Compare examples</a> · <a href="DISCLAIMER.html">Example disclaimer</a></td>
+</tr>
+<tr>
+<td>Build integrations</td>
+<td><a href="docs/interfaces.html">Python library</a> · <a href="docs/api.html">REST API</a> · <a href="docs/mcp.html">MCP</a> · <a href="docs/demo/README.html">Claude Code, Codex and live MCP demo</a> · <a href="docs/workspace.html">Shared workspace, AI chat and AWS</a> · <a href="docs/ai-integration.html">AI integration</a> · <a href="docs/getting-started.html#create-diagrams-from-a-prompt">Prompt walkthrough</a></td>
+</tr>
+<tr>
+<td>Understand the system</td>
+<td><a href="ARCHITECTURE.html">Architecture diagrams</a> · <a href="docs/architecture-decisions.html">Decision records</a> · <a href="docs/security-architecture.html">Security architecture</a></td>
+</tr>
+<tr>
+<td>Deploy</td>
+<td><a href="docs/configuration.html">Configuration</a> · <a href="docs/releases.html">Docker and Helm</a> · <a href="docs/viewer.html#github-pages">GitHub Pages</a></td>
+</tr>
+<tr>
+<td>Upgrade</td>
+<td><a href="CHANGELOG.html">Changelog</a> · <a href="docs/compatibility.html">Compatibility</a> · <a href="docs/migration.html">Migration</a> · <a href="SECURITY.html#security-status-by-release">Security status</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="development">Development</h2>
+<p>Edit the homepage in <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/index.html"><code>index.html</code></a> and <a href="https://github.com/Endeavoury/ArchiYAML/tree/master/site/"><code>site/</code></a>. The <a href="https://github.com/Endeavoury/ArchiYAML/tree/master/src/frontend/site/">site builder</a> generates the features, CLI, walkthrough and documentation pages. It reads the <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/demo/delivery/architecture.yaml">delivery model</a> and every Markdown file tracked by Git. Stage new guides before building.</p>
+<p>With the CLI installed, run <code>npm ci --prefix src/frontend</code> to install the Markdown, Mermaid and YAML renderers. Run <code>npm run pages --prefix src/frontend</code> to build the site and <code>npm test --prefix src/frontend</code> to run the Node and jsdom tests in <code>src/frontend/test/*.test.js</code>. <a href="docs/viewer.html#github-pages">Preview the generated site</a> to check the tour, documentation and demos.</p>
+<p>See the <a href="docs/CONTRIBUTING.html#repository-layout">repository layout</a> and <a href="docs/CONTRIBUTING.html#development-setup">development setup</a> for the backend, frontend, YAML contract and agent skills.</p>
+<p>Run <code>python -m pytest -q tests/test_documentation.py</code> after installing the <a href="docs/CONTRIBUTING.html#development-setup">development dependencies</a> to check links, CLI examples and reference coverage.</p>
+<p>Use the <a href="docs/testing.html">testing guide</a> to choose a suite and the <a href="docs/verification.html">release checklist</a> to verify packages.</p>
+<h2 id="contribute">Contribute</h2>
+<p><a href="SUPPORT.html">Get support</a> · <a href="ACCESSIBILITY.html">Accessibility</a> · <a href="ROADMAP.html">Roadmap</a> · <a href="docs/CONTRIBUTING.html">Contributing guide</a> · <a href="https://github.com/Endeavoury/ArchiYAML/compare">Open a pull request</a></p>
+<p><a href="GOVERNANCE.html">Governance</a> · <a href="MAINTAINERS.html">Maintainers</a> · <a href="CODE_OF_CONDUCT.html">Code of conduct</a> · <a href="ACKNOWLEDGEMENTS.html">Acknowledgements</a></p>
+<h2 id="license">License</h2>
+<p>ArchiYAML is <strong>source-available</strong> under the <a href="LICENSE.html">ArchiYAML Source-Available License 1.0</a>. You can run and modify it internally, contribute changes and share your own models, reports and diagrams.</p>
+<p>Separate products, redistribution outside the license and hosted services for third parties require <strong>prior written permission</strong>. <a href="https://github.com/Endeavoury/ArchiYAML/issues/new?title=Licensing%20request">Request permission</a> before proceeding.</p>
+<p>ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an independent project that references the ArchiMate 3.2 specification. No certification or endorsement by The Open Group is claimed. See <a href="docs/sources.html">sources and attribution</a>.</p>
+<h3 id="editor-development">Editor development</h3>
+<p>Install the project CLI and Node.js 22.22.3 or later on the supported Node lines. Run <code>npm ci --prefix src/vscode</code> and <code>npm run package --prefix src/vscode</code> to build the <a href="docs/installation.html#vs-code-and-yaml-language-server">VS Code extension</a>. Run <code>python -m pytest -q tests/test_language.py</code> to exercise the language server.</p>
+<h3 id="standalone-builds">Standalone builds</h3>
+<p>In a fresh Python 3.12 environment, install <code>python -m pip install . pyinstaller==6.22.3</code> and additionally <code>windows-curses</code> on Windows. Run <code>python tools/build_native.py</code> from the repository root to build and smoke-test the local CLI under <code>dist/native/</code>. The release workflow combines the three native builds using <code>tools/installers.py</code>. Test the manifest generation with <code>python -m pytest -q tests/test_release.py</code>.</p>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../"
+          ><img
+            src="../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../documentation/">Documentation</a>
+        <a href="../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../documentation/SECURITY.html">Security</a>
+        <a href="../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

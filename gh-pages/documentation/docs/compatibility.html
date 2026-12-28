@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Compatibility guide · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../../site/home.css" />
+    <script defer src="../../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../../features/">Features</a>
+          <a href="../../how-it-works/">How it works</a>
+          <a href="../../cli/">CLI examples</a>
+          <a href="../../#examples">Demos</a>
+          <a href="../../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="../index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/compatibility.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#runtimes-and-delivery">Runtimes and delivery</a><a href="#model-formats">Model formats</a><a href="#2x-compatibility-contract">2.x compatibility contract</a>
+    </aside>
+    <article class="markdown"><p class="filepath">docs/compatibility.md</p><h1 id="compatibility-guide">Compatibility guide</h1>
+<p>This page records the source tree's declared requirements and the versions exercised by its workflows. See the <a href="../CHANGELOG.html">changelog</a> for historical differences.</p>
+<h2 id="runtimes-and-delivery">Runtimes and delivery</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Baseline</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python library and CLI</td>
+<td>Python 3.11 or newer. CI exercises 3.11 and 3.14.</td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/pyproject.toml">Package metadata</a> and <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/.github/workflows/test.yml">CI</a></td>
+</tr>
+<tr>
+<td>API container</td>
+<td>Python 3.15 on Linux. The workspace reader uses Linux filesystem flags.</td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/backend/api/Dockerfile">API image</a></td>
+</tr>
+<tr>
+<td>Viewer development</td>
+<td>Node.js 22.22.3+, 24.15.0+ or 26+ on the documented lines. CI uses 22.</td>
+<td><a href="viewer.html#development">Viewer setup</a></td>
+</tr>
+<tr>
+<td>Viewer build</td>
+<td>Angular 22.3, TypeScript 6.0.x and the committed npm lockfile. The Docker build uses Node 26 and Caddy 2.11.</td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/frontend/package.json">Package manifest</a> and <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/frontend/Dockerfile">web image</a></td>
+</tr>
+<tr>
+<td>Compose</td>
+<td>Docker Compose with support for <code>--wait</code>. The two-project setup also requires <code>!override</code>.</td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/compose.examples.yaml">Override file</a></td>
+</tr>
+<tr>
+<td>Release downloads</td>
+<td>Linux AMD64 images, wheel, Helm chart, skill ZIPs, VSIX, native Linux x64, Windows x64 and Intel macOS builds for 2.6.4 (use the wheel on Apple silicon), Homebrew formula, WinGet manifest, digests and checksums. CI packages the chart with Helm 3.19.0.</td>
+<td><a href="releases.html">Release guide</a></td>
+</tr>
+</tbody>
+</table>
+<p>Use <code>npm ci</code> with the lockfile. When upgrading Angular, check the TypeScript peer ranges of both the build package and compiler before changing the <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/.github/dependabot.yml">Dependabot settings</a>.</p>
+<h2 id="model-formats">Model formats</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier</th>
+<th>Use</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>archiyaml/v1</code></td>
+<td>Versioned YAML resources with kind, metadata and spec</td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/fixtures/enterprise.yaml">Delivery project</a></td>
+</tr>
+<tr>
+<td><code>architecture/v2</code></td>
+<td>File-based project using element filenames</td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/fixtures/orders.yaml">Orders project</a></td>
+</tr>
+<tr>
+<td><code>architecture/v1</code></td>
+<td>Self-contained model with ID references</td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/example/google/exports/google.json">Google export</a></td>
+</tr>
+</tbody>
+</table>
+<p>The package version, file format and ArchiMate language version are separate. See <a href="modeling-guidelines.html">modeling guidelines</a> and <a href="archimate-compliance.html">ArchiMate coverage</a>.</p>
+<p>The 2.0.0 <a href="migration.html#rename-the-cli-and-resource-namespace">namespace change</a> breaks compatibility with YAML resources from the original releases through v1.1.0. The <a href="releases.html#historical-builds">historical rebuilds</a> already use the new namespace.</p>
+<h2 id="2x-compatibility-contract">2.x compatibility contract</h2>
+<p>The <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/contracts.json">interface snapshot</a> lists CLI arguments, REST routes and read-only HTTP MCP input schemas. See the <a href="api.html">API response guide</a>, <a href="mcp.html">MCP tools</a>, <a href="resources.html">resource mapping</a> and <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/contract/model.schema.json">normalized JSON schema</a>. The CLI returns 0 on success, 1 for failed operations or validation errors and 2 for invalid argument syntax. JSON consumers should ignore unrecognized fields.</p>
+<p>Within 2.x, existing documented fields, tool names, CLI options and routes retain their meaning. Command defaults can change. In particular, <a href="migration.html#upgrade-the-scanner-from-260-to-261">2.6.1 changes the scanner output and destination</a>. New optional fields and commands may appear. Deprecations are announced in the changelog with migration instructions before removal in a major release. Verified relationship checks may expand. Review validation changes before upgrading CI. Experimental workspace features, AI provider responses and visual layout coordinates can evolve independently.</p>
+<p>Maintainers regenerate the snapshot with <code>PYTHONPATH=src:src/backend python tools/contracts.py</code> after reviewing intentional changes. Run <code>python -m pytest -q tests/test_workspace.py</code> to check the snapshot and all three input formats.</p>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../../documentation/">Documentation</a>
+        <a href="../../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../../documentation/SECURITY.html">Security</a>
+        <a href="../../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

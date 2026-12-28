@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ArchiYAML accessibility · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../site/home.css" />
+    <script defer src="../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../"
+          ><img
+            src="../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../features/">Features</a>
+          <a href="../how-it-works/">How it works</a>
+          <a href="../cli/">CLI examples</a>
+          <a href="../#examples">Demos</a>
+          <a href="../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/ACCESSIBILITY.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#navigate-the-viewer-with-a-keyboard">Navigate the viewer with a keyboard</a><a href="#read-connections-as-text">Read connections as text</a><a href="#report-an-accessibility-barrier">Report an accessibility barrier</a>
+    </aside>
+    <article class="markdown"><p class="filepath">ACCESSIBILITY.md</p><h1 id="archiyaml-accessibility">ArchiYAML accessibility</h1>
+<p>You can explore a model through the viewer’s search results or read its elements and relationships as text. You do not need to follow lines across a diagram to find connected elements.</p>
+<h2 id="navigate-the-viewer-with-a-keyboard">Navigate the viewer with a keyboard</h2>
+<ol>
+<li>Press <code>/</code> to focus <strong>Search model</strong> when you are outside a form field or dialog.</li>
+<li>Enter part of a name. Use <code>Tab</code> and <code>Shift+Tab</code> to move between results and controls.</li>
+<li>Press <code>Enter</code> or <code>Space</code> on a view or element button to open it. Use <strong>Close details</strong> to dismiss the details panel.</li>
+</ol>
+<p>Use <strong>Zoom in</strong>, <strong>Zoom out</strong> and <strong>Fit diagram</strong> to adjust the diagram. Open <strong>Diagram tools</strong> to switch between light and dark themes. Browser zoom also enlarges the surrounding controls and text.</p>
+<h2 id="read-connections-as-text">Read connections as text</h2>
+<p>The diagram uses position and connecting lines to show relationships. Moving nodes requires a pointer. If the diagram is difficult to navigate with a keyboard or screen reader, the <a href="docs/cli.html">command line</a> provides another way to inspect the model.</p>
+<p>After <a href="docs/installation.html">installing ArchiYAML</a>, run these commands from the repository root to explore the Google example.</p>
+<pre><code class="language-sh">archiyaml list object example/google/google.yaml --format yaml
+archiyaml neighbors task-search --file example/google/google.yaml --format yaml
+</code></pre>
+<p>The first command lists elements with their IDs. The second shows direct connections for <code>task-search</code>. To inspect your own model, replace the file path and use an ID from your element list.</p>
+<h2 id="report-an-accessibility-barrier">Report an accessibility barrier</h2>
+<p><a href="https://github.com/Endeavoury/ArchiYAML/issues/new?template=bug_report.md&amp;title=Accessibility%3A%20">Open an accessibility issue</a>. Describe what you tried to do, where you got stuck and what you expected. If relevant, include your ArchiYAML version, browser, operating system and assistive technology.</p>
+<p>Issues are public. Use a <a href="docs/examples.html">sample model</a> and remove private information from screenshots or logs. <a href="SECURITY.html#report-a-vulnerability">Report security concerns privately</a>.</p>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../"
+          ><img
+            src="../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../documentation/">Documentation</a>
+        <a href="../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../documentation/SECURITY.html">Security</a>
+        <a href="../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

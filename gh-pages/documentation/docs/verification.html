@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Release verification · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../../site/home.css" />
+    <script defer src="../../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../../features/">Features</a>
+          <a href="../../how-it-works/">How it works</a>
+          <a href="../../cli/">CLI examples</a>
+          <a href="../../#examples">Demos</a>
+          <a href="../../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="../index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/verification.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#10-release-evidence">1.0 release evidence</a>
+    </aside>
+    <article class="markdown"><p class="filepath">docs/verification.md</p><h1 id="release-verification">Release verification</h1>
+<p>Run these Bash commands from the repository root with Python 3.14 and network access. The temporary directory keeps both environments and the CLI outputs outside the checkout. The online audit is separate from the offline test suite.</p>
+<pre><code class="language-bash">set -e
+work=$(mktemp -d)
+python -m venv &quot;$work/dev&quot;
+source &quot;$work/dev/bin/activate&quot;
+python -m pip install -q -e '.[test]' build uv
+PYTHONPATH=src/backend python tools/generate.py
+python tools/verify_rules.py
+ruff check src tools tests
+ruff format --check src tools tests
+python -m pytest -q
+python -m build --wheel --outdir &quot;$work/dist&quot;
+uv venv --python 3.11 &quot;$work/release&quot;
+wheel=(&quot;$work&quot;/dist/archiyaml-*.whl)
+uv pip install --python &quot;$work/release/bin/python&quot; &quot;${wheel[0]}[test]&quot;
+source &quot;$work/release/bin/activate&quot;
+python -m pytest -q
+mkdir &quot;$work/tests&quot;
+cp -r tests/fixtures &quot;$work/tests/&quot;
+cp docs/getting-started.md &quot;$work/&quot;
+cd &quot;$work&quot;
+mkdir copy
+cp -r tests/fixtures/orders-elements copy/
+cp -n tests/fixtures/orders.yaml copy/first.yaml
+archiyaml validate copy/first.yaml --strict
+archiyaml view copy/first.yaml overview --json &gt; first.json
+archiyaml init my-model.yaml
+archiyaml template BusinessProcess --name fulfill --title &quot;Fulfill order&quot; --output elements/fulfill.yaml
+archiyaml template ApplicationService --name tracking --title &quot;Order tracking&quot; --owner order-platform --lifecycle pilot --output elements/tracking.yaml
+archiyaml types &gt; types.json
+python - &lt;&lt;'PY'
+from pathlib import Path
+p = Path(&quot;my-model.yaml&quot;)
+snippet = Path(&quot;getting-started.md&quot;).read_text().split(&quot;```yaml\n&quot;)[1].split(&quot;```&quot;)[0]
+p.write_text(snippet)
+PY
+archiyaml validate my-model.yaml --strict
+archiyaml export my-model.yaml --json &gt; my-model.json
+archiyaml view my-model.yaml services --json &gt; services.json
+archiyaml validate tests/fixtures/orders.yaml
+archiyaml validate tests/fixtures/orders.yaml --strict
+archiyaml export tests/fixtures/orders.yaml --json &gt; orders.json
+archiyaml view tests/fixtures/orders.yaml overview --json &gt; overview.json
+cmp orders.json tests/fixtures/orders.json
+cmp overview.json tests/fixtures/overview.json
+cmp first.json overview.json
+</code></pre>
+<p>The two test runs include a check for generated file drift. To detect stale files in a checkout before regenerating, run pytest immediately after installation as well.</p>
+<h2 id="10-release-evidence">1.0 release evidence</h2>
+<p>The 1.0.0 candidate passed the <a href="https://github.com/Endeavoury/ArchiYAML/actions/runs/51149557958">tag workflow</a>. A local upgrade rehearsal used the checksum-verified 0.5.0 wheel to create a multi-file project. The 1.0 candidate validated it and exported the same JSON. After a SQLite round trip, 0.5.0 read the exported YAML and reproduced the original JSON.</p>
+<p>Both large examples and the order, enterprise and relationships fixtures passed XML schema validation against the 3.1 diagram XSD and preserved the normalized model on reimport. The following measurements are local observations on Python 3.14 and Node 26. They are useful for regression checks on the same host.</p>
+<table>
+<thead>
+<tr>
+<th>Example</th>
+<th style="text-align:right">Elements</th>
+<th style="text-align:right">Links</th>
+<th style="text-align:right">Views</th>
+<th style="text-align:right">Strict validation</th>
+<th style="text-align:right">Traversal</th>
+<th style="text-align:right">Viewer test load</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google</td>
+<td style="text-align:right">265</td>
+<td style="text-align:right">465</td>
+<td style="text-align:right">84</td>
+<td style="text-align:right">223 ms</td>
+<td style="text-align:right">0.63 ms</td>
+<td style="text-align:right">372 ms</td>
+</tr>
+<tr>
+<td>Intelligence</td>
+<td style="text-align:right">204</td>
+<td style="text-align:right">333</td>
+<td style="text-align:right">70</td>
+<td style="text-align:right">180 ms</td>
+<td style="text-align:right">0.65 ms</td>
+<td style="text-align:right">177 ms</td>
+</tr>
+</tbody>
+</table>
+<p>Validation and traversal are medians of three calls on a loaded model. Traversal used the first element, both directions, five hops and the default result limit. Viewer time measures one jsdom mount of the compiled viewer with the exported model and a simulated fetch. It excludes network latency and browser painting.</p>
+<p>The viewer tests exercise layout saves, quality navigation, AI citations and export handling. Image decoding and canvas drawing use test doubles. Chat uses a simulated Ollama response, discovery uses an EC2 inventory fixture, and assistant tests use the shared skill scripts. Live provider and visual checks remain separate.</p>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../../documentation/">Documentation</a>
+        <a href="../../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../../documentation/SECURITY.html">Security</a>
+        <a href="../../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

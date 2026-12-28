@@ -1,0 +1,7 @@
+apiVersion: archiyaml/v1
+kind: Capability
+metadata:
+  name: delivery
+  title: Delivery management
+spec:
+  group: strategy

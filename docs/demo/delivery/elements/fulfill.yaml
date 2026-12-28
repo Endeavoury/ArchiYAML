@@ -1,0 +1,7 @@
+apiVersion: archiyaml/v1
+kind: BusinessProcess
+metadata:
+  name: fulfill
+  title: Fulfill order
+spec:
+  group: business

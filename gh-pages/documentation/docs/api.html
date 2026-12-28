@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ArchiYAML HTTP API · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../../site/home.css" />
+    <script defer src="../../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../../features/">Features</a>
+          <a href="../../how-it-works/">How it works</a>
+          <a href="../../cli/">CLI examples</a>
+          <a href="../../#examples">Demos</a>
+          <a href="../../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="../index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/api.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#read-a-model">Read a model</a><a href="#validate-a-temporary-project">Validate a temporary project</a><a href="#access-and-errors">Access and errors</a><a href="#workspace-extensions">Workspace extensions</a>
+    </aside>
+    <article class="markdown"><p class="filepath">docs/api.md</p><h1 id="archiyaml-http-api">ArchiYAML HTTP API</h1>
+<p>Use the API directly at <a href="http://127.0.0.1:8000/api">http://127.0.0.1:8000/api</a>. It returns JSON and runs independently of the website. The following commands mount test fixtures read-only. Substitute your own model directory for regular use.</p>
+<p>Agents can also use <a href="mcp.html">MCP over Streamable HTTP</a> on the same API server at <code>/mcp</code>.</p>
+<h2 id="read-a-model">Read a model</h2>
+<pre><code class="language-sh">ARCHIYAML_MODELS=./tests/fixtures docker compose up -d --build --wait api
+api=http://127.0.0.1:8000/api
+curl -fsS &quot;$api/projects&quot;
+curl -fsS &quot;$api/projects/orders.yaml/views&quot;
+curl -fsS &quot;$api/projects/orders.yaml/views/overview&quot;
+curl -fsS &quot;$api/projects/orders.yaml/elements?kind=ApplicationService&quot;
+curl -fsS &quot;$api/projects/orders.yaml/elements/tracking&quot;
+curl -fsS &quot;$api/projects/orders.yaml/neighbors/tracking&quot;
+curl -fsS &quot;$api/projects/orders.yaml/relationships/supports&quot;
+curl -fsS &quot;$api/kinds/Serving&quot;
+</code></pre>
+<p>For example, the neighbors request returns the other endpoint and the relationship ID for each incident relationship.</p>
+<pre><code class="language-json">{
+  &quot;data&quot;: [{&quot;ref&quot;: &quot;fulfill&quot;, &quot;relationship&quot;: &quot;supports&quot;}],
+  &quot;warnings&quot;: []
+}
+</code></pre>
+<p>Use a filename from <code>GET /api/projects</code> as <code>{file}</code>, including its extension. URL-encode each path segment. IDs are stable and case-sensitive. Each project request reloads and validates the whole mounted model. Responses include <code>data</code> and an array of validation <code>warnings</code>. Full project and resolved view responses also include a <code>kinds</code> dictionary with <a href="interfaces.html#kind-context">kind definitions</a>.</p>
+<table>
+<thead>
+<tr>
+<th>GET path</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/api</code></td>
+<td>Endpoint directory</td>
+</tr>
+<tr>
+<td><code>/api/health</code></td>
+<td>API process health</td>
+</tr>
+<tr>
+<td><code>/api/projects</code></td>
+<td>Array of top-level YAML filenames</td>
+</tr>
+<tr>
+<td><code>/api/projects/{file}</code></td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/contract/model.schema.json">Normalized model</a>, context and warnings</td>
+</tr>
+<tr>
+<td><code>/api/projects/{file}/views</code></td>
+<td>Declared view IDs, names and optional architecture level</td>
+</tr>
+<tr>
+<td><code>/api/projects/{file}/views/{id}</code></td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/contract/resolved.schema.json">Resolved view</a>, context and warnings</td>
+</tr>
+<tr>
+<td><code>/api/projects/{file}/elements</code></td>
+<td>Elements and junctions, optionally filtered with <code>?kind=BusinessProcess</code></td>
+</tr>
+<tr>
+<td><code>/api/projects/{file}/elements/{id}</code></td>
+<td>One element or junction</td>
+</tr>
+<tr>
+<td><code>/api/projects/{file}/relationships</code></td>
+<td>Relationships, optionally filtered with <code>?kind=Serving</code></td>
+</tr>
+<tr>
+<td><code>/api/projects/{file}/relationships/{id}</code></td>
+<td>One relationship with source and target IDs</td>
+</tr>
+<tr>
+<td><code>/api/projects/{file}/neighbors/{id}</code></td>
+<td>Neighbor and link IDs for an element or relationship</td>
+</tr>
+<tr>
+<td><code>/api/types</code></td>
+<td>Full type registry</td>
+</tr>
+<tr>
+<td><code>/api/kinds/{kind}</code></td>
+<td>One kind description, for example <code>ApplicationService</code></td>
+</tr>
+</tbody>
+</table>
+<p>The previous <code>GET /api/model?name=orders.yaml</code> remains available. The website proxies these routes under <code>/api</code> on port 8080. Direct service calls use port 8000. Browser clients on other origins should use a same-origin proxy.</p>
+<h2 id="validate-a-temporary-project">Validate a temporary project</h2>
+<p><code>POST /api/open</code> accepts a JSON object with <code>name</code> and <code>files</code>. Supply the project filename and a mapping from relative file paths to YAML text. Only top-level files and one subdirectory level are accepted. Each request is limited to 1,000 files and 8 MiB including the JSON encoding.</p>
+<pre><code class="language-sh">python - &lt;&lt;'PY'
+import json
+from pathlib import Path
+from urllib.request import Request, urlopen
+
+root = Path(&quot;tests/fixtures&quot;)
+paths = [root / &quot;orders.yaml&quot;, *(root / &quot;orders-elements&quot;).glob(&quot;*.yaml&quot;)]
+files = {str(path.relative_to(root)): path.read_text() for path in paths}
+body = json.dumps({&quot;name&quot;: &quot;orders.yaml&quot;, &quot;files&quot;: files}).encode()
+request = Request(&quot;http://127.0.0.1:8000/api/open&quot;, data=body,
+                  headers={&quot;Content-Type&quot;: &quot;application/json&quot;})
+print(json.load(urlopen(request))[&quot;data&quot;][&quot;model&quot;])
+PY
+</code></pre>
+<p>The response has the same structure as a full project request. The API resolves uploaded files in memory for that request. Uploaded projects are never added to the mounted catalog.</p>
+<h2 id="access-and-errors">Access and errors</h2>
+<p>Both ports bind to loopback by default. Model reads and temporary uploads require no credentials. With SQLite enabled, record edits, layout changes and activity history require a bearer edit token. Revision checks and the event stream remain readable without a token. Mount a dedicated directory containing only models intended for readers. Do not expose either service publicly without access controls.</p>
+<p>Errors use a JSON object with an <code>error</code> message. Check the HTTP status before reading <code>data</code>. Invalid uploads return 400, missing resources 404, oversized requests 413, unsupported content types 415 and invalid models 422. An unavailable model directory returns 503. Unchecked relationship triples produce warnings in successful responses. Use the CLI's strict mode for release checks.</p>
+<h2 id="workspace-extensions">Workspace extensions</h2>
+<p>The <a href="workspace.html">workspace guide</a> covers optional database and AI settings. A database snapshot adds integer <code>revision</code> and boolean <code>editable</code> and <code>chat</code> fields. <code>GET /api/workspace/revision</code> returns the latest revision. <code>POST /api/workspace/layout</code> accepts a bearer token and JSON containing <code>revision</code>, <code>view</code> and <code>bounds</code> keyed by visible node ID. Success returns a new revision. Unauthorized and stale edits return 403 and 409 respectively.</p>
+<p><code>GET /api/workspace/events</code> streams revision numbers as server-sent events on the ASGI service. <code>GET /api/workspace/activity</code> returns the 50 most recent revision, timestamp and action tuples. <code>POST /api/workspace/record</code> accepts a JSON object such as <code>{&quot;revision&quot;:1,&quot;id&quot;:&quot;tracking&quot;,&quot;fields&quot;:{&quot;name&quot;:&quot;Parcel tracking&quot;}}</code>. Only nonblank names and descriptions of up to 4,096 characters are accepted. Activity and record endpoints require a bearer edit token. A stale revision must be reloaded before retrying.</p>
+<p><code>POST /api/projects/&lt;name&gt;/chat</code> accepts <code>question</code> and <code>view</code> and returns <code>answer</code>, <code>ids</code> and <code>warnings</code> when enabled. See also <a href="mcp.html#cross-layer-analysis">impact analysis</a> and the <a href="governance.html#apply-a-policy">quality report</a>.</p>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../../documentation/">Documentation</a>
+        <a href="../../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../../documentation/SECURITY.html">Security</a>
+        <a href="../../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

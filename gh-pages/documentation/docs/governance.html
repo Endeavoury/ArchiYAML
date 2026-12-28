@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Check quality and exchange models · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../../site/home.css" />
+    <script defer src="../../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../../features/">Features</a>
+          <a href="../../how-it-works/">How it works</a>
+          <a href="../../cli/">CLI examples</a>
+          <a href="../../#examples">Demos</a>
+          <a href="../../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="../index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/governance.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#apply-a-policy">Apply a policy</a><a href="#export-a-diagram">Export a diagram</a><a href="#exchange-xml">Exchange XML</a><a href="#score-and-audit">Score and audit</a><a href="#git-review">Git review</a>
+    </aside>
+    <article class="markdown"><p class="filepath">docs/governance.md</p><h1 id="check-quality-and-exchange-models">Check quality and exchange models</h1>
+<h2 id="apply-a-policy">Apply a policy</h2>
+<p>Save the following as <code>standards.yaml</code> outside the mounted project directory.</p>
+<pre><code class="language-yaml">apiVersion: archiyaml/v1
+kind: Policy
+spec:
+  rules:
+    - id: service-owner
+      appliesTo: ApplicationService
+      severity: error
+      required: [owner]
+    - id: process-notes
+      appliesTo: BusinessProcess
+      severity: warning
+      required: [description]
+</code></pre>
+<p>Run <code>archiyaml validate docs/demo/orders.yaml --policy standards.yaml --json</code>. Expect one error on <code>tracking</code> and one warning on <code>fulfill</code>. Errors return exit code 1. Use normalized field paths such as <code>properties.tier</code>. The aliases <code>owner</code>, <code>lifecycle</code> and <code>system</code> refer to metadata.</p>
+<p>Set <code>ARCHIYAML_POLICY</code> to a trusted local file readable by the API process. In Docker, mount it read-only and use the container path. Open <strong>Quality</strong> on a mounted model or call <code>GET /api/projects/architecture.yaml/quality</code> or MCP <code>get_quality_report</code> with <code>path</code>. Both coverage measures divide the number of elements with a value by all elements, including junctions. Select a finding to inspect its record. Isolated elements have no incident relationships.</p>
+<h2 id="export-a-diagram">Export a diagram</h2>
+<p>Open <strong>Export</strong> and choose <strong>SVG</strong> for a vector diagram. <strong>PNG</strong> and <strong>PDF</strong> include the entire view on a white background. The PDF embeds the same raster image. Large diagrams scale to fit 8,192 pixels per side and 24 megapixels overall.</p>
+<h2 id="exchange-xml">Exchange XML</h2>
+<pre><code class="language-sh">archiyaml export-xml docs/demo/orders.yaml orders.xml
+archiyaml import-xml orders.xml models/imported
+archiyaml diff docs/demo/orders.yaml models/imported/architecture.yaml
+</code></pre>
+<p>The commands target a flat subset of the <a href="https://www.opengroup.org/xsd/archimate/3.1/archimate3_Diagram.xsd">ArchiMate exchange 3.1 diagram schema</a>. Use a new output file and directory. Keep source files for review. Validate external XML against the schema separately.</p>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Mapping</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identity and semantics</td>
+<td>ArchiYAML-compatible identifiers, kind names, source and target IDs, access mode, influence modifier and directed association</td>
+</tr>
+<tr>
+<td>Text</td>
+<td>One name and documentation string per record. Simple external properties import as strings.</td>
+</tr>
+<tr>
+<td>Views</td>
+<td>Flat diagram nodes and connections with one occurrence per record. Export rounds coordinates to nonnegative integers and supplies a grid when positions are absent.</td>
+</tr>
+<tr>
+<td>ArchiYAML fields</td>
+<td>A string property named <code>archiyaml.v1.fields</code> carries JSON for metadata, custom properties, layout and styles. The extension takes precedence on reimport for layout. Remove it before importing external layout edits.</td>
+</tr>
+</tbody>
+</table>
+<p>Nested nodes, folders, foreign elements, multiple translations and repeated occurrences are unsupported. XML import rejects unknown elements and DTDs. Language tags, external property types and vendor attributes are outside this mapping. Inspect the result before adopting it.</p>
+<h2 id="score-and-audit">Score and audit</h2>
+<pre><code class="language-sh">archiyaml score
+archiyaml audit --format json
+archiyaml policy validate --policy policy.yaml
+archiyaml report --policy policy.yaml --format html &gt; quality.html
+</code></pre>
+<p>The score averages five percentages. Documentation, ownership, connections and naming measure the share of elements that pass each check. Naming requires a title and a lowercase hyphenated ID starting with a letter. Validation contributes 100 divided by one plus the count of warnings and policy findings. Empty models score zero. Review individual findings before interpreting changes in this score. An error-severity policy violation produces a nonzero exit status.</p>
+<h2 id="git-review">Git review</h2>
+<p>From a repository with a tracked <code>architecture.yaml</code>, compare a branch, tag or commit with the current working tree. Use <code>--file PATH</code> with <code>changes</code>, <code>blame</code> and <code>git</code> to choose another project.</p>
+<pre><code class="language-sh">archiyaml diff HEAD
+archiyaml changes --since HEAD --format markdown
+archiyaml blame tracking
+archiyaml git install-hooks
+</code></pre>
+<p><code>diff</code> still accepts two YAML paths. <code>changes</code> emits a Markdown pull request summary by default. In a checkout with the base commit fetched, append it to the Actions job summary with <code>archiyaml changes --since &quot;$BASE_SHA&quot; &gt;&gt; &quot;$GITHUB_STEP_SUMMARY&quot;</code>. Use the immutable base SHA from the pull request event. The comparison reads Git blobs without switching branches. Blame lists the element file or matching lines in the manifest.</p>
+<p>The optional hook validates the staged tree in strict mode. It refuses to overwrite an existing pre-commit hook. If you maintain your own hook, add <code>archiyaml git check-index</code> to it instead.</p>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../../documentation/">Documentation</a>
+        <a href="../../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../../documentation/SECURITY.html">Security</a>
+        <a href="../../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,179 @@
+apiVersion: archiyaml/v1
+kind: Architecture
+metadata:
+  name: delivery-story
+  title: From order to delivery
+spec:
+  archimate: '3.2'
+  elements: elements
+  relationships:
+  - apiVersion: archiyaml/v1
+    kind: Influence
+    metadata:
+      name: prompts
+    spec:
+      source: delays
+      target: reliable
+  - apiVersion: archiyaml/v1
+    kind: Realization
+    metadata:
+      name: achieves
+    spec:
+      source: delivery
+      target: reliable
+  - apiVersion: archiyaml/v1
+    kind: Realization
+    metadata:
+      name: produces
+    spec:
+      source: rollout
+      target: release
+  - apiVersion: archiyaml/v1
+    kind: Realization
+    metadata:
+      name: implements
+    spec:
+      source: fulfill
+      target: delivery
+  - apiVersion: archiyaml/v1
+    kind: Serving
+    metadata:
+      name: supports
+    spec:
+      source: tracking
+      target: fulfill
+  - apiVersion: archiyaml/v1
+    kind: Realization
+    metadata:
+      name: hosts
+    spec:
+      source: runtime
+      target: tracking
+  - apiVersion: archiyaml/v1
+    kind: Aggregation
+    metadata:
+      name: contains
+    spec:
+      source: depot
+      target: runtime
+  - apiVersion: archiyaml/v1
+    kind: Realization
+    metadata:
+      name: packages
+    spec:
+      source: release
+      target: image
+  - apiVersion: archiyaml/v1
+    kind: Assignment
+    metadata:
+      name: deploys
+    spec:
+      source: runtime
+      target: image
+  views:
+  - apiVersion: archiyaml/v1
+    kind: View
+    metadata:
+      name: motivation
+      labels:
+        architecture: enterprise
+      title: Motivation
+    spec:
+      nodes:
+      - delays.yaml
+      - reliable.yaml
+      edges:
+      - ref: prompts
+  - apiVersion: archiyaml/v1
+    kind: View
+    metadata:
+      name: strategy
+      labels:
+        architecture: enterprise
+      title: Strategy
+    spec:
+      nodes:
+      - delivery.yaml
+      - reliable.yaml
+      edges:
+      - ref: achieves
+  - apiVersion: archiyaml/v1
+    kind: View
+    metadata:
+      name: migration
+      labels:
+        architecture: solution
+      title: Implementation & Migration
+    spec:
+      nodes:
+      - rollout.yaml
+      - release.yaml
+      edges:
+      - ref: produces
+  - apiVersion: archiyaml/v1
+    kind: View
+    metadata:
+      name: business
+      labels:
+        architecture: domain
+      title: Business
+    spec:
+      nodes:
+      - fulfill.yaml
+      - delivery.yaml
+      edges:
+      - ref: implements
+  - apiVersion: archiyaml/v1
+    kind: View
+    metadata:
+      name: application
+      labels:
+        architecture: solution
+      title: Application
+    spec:
+      nodes:
+      - tracking.yaml
+      - fulfill.yaml
+      edges:
+      - ref: supports
+  - apiVersion: archiyaml/v1
+    kind: View
+    metadata:
+      name: technology
+      labels:
+        architecture: system
+      title: Technology
+    spec:
+      nodes:
+      - runtime.yaml
+      - tracking.yaml
+      edges:
+      - ref: hosts
+  - apiVersion: archiyaml/v1
+    kind: View
+    metadata:
+      name: physical
+      labels:
+        architecture: system
+      title: Physical
+    spec:
+      nodes:
+      - depot.yaml
+      - runtime.yaml
+      edges:
+      - ref: contains
+  - apiVersion: archiyaml/v1
+    kind: View
+    metadata:
+      name: deployment
+      labels:
+        architecture: system
+      title: Pilot deployment
+    spec:
+      nodes:
+      - release.yaml
+      - image.yaml
+      - runtime.yaml
+      edges:
+      - ref: packages
+      - ref: deploys

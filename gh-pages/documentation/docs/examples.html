@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Explore the example projects · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../../site/home.css" />
+    <script defer src="../../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../../features/">Features</a>
+          <a href="../../how-it-works/">How it works</a>
+          <a href="../../cli/">CLI examples</a>
+          <a href="../../#examples">Demos</a>
+          <a href="../../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="../index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/examples.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#try-a-reader-journey">Try a reader journey</a><a href="#run-both-locally">Run both locally</a>
+    </aside>
+    <article class="markdown"><p class="filepath">docs/examples.md</p><h1 id="explore-the-example-projects">Explore the example projects</h1>
+<p>Both examples use public sources and fictional scenarios. Each includes four architecture levels and 25 recommended views, plus diagrams specific to the scenario. Read the <a href="../DISCLAIMER.html">disclaimer</a> before reusing a claim.</p>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th>Decision</th>
+<th style="text-align:right">Elements</th>
+<th style="text-align:right">Relationships</th>
+<th style="text-align:right">Views</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../example/google/README.html">Google</a></td>
+<td>How can a bookstore change venues without sending duplicate notices?</td>
+<td style="text-align:right">265</td>
+<td style="text-align:right">465</td>
+<td style="text-align:right">84</td>
+</tr>
+<tr>
+<td><a href="../example/intelligence/README.html">US Intelligence Cycle</a></td>
+<td>Can a ship enter a storm-damaged port and unload within 72 hours?</td>
+<td style="text-align:right">204</td>
+<td style="text-align:right">333</td>
+<td style="text-align:right">70</td>
+</tr>
+</tbody>
+</table>
+<p>Counts come from the <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/example/google/exports/google.json">Google export</a> and <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/example/intelligence/exports/intelligence.json">Intelligence export</a>.</p>
+<h2 id="try-a-reader-journey">Try a reader journey</h2>
+<ol>
+<li>Open the <a href="https://endeavoury.github.io/ArchiYAML/google/#view/overview">Google reader journey</a>. Follow the venue change into <a href="https://endeavoury.github.io/ArchiYAML/google/#view/retry">Duplicate change rehearsal</a>. Select <strong>Check notice history</strong> and follow a connection.</li>
+<li>Use the project picker to switch to <strong>US Intelligence</strong>. In <a href="https://endeavoury.github.io/ArchiYAML/intelligence/#view/intelligence-tools">Intelligence software</a>, follow <strong>Esri ArcGIS</strong> to <strong>Map berth access</strong>. Inspect the sources and compare the evidence for entering the channel with the evidence for unloading.</li>
+<li>Use <strong>Other views</strong> to inspect the same record in another diagram. Compare what changes with the viewpoint and what stays attached to the record.</li>
+</ol>
+<h2 id="run-both-locally">Run both locally</h2>
+<p>From the repository root with a Compose version supporting <code>!override</code>, run the following.</p>
+<pre><code class="language-sh">docker compose -f compose.yaml -f compose.examples.yaml up --build -d --wait
+</code></pre>
+<p>Open <a href="http://127.0.0.1:8080/?project=google.yaml">Google</a> or <a href="http://127.0.0.1:8080/?project=intelligence.yaml">US Intelligence</a>. The override mounts both projects in one read-only directory. Use the same files to stop it.</p>
+<pre><code class="language-sh">docker compose -f compose.yaml -f compose.examples.yaml down
+</code></pre>
+<p>For changes, follow the <a href="../example/google/README.html#edit-and-verify">Google verification steps</a> or the <a href="../example/intelligence/README.html#edit-and-verify">Intelligence verification steps</a>.</p>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../../documentation/">Documentation</a>
+        <a href="../../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../../documentation/SECURITY.html">Security</a>
+        <a href="../../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

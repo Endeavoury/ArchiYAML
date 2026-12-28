@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Install ArchiYAML · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../../site/home.css" />
+    <script defer src="../../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../../features/">Features</a>
+          <a href="../../how-it-works/">How it works</a>
+          <a href="../../cli/">CLI examples</a>
+          <a href="../../#examples">Demos</a>
+          <a href="../../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="../index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/installation.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#run-from-a-checkout">Run from a checkout</a><a href="#install-the-cli">Install the CLI</a><a href="#deploy-release-packages">Deploy release packages</a><a href="#vs-code-and-yaml-language-server">VS Code and YAML language server</a><a href="#desktop-downloads">Desktop downloads</a>
+    </aside>
+    <article class="markdown"><p class="filepath">docs/installation.md</p><h1 id="install-archiyaml">Install ArchiYAML</h1>
+<p>Choose one route. The CLI can validate and export models on its own. Docker Compose adds a viewer, REST and MCP. Helm runs the services in an existing Kubernetes cluster.</p>
+<h2 id="run-from-a-checkout">Run from a checkout</h2>
+<p>Run these commands from the repository root with Docker and the Compose plugin.</p>
+<pre><code class="language-sh">docker compose up --build -d --wait
+docker compose ps
+curl -fsS http://127.0.0.1:8080/api/projects
+</code></pre>
+<p>Open <a href="http://127.0.0.1:8080/">the viewer</a>. The default setup lists <code>google.yaml</code>. To stop this stack, run <code>docker compose down</code>. See <a href="configuration.html">configuration</a> for a different directory or ports and <a href="examples.html">examples</a> for the two-project setup.</p>
+<h2 id="install-the-cli">Install the CLI</h2>
+<p>Use Python 3.11 or newer. From a checkout in a POSIX shell, run the following.</p>
+<pre><code class="language-sh">python -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+archiyaml validate tests/fixtures/orders.yaml --strict
+</code></pre>
+<p>A successful validation exits with status zero. On Windows, activate the environment with <code>.\.venv\Scripts\Activate.ps1</code> in PowerShell. For an installed release, follow the <a href="releases.html#download-a-version">wheel download and verification steps</a> and <a href="releases.html#install-the-skills">wheel installation</a>.</p>
+<h2 id="deploy-release-packages">Deploy release packages</h2>
+<table>
+<thead>
+<tr>
+<th>Environment</th>
+<th>Procedure</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Docker without a checkout</td>
+<td><a href="releases.html#docker">Load the two release archives</a></td>
+<td>Populate the model directory and check the API listing.</td>
+</tr>
+<tr>
+<td>Kubernetes</td>
+<td><a href="releases.html#kubernetes-and-helm">Install the chart</a> using Helm and a configured cluster context.</td>
+<td>Mount a claim with model files and port-forward the services.</td>
+</tr>
+<tr>
+<td>Static preview</td>
+<td><a href="viewer.html#github-pages">Build the site</a> with the CLI and Node.js.</td>
+<td>Serve the generated directory over HTTP and open both examples.</td>
+</tr>
+</tbody>
+</table>
+<p>Review the <a href="security-architecture.html">security boundaries</a> before granting other people access. For failures, see <a href="troubleshooting.html">troubleshooting</a>.</p>
+<h2 id="vs-code-and-yaml-language-server">VS Code and YAML language server</h2>
+<p>Install the CLI on your PATH, then install the VSIX from the matching GitHub release. Reload VS Code and open a trusted workspace. The extension activates for <code>architecture.yaml</code>, <code>*.archiyaml.yaml</code> and YAML files under <code>elements/</code>. Run <strong>ArchiYAML: Open Live Diagram</strong> from the Command Palette for a browser preview that refreshes on save.</p>
+<pre><code class="language-sh">code --install-extension archiyaml-2.6.4.vsix
+</code></pre>
+<p>Hover over a kind for its definition. Complete a <code>kind:</code> value to see documented kinds. Open both endpoint files, put <code>source</code> and <code>target</code> below the relationship kind and invoke completion again to see locally verified relationships. Diagnostics check the current buffer. Run <code>archiyaml validate --strict</code> for cross-file checks.</p>
+<p>Other editors can launch <code>archiyaml lsp</code> over standard input and output with full-document synchronization. The extension contributes bundled schemas to the Red Hat YAML extension. For clients with custom SchemaStore support, configure the <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/contract/schemastore.json">ArchiYAML catalog</a> as an additional catalog. This catalog is hosted by the project.</p>
+<p>To build the extension from the repository root, run <code>npm ci --prefix src/vscode</code> followed by <code>npm run package --prefix src/vscode</code>. The output is <code>src/vscode/dist/archiyaml.vsix</code>.</p>
+<h2 id="desktop-downloads">Desktop downloads</h2>
+<p>Download the assets for <a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.4">2.6.4</a> into an empty directory and follow the <a href="releases.html#download-a-version">checksum instructions</a>. Choose the CPU and operating system matching your computer. The standalone CLI includes the local viewer and templates. Use the Python package with API dependencies for the MCP workspace editor.</p>
+<ul>
+<li>On Linux x86-64 or Intel macOS, extract the corresponding native <code>.tar.gz</code> archive. Place the executable <code>archiyaml</code> on your PATH.</li>
+<li>On Windows x64, download the standalone executable and rename it to <code>archiyaml.exe</code> in a directory on your PATH. Alternatively, with local manifests enabled, use <code>winget install --manifest .\Endeavoury.ArchiYAML.yaml</code>.</li>
+<li>On Apple silicon or other systems with pipx, run <code>pipx install ./archiyaml-2.6.4-py3-none-any.whl</code> with Python 3.11 or newer.</li>
+<li>For Homebrew on Intel macOS or Linux x86-64, copy the verified formula to a local tap. The example creates the tap once.</li>
+</ul>
+<pre><code class="language-sh">brew tap-new local/archiyaml
+cp archiyaml.rb &quot;$(brew --repository local/archiyaml)/Formula/archiyaml.rb&quot;
+brew install local/archiyaml/archiyaml
+archiyaml --version
+</code></pre>
+<p>These installation methods use GitHub release assets. No public package index, marketplace registration or OS code signing is assumed.</p>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../../documentation/">Documentation</a>
+        <a href="../../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../../documentation/SECURITY.html">Security</a>
+        <a href="../../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

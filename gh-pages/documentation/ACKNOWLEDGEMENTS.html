@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Acknowledgements · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../site/home.css" />
+    <script defer src="../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../"
+          ><img
+            src="../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../features/">Features</a>
+          <a href="../how-it-works/">How it works</a>
+          <a href="../cli/">CLI examples</a>
+          <a href="../#examples">Demos</a>
+          <a href="../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/ACKNOWLEDGEMENTS.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#modeling-references">Modeling references</a><a href="#software-used-by-the-project">Software used by the project</a>
+    </aside>
+    <article class="markdown"><p class="filepath">ACKNOWLEDGEMENTS.md</p><h1 id="acknowledgements">Acknowledgements</h1>
+<p>Thanks to the <a href="https://github.com/Endeavoury/ArchiYAML/graphs/contributors">contributors</a> who build, document and test ArchiYAML.</p>
+<h2 id="modeling-references">Modeling references</h2>
+<p>The Open Group publishes ArchiMate®. The Archi project supplies the implementation matrix used to cross-check selected relationship rules. The <a href="docs/sources.html">evidence guide</a> identifies source versions, attribution and coverage limits. The <a href="docs/resources.html#design-choices">resource guide</a> explains influences from Kubernetes and Backstage.</p>
+<h2 id="software-used-by-the-project">Software used by the project</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Projects and contribution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/pyproject.toml">Python backend</a></td>
+<td>PyYAML reads YAML, jsonschema checks document structure, Flask serves REST, and the MCP Python SDK provides agent tools.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/frontend/package.json">Viewer</a></td>
+<td>Angular and Spartan provide UI components. Dagre calculates layout, D3 supports diagram interactions, Lucide supplies icons and Inter supplies the typeface.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/.github/workflows/test.yml">Delivery</a></td>
+<td>Caddy serves the web application. Docker and Helm package deployments. GitHub Actions runs tests and publishes releases.</td>
+</tr>
+</tbody>
+</table>
+<p>This list highlights major dependencies. Consult the dependency manifests and upstream notices for individual terms. Third-party works and trademarks remain subject to their own terms under the <a href="LICENSE.html#your-work-and-third-party-rights">license</a>.</p>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../"
+          ><img
+            src="../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../documentation/">Documentation</a>
+        <a href="../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../documentation/SECURITY.html">Security</a>
+        <a href="../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

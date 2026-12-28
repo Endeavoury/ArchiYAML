@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ArchiYAML releases · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../../site/home.css" />
+    <script defer src="../../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../../features/">Features</a>
+          <a href="../../how-it-works/">How it works</a>
+          <a href="../../cli/">CLI examples</a>
+          <a href="../../#examples">Demos</a>
+          <a href="../../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="../index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/releases.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#licensing">Licensing</a><a href="#download-a-version">Download a version</a><a href="#historical-builds">Historical builds</a><a href="#docker">Docker</a><a href="#kubernetes-and-helm">Kubernetes and Helm</a><a href="#install-the-skills">Install the skills</a><a href="#publish-a-release">Publish a release</a><a href="#publish-the-pages-demos">Publish the Pages demos</a><a href="#release-candidates">Release candidates</a>
+    </aside>
+    <article class="markdown"><p class="filepath">docs/releases.md</p><h1 id="archiyaml-releases">ArchiYAML releases</h1>
+<p>The <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/.github/workflows/test.yml">CI and release workflow</a> publishes stable versions on pushes of matching <code>vMAJOR.MINOR.PATCH</code> tags. Branch pushes, pull requests and manual runs never publish. A manual run also archives both tested Linux AMD64 images for a dry run.</p>
+<h2 id="licensing">Licensing</h2>
+<p>Review the <a href="../LICENSE.html">source-available license</a> for this revision before deploying. Internal hosting is permitted. Obtain written permission before offering a hosted service to third parties. Check the terms shipped with the specific version you use.</p>
+<h2 id="download-a-version">Download a version</h2>
+<p>The CLI and YAML namespace rename makes 2.0.0 a major release. <a href="migration.html#rename-the-cli-and-resource-namespace">Migrate existing projects</a> before upgrading.</p>
+<p>Download <a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.4">2.6.4</a> into an empty directory with the GitHub CLI.</p>
+<pre><code class="language-sh">version=2.6.4
+gh release download &quot;v$version&quot; --repo Endeavoury/ArchiYAML
+sha256sum -c SHA256SUMS
+</code></pre>
+<p>The current release includes the <a href="installation.html#desktop-downloads">VS Code extension and desktop downloads</a>, two Docker archives, the Helm chart, the Python CLI wheel, separate Codex and Claude Code skill ZIPs, image digest references in <code>images.txt</code>, and SHA-256 checksums. No example or private model data is bundled.</p>
+<h2 id="historical-builds">Historical builds</h2>
+<p>Versions 0.1.0 through 1.1.0, including 1.0.0-rc.1, were rebuilt from their original Git tags with the <code>archiyaml</code> CLI, package names and YAML namespace. These builds retain their original features. Use the <a href="../CHANGELOG.html">changelog</a> to choose a download.</p>
+<p>For example, the original <code>v1.1.0</code> tag preserves the source before the rename. The <a href="https://github.com/Endeavoury/ArchiYAML/tree/archiyaml-v1.1.0">reissue tag</a> contains the renamed code. The <a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v1.1.0">reissued release</a> uses the tag <code>archiyaml-v1.1.0</code>. The wheel, container images and Helm chart still use version <code>1.1.0</code>.</p>
+<pre><code class="language-sh">version=1.1.0
+gh release download &quot;archiyaml-v$version&quot; --repo Endeavoury/ArchiYAML
+sha256sum -c SHA256SUMS
+</code></pre>
+<p>Use the new download URLs and checksums for these builds. For 2.0.0 and newer, use the standard <code>v</code> tag shown above.</p>
+<h2 id="docker">Docker</h2>
+<p>Load the downloaded images or pull their equivalents from GitHub Container Registry. Use a dedicated directory containing project manifests and element folders. Both ports bind to loopback.</p>
+<pre><code class="language-sh">docker load -i &quot;archiyaml-api-$version-linux-amd64.tar.gz&quot;
+docker load -i &quot;archiyaml-web-$version-linux-amd64.tar.gz&quot;
+mkdir -p models
+docker network create archiyaml
+docker run -d --name api --network archiyaml -p 127.0.0.1:8000:8000 \
+  -v &quot;$PWD/models:/models:ro&quot; &quot;ghcr.io/endeavoury/archiyaml-api:$version&quot;
+docker run -d --name web --network archiyaml -p 127.0.0.1:8080:8080 \
+  &quot;ghcr.io/endeavoury/archiyaml-web:$version&quot;
+</code></pre>
+<p>Open <a href="http://127.0.0.1:8080">the viewer</a> or query <a href="http://127.0.0.1:8000/api">the API</a>. Use the API port for MCP. Uploaded files are temporary and unavailable through MCP.</p>
+<h2 id="kubernetes-and-helm">Kubernetes and Helm</h2>
+<p>Install the <a href="https://github.com/Endeavoury/ArchiYAML/tree/master/charts/archiyaml">chart</a> from the downloaded archive or the OCI registry. Use one of these commands with an existing Kubernetes context.</p>
+<pre><code class="language-sh">helm upgrade --install archiyaml &quot;./archiyaml-$version.tgz&quot; --wait
+helm upgrade --install archiyaml oci://ghcr.io/endeavoury/charts/archiyaml --version &quot;$version&quot; --wait
+</code></pre>
+<p>The chart creates two Deployments and internal ClusterIP Services. Only the API mounts model files. By default the directory is empty. Set <code>--set models.existingClaim=my-models</code> for an existing persistent volume claim. Optionally add <code>--set models.subPath=projects</code>. The unprivileged process needs read access to regular files. Use <code>--set 'imagePullSecrets[0].name=registry'</code> for private images. Override <code>api.repository</code> and <code>web.repository</code> to use a mirror. See <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/charts/archiyaml/values.yaml">values.yaml</a>.</p>
+<p>Forward each port in its own terminal.</p>
+<pre><code class="language-sh">kubectl port-forward svc/archiyaml-web 8080:8080
+kubectl port-forward svc/archiyaml-api 8000:8000
+</code></pre>
+<p>Model reads require no credentials. <a href="workspace.html#individual-editors">Workspace edits</a> require a bearer token when enabled. Restrict network access to trusted clients. An MCP client in the same namespace can use <code>http://archiyaml-api:8000/mcp</code> for this release name. The chart sets <code>ARCHIYAML_MCP_HOST</code> to the exact API service host and port.</p>
+<h2 id="install-the-skills">Install the skills</h2>
+<p>From a target workspace, extract the ZIP for your client. The following commands assume the downloads are in the current directory. The authoring skill uses Python 3.11+ and the matching CLI. The context skill only needs a configured MCP client.</p>
+<pre><code class="language-sh">python -m venv .venv
+source .venv/bin/activate
+python -m pip install &quot;archiyaml-$version-py3-none-any.whl&quot;
+unzip -n &quot;archiyaml-codex-skills-$version.zip&quot;
+unzip -n &quot;archiyaml-claude-skills-$version.zip&quot;
+</code></pre>
+<p>The commands skip existing files. For upgrades, review existing skill directories before replacing them. Merge the server entry from <code>archiyaml-mcp.example.toml</code> into Codex configuration or from <code>archiyaml-mcp.example.json</code> into Claude Code's project <code>.mcp.json</code>. Check the endpoint against the <a href="mcp.html">MCP guide</a>. Start a new client session in the workspace.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Codex</th>
+<th>Claude Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create or edit local models</td>
+<td><code>$archiyaml</code></td>
+<td><code>/archiyaml</code></td>
+</tr>
+<tr>
+<td>Read architecture through MCP</td>
+<td><code>$archiyaml-context</code></td>
+<td><code>/archiyaml-context</code></td>
+</tr>
+</tbody>
+</table>
+<p>Try “Which processes depend on Order tracking? Cite the relationship IDs and views.” The context skill reads the mounted workspace. It cannot change model files.</p>
+<h2 id="publish-a-release">Publish a release</h2>
+<ol>
+<li>Set the same stable version in <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/pyproject.toml">pyproject.toml</a> and both <code>version</code> and <code>appVersion</code> in <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/charts/archiyaml/Chart.yaml">Chart.yaml</a>.</li>
+<li>In <code>src/vscode/</code>, run <code>npm version X.Y.Z --no-git-tag-version</code> with the target version. Check the <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/vscode/package.json">extension manifest</a> and both the top-level and root package versions in the <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/vscode/package-lock.json">lockfile</a>.</li>
+<li>Update the changelog, installation examples, release links and workflow release notes. Add a row to the <a href="../SECURITY.html#security-status-by-release">security status table</a> with the audit result and upgrade guidance.</li>
+<li>Run the preflight below from the repository root with the <a href="CONTRIBUTING.html#development-setup">development dependencies</a> and Helm installed. The release script checks Python and Helm versions. The documentation tests also check the VS Code versions.</li>
+</ol>
+<pre><code class="language-sh">python tools/release.py
+python -m pytest -q tests/test_documentation.py tests/test_release.py
+helm lint --strict charts/archiyaml
+</code></pre>
+<p>Commit and push the changes. Wait for branch CI to pass. Use <strong>Actions → CI and release → Run workflow</strong> to test packaging without publication.</p>
+<p>Tag the tested commit and push that tag to publish. Verify the dependency audit on the tag and link its workflow run from the security status table.</p>
+<pre><code class="language-sh">version=$(python tools/release.py)
+git tag -a &quot;v$version&quot; -m &quot;Release ArchiYAML $version&quot;
+git push origin &quot;v$version&quot;
+</code></pre>
+<p>The publishing job has write access to contents and packages. It uses GitHub's built-in token. Restrict tag creation to maintainers. Publishing first pushes the tested images and chart, then creates the release with downloaded artifacts and generated notes. Inspect the registry before retrying an interrupted run. Never move an existing release tag.</p>
+<p><a href="https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry">GitHub defaults new registry packages to private visibility</a>. Check visibility for each image and the chart before announcing anonymous pulls. Downloadable archives can also be loaded without registry access. This workflow does not deploy to a cluster.</p>
+<h2 id="publish-the-pages-demos">Publish the Pages demos</h2>
+<p>After a successful stable tag run of <strong>CI and release</strong>, the <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/.github/workflows/pages.yml">Release demo workflow</a> builds both examples from the latest stable tag and checks them against the exported models. It publishes the <a href="https://archiyaml.com/">seven-layer tour</a>, <a href="https://archiyaml.com/features/">features</a>, <a href="https://archiyaml.com/how-it-works/">how it works</a>, <a href="https://archiyaml.com/cli/">CLI examples</a> and <a href="https://archiyaml.com/documentation/">documentation library</a> with actions for <a href="https://endeavoury.github.io/ArchiYAML/google/">Google</a> and <a href="https://endeavoury.github.io/ArchiYAML/intelligence/">US Intelligence</a>. Each <strong>View YAML</strong> link points to that release tag.</p>
+<p>In <strong>Settings → Pages</strong>, choose <strong>GitHub Actions</strong> as the source. The workflow stores generated files in <a href="https://github.com/Endeavoury/ArchiYAML/tree/master/gh-pages/"><code>gh-pages/</code></a> on <code>master</code>. A stable release refreshes that directory and preserves <code>CNAME</code>. Edit the root <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/index.html"><code>index.html</code></a>, <a href="https://github.com/Endeavoury/ArchiYAML/tree/master/site/"><code>site/</code></a>, <a href="https://github.com/Endeavoury/ArchiYAML/tree/master/src/frontend/site/">site builder</a>, Markdown, viewer or example sources because the next build replaces generated files. Pushes to the site directory on <code>master</code> deploy the committed snapshot directly.</p>
+<p>If Pages serves the root of <code>master</code>, the same homepage opens there. The section and demo entry points forward visitors to the corresponding pages in <code>gh-pages/</code>, preserving query parameters and view links. Use GitHub Actions for release deployments so only generated site files are public on Pages and the deployment includes <code>revision.txt</code>.</p>
+<p>Only <code>gh-pages/</code> is uploaded as a <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages">Pages artifact</a>. The refresh job needs <code>contents: write</code>. Deployment needs <code>pages: write</code> and <code>id-token: write</code>. The deployment runs from <code>master</code>, so the <code>github-pages</code> environment can stay restricted to that branch.</p>
+<p>To rebuild without republishing packages, run <strong>Actions → Release demo → Run workflow</strong> on <code>master</code>. A manual run builds the current website and guides with the most recent released example data. Check the <a href="https://endeavoury.github.io/ArchiYAML/gh-pages/version.txt">deployed version for branch hosting</a> against the release tag. For this mode, use the <a href="https://github.com/Endeavoury/ArchiYAML/commits/master/gh-pages/">site commit history</a> to identify the source revision. For Actions hosting, check <code>version.txt</code> and <code>revision.txt</code> relative to the deployment URL shown in the successful workflow run. Only the Actions artifact contains <code>revision.txt</code>.</p>
+<h2 id="release-candidates">Release candidates</h2>
+<p>A matching <code>vMAJOR.MINOR.PATCH-rc.N</code> tag publishes a GitHub prerelease with its own image tags and chart version. The wheel uses Python version spelling such as <code>1.0.0rc1</code>. Candidates skip the public Pages deployment. Verify candidate assets before creating a separate stable version commit and tag.</p>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../../documentation/">Documentation</a>
+        <a href="../../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../../documentation/SECURITY.html">Security</a>
+        <a href="../../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

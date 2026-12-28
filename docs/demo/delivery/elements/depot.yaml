@@ -1,0 +1,7 @@
+apiVersion: archiyaml/v1
+kind: Facility
+metadata:
+  name: depot
+  title: Distribution center
+spec:
+  group: physical

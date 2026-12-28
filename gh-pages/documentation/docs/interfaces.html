@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Library and integration contracts · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../../site/home.css" />
+    <script defer src="../../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../../features/">Features</a>
+          <a href="../../how-it-works/">How it works</a>
+          <a href="../../cli/">CLI examples</a>
+          <a href="../../#examples">Demos</a>
+          <a href="../../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="../index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/interfaces.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#python">Python</a><a href="#kind-context">Kind context</a><a href="#rendering-boundary">Rendering boundary</a><a href="#model-context-protocol">Model Context Protocol</a>
+    </aside>
+    <article class="markdown"><p class="filepath">docs/interfaces.md</p><h1 id="library-and-integration-contracts">Library and integration contracts</h1>
+<h2 id="python">Python</h2>
+<pre><code class="language-python">import archiyaml as arch
+
+path = &quot;tests/fixtures/orders.yaml&quot;
+data = arch.load(path)
+report = arch.validate(data, strict=True, file=path)
+if report[&quot;errors&quot;]:
+    raise ValueError(report)
+print(arch.export_json(arch.resolve_view(data, &quot;overview&quot;)), end=&quot;&quot;)
+</code></pre>
+<p><code>load(path)</code> expands an <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/contract/project.schema.json">Architecture or compact v2 project</a> and its <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/contract/element.schema.json">element files</a> into the self-contained <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/contract/model.schema.json">v1 model</a>. See the <a href="resources.html">resource field mapping</a> for metadata and ownership. It converts node filenames to ID references and preserves presentation metadata. For a single view, use <code>data = arch.load(path, view=&quot;overview&quot;)</code>, then <code>arch.validate(data, partial=True)</code> and <code>arch.resolve_view(data, &quot;overview&quot;)</code>. Partial validation skips the minimum junction degree because the view can hide incident edges. Use full validation for global checks. It raises <code>ValueError</code> on invalid input or <code>OSError</code> on file errors. Validate the returned data before calling queries. Missing lookup IDs raise <code>KeyError</code>. Lists preserve input order. <code>export_json(data)</code> returns JSON text with sorted keys, two-space indentation and a final newline.</p>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>JSON result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>validate(data, strict=False, file=&quot;&lt;memory&gt;&quot;)</code></td>
+<td>Object with <code>errors</code> and <code>warnings</code> arrays of diagnostic strings</td>
+</tr>
+<tr>
+<td><code>list_types()</code></td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/contract/catalog.schema.json">Catalog</a> including examples and endpoints</td>
+</tr>
+<tr>
+<td><code>describe_kind(kind)</code></td>
+<td>A single <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/contract/kinds.json">kind description</a> by name or exact catalog URI</td>
+</tr>
+<tr>
+<td><code>with_kind_context(data)</code></td>
+<td>Object with <code>data</code> and a <code>kinds</code> lookup table for a loaded model or resolved view</td>
+</tr>
+<tr>
+<td><code>get_element(data, ident)</code></td>
+<td>One element or junction from the model</td>
+</tr>
+<tr>
+<td><code>get_neighbors(data, ident)</code></td>
+<td>Array of <code>{&quot;ref&quot;:&quot;fulfill&quot;,&quot;relationship&quot;:&quot;supports&quot;}</code> records for incident links in either direction. A relationship ID can also be an Association endpoint.</td>
+</tr>
+<tr>
+<td><code>list_views(data)</code></td>
+<td>Array of objects with string <code>id</code>, <code>name</code> and optional <code>architecture</code> from view labels</td>
+</tr>
+<tr>
+<td><code>resolve_view(data, ident)</code></td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/contract/resolved.schema.json">Resolved view</a></td>
+</tr>
+<tr>
+<td><code>export_json(data)</code></td>
+<td>Serialized input, for example <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/fixtures/orders.json">orders.json</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="kind-context">Kind context</h2>
+<p>A resource uses <code>kind: ApplicationService</code>. Its normalized record uses <code>type: ApplicationService</code>. Both values are keys into <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/contract/kinds.json">kinds.json</a>. The index covers 60 elements, two junction variants, 11 relationships and the ArchiYAML resources <code>Architecture</code> and <code>View</code>.</p>
+<pre><code class="language-python">import archiyaml as arch
+
+model = arch.load(&quot;tests/fixtures/orders.yaml&quot;)
+assert not arch.validate(model, strict=True)[&quot;errors&quot;]
+view = arch.resolve_view(model, &quot;overview&quot;)
+bundle = arch.with_kind_context(view)
+for link in bundle[&quot;data&quot;][&quot;relationships&quot;]:
+    info = bundle[&quot;kinds&quot;][link[&quot;type&quot;]]
+    print(link[&quot;source&quot;], info[&quot;sourceRole&quot;], link[&quot;target&quot;], info[&quot;targetRole&quot;])
+# One line per relationship in the selected view
+</code></pre>
+<p>The <code>data</code> member retains the original model or resolved view. The <code>kinds</code> member contains each used kind once. Use <code>Architecture</code> for model metadata and <code>View</code> for view records. For a type comparison, <code>contrastDefinition</code> is available even when the comparison kind is absent from the model.</p>
+<table>
+<thead>
+<tr>
+<th>Fields</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kind</code>, <code>uri</code>, <code>language</code>, <code>version</code></td>
+<td>Exact name, offline identifier and vocabulary version</td>
+</tr>
+<tr>
+<td><code>category</code>, <code>group</code>, <code>layer</code>, <code>role</code></td>
+<td>Record category, organizational grouping, applicable layer and ArchiYAML semantic label</td>
+</tr>
+<tr>
+<td><code>label</code>, <code>definition</code>, <code>question</code>, <code>example</code></td>
+<td>Readable name, meaning, selection question and example</td>
+</tr>
+<tr>
+<td><code>contrast</code>, <code>contrastDefinition</code></td>
+<td>A similar kind and its meaning, for disambiguation</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td>Publisher, N221 document code and one-based PDF page for ArchiMate kinds</td>
+</tr>
+<tr>
+<td><code>sourceRole</code>, <code>targetRole</code>, <code>direction</code>, <code>attributes</code></td>
+<td>Relationship endpoint meanings, semantic direction and supported fields</td>
+</tr>
+<tr>
+<td><code>sameRelationshipType</code></td>
+<td>Junction branches share a relationship type</td>
+</tr>
+</tbody>
+</table>
+<p>Relationship direction describes the stored endpoints. Access always lists the accessor first, including reads. Association is undirected unless <code>directed</code> is true. Example endpoints illustrate one use. Consult <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/contract/rules.yaml">rules.yaml</a> and validation diagnostics for legality.</p>
+<p>Generated resource schemas include a titled, described constant and an <code>x-archiyaml-kind</code> URI for each <code>kind</code> alternative. Generated templates also carry <code>metadata.annotations[&quot;archiyaml.io/kind-ref&quot;]</code>. The annotation is optional. When present it must match the declared kind. Pass that URI to <code>describe_kind</code> or <code>archiyaml describe</code> for an offline lookup. Change the instance description freely without affecting the catalog definition. No network request or local PDF is needed.</p>
+<h2 id="rendering-boundary">Rendering boundary</h2>
+<p>A <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/fixtures/overview.json">resolved view</a> carries <code>format</code>, <code>archimate</code>, <code>model</code>, <code>elements</code>, <code>relationships</code> and a single <code>view</code>. The first five fields use the <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/contract/model.schema.json">model schema</a>. The two arrays contain only selected records, ordered by the corresponding view references. The view retains all presentation fields. Join <code>view.nodes[].ref</code> and <code>view.edges[].ref</code> to record IDs. Resolution copies data and leaves the source unchanged.</p>
+<p>Implement the <code>archiyaml.Renderer</code> protocol with <code>render(self, view: dict) -&gt; bytes</code>. Accept the resolved object, lay out missing coordinates, honor supplied bounds and routes and return document bytes. Renderers own style interpretation and output media type.</p>
+<h2 id="model-context-protocol">Model Context Protocol</h2>
+<p>The <a href="mcp.html">read-only MCP service</a> runs alongside REST at <code>http://127.0.0.1:8000/mcp</code>. It exposes project discovery, search, one-hop graph traversal, resolved views, semantic kind definitions, validation and JSON snapshots.</p>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../../documentation/">Documentation</a>
+        <a href="../../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../../documentation/SECURITY.html">Security</a>
+        <a href="../../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

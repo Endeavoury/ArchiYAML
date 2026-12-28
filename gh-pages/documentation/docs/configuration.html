@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Configure the viewer and API · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../../site/home.css" />
+    <script defer src="../../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../../features/">Features</a>
+          <a href="../../how-it-works/">How it works</a>
+          <a href="../../cli/">CLI examples</a>
+          <a href="../../#examples">Demos</a>
+          <a href="../../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="../index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/configuration.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#docker-compose">Docker Compose</a><a href="#service-settings">Service settings</a><a href="#helm">Helm</a>
+    </aside>
+    <article class="markdown"><p class="filepath">docs/configuration.md</p><h1 id="configure-the-viewer-and-api">Configure the viewer and API</h1>
+<h2 id="docker-compose">Docker Compose</h2>
+<p><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/compose.yaml">Compose</a> reads the following variables from the shell or a local <code>.env</code> file. Paths are relative to the Compose project directory.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ARCHIYAML_MODELS</code></td>
+<td><code>./example/google</code></td>
+<td>Host directory mounted read-only at <code>/models</code> in the API container</td>
+</tr>
+<tr>
+<td><code>ARCHIYAML_PORT</code></td>
+<td><code>8080</code></td>
+<td>Loopback port for the viewer and REST proxy</td>
+</tr>
+<tr>
+<td><code>ARCHIYAML_API_PORT</code></td>
+<td><code>8000</code></td>
+<td>Loopback port for direct REST and MCP access</td>
+</tr>
+</tbody>
+</table>
+<p>For example, preview the test workspace on alternate ports. Review the resolved configuration before starting it.</p>
+<pre><code class="language-sh">export ARCHIYAML_MODELS=./tests/fixtures
+export ARCHIYAML_PORT=18080
+export ARCHIYAML_API_PORT=18000
+docker compose config
+docker compose up --build -d --wait
+curl -fsS http://127.0.0.1:18080/api/projects
+</code></pre>
+<p>The listing should include <code>orders.yaml</code>. Use <code>http://127.0.0.1:18000/mcp</code> for MCP. Run <code>docker compose down</code> when done and unset the three variables before returning to defaults. The <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/compose.examples.yaml">two-example override</a> replaces the model mount with explicit paths.</p>
+<h2 id="service-settings">Service settings</h2>
+<p>When running the API directly, <code>ARCHIYAML_MODELS</code> is a path inside the server environment and defaults to <code>/models</code>. The <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/backend/api/asgi.py">MCP transport</a> accepts loopback hosts and an additional host and port from <code>ARCHIYAML_MCP_HOST</code>, defaulting to <code>api:8000</code>.</p>
+<p>The <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/frontend/Caddyfile">web proxy</a> reads <code>API_UPSTREAM</code> in the web container and defaults to <code>api:8000</code>. Changing a published host port does not change the internal service address.</p>
+<h2 id="helm">Helm</h2>
+<p>The <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/charts/archiyaml/values.yaml">chart defaults</a> use one replica per component. Set <code>models.existingClaim</code> to an existing claim and optionally <code>models.subPath</code> to a directory within it. Without a claim the model directory is empty. Set <code>api.repository</code> and <code>web.repository</code> for a registry mirror and <code>imagePullSecrets</code> for authenticated pulls. See the <a href="releases.html#kubernetes-and-helm">deployment example</a>.</p>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../../documentation/">Documentation</a>
+        <a href="../../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../../documentation/SECURITY.html">Security</a>
+        <a href="../../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

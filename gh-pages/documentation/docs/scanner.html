@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scan a project with ArchiYAML · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../../site/home.css" />
+    <script defer src="../../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../../features/">Features</a>
+          <a href="../../how-it-works/">How it works</a>
+          <a href="../../cli/">CLI examples</a>
+          <a href="../../#examples">Demos</a>
+          <a href="../../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="../index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/scanner.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#first-scan">First scan</a><a href="#example">Example</a><a href="#source-patterns">Source patterns</a><a href="#review-the-interpretation">Review the interpretation</a>
+    </aside>
+    <article class="markdown"><p class="filepath">docs/scanner.md</p><h1 id="scan-a-project-with-archiyaml">Scan a project with ArchiYAML</h1>
+<p>Run <code>archiyaml scan</code> in a source directory to see which components provide services, which UIs consume them and which data their functions access. The scanner works offline. It reads files without importing application modules, running builds or installing packages.</p>
+<h2 id="first-scan">First scan</h2>
+<pre><code class="language-sh">archiyaml scan . --dry-run
+archiyaml scan
+archiyaml validate --strict
+archiyaml diagram --viewpoint application
+</code></pre>
+<p>The preview prints validated JSON. The second command writes <code>architecture.yaml</code> and <code>elements/</code> in the source root. If either exists, scan into a new directory with <code>archiyaml scan . -o review</code>. Open that directory in the viewer or run <code>archiyaml explore</code> from it. Check the <a href="migration.html#upgrade-the-scanner-from-260-to-261">migration guide</a> if your scripts expect a package inventory under <code>architecture/</code>.</p>
+<h2 id="example">Example</h2>
+<p>In an empty directory, make these four files. The snippets provide enough information for static analysis. You do not need a running Python service or a React build.</p>
+<h3 id="ordersrequirementstxt"><code>Orders/requirements.txt</code></h3>
+<pre><code class="language-text">fastapi
+</code></pre>
+<h3 id="ordersmainpy"><code>Orders/main.py</code></h3>
+<pre><code class="language-python">from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI()
+
+
+class OrderDto(BaseModel):
+    id: int
+
+
+@app.get(&quot;/api/orders/{id}&quot;, response_model=OrderDto)
+def retrieve_order(id: int):
+    return OrderDto(id=id)
+</code></pre>
+<h3 id="webpackagejson"><code>web/package.json</code></h3>
+<pre><code class="language-json">{&quot;name&quot;:&quot;Storefront&quot;,&quot;dependencies&quot;:{&quot;react&quot;:&quot;18&quot;}}
+</code></pre>
+<h3 id="webcartjsx"><code>web/cart.jsx</code></h3>
+<pre><code class="language-jsx">export const loadOrder = () =&gt; fetch(&quot;/api/orders/42&quot;);
+</code></pre>
+<p>Run the <a href="#first-scan">first scan</a> from the directory containing <code>Orders/</code> and <code>web/</code>. The CLI produces three views. The application view has nine elements and ten relationships.</p>
+<h3 id="application-structure-viewpoint">Application Structure viewpoint</h3>
+<a href="../images/docs-scanner.html-41.svg"><img alt="Architecture diagram, open full size" src="../images/docs-scanner.html-41.svg"></a><details><summary>Diagram source</summary><pre><code class="language-mermaid">flowchart LR
+  n0[&quot;Orders service&quot;]
+  n1[&quot;Storefront user interaction&quot;]
+  n2[&quot;Orders&quot;]
+  n3[&quot;Storefront&quot;]
+  n4[&quot;OrderDto&quot;]
+  n5[&quot;Retrieve orders&quot;]
+  n6[&quot;Present orders&quot;]
+  n7[&quot;Orders HTTP API&quot;]
+  n8[&quot;Storefront UI&quot;]
+  n2 --&gt;|Composition| n7
+  n2 --&gt;|Assignment| n5
+  n5 --&gt;|Realization| n0
+  n7 --&gt;|Assignment| n0
+  n5 --&gt;|Access| n4
+  n0 --&gt;|Serving| n3
+  n3 --&gt;|Composition| n8
+  n3 --&gt;|Assignment| n6
+  n6 --&gt;|Realization| n1
+  n8 --&gt;|Assignment| n1
+</code></pre>
+</details><p>The Storefront requests order 42. The scanner matches the HTTP method and parameterized path to the Orders endpoint. <strong>Serving</strong> points from the Orders service to Storefront. The Retrieve orders function realizes the service and accesses the declared response type, OrderDto. The Orders HTTP API interface exposes the service.</p>
+<p>Use <code>archiyaml diagram --viewpoint technology</code> to see Python and React support. Select <code>overview</code> to include the connections from technology services to components.</p>
+<h2 id="source-patterns">Source patterns</h2>
+<p>These examples show the kind of evidence the scanner can recognize. Use the manifest and source files together in the same project.</p>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th>Manifest</th>
+<th>Example source</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.NET</td>
+<td><code>Orders.csproj</code></td>
+<td><code>app.MapGet(&quot;/api/orders&quot;, ListOrders);</code></td>
+<td>An Orders API resource</td>
+</tr>
+<tr>
+<td>Java</td>
+<td><code>pom.xml</code> or <code>build.gradle.kts</code></td>
+<td><code>@GetMapping(&quot;/api/orders&quot;)</code></td>
+<td>A retrieval operation</td>
+</tr>
+<tr>
+<td>Python</td>
+<td><code>requirements.txt</code> or <code>pyproject.toml</code></td>
+<td><code>@shared_task</code> above <code>def deliver_order(message: OrderEvent):</code></td>
+<td>A background function accessing OrderEvent</td>
+</tr>
+<tr>
+<td>Go</td>
+<td><code>go.mod</code></td>
+<td><code>http.HandleFunc(&quot;GET /api/orders&quot;, list)</code></td>
+<td>An HTTP handler</td>
+</tr>
+<tr>
+<td>Node.js</td>
+<td><code>package.json</code></td>
+<td><code>app.post(&quot;/api/orders&quot;, create)</code></td>
+<td>An order submission operation</td>
+</tr>
+<tr>
+<td>React</td>
+<td><code>package.json</code> with React</td>
+<td><code>fetch(&quot;/api/orders/42&quot;)</code></td>
+<td>A request from the UI</td>
+</tr>
+<tr>
+<td>Angular</td>
+<td><code>angular.json</code></td>
+<td><code>this.http.get&lt;Order[]&gt;(&quot;/api/orders&quot;)</code></td>
+<td>A typed request from the UI</td>
+</tr>
+</tbody>
+</table>
+<h2 id="review-the-interpretation">Review the interpretation</h2>
+<ul>
+<li><strong>Missing connection</strong> — Check that the provider and consumer are in the same scan, with distinct project boundaries. The scanner skips ambiguous providers. Dynamic URLs and custom routing wrappers may prevent matches.</li>
+<li><strong>Unexpected connection</strong> — Compare the HTTP method and route in the source. The scanner ignores host names and query strings, so a third-party endpoint can resemble a local one. The diagram cannot establish actual network traffic.</li>
+<li><strong>Inferred data</strong> — When the response type is unclear, the scanner can use the resource name. Review the element description before treating it as a data contract.</li>
+<li><strong>Large repository</strong> — The scanner favors connected projects and a mix of UI, API and worker roles. It details up to eight projects and summarizes additional active projects. It groups operations into at most three responsibilities per API or worker boundary. Scan a smaller directory to inspect one subsystem.</li>
+<li><strong>Missing source</strong> — Source analysis skips symlinks, common build, test and generated files, non-UTF-8 files and files over 2 MB. Without manifests it estimates projects by language.</li>
+</ul>
+<p>For dependency analysis, choose <code>--packages</code> to include external packages or <code>--local-only</code> for local references. Both select the inventory view. See the <a href="cli.html#scan-a-codebase">terminal guide</a> for more examples.</p>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../../documentation/">Documentation</a>
+        <a href="../../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../../documentation/SECURITY.html">Security</a>
+        <a href="../../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Frequently asked questions · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../site/home.css" />
+    <script defer src="../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../"
+          ><img
+            src="../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../features/">Features</a>
+          <a href="../how-it-works/">How it works</a>
+          <a href="../cli/">CLI examples</a>
+          <a href="../#examples">Demos</a>
+          <a href="../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/FAQ.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#can-i-try-the-viewer-without-installing-anything">Can I try the viewer without installing anything?</a><a href="#where-do-i-start-a-new-model">Where do I start a new model?</a><a href="#can-one-element-appear-in-several-diagrams">Can one element appear in several diagrams?</a><a href="#why-does-strict-validation-reject-a-diagram-that-renders">Why does strict validation reject a diagram that renders?</a><a href="#why-can-a-colleague-see-a-mounted-project-but-not-my-upload">Why can a colleague see a mounted project but not my upload?</a><a href="#can-an-ai-assistant-edit-a-model">Can an AI assistant edit a model?</a><a href="#can-i-use-archiyaml-for-client-work">Can I use ArchiYAML for client work?</a><a href="#how-do-i-suggest-a-change">How do I suggest a change?</a>
+    </aside>
+    <article class="markdown"><p class="filepath">FAQ.md</p><h1 id="frequently-asked-questions">Frequently asked questions</h1>
+<h2 id="can-i-try-the-viewer-without-installing-anything">Can I try the viewer without installing anything?</h2>
+<p>Yes. Open the <a href="https://endeavoury.github.io/ArchiYAML/google/">Google demo</a> and use the header picker to switch to <a href="https://endeavoury.github.io/ArchiYAML/intelligence/">US Intelligence</a>. The public viewer uses prebuilt snapshots. To open your own YAML, use the <a href="docs/installation.html">local installation</a>.</p>
+<h2 id="where-do-i-start-a-new-model">Where do I start a new model?</h2>
+<p>Start with the <a href="docs/getting-started.html">first diagram guide</a>. Choose a question, define the elements involved and connect them with a named relationship. Use the <a href="docs/reference.html">type reference</a> for templates and the <a href="docs/glossary.html">glossary</a> for terminology.</p>
+<h2 id="can-one-element-appear-in-several-diagrams">Can one element appear in several diagrams?</h2>
+<p>Yes. Reference the same filename in each view. Change its title once in the element file. Keep its ID stable so relationships and saved links continue to resolve. See <a href="docs/modeling-guidelines.html">modeling guidelines</a>.</p>
+<h2 id="why-does-strict-validation-reject-a-diagram-that-renders">Why does strict validation reject a diagram that renders?</h2>
+<p>Drawing an arrow only requires enough information to display it. Strict validation also requires a documented rule for the source kind, relationship kind and target kind. Check <a href="docs/archimate-compliance.html">coverage</a> before changing the model.</p>
+<h2 id="why-can-a-colleague-see-a-mounted-project-but-not-my-upload">Why can a colleague see a mounted project but not my upload?</h2>
+<p>A mounted project is readable by clients with access to the service. An upload exists for a single request. To share a project, review the complete folder and publish it to the intended workspace. See <a href="docs/security-architecture.html">security architecture</a>.</p>
+<h2 id="can-an-ai-assistant-edit-a-model">Can an AI assistant edit a model?</h2>
+<p>The authoring skill can write local YAML when its client has workspace permission. The HTTP MCP server provides read-only access to mounted projects and the optional SQLite workspace. A separate <a href="docs/workspace.html#edit-through-mcp">local MCP editor</a> can preview and apply a confirmed rename in SQLite. See <a href="docs/ai-integration.html">AI integration</a>.</p>
+<h2 id="can-i-use-archiyaml-for-client-work">Can I use ArchiYAML for client work?</h2>
+<p>The <a href="LICENSE.html#your-work-and-third-party-rights">license</a> distinguishes your models and exported diagrams from distributing the software or hosting it for third parties. Review the <a href="LICENSE.html#separate-products-and-services">permission process</a> before offering a product or hosted service.</p>
+<h2 id="how-do-i-suggest-a-change">How do I suggest a change?</h2>
+<p>Use the <a href="SUPPORT.html">support guide</a> to choose a template. Include a small example and a way to check the outcome. For security concerns, use <a href="SECURITY.html#report-a-vulnerability">private reporting</a>.</p>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../"
+          ><img
+            src="../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../documentation/">Documentation</a>
+        <a href="../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../documentation/SECURITY.html">Security</a>
+        <a href="../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

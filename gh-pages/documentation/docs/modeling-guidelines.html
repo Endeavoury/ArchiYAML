@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Modeling guidelines · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../../site/home.css" />
+    <script defer src="../../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../../features/">Features</a>
+          <a href="../../how-it-works/">How it works</a>
+          <a href="../../cli/">CLI examples</a>
+          <a href="../../#examples">Demos</a>
+          <a href="../../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="../index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/modeling-guidelines.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#keep-identity-stable">Keep identity stable</a><a href="#read-the-edge-aloud">Read the edge aloud</a><a href="#choose-a-level">Choose a level</a><a href="#review-the-result">Review the result</a>
+    </aside>
+    <article class="markdown"><p class="filepath">docs/modeling-guidelines.md</p><h1 id="modeling-guidelines">Modeling guidelines</h1>
+<p>Start with a reader's question. For “Which service helps a dispatcher fulfill an order?”, two elements and a single relationship are enough. Add deployment detail in a separate view when someone needs to locate the supporting system.</p>
+<h2 id="keep-identity-stable">Keep identity stable</h2>
+<p>Use one lowercase slug for the element ID and filename stem. Keep the reader-facing name in <code>metadata.title</code>. For example, <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/fixtures/enterprise-elements/tracking.yaml">tracking.yaml</a> uses <code>tracking</code> as its ID and <strong>Order tracking</strong> as its title. A title change leaves references intact.</p>
+<p>Use the same element file in every relevant view. Keep layout, bendpoints and styling in the view. Store ownership and lifecycle on the element when known. Put public evidence in <code>metadata.links</code> and label assumptions in the description.</p>
+<h2 id="read-the-edge-aloud">Read the edge aloud</h2>
+<p>The service provides its functionality to the process. This relationship from the <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/fixtures/enterprise.yaml">delivery project</a> belongs under <code>spec.relationships</code>.</p>
+<pre><code class="language-yaml">- apiVersion: archiyaml/v1
+  kind: Serving
+  metadata:
+    name: supports
+    title: Provide live shipment updates
+  spec:
+    source: tracking
+    target: fulfill
+</code></pre>
+<p>A view lists <code>tracking.yaml</code> and <code>fulfill.yaml</code> as nodes and <code>{ref: supports}</code> as an edge. Use <code>Flow</code> for what moves between participants and <code>Triggering</code> for what initiates a later activity. Check each direction with <code>archiyaml describe</code>.</p>
+<h2 id="choose-a-level">Choose a level</h2>
+<p>Set <code>metadata.labels.architecture</code> on a view. Reuse an element at the next level when it helps readers trace a decision.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Reader's question</th>
+<th>Useful content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>enterprise</code></td>
+<td>Why invest?</td>
+<td>Objectives, capabilities and value streams</td>
+</tr>
+<tr>
+<td><code>domain</code></td>
+<td>Who performs the work?</td>
+<td>Roles, processes and information</td>
+</tr>
+<tr>
+<td><code>solution</code></td>
+<td>Which services support it?</td>
+<td>Applications, integration and requirements</td>
+</tr>
+<tr>
+<td><code>system</code></td>
+<td>Where does it run?</td>
+<td>Components, interfaces, nodes and deployments</td>
+</tr>
+</tbody>
+</table>
+<h2 id="review-the-result">Review the result</h2>
+<pre><code class="language-sh">archiyaml validate tests/fixtures/enterprise.yaml --strict
+archiyaml view tests/fixtures/enterprise.yaml outcomes --json
+</code></pre>
+<p>Check that the view answers its question, both endpoints are visible and the source links support the claims. Validate the entire manifest as well as the selected view. See <a href="resources.html">resource examples</a> and <a href="archimate-compliance.html">validation limits</a>.</p>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../../documentation/">Documentation</a>
+        <a href="../../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../../documentation/SECURITY.html">Security</a>
+        <a href="../../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

@@ -41,7 +41,8 @@ jobs:
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: refs/tags/${{ steps.release.outputs.tag }}
+          # A manual refresh includes website updates made since the last release.
+          ref: ${{ github.event_name == 'workflow_dispatch' && 'master' || format('refs/tags/{0}', steps.release.outputs.tag) }}
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
@@ -49,10 +50,21 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '22'
+      - name: Keep manual builds on the released example data
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: refs/tags/${{ steps.release.outputs.tag }}
+          path: released
+          sparse-checkout: example
+          persist-credentials: false
       - name: Build the product site and verify both static examples
         env:
           TAG: ${{ steps.release.outputs.tag }}
         run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            rsync -a --delete released/example/ example/
+          fi
           python -m pip install .
           npm ci --prefix src/frontend
           npm run pages --prefix src/frontend -- --examples "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$TAG/example"
@@ -95,8 +107,11 @@ jobs:
       - name: Verify the site and identify the deployed commit
         id: verify
         run: |
-          for file in version.txt index.html site/home.css site/home.js site/architecture.svg main.js styles.css; do
+          for file in version.txt index.html site/home.css site/home.js site/common.js site/architecture.svg main.js styles.css; do
             test -s "gh-pages/$file"
+          done
+          for page in features how-it-works cli documentation; do
+            test -s "gh-pages/$page/index.html"
           done
           for folder in gh-pages/google gh-pages/intelligence; do
             test -s "$folder/index.html"
@@ -131,6 +146,10 @@ jobs:
             [[ "$(curl -fsSL --max-time 10 "${SITE%/}/revision.txt?run=$GITHUB_RUN_ID-$attempt")" == "$REVISION" ]] || return 1
             curl -fsSL --max-time 15 "${SITE%/}/?revision=$REVISION" -o "$RUNNER_TEMP/home.html" || return 1
             grep -q 'id="examples"' "$RUNNER_TEMP/home.html" || return 1
+            for page in features how-it-works cli documentation; do
+              curl -fsSL --max-time 15 "${SITE%/}/$page/?revision=$REVISION" -o "$RUNNER_TEMP/section.html" || return 1
+              grep -q '<main id="main"' "$RUNNER_TEMP/section.html" || return 1
+            done
             for page in google/index.html intelligence/index.html; do
               curl -fsSL --max-time 15 "${SITE%/}/$page?revision=$REVISION" -o "$RUNNER_TEMP/demo.html" || return 1
               grep -q 'data-project=' "$RUNNER_TEMP/demo.html" || return 1

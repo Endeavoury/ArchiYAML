@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vocabulary and validation evidence · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../../site/home.css" />
+    <script defer src="../../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../../features/">Features</a>
+          <a href="../../how-it-works/">How it works</a>
+          <a href="../../cli/">CLI examples</a>
+          <a href="../../#examples">Demos</a>
+          <a href="../../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="../index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/sources.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#language-scope">Language scope</a><a href="#kind-definitions-and-provenance">Kind definitions and provenance</a><a href="#relationship-evidence">Relationship evidence</a><a href="#structural-boundaries">Structural boundaries</a>
+    </aside>
+    <article class="markdown"><p class="filepath">docs/sources.md</p><h1 id="vocabulary-and-validation-evidence">Vocabulary and validation evidence</h1>
+<h2 id="language-scope">Language scope</h2>
+<p>The Open Group's <a href="https://barbierdarnal.com/Enterprise_Architect/Clinique/ArchiMate_3.2_Specification_notation.pdf">ArchiMate 3.2 Specification Reference Cards, N221</a> provide the vocabulary check. Page 2 groups the relationships and describes junctions. The element cards cover the 60 element names. The <a href="https://pubs.opengroup.org/architecture/archimate32-doc/">full specification</a> required sign-in during verification. We did not independently verify every Appendix B cell against the normative text.</p>
+<p>The catalog uses compact PascalCase type names. Its element entries hold a purpose and example name. Relationship entries hold a direction explanation, example source and target IDs, and optionally an attribute key. The endpoint map supplies type and display name. Attribute records define suggested values and any closed enumeration.</p>
+<p>The organizational <code>physical</code> group belongs to Technology. Junctions are relationship connectors in the language. The project stores them in separate element files under <code>group: connector</code> with explicit <code>AndJunction</code> and <code>OrJunction</code> variants. The reference cards identify the common Junction concept. The split into two YAML names, ID syntax, attribute spellings and restricted strength scale are serialization choices. This format is independent of the Open Group exchange format.</p>
+<h2 id="kind-definitions-and-provenance">Kind definitions and provenance</h2>
+<p>The <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/contract/kinds.json">kind index</a> is generated from <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/contract/catalog.yaml">catalog.yaml</a>. Its ArchiMate definitions are original summaries based on the supplied 14-page N221 personal edition (<code>n221p.pdf</code>, The Open Group, 2022). Page numbers include the cover. The PDF stays outside the repository.</p>
+<table>
+<thead>
+<tr>
+<th>PDF pages</th>
+<th>Concepts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>Relationships and Junction, with AND and OR variants</td>
+</tr>
+<tr>
+<td>3–4</td>
+<td>Motivation</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Strategy</td>
+</tr>
+<tr>
+<td>6–7</td>
+<td>Business</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Application</td>
+</tr>
+<tr>
+<td>9–11</td>
+<td>Technology, including physical concepts on page 11</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Implementation and migration</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Composite elements</td>
+</tr>
+</tbody>
+</table>
+<p>Questions, role labels, comparisons, examples and catalog URIs are ArchiYAML guidance. <code>Architecture</code> and <code>View</code> describe file structure and presentation in this project and have no N221 page attribution. The reference cards do not provide a complete relationship legality matrix.</p>
+<h2 id="relationship-evidence">Relationship evidence</h2>
+<p><a href="https://github.com/archimatetool/archi/blob/04778f21ada09447d6fc469598c5c620e9c2cd95/com.archimatetool.model/model/relationships.xml">Archi's 3.2 matrix</a> and <a href="https://github.com/archimatetool/archi/blob/04778f21ada09447d6fc469598c5c620e9c2cd95/com.archimatetool.model/model/relationships-keys.xml">letter key</a> provide a pinned implementation cross-check. This secondary source is the evidence level for the shipped rules.</p>
+<p>Each <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/contract/rules.yaml">rules/v1 row</a> records source type, relationship, target type, verdict and original cell letters. For example, the ApplicationService to BusinessProcess cell contains <code>fotv</code>. The letter <code>v</code> supports Serving. The BusinessProcess to BusinessObject cell contains <code>ao</code>, excluding Serving. Only explicit rows affect validation. Run <code>python tools/verify_rules.py</code> to compare every cell, verdict and type set with the pinned files. Routine validation works offline.</p>
+<p>The table covers <strong>260 triples</strong> (250 allowed and 10 denied). Unlisted triples are unchecked, including combinations beyond the examples that may be legal or illegal. Strict success means every submitted triple has an allow row and structural validation passed. It gives no general conformance guarantee.</p>
+<h2 id="structural-boundaries">Structural boundaries</h2>
+<ul>
+<li>Junctions need at least two distinct incident links of one type. Both variants map to Junction in the matrix. Validation checks individual segments. It does not derive end-to-end paths or evaluate branch semantics.</li>
+<li>An Association may reference an existing relationship at one end. The other end must be a node. Self-reference and two relationship endpoints fail. The matrix uses the generic Relationship type. Showing such an Association requires showing the referenced edge and its endpoints.</li>
+<li>The validator does not infer derived relationships, detect all semantic cycles, check viewpoint-specific restrictions or evaluate custom styles and properties.</li>
+</ul>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../../documentation/">Documentation</a>
+        <a href="../../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../../documentation/SECURITY.html">Security</a>
+        <a href="../../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

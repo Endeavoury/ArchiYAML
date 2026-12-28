@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Troubleshooting ArchiYAML · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../../site/home.css" />
+    <script defer src="../../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../../features/">Features</a>
+          <a href="../../how-it-works/">How it works</a>
+          <a href="../../cli/">CLI examples</a>
+          <a href="../../#examples">Demos</a>
+          <a href="../../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="../index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/troubleshooting.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#start-with-the-failing-layer">Start with the failing layer</a><a href="#common-symptoms">Common symptoms</a><a href="#ask-for-help">Ask for help</a>
+    </aside>
+    <article class="markdown"><p class="filepath">docs/troubleshooting.md</p><h1 id="troubleshooting-archiyaml">Troubleshooting ArchiYAML</h1>
+<h2 id="start-with-the-failing-layer">Start with the failing layer</h2>
+<p>For a default Compose installation, compare the direct API and the web proxy.</p>
+<pre><code class="language-sh">docker compose ps
+curl -fsS http://127.0.0.1:8000/api/health
+curl -fsS http://127.0.0.1:8000/api/projects
+curl -fsS http://127.0.0.1:8080/api/projects
+</code></pre>
+<p>If health fails, inspect <code>docker compose logs --tail 50 api</code>. If only the last request fails, inspect the web service and its <a href="configuration.html#service-settings">upstream setting</a>. Adjust the ports if you changed them.</p>
+<h2 id="common-symptoms">Common symptoms</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+<th>Correction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Viewer lists no models</td>
+<td>Inspect the directory mounted at <code>/models</code>.</td>
+<td>Put the manifest directly in that directory with its sibling element folder. Use regular files.</td>
+</tr>
+<tr>
+<td>Only Google appears</td>
+<td>The default Compose file mounts one example.</td>
+<td>Start with the <a href="examples.html#run-both-locally">examples override</a>.</td>
+</tr>
+<tr>
+<td>Upload returns 400 or 413</td>
+<td>Check file paths, file count and total JSON request size.</td>
+<td>Select a dedicated folder with at most 1,000 YAML files and an 8 MiB request.</td>
+</tr>
+<tr>
+<td>Model returns 422</td>
+<td>Read the JSON error and run CLI validation.</td>
+<td>Correct the first invalid field, missing element or duplicate ID and retry.</td>
+</tr>
+<tr>
+<td>CLI passes while strict validation fails</td>
+<td>Look for an unchecked relationship triple.</td>
+<td>Check direction and <a href="archimate-compliance.html">rule coverage</a>. Document missing evidence before changing the rule table.</td>
+</tr>
+<tr>
+<td>A link opens the wrong view</td>
+<td>Compare the project, view and element IDs with the current model.</td>
+<td>Restore stable IDs or copy a fresh link from the target view.</td>
+</tr>
+<tr>
+<td>MCP cannot find an upload</td>
+<td>Compare the mounted project listing with the browser selection.</td>
+<td>Mount a reviewed project explicitly for agent access.</td>
+</tr>
+<tr>
+<td>Static site shows old data</td>
+<td>Check the published version and source link.</td>
+<td>Rebuild the static export after editing YAML. Reloading alone cannot regenerate it.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ask-for-help">Ask for help</h2>
+<p>Repeat the failing step with <code>tests/fixtures/orders.yaml</code> or a bundled example. Share a sanitized reproduction through <a href="../SUPPORT.html">support</a>. Keep sensitive reports private.</p>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../../documentation/">Documentation</a>
+        <a href="../../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../../documentation/SECURITY.html">Security</a>
+        <a href="../../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

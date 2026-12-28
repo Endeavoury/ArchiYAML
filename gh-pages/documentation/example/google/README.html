@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Google products and services · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../../../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../../../site/home.css" />
+    <script defer src="../../../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../../../"
+          ><img
+            src="../../../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../../../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../../../features/">Features</a>
+          <a href="../../../how-it-works/">How it works</a>
+          <a href="../../../cli/">CLI examples</a>
+          <a href="../../../#examples">Demos</a>
+          <a href="../../../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../../../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../../../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../../../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="../../index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/example/google/README.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#open-the-example">Open the example</a><a href="#start-with-google">Start with Google</a><a href="#investigate-the-venue-change">Investigate the venue change</a><a href="#compare-architecture-levels">Compare architecture levels</a><a href="#edit-and-verify">Edit and verify</a>
+    </aside>
+    <article class="markdown"><p class="filepath">example/google/README.md</p><h1 id="google-products-and-services">Google products and services</h1>
+<blockquote>
+<p><strong>Disclaimer</strong> — This independent educational example uses publicly available Google documentation. Lantern Books, its data, workflows, integrations and deployment are fictional. The model does not describe Google’s internal architecture or imply endorsement.</p>
+</blockquote>
+<p>Two days before an author reading, a leak closes Market Hall. Lantern Books has <strong>48 bookings for 60 seats</strong>. River Room can hold the same audience. By 16:00 the organizer must correct the venue, preserve every reservation and contact each guest once.</p>
+<p><img src="../../images/google.svg" alt="Eight stages of the Lantern Books event journey and the capabilities supporting them"></p>
+<p><a href="https://endeavoury.github.io/ArchiYAML/google/#view/overview">Open the live Google demo</a> or <a href="https://endeavoury.github.io/ArchiYAML/intelligence/">explore US Intelligence</a>.</p>
+<h2 id="open-the-example">Open the example</h2>
+<p>From the repository root, start both examples with Docker Compose. The override mounts their manifests and element directories read-only. It uses Compose’s <code>!override</code> tag.</p>
+<pre><code class="language-sh">docker compose -f compose.yaml -f compose.examples.yaml up --build -d --wait
+</code></pre>
+<p>Open <a href="http://127.0.0.1:8080/?project=google.yaml#view/overview">Google locally</a> and follow the blue stages clockwise. Select an element for its <strong>Sources</strong>, <strong>Other views</strong> and <strong>Connections</strong>. Switch to <a href="http://127.0.0.1:8080/?project=intelligence.yaml#view/overview">US Intelligence</a> with the project picker. Stop the viewer with <code>docker compose -f compose.yaml -f compose.examples.yaml down</code>.</p>
+<p>Google is the default example. To load it alone, run <code>docker compose up --build -d --wait</code>. The <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/example/google/google.yaml">manifest</a> references the <a href="https://github.com/Endeavoury/ArchiYAML/tree/master/example/google/google-elements/">google-elements</a> directory. The distinct folder name lets the two models share a read-only workspace without mixing their elements.</p>
+<h2 id="start-with-google">Start with Google</h2>
+<p><a href="https://endeavoury.github.io/ArchiYAML/google/#view/google-businesses">Google businesses</a> and <a href="https://endeavoury.github.io/ArchiYAML/google/#view/business-model">Google Services and Google Cloud</a> use <a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm">Alphabet’s 2025 Form 10-K</a> for reporting context. The five groups below organize <a href="https://about.google/products/">public products</a> around this exercise. They are teaching categories. The examples of roles, record fields and handoffs belong to the bookshop.</p>
+<table>
+<thead>
+<tr>
+<th>Portfolio</th>
+<th>Products and tools</th>
+<th>Explore</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discovery and local presence</td>
+<td>Search, Maps, Business Profile, YouTube</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/google/#view/discovery-roles">Roles</a> · <a href="https://endeavoury.github.io/ArchiYAML/google/#view/discovery-records">Records</a> · <a href="https://endeavoury.github.io/ArchiYAML/google/#view/discovery-services">Services</a> · <a href="https://endeavoury.github.io/ArchiYAML/google/#view/discovery-data">Data</a></td>
+</tr>
+<tr>
+<td>Promotion and measurement</td>
+<td>Ads, Tag Manager, Analytics, Search Console</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/google/#view/growth-roles">Roles</a> · <a href="https://endeavoury.github.io/ArchiYAML/google/#view/growth-records">Records</a> · <a href="https://endeavoury.github.io/ArchiYAML/google/#view/growth-services">Services</a> · <a href="https://endeavoury.github.io/ArchiYAML/google/#view/growth-data">Data</a></td>
+</tr>
+<tr>
+<td>Workspace collaboration</td>
+<td>Sheets, Drive, Calendar, Gmail</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/google/#view/workspace-roles">Roles</a> · <a href="https://endeavoury.github.io/ArchiYAML/google/#view/workspace-records">Records</a> · <a href="https://endeavoury.github.io/ArchiYAML/google/#view/workspace-services">Services</a> · <a href="https://endeavoury.github.io/ArchiYAML/google/#view/workspace-data">Data</a></td>
+</tr>
+<tr>
+<td>Client experience and AI</td>
+<td>Chrome DevTools, Android App Links, Play Console, Gemini API</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/google/#view/experience-roles">Roles</a> · <a href="https://endeavoury.github.io/ArchiYAML/google/#view/experience-records">Records</a> · <a href="https://endeavoury.github.io/ArchiYAML/google/#view/experience-services">Services</a> · <a href="https://endeavoury.github.io/ArchiYAML/google/#view/experience-data">Data</a></td>
+</tr>
+<tr>
+<td>Cloud and data</td>
+<td>Cloud Run, Cloud SQL, Pub/Sub, BigQuery</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/google/#view/cloud-roles">Roles</a> · <a href="https://endeavoury.github.io/ArchiYAML/google/#view/cloud-records">Records</a> · <a href="https://endeavoury.github.io/ArchiYAML/google/#view/cloud-services">Services</a> · <a href="https://endeavoury.github.io/ArchiYAML/google/#view/cloud-data">Data</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="investigate-the-venue-change">Investigate the venue change</h2>
+<ol>
+<li><strong>Check the source of truth.</strong> The <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/example/google/google-elements/rec-sheets.yaml">approved schedule</a> changes at 13:15. The page shows River Room at 13:30. Compare <a href="https://endeavoury.github.io/ArchiYAML/google/#view/channel-audit">the shop address and the event address</a>. The shop still trades at its usual location.</li>
+<li><strong>Explain the stale result.</strong> At 14:10 the reader sees Market Hall. Follow <a href="https://endeavoury.github.io/ArchiYAML/google/#view/search-lag">Correct page, stale result</a> to the <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/example/google/google-elements/rec-console.yaml">inspection note</a>. The observed crawl predates the update. Compare <a href="https://endeavoury.github.io/ArchiYAML/google/#view/search-observations">the Search stages</a> with <a href="https://developers.google.com/search/docs/fundamentals/how-search-works">Google’s description of crawling, indexing and serving</a>.</li>
+<li><strong>Test a second delivery.</strong> Follow <a href="https://endeavoury.github.io/ArchiYAML/google/#view/retry">Duplicate change rehearsal</a> from Pub/Sub to the worker. Compare the incoming event and revision with the booking key in notice history. The <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/example/google/google-elements/rec-gmail.yaml">dispatch receipt</a> records 47 successful submissions and one exception. Retry only the exception. Submission alone cannot establish that a guest received the email.</li>
+<li><strong>Reconcile the counts.</strong> Compare <a href="https://endeavoury.github.io/ArchiYAML/google/#view/outcomes">48 bookings with 35 measured events</a>. The ledger leaves 12 seats available. The 13-count difference cannot tell you who declined measurement. Follow <a href="https://endeavoury.github.io/ArchiYAML/google/#view/choice">Optional analytics</a> to see where the two totals meet.</li>
+<li><strong>Decide what to release.</strong> The <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/example/google/google-elements/rec-android.yaml">Android check</a> still opens an old venue card. Keep the candidate app on its test track. Use <a href="https://endeavoury.github.io/ArchiYAML/google/#view/rollbacks">Roll back the site</a> to distinguish a code rollback from reversing the venue approval.</li>
+</ol>
+<p><img src="../../images/retry.svg" alt="Change worker comparing revisions with the booking ledger and notice history"></p>
+<h2 id="compare-architecture-levels">Compare architecture levels</h2>
+<p>All 265 elements appear in at least two of the 84 views. The 465 relationships use all 11 supported relationship types. To compare the two examples, search for any of the following shared viewpoints.</p>
+<table>
+<thead>
+<tr>
+<th>Architecture level</th>
+<th>Recommended view</th>
+<th>ArchiMate viewpoint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enterprise</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/google/#view/business-strategy">Business strategy</a></td>
+<td>Strategy</td>
+</tr>
+<tr>
+<td>Enterprise</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/google/#view/business-capability-map">Business capability map</a></td>
+<td>Capability Map</td>
+</tr>
+<tr>
+<td>Enterprise</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/google/#view/enterprise-value-streams">Enterprise value streams</a></td>
+<td>Value Stream</td>
+</tr>
+<tr>
+<td>Enterprise</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/google/#view/strategic-objectives">Strategic objectives</a></td>
+<td>Goal Realization</td>
+</tr>
+<tr>
+<td>Enterprise</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/google/#view/enterprise-landscape">Enterprise landscape</a></td>
+<td>Layered</td>
+</tr>
+<tr>
+<td>Enterprise</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/google/#view/transformation-roadmap">Transformation roadmap</a></td>
+<td>Implementation and Migration</td>
+</tr>
+<tr>
+<td>Domain</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/google/#view/domain-capability-map">Domain capability map</a></td>
+<td>Capability Map</td>
+</tr>
+<tr>
+<td>Domain</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/google/#view/domain-business-processes">Domain business processes</a></td>
+<td>Business Process Cooperation</td>
+</tr>
+<tr>
+<td>Domain</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/google/#view/domain-application-landscape">Domain application landscape</a></td>
+<td>Application Cooperation</td>
+</tr>
+<tr>
+<td>Domain</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/google/#view/domain-information-model">Domain information model</a></td>
+<td>Information Structure</td>
+</tr>
+<tr>
+<td>Domain</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/google/#view/domain-services">Domain services</a></td>
+<td>Service Realization</td>
+</tr>
+<tr>
+<td>Domain</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/google/#view/domain-target-architecture">Domain target architecture</a></td>
+<td>Layered</td>
+</tr>
+<tr>
+<td>Solution</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/google/#view/solution-context">Solution context</a></td>
+<td>Layered</td>
+</tr>
+<tr>
+<td>Solution</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/google/#view/requirements-traceability">Requirements traceability</a></td>
+<td>Requirement Realization</td>
+</tr>
+<tr>
+<td>Solution</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/google/#view/business-to-application-mapping">Business-to-application mapping</a></td>
+<td>Application Usage</td>
+</tr>
+<tr>
+<td>Solution</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/google/#view/application-integration">Application integration</a></td>
+<td>Application Cooperation</td>
+</tr>
+<tr>
+<td>Solution</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/google/#view/solution-data-model">Solution data model</a></td>
+<td>Information Structure</td>
+</tr>
+<tr>
+<td>Solution</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/google/#view/infrastructure-dependencies">Infrastructure dependencies</a></td>
+<td>Technology Usage</td>
+</tr>
+<tr>
+<td>Solution</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/google/#view/solution-migration">Solution migration</a></td>
+<td>Migration</td>
+</tr>
+<tr>
+<td>System</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/google/#view/internal-component-architecture">Internal component architecture</a></td>
+<td>Application Structure</td>
+</tr>
+<tr>
+<td>System</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/google/#view/system-interfaces">System interfaces</a></td>
+<td>Application Cooperation</td>
+</tr>
+<tr>
+<td>System</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/google/#view/system-data-structure">System data structure</a></td>
+<td>Information Structure</td>
+</tr>
+<tr>
+<td>System</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/google/#view/infrastructure-architecture">Infrastructure architecture</a></td>
+<td>Technology</td>
+</tr>
+<tr>
+<td>System</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/google/#view/deployment-architecture">Deployment architecture</a></td>
+<td>Implementation and Deployment</td>
+</tr>
+<tr>
+<td>System</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/google/#view/technical-service-dependencies">Technical service dependencies</a></td>
+<td>Technology Usage</td>
+</tr>
+</tbody>
+</table>
+<h2 id="edit-and-verify">Edit and verify</h2>
+<p>Use Python 3.11+, <a href="../../docs/compatibility.html#runtimes-and-delivery">Node.js 22.22.3+, 24.15.0+ or 26+</a> and the repository root. The <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/example/google/test_google.py">pytest suite</a> follows the <code>test_*.py</code> convention. It checks sources, connectivity, record access, exports, shared viewpoints and individual view loading. The frontend test renders every diagram. The preview commands use the same renderer as the viewer.</p>
+<pre><code class="language-sh">python -m pip install . pytest
+npm ci --prefix src/frontend
+demo=&quot;$PWD/example/google&quot;
+archiyaml validate &quot;$demo/google.yaml&quot; --strict
+archiyaml export &quot;$demo/google.yaml&quot; --strict --json &gt; &quot;$demo/exports/google.json&quot;
+archiyaml view &quot;$demo/google.yaml&quot; overview --json &gt; &quot;$demo/exports/overview.json&quot;
+python -m pytest -q &quot;$demo&quot;
+ARCHIYAML_TEST_MODEL=&quot;$demo/exports/google.json&quot; npm test --prefix src/frontend
+npm run preview --prefix src/frontend -- &quot;$demo/google.yaml&quot; overview &quot;$demo/google.svg&quot;
+npm run preview --prefix src/frontend -- &quot;$demo/google.yaml&quot; retry &quot;$demo/retry.svg&quot;
+</code></pre>
+<p>The <a href="../../docs/viewer.html#github-pages">static viewer build</a> uses this project by default. Run <code>npm run pages --prefix src/frontend</code> from the repository root. Select the project name in the header to switch between Google and US Intelligence.</p>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../../../"
+          ><img
+            src="../../../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../../../documentation/">Documentation</a>
+        <a href="../../../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../../../documentation/SECURITY.html">Security</a>
+        <a href="../../../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

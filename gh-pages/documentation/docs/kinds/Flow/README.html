@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flow · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../../../../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../../../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../../../../site/home.css" />
+    <script defer src="../../../../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../../../../"
+          ><img
+            src="../../../../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../../../../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../../../../features/">Features</a>
+          <a href="../../../../how-it-works/">How it works</a>
+          <a href="../../../../cli/">CLI examples</a>
+          <a href="../../../../#examples">Demos</a>
+          <a href="../../../../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../../../../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../../../../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../../../../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="../../../index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/kinds/Flow/README.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#when-to-use-it">When to use it</a><a href="#example">Example</a><a href="#adapt-the-template">Adapt the template</a>
+    </aside>
+    <article class="markdown"><p class="filepath">docs/kinds/Flow/README.md</p><h1 id="flow">Flow</h1>
+<p><a href="../README.html">All kinds</a> · <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/contract/templates/dynamic/Flow.yaml">YAML template</a> · <a href="../../resources.html">Resource fields</a></p>
+<p><strong>Flow</strong> · ArchiMate 3.2 relationship · <code>dynamic</code></p>
+<p>Something passes from a sender to a receiver, such as a package, message or payment.</p>
+<h2 id="when-to-use-it">When to use it</h2>
+<p>What is transferred and between whom?</p>
+<p><strong>Related kind</strong> · <a href="../Triggering/README.html">Triggering</a> — One occurrence or behavior precedes or causes another in time.</p>
+<h2 id="example">Example</h2>
+<p>Packing passes a parcel to shipping. The label identifies the packed goods that move between the two processes.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Role</th>
+<th>Example endpoint</th>
+<th>Kind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spec.source</code></td>
+<td>sender</td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/fixtures/relationship-elements/pack.yaml">Pack order</a> (<code>pack</code>)</td>
+<td><a href="../BusinessProcess/README.html">BusinessProcess</a></td>
+</tr>
+<tr>
+<td><code>spec.target</code></td>
+<td>receiver</td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/fixtures/relationship-elements/ship.yaml">Ship order</a> (<code>ship</code>)</td>
+<td><a href="../BusinessProcess/README.html">BusinessProcess</a></td>
+</tr>
+</tbody>
+</table>
+<p><code>spec.label</code> — Item transferred along the flow.</p>
+<p>Add the list item to <code>spec.relationships</code> in your manifest, as in the <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/fixtures/relationships.yaml">complete relationship example</a>. Use endpoint IDs without the <code>.yaml</code> extension. Show the link in a view with <code>ref: flow</code> in <code>edges</code> and include both endpoints in <code>nodes</code>.</p>
+<pre><code class="language-yaml">- apiVersion: archiyaml/v1
+  kind: Flow
+  metadata:
+    name: flow
+    title: Pack order → Ship order
+    description: Something passes from a sender to a receiver, such as a package,
+      message or payment.
+    labels:
+      domain: logistics
+      portfolio: delivery
+    annotations:
+      example.org/review-cycle: quarterly
+      archiyaml.io/kind-ref: archiyaml://catalog/archimate/3.2/Flow
+    tags:
+    - orders
+    - dynamic
+    links:
+    - title: Architecture handbook
+      url: https://example.org/docs/fulfillment
+  spec:
+    source: pack
+    target: ship
+    label: Packed goods
+    owner: fulfillment-operations
+    system: order-fulfillment
+    lifecycle: production
+    properties:
+      unit: parcel
+      frequency: per-order
+</code></pre>
+<h2 id="adapt-the-template">Adapt the template</h2>
+<p>Choose a unique <code>metadata.name</code> and a descriptive <code>metadata.title</code>. Replace the sample owner, labels, links and <code>spec.properties</code> with project data or remove the optional fields.</p>
+<pre><code class="language-sh">archiyaml describe Flow
+archiyaml template Flow --output flow.yaml
+</code></pre>
+<p>Run the commands in a scratch directory with the <a href="../../installation.html#install-the-cli">CLI installed</a>. The template command creates a new file and refuses to overwrite an existing one.</p>
+<p><a href="../../sources.html#kind-definitions-and-provenance">Vocabulary source</a> · The Open Group, N221, p. 2.</p>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../../../../"
+          ><img
+            src="../../../../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../../../../documentation/">Documentation</a>
+        <a href="../../../../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../../../../documentation/SECURITY.html">Security</a>
+        <a href="../../../../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

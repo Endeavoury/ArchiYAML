@@ -3,12 +3,18 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { runInNewContext } from "node:vm";
 import { JSDOM } from "jsdom";
+import { parse } from "yaml";
+import { execFileSync } from "node:child_process";
 
 for (const [path, project] of [
   ["google/", "google"],
   ["intelligence/", "intelligence"],
+  ["features/"],
+  ["how-it-works/"],
+  ["documentation/"],
+  ["cli/"],
 ]) {
-  test(`branch Pages forwards ${project} deep links to the release demo`, () => {
+  test(`branch Pages forwards ${path} deep links`, () => {
     const root = "https://example.org/ArchiYAML/";
     const url = new URL(root + path + "?lang=en#view/overview");
     const html = readFileSync("../../" + path + "index.html", "utf8");
@@ -16,19 +22,29 @@ for (const [path, project] of [
     const target = root + "gh-pages/" + path;
     assert.equal(document.querySelector("a").href, target);
     let destination;
-    runInNewContext(document.querySelector("script").textContent, {
-      document,
-      URL,
-      location: {
-        search: url.search,
-        hash: url.hash,
-        replace: (href) => (destination = href),
+    const script = document.querySelector("script");
+    runInNewContext(
+      script.src
+        ? readFileSync("../../site/forward.js", "utf8")
+        : script.textContent,
+      {
+        document,
+        URL,
+        location: {
+          search: url.search,
+          hash: url.hash,
+          replace: (href) => (destination = href),
+        },
       },
-    });
+    );
     assert.equal(destination, target + url.search + url.hash);
 
     const directory = "../../gh-pages/" + path;
     const page = new JSDOM(readFileSync(directory + "index.html", "utf8"));
+    if (!project) {
+      assert.ok(page.window.document.querySelector("main h1"));
+      return;
+    }
     assert.equal(page.window.document.body.dataset.project, project + ".yaml");
     const { document: viewer } = page.window;
     const examples = JSON.parse(viewer.body.dataset.examples);
@@ -52,6 +68,7 @@ function home(hash = "", folder = "../../") {
     url: url.href,
   });
   let destination;
+  common(window, folder);
   runInNewContext(readFileSync(folder + "site/home.js", "utf8"), {
     window,
     document: window.document,
@@ -98,7 +115,7 @@ test("both hosting modes open a product page with two live examples", () => {
     );
     button.click();
     assert.equal(button.getAttribute("aria-expanded"), "true");
-    document.querySelector("nav a").click();
+    document.querySelector('nav a[href="#examples"]').click();
     assert.equal(button.getAttribute("aria-expanded"), "false");
   }
 });
@@ -115,36 +132,186 @@ test("old Google bookmarks preserve both the query and the diagram selection", (
       "https://example.org/ArchiYAML/google/?lang=en" + hash,
     );
   }
-  for (const hash of ["", "#features", "#start"])
+  for (const hash of ["", "#business", "#migration", "#examples"])
     assert.equal(home(hash).destination, undefined);
+  assert.match(home("#features").destination, /features\/$/);
+  assert.match(home("#start").destination, /getting-started.html$/);
 });
 
-test("the walkthrough renders the four real order relationships and endpoints", () => {
-  const yaml = readFileSync("../../docs/demo/orders.yaml", "utf8");
+const output = "../../gh-pages/";
+function common(window, folder = output) {
+  runInNewContext(readFileSync(folder + "site/common.js", "utf8"), {
+    window,
+    document: window.document,
+    location: window.location,
+    navigator: window.navigator,
+    setTimeout: () => {},
+  });
+}
+
+test("scrolling and reversing bring the corresponding illustration and chapter into focus", () => {
   const { document } = home();
-  const levels = document.querySelectorAll(".switch button");
-  assert.equal(levels.length, 4);
-  for (const level of levels) {
-    level.click();
-    assert.equal(document.querySelector(".switch [aria-pressed=true]"), level);
-    const [id, type, source, target] = [
-      ...document.querySelectorAll(".editor code span"),
-    ].map((s) => s.textContent);
-    assert.ok(
-      yaml.includes(
-        `{id: ${id}, type: ${type}, source: ${source}, target: ${target}}`,
+  const window = document.defaultView;
+  const story = document.querySelector(".story");
+  const atlas = story.querySelector(".atlas");
+  const svg = new JSDOM(readFileSync("../../site/architecture.svg", "utf8"), {
+    contentType: "image/svg+xml",
+  }).window.document;
+  Object.defineProperty(atlas, "contentDocument", { value: svg });
+  const media = { matches: false, addEventListener() {} };
+  window.matchMedia = () => media;
+  window.requestAnimationFrame = (fn) => fn();
+  let step = 0;
+  story.getBoundingClientRect = () => ({ top: -100 * step });
+  Object.defineProperty(window.HTMLElement.prototype, "offsetHeight", {
+    get: () => 700,
+  });
+  atlas.dispatchEvent(new window.Event("load"));
+  const plates = [...svg.getElementById("plates").children].reverse();
+  assert.equal(plates.length, 7);
+  const names = [
+    "motivation",
+    "strategy",
+    "migration",
+    "business",
+    "application",
+    "technology",
+    "physical",
+  ];
+  assert.deepEqual(
+    [...story.querySelectorAll(".stops div")].map((e) => e.id),
+    names,
+  );
+  for (step of [1, 2, 3, 4, 5, 6, 7, 3, 1]) {
+    window.dispatchEvent(new window.Event("scroll"));
+    assert.equal(
+      story.querySelector("[aria-current]").hash,
+      "#" + names[step - 1],
+    );
+    const current = [...story.querySelectorAll(".chapter")].filter(
+      (c) => !c.inert,
+    );
+    assert.equal(current.length, 1);
+    assert.equal(
+      current[0].querySelector(".inspect").hash,
+      "#" + names[step - 1],
+    );
+    assert.match(
+      plates[step - 1].getAttribute("transform"),
+      /translate\(360 372\)/,
+    );
+    assert.equal(plates[step - 1].getAttribute("opacity"), "1");
+  }
+  media.matches = true;
+  step = 2.4;
+  window.dispatchEvent(new window.Event("scroll"));
+  assert.match(plates[1].getAttribute("transform"), /translate\(360 372\)/);
+  step = 0;
+  window.dispatchEvent(new window.Event("scroll"));
+  assert.equal(svg.getElementById("labels").getAttribute("opacity"), "1");
+});
+
+function page(name, hash = "") {
+  return new JSDOM(readFileSync(output + name + "/index.html", "utf8"), {
+    url: "https://example.org/ArchiYAML/" + name + "/" + hash,
+  }).window;
+}
+
+test("how it works shows both endpoint files, the relationship and its real view", async () => {
+  const root = "../../docs/demo/delivery/";
+  const model = parse(readFileSync(root + "architecture.yaml", "utf8"));
+  const window = page("how-it-works", "#application");
+  const { document } = window;
+  let copied;
+  window.navigator.clipboard = {
+    writeText(text) {
+      copied = text;
+    },
+  };
+  common(window);
+  assert.equal(
+    document.querySelector(".example-view:not([hidden])").id,
+    "application",
+  );
+  const choices = document.querySelectorAll(".layers a");
+  assert.equal(choices.length, 7);
+  for (const choice of choices) {
+    window.location.hash = choice.hash;
+    window.dispatchEvent(new window.HashChangeEvent("hashchange"));
+    const panel = document.querySelector(".example-view:not([hidden])");
+    assert.equal("#" + panel.id, choice.hash);
+    const [source, relations, target, views] = [
+      ...panel.querySelectorAll("pre code"),
+    ].map((c) => parse(c.textContent));
+    const [edge] = relations;
+    assert.deepEqual(
+      views[0],
+      model.spec.views.find((v) => v.metadata.name === panel.id),
+    );
+    assert.deepEqual(
+      edge,
+      model.spec.relationships.find(
+        (r) => r.metadata.name === views[0].spec.edges[0].ref,
       ),
     );
-    assert.equal(document.querySelector(".connector").textContent, type);
-    document.querySelectorAll(".node").forEach((node, i) => {
-      const group = node.classList[1];
-      const kind = node.querySelector("small").textContent;
-      const name = node.querySelector("strong").textContent;
-      assert.ok(
-        yaml.includes(
-          `{id: ${[source, target][i]}, group: ${group}, type: ${kind}, name: ${name}}`,
-        ),
+    for (const [file, ref] of [
+      [source, edge.spec.source],
+      [target, edge.spec.target],
+    ]) {
+      assert.deepEqual(
+        file,
+        parse(readFileSync(root + "elements/" + ref + ".yaml", "utf8")),
       );
-    });
+      assert.ok(
+        panel
+          .querySelector(".diagram")
+          .textContent.includes(file.metadata.title),
+      );
+    }
+    panel.querySelector(".copy").click();
+    assert.deepEqual(parse(copied), source);
+  }
+});
+
+test("documentation indexes all tracked Markdown and links each page back to GitHub", () => {
+  const window = page("documentation");
+  common(window);
+  const { document } = window;
+  const files = execFileSync("git", ["ls-files", "-z", "*.md"], {
+    cwd: "../..",
+    encoding: "utf8",
+  })
+    .split("\0")
+    .filter(Boolean);
+  const cards = [...document.querySelectorAll(".catalog a")];
+  assert.deepEqual(
+    cards.map((a) => a.querySelector("small").textContent).sort(),
+    files.sort(),
+  );
+  for (const card of cards) {
+    const file = card.querySelector("small").textContent;
+    const html = readFileSync(
+      output + "documentation/" + card.getAttribute("href"),
+      "utf8",
+    );
+    assert.ok(html.includes('class="markdown"'), file);
+    assert.ok(
+      html.includes(
+        'href="https://github.com/Endeavoury/ArchiYAML/blob/master/' +
+          file +
+          '"',
+      ),
+      file,
+    );
+  }
+  const input = document.querySelector("input");
+  for (const [query, count] of [
+    ["docs/kinds/Serving", 1],
+    ["nothing-like-this", 0],
+    ["", files.length],
+  ]) {
+    input.value = query;
+    input.dispatchEvent(new window.Event("input"));
+    assert.equal(cards.filter((a) => !a.hidden).length, count);
   }
 });

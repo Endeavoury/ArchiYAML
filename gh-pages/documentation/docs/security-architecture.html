@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Security architecture · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../../site/home.css" />
+    <script defer src="../../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../../features/">Features</a>
+          <a href="../../how-it-works/">How it works</a>
+          <a href="../../cli/">CLI examples</a>
+          <a href="../../#examples">Demos</a>
+          <a href="../../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="../index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/security-architecture.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#data-boundaries">Data boundaries</a><a href="#controls-and-remaining-risks">Controls and remaining risks</a><a href="#verify-a-deployment">Verify a deployment</a><a href="#optional-workspace-boundaries">Optional workspace boundaries</a>
+    </aside>
+    <article class="markdown"><p class="filepath">docs/security-architecture.md</p><h1 id="security-architecture">Security architecture</h1>
+<p>The main assets are project YAML, exported model data and release packages. The deployment owner decides who can reach the services and which models they can read. See the <a href="../SECURITY.html">security policy</a> for release checks and private reporting.</p>
+<h2 id="data-boundaries">Data boundaries</h2>
+<a href="../images/docs-security-architecture.html-9.svg"><img alt="Architecture diagram, open full size" src="../images/docs-security-architecture.html-9.svg"></a><details><summary>Diagram source</summary><pre><code class="language-mermaid">flowchart LR
+  subgraph Clients
+    Browser[Browser]
+    Agent[MCP client]
+  end
+  subgraph Server[Trusted deployment]
+    API[REST API]
+    MCP[MCP server]
+    Files[Workspace reader]
+    Request[Request file map]
+  end
+  Browser --&gt;|Open YAML| API
+  API --&gt;|Upload| Request
+  API --&gt;|Mounted project| Files
+  Agent --&gt; MCP
+  MCP --&gt; Files
+  Files --&gt; Models[(Read-only mount)]
+</code></pre>
+</details><h2 id="controls-and-remaining-risks">Controls and remaining risks</h2>
+<table>
+<thead>
+<tr>
+<th>Boundary</th>
+<th>Implemented control</th>
+<th>Operator action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Network to service</td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/compose.yaml">Compose</a> publishes both ports on loopback. MCP validates allowed hosts and origins.</td>
+<td>Keep access restricted. Host and origin checks do not authenticate users.</td>
+</tr>
+<tr>
+<td>Server to workspace</td>
+<td>The <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/backend/api/workspace.py">reader</a> limits directory depth, rejects symlinks and reads regular files.</td>
+<td>Mount a dedicated read-only directory. Everyone with service access can inspect its models.</td>
+</tr>
+<tr>
+<td>Upload to API</td>
+<td>The <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/backend/api/server.py">handler</a> limits requests to 8 MiB and 1,000 YAML files. References resolve in memory.</td>
+<td>Select only the intended project folder. Even temporary uploads transmit file contents to the server.</td>
+</tr>
+<tr>
+<td>YAML to model</td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/backend/archiyaml/io.py">Parsing</a> rejects aliases, explicit tags and duplicate keys. The API also limits nesting.</td>
+<td>Review untrusted text and external links. Schema checks cannot establish whether a claim is true.</td>
+</tr>
+<tr>
+<td>Export to static site</td>
+<td>The browser reads the full JSON snapshot without server-side filtering.</td>
+<td>Inspect properties, annotations, links and off-diagram records before publishing.</td>
+</tr>
+<tr>
+<td>Agent to model</td>
+<td>The <a href="mcp.html">MCP interface</a> exposes read-only tools.</td>
+<td>Treat retrieved descriptions as data. Keep agent permissions separate from model content.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="verify-a-deployment">Verify a deployment</h2>
+<p>Check the effective mounts and host ports with <code>docker compose config</code>. Confirm that <code>/api/projects</code> lists only intended files. Open a synthetic project in the browser, then check the listing again. The upload should appear only in the requesting viewer. The <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/test_api.py">API tests</a> exercise isolation and malformed inputs.</p>
+<p>If sensitive data becomes public, restrict access, review copies and exports, and use the <a href="../SECURITY.html#report-a-vulnerability">private reporting channel</a> for software defects.</p>
+<h2 id="optional-workspace-boundaries">Optional workspace boundaries</h2>
+<p>The database is an additional readable project when <code>ARCHIYAML_DB</code> is configured. Keep it outside public web directories. Only enable record and layout writes on a trusted network. Use private per-editor tokens in <code>ARCHIYAML_EDITORS</code> or a shared <code>ARCHIYAML_EDIT_TOKEN</code>. Shared tokens do not authenticate individual authors. Restrict filesystem access to the database and backups. The separate stdio editor inherits local filesystem privileges and should run only for trusted clients with per-write approval.</p>
+<p>Chat is disabled by default. Enabling it allows connected readers to submit questions and a limited view context to the configured model on the API host. Verify model provenance, retention and resource limits before use. AI output is untrusted text. The AWS CLI integration uses the operator's active profile and region. Prefer an offline inventory when testing.</p>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../../documentation/">Documentation</a>
+        <a href="../../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../../documentation/SECURITY.html">Security</a>
+        <a href="../../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

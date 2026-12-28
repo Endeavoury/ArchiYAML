@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How it works · ArchiYAML</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../site/home.css" />
+    <script defer src="../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../"
+          ><img
+            src="../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../features/">Features</a>
+          <a href="../how-it-works/">How it works</a>
+          <a href="../cli/">CLI examples</a>
+          <a href="../#examples">Demos</a>
+          <a href="../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><section class="wrap block walkthrough">
+    <p class="eyebrow">How it works</p><h1>From YAML to diagram.</h1>
+    <p class="intro-text">Each element has its own file. A relationship in <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/demo/delivery/architecture.yaml">architecture.yaml</a> connects two elements by ID. Choose a layer to compare the diagram with the exact records it uses.</p>
+    <div class="layers" aria-label="Choose a layer" role="group"><a href="#motivation">Motivation</a><a href="#strategy">Strategy</a><a href="#migration">Implementation &amp; Migration</a><a href="#business">Business</a><a href="#application">Application</a><a href="#technology">Technology</a><a href="#physical">Physical</a></div>
+    <section class="example-view" id="motivation">
+      <h2>Motivation</h2><p>Late deliveries create pressure for change. Influence points from the driver to the goal it affects.</p>
+      <div class="diagram"><div class="node motivation"><small>Driver</small><strong>Late deliveries</strong></div><a class="connector" href="../documentation/docs/kinds/Influence/README.html">Influence</a><div class="node motivation"><small>Goal</small><strong>Reliable deliveries</strong></div></div>
+      <div class="snippets">
+        <div><h3>Source element</h3><div class="terminal">
+    <div class="caption"><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/demo/delivery/elements/delays.yaml">delays.yaml ↗</a>
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code><b>apiVersion:</b><span> archiyaml/v1</span>
+<b>kind:</b><span> Driver</span>
+<b>metadata:</b><span></span>
+  <b>name:</b><span> delays</span>
+  <b>title:</b><span> Late deliveries</span>
+<b>spec:</b><span></span>
+  <b>group:</b><span> motivation</span></code></pre>
+  </div></div>
+        <div><h3>Relationship</h3><div class="terminal">
+    <div class="caption"><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/demo/delivery/architecture.yaml">spec.relationships ↗</a>
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code>- <b>apiVersion:</b><span> archiyaml/v1</span>
+  <b>kind:</b><span> Influence</span>
+  <b>metadata:</b><span></span>
+    <b>name:</b><span> prompts</span>
+  <b>spec:</b><span></span>
+    <b>source:</b><span> delays</span>
+    <b>target:</b><span> reliable</span></code></pre>
+  </div></div>
+        <div><h3>Target element</h3><div class="terminal">
+    <div class="caption"><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/demo/delivery/elements/reliable.yaml">reliable.yaml ↗</a>
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code><b>apiVersion:</b><span> archiyaml/v1</span>
+<b>kind:</b><span> Goal</span>
+<b>metadata:</b><span></span>
+  <b>name:</b><span> reliable</span>
+  <b>title:</b><span> Reliable deliveries</span>
+<b>spec:</b><span></span>
+  <b>group:</b><span> motivation</span></code></pre>
+  </div></div>
+      </div>
+      <details><summary>View definition in architecture.yaml</summary><div class="terminal">
+    <div class="caption">spec.views
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code>- <b>apiVersion:</b><span> archiyaml/v1</span>
+  <b>kind:</b><span> View</span>
+  <b>metadata:</b><span></span>
+    <b>name:</b><span> motivation</span>
+    <b>labels:</b><span></span>
+      <b>architecture:</b><span> enterprise</span>
+    <b>title:</b><span> Motivation</span>
+  <b>spec:</b><span></span>
+    <b>nodes:</b><span></span>
+      - delays.yaml
+      - reliable.yaml
+    <b>edges:</b><span></span>
+      - <b>ref:</b><span> prompts</span></code></pre>
+  </div></details>
+    </section><section class="example-view" id="strategy">
+      <h2>Strategy</h2><p>A capability contributes to an outcome. Delivery management helps the team meet its goal of reliable deliveries.</p>
+      <div class="diagram"><div class="node strategy"><small>Capability</small><strong>Delivery management</strong></div><a class="connector" href="../documentation/docs/kinds/Realization/README.html">Realization</a><div class="node motivation"><small>Goal</small><strong>Reliable deliveries</strong></div></div>
+      <div class="snippets">
+        <div><h3>Source element</h3><div class="terminal">
+    <div class="caption"><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/demo/delivery/elements/delivery.yaml">delivery.yaml ↗</a>
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code><b>apiVersion:</b><span> archiyaml/v1</span>
+<b>kind:</b><span> Capability</span>
+<b>metadata:</b><span></span>
+  <b>name:</b><span> delivery</span>
+  <b>title:</b><span> Delivery management</span>
+<b>spec:</b><span></span>
+  <b>group:</b><span> strategy</span></code></pre>
+  </div></div>
+        <div><h3>Relationship</h3><div class="terminal">
+    <div class="caption"><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/demo/delivery/architecture.yaml">spec.relationships ↗</a>
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code>- <b>apiVersion:</b><span> archiyaml/v1</span>
+  <b>kind:</b><span> Realization</span>
+  <b>metadata:</b><span></span>
+    <b>name:</b><span> achieves</span>
+  <b>spec:</b><span></span>
+    <b>source:</b><span> delivery</span>
+    <b>target:</b><span> reliable</span></code></pre>
+  </div></div>
+        <div><h3>Target element</h3><div class="terminal">
+    <div class="caption"><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/demo/delivery/elements/reliable.yaml">reliable.yaml ↗</a>
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code><b>apiVersion:</b><span> archiyaml/v1</span>
+<b>kind:</b><span> Goal</span>
+<b>metadata:</b><span></span>
+  <b>name:</b><span> reliable</span>
+  <b>title:</b><span> Reliable deliveries</span>
+<b>spec:</b><span></span>
+  <b>group:</b><span> motivation</span></code></pre>
+  </div></div>
+      </div>
+      <details><summary>View definition in architecture.yaml</summary><div class="terminal">
+    <div class="caption">spec.views
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code>- <b>apiVersion:</b><span> archiyaml/v1</span>
+  <b>kind:</b><span> View</span>
+  <b>metadata:</b><span></span>
+    <b>name:</b><span> strategy</span>
+    <b>labels:</b><span></span>
+      <b>architecture:</b><span> enterprise</span>
+    <b>title:</b><span> Strategy</span>
+  <b>spec:</b><span></span>
+    <b>nodes:</b><span></span>
+      - delivery.yaml
+      - reliable.yaml
+    <b>edges:</b><span></span>
+      - <b>ref:</b><span> achieves</span></code></pre>
+  </div></details>
+    </section><section class="example-view" id="migration">
+      <h2>Implementation &amp; Migration</h2><p>A work package is the effort. The tracking release is the deliverable that the pilot produces.</p>
+      <div class="diagram"><div class="node implementation_migration"><small>WorkPackage</small><strong>Pilot order tracking</strong></div><a class="connector" href="../documentation/docs/kinds/Realization/README.html">Realization</a><div class="node implementation_migration"><small>Deliverable</small><strong>Tracking release</strong></div></div>
+      <div class="snippets">
+        <div><h3>Source element</h3><div class="terminal">
+    <div class="caption"><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/demo/delivery/elements/rollout.yaml">rollout.yaml ↗</a>
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code><b>apiVersion:</b><span> archiyaml/v1</span>
+<b>kind:</b><span> WorkPackage</span>
+<b>metadata:</b><span></span>
+  <b>name:</b><span> rollout</span>
+  <b>title:</b><span> Pilot order tracking</span>
+<b>spec:</b><span></span>
+  <b>group:</b><span> implementation_migration</span></code></pre>
+  </div></div>
+        <div><h3>Relationship</h3><div class="terminal">
+    <div class="caption"><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/demo/delivery/architecture.yaml">spec.relationships ↗</a>
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code>- <b>apiVersion:</b><span> archiyaml/v1</span>
+  <b>kind:</b><span> Realization</span>
+  <b>metadata:</b><span></span>
+    <b>name:</b><span> produces</span>
+  <b>spec:</b><span></span>
+    <b>source:</b><span> rollout</span>
+    <b>target:</b><span> release</span></code></pre>
+  </div></div>
+        <div><h3>Target element</h3><div class="terminal">
+    <div class="caption"><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/demo/delivery/elements/release.yaml">release.yaml ↗</a>
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code><b>apiVersion:</b><span> archiyaml/v1</span>
+<b>kind:</b><span> Deliverable</span>
+<b>metadata:</b><span></span>
+  <b>name:</b><span> release</span>
+  <b>title:</b><span> Tracking release</span>
+<b>spec:</b><span></span>
+  <b>group:</b><span> implementation_migration</span></code></pre>
+  </div></div>
+      </div>
+      <details><summary>View definition in architecture.yaml</summary><div class="terminal">
+    <div class="caption">spec.views
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code>- <b>apiVersion:</b><span> archiyaml/v1</span>
+  <b>kind:</b><span> View</span>
+  <b>metadata:</b><span></span>
+    <b>name:</b><span> migration</span>
+    <b>labels:</b><span></span>
+      <b>architecture:</b><span> solution</span>
+    <b>title:</b><span> Implementation &amp; Migration</span>
+  <b>spec:</b><span></span>
+    <b>nodes:</b><span></span>
+      - rollout.yaml
+      - release.yaml
+    <b>edges:</b><span></span>
+      - <b>ref:</b><span> produces</span></code></pre>
+  </div></details>
+    </section><section class="example-view" id="business">
+      <h2>Business</h2><p>Fulfilling an order puts the delivery management capability into practice. The capability also appears in Strategy.</p>
+      <div class="diagram"><div class="node business"><small>BusinessProcess</small><strong>Fulfill order</strong></div><a class="connector" href="../documentation/docs/kinds/Realization/README.html">Realization</a><div class="node strategy"><small>Capability</small><strong>Delivery management</strong></div></div>
+      <div class="snippets">
+        <div><h3>Source element</h3><div class="terminal">
+    <div class="caption"><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/demo/delivery/elements/fulfill.yaml">fulfill.yaml ↗</a>
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code><b>apiVersion:</b><span> archiyaml/v1</span>
+<b>kind:</b><span> BusinessProcess</span>
+<b>metadata:</b><span></span>
+  <b>name:</b><span> fulfill</span>
+  <b>title:</b><span> Fulfill order</span>
+<b>spec:</b><span></span>
+  <b>group:</b><span> business</span></code></pre>
+  </div></div>
+        <div><h3>Relationship</h3><div class="terminal">
+    <div class="caption"><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/demo/delivery/architecture.yaml">spec.relationships ↗</a>
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code>- <b>apiVersion:</b><span> archiyaml/v1</span>
+  <b>kind:</b><span> Realization</span>
+  <b>metadata:</b><span></span>
+    <b>name:</b><span> implements</span>
+  <b>spec:</b><span></span>
+    <b>source:</b><span> fulfill</span>
+    <b>target:</b><span> delivery</span></code></pre>
+  </div></div>
+        <div><h3>Target element</h3><div class="terminal">
+    <div class="caption"><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/demo/delivery/elements/delivery.yaml">delivery.yaml ↗</a>
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code><b>apiVersion:</b><span> archiyaml/v1</span>
+<b>kind:</b><span> Capability</span>
+<b>metadata:</b><span></span>
+  <b>name:</b><span> delivery</span>
+  <b>title:</b><span> Delivery management</span>
+<b>spec:</b><span></span>
+  <b>group:</b><span> strategy</span></code></pre>
+  </div></div>
+      </div>
+      <details><summary>View definition in architecture.yaml</summary><div class="terminal">
+    <div class="caption">spec.views
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code>- <b>apiVersion:</b><span> archiyaml/v1</span>
+  <b>kind:</b><span> View</span>
+  <b>metadata:</b><span></span>
+    <b>name:</b><span> business</span>
+    <b>labels:</b><span></span>
+      <b>architecture:</b><span> domain</span>
+    <b>title:</b><span> Business</span>
+  <b>spec:</b><span></span>
+    <b>nodes:</b><span></span>
+      - fulfill.yaml
+      - delivery.yaml
+    <b>edges:</b><span></span>
+      - <b>ref:</b><span> implements</span></code></pre>
+  </div></details>
+    </section><section class="example-view" id="application">
+      <h2>Application</h2><p>Order tracking provides status information to the fulfillment process. Serving points from the service to its consumer.</p>
+      <div class="diagram"><div class="node application"><small>ApplicationService</small><strong>Order tracking</strong></div><a class="connector" href="../documentation/docs/kinds/Serving/README.html">Serving</a><div class="node business"><small>BusinessProcess</small><strong>Fulfill order</strong></div></div>
+      <div class="snippets">
+        <div><h3>Source element</h3><div class="terminal">
+    <div class="caption"><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/demo/delivery/elements/tracking.yaml">tracking.yaml ↗</a>
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code><b>apiVersion:</b><span> archiyaml/v1</span>
+<b>kind:</b><span> ApplicationService</span>
+<b>metadata:</b><span></span>
+  <b>name:</b><span> tracking</span>
+  <b>title:</b><span> Order tracking</span>
+<b>spec:</b><span></span>
+  <b>group:</b><span> application</span></code></pre>
+  </div></div>
+        <div><h3>Relationship</h3><div class="terminal">
+    <div class="caption"><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/demo/delivery/architecture.yaml">spec.relationships ↗</a>
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code>- <b>apiVersion:</b><span> archiyaml/v1</span>
+  <b>kind:</b><span> Serving</span>
+  <b>metadata:</b><span></span>
+    <b>name:</b><span> supports</span>
+  <b>spec:</b><span></span>
+    <b>source:</b><span> tracking</span>
+    <b>target:</b><span> fulfill</span></code></pre>
+  </div></div>
+        <div><h3>Target element</h3><div class="terminal">
+    <div class="caption"><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/demo/delivery/elements/fulfill.yaml">fulfill.yaml ↗</a>
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code><b>apiVersion:</b><span> archiyaml/v1</span>
+<b>kind:</b><span> BusinessProcess</span>
+<b>metadata:</b><span></span>
+  <b>name:</b><span> fulfill</span>
+  <b>title:</b><span> Fulfill order</span>
+<b>spec:</b><span></span>
+  <b>group:</b><span> business</span></code></pre>
+  </div></div>
+      </div>
+      <details><summary>View definition in architecture.yaml</summary><div class="terminal">
+    <div class="caption">spec.views
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code>- <b>apiVersion:</b><span> archiyaml/v1</span>
+  <b>kind:</b><span> View</span>
+  <b>metadata:</b><span></span>
+    <b>name:</b><span> application</span>
+    <b>labels:</b><span></span>
+      <b>architecture:</b><span> solution</span>
+    <b>title:</b><span> Application</span>
+  <b>spec:</b><span></span>
+    <b>nodes:</b><span></span>
+      - tracking.yaml
+      - fulfill.yaml
+    <b>edges:</b><span></span>
+      - <b>ref:</b><span> supports</span></code></pre>
+  </div></details>
+    </section><section class="example-view" id="technology">
+      <h2>Technology</h2><p>The tracking runtime makes the application service available. The same service appears in Application.</p>
+      <div class="diagram"><div class="node technology"><small>Node</small><strong>Tracking runtime</strong></div><a class="connector" href="../documentation/docs/kinds/Realization/README.html">Realization</a><div class="node application"><small>ApplicationService</small><strong>Order tracking</strong></div></div>
+      <div class="snippets">
+        <div><h3>Source element</h3><div class="terminal">
+    <div class="caption"><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/demo/delivery/elements/runtime.yaml">runtime.yaml ↗</a>
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code><b>apiVersion:</b><span> archiyaml/v1</span>
+<b>kind:</b><span> Node</span>
+<b>metadata:</b><span></span>
+  <b>name:</b><span> runtime</span>
+  <b>title:</b><span> Tracking runtime</span>
+<b>spec:</b><span></span>
+  <b>group:</b><span> technology</span></code></pre>
+  </div></div>
+        <div><h3>Relationship</h3><div class="terminal">
+    <div class="caption"><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/demo/delivery/architecture.yaml">spec.relationships ↗</a>
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code>- <b>apiVersion:</b><span> archiyaml/v1</span>
+  <b>kind:</b><span> Realization</span>
+  <b>metadata:</b><span></span>
+    <b>name:</b><span> hosts</span>
+  <b>spec:</b><span></span>
+    <b>source:</b><span> runtime</span>
+    <b>target:</b><span> tracking</span></code></pre>
+  </div></div>
+        <div><h3>Target element</h3><div class="terminal">
+    <div class="caption"><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/demo/delivery/elements/tracking.yaml">tracking.yaml ↗</a>
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code><b>apiVersion:</b><span> archiyaml/v1</span>
+<b>kind:</b><span> ApplicationService</span>
+<b>metadata:</b><span></span>
+  <b>name:</b><span> tracking</span>
+  <b>title:</b><span> Order tracking</span>
+<b>spec:</b><span></span>
+  <b>group:</b><span> application</span></code></pre>
+  </div></div>
+      </div>
+      <details><summary>View definition in architecture.yaml</summary><div class="terminal">
+    <div class="caption">spec.views
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code>- <b>apiVersion:</b><span> archiyaml/v1</span>
+  <b>kind:</b><span> View</span>
+  <b>metadata:</b><span></span>
+    <b>name:</b><span> technology</span>
+    <b>labels:</b><span></span>
+      <b>architecture:</b><span> system</span>
+    <b>title:</b><span> Technology</span>
+  <b>spec:</b><span></span>
+    <b>nodes:</b><span></span>
+      - runtime.yaml
+      - tracking.yaml
+    <b>edges:</b><span></span>
+      - <b>ref:</b><span> hosts</span></code></pre>
+  </div></details>
+    </section><section class="example-view" id="physical">
+      <h2>Physical</h2><p>The distribution center includes the runtime. Aggregation groups the two while keeping their identities separate.</p>
+      <div class="diagram"><div class="node physical"><small>Facility</small><strong>Distribution center</strong></div><a class="connector" href="../documentation/docs/kinds/Aggregation/README.html">Aggregation</a><div class="node technology"><small>Node</small><strong>Tracking runtime</strong></div></div>
+      <div class="snippets">
+        <div><h3>Source element</h3><div class="terminal">
+    <div class="caption"><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/demo/delivery/elements/depot.yaml">depot.yaml ↗</a>
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code><b>apiVersion:</b><span> archiyaml/v1</span>
+<b>kind:</b><span> Facility</span>
+<b>metadata:</b><span></span>
+  <b>name:</b><span> depot</span>
+  <b>title:</b><span> Distribution center</span>
+<b>spec:</b><span></span>
+  <b>group:</b><span> physical</span></code></pre>
+  </div></div>
+        <div><h3>Relationship</h3><div class="terminal">
+    <div class="caption"><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/demo/delivery/architecture.yaml">spec.relationships ↗</a>
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code>- <b>apiVersion:</b><span> archiyaml/v1</span>
+  <b>kind:</b><span> Aggregation</span>
+  <b>metadata:</b><span></span>
+    <b>name:</b><span> contains</span>
+  <b>spec:</b><span></span>
+    <b>source:</b><span> depot</span>
+    <b>target:</b><span> runtime</span></code></pre>
+  </div></div>
+        <div><h3>Target element</h3><div class="terminal">
+    <div class="caption"><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/demo/delivery/elements/runtime.yaml">runtime.yaml ↗</a>
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code><b>apiVersion:</b><span> archiyaml/v1</span>
+<b>kind:</b><span> Node</span>
+<b>metadata:</b><span></span>
+  <b>name:</b><span> runtime</span>
+  <b>title:</b><span> Tracking runtime</span>
+<b>spec:</b><span></span>
+  <b>group:</b><span> technology</span></code></pre>
+  </div></div>
+      </div>
+      <details><summary>View definition in architecture.yaml</summary><div class="terminal">
+    <div class="caption">spec.views
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code>- <b>apiVersion:</b><span> archiyaml/v1</span>
+  <b>kind:</b><span> View</span>
+  <b>metadata:</b><span></span>
+    <b>name:</b><span> physical</span>
+    <b>labels:</b><span></span>
+      <b>architecture:</b><span> system</span>
+    <b>title:</b><span> Physical</span>
+  <b>spec:</b><span></span>
+    <b>nodes:</b><span></span>
+      - depot.yaml
+      - runtime.yaml
+    <b>edges:</b><span></span>
+      - <b>ref:</b><span> contains</span></code></pre>
+  </div></details>
+    </section>
+    <p>Run the same model locally with the <a href="../cli/">CLI examples →</a></p>
+  </section></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../"
+          ><img
+            src="../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../documentation/">Documentation</a>
+        <a href="../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../documentation/SECURITY.html">Security</a>
+        <a href="../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

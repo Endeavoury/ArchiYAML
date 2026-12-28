@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ArchiYAML viewer · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../../site/home.css" />
+    <script defer src="../../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../../features/">Features</a>
+          <a href="../../how-it-works/">How it works</a>
+          <a href="../../cli/">CLI examples</a>
+          <a href="../../#examples">Demos</a>
+          <a href="../../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="../index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/viewer.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#open-your-project">Open your project</a><a href="#explore-a-running-project">Explore a running project</a><a href="#independent-images">Independent images</a><a href="#explore-the-diagram">Explore the diagram</a><a href="#share-a-diagram-or-selection">Share a diagram or selection</a><a href="#architecture-levels">Architecture levels</a><a href="#styling">Styling</a><a href="#development">Development</a><a href="#github-pages">GitHub Pages</a><a href="#interactive-diagrams">Interactive diagrams</a>
+    </aside>
+    <article class="markdown"><p class="filepath">docs/viewer.md</p><h1 id="archiyaml-viewer">ArchiYAML viewer</h1>
+<p>Run the following command at the repository root with Docker Compose installed.</p>
+<pre><code class="language-sh">docker compose up --build -d --wait
+</code></pre>
+<p>Open <a href="http://127.0.0.1:8080">http://127.0.0.1:8080</a>. The web service serves static files and forwards <code>/api</code> to the <a href="api.html">standalone JSON API</a>. Compose mounts the <a href="../example/google/README.html">Google example</a> read-only by default. To load your own projects, use <strong>Open YAML</strong> or set <code>ARCHIYAML_MODELS=./models</code> before starting Compose. To switch between Google and US Intelligence, <a href="../README.html#explore-both-examples">start both examples</a>.</p>
+<h2 id="open-your-project">Open your project</h2>
+<p><strong>Open YAML</strong> accepts a self-contained model file or a folder. For a multi-file project, select the folder containing the project YAML and its element directory. Choose the top-level project if several files appear. The viewer sends YAML files at the root and one level below to its server, up to 1,000 files and 8 MiB per JSON request. Select a dedicated folder without secrets. The server processes the files in memory for that request. Reopen the folder to read edits.</p>
+<p>For regular use, mount a dedicated project directory instead. The directory must be readable by the non-root container user. Use the reload button next to the project name to see saved changes.</p>
+<pre><code class="language-sh">ARCHIYAML_MODELS=&quot;$HOME/my-architecture&quot; ARCHIYAML_PORT=8080 docker compose up -d --wait
+docker compose logs web api
+docker compose down
+</code></pre>
+<h2 id="explore-a-running-project">Explore a running project</h2>
+<p>Select a record and expand <strong>Impact analysis</strong> to follow a path or open <strong>Quality</strong> for project-wide findings. The API reads the latest saved data. Reload the diagram if a model has changed. See <a href="governance.html">exports and policy checks</a> and <a href="workspace.html">optional collaboration and chat</a>. Static demos and uploaded snapshots use local navigation and exports only.</p>
+<h2 id="independent-images">Independent images</h2>
+<p>Both Compose builds use the repository root as their context, with separate Dockerfiles. Only the API mounts the model directory at runtime. Start either the API alone or both services.</p>
+<pre><code class="language-sh">docker compose up -d --build --wait api
+curl -fsS http://127.0.0.1:8000/api/projects
+docker compose up -d --build --wait web
+</code></pre>
+<p>For deployment without Compose, these commands use a private Docker network and an explicit model mount.</p>
+<pre><code class="language-sh">docker build -f src/backend/api/Dockerfile -t archiyaml-api:local .
+docker build -f src/frontend/Dockerfile -t archiyaml-web:local .
+docker network create archiyaml
+docker run -d --name api --network archiyaml -v &quot;$PWD/models:/models:ro&quot; -p 127.0.0.1:8000:8000 archiyaml-api:local
+docker run -d --name web --network archiyaml -p 127.0.0.1:8080:8080 archiyaml-web:local
+</code></pre>
+<p>Set <code>ARCHIYAML_PORT</code> and <code>ARCHIYAML_API_PORT</code> to change the host ports in Compose. For a separately hosted API, set <code>API_UPSTREAM</code> in the web container to a reachable backend address such as <code>api.internal:8000</code>. The default is <code>api:8000</code>.</p>
+<p>Readers need no credentials. The optional SQLite workspace requires a token for edits and activity history. Keep the port local. Every visitor can read the models in the mounted directory. The viewer bundles scripts, icons and the Inter font locally and requires no CDN.</p>
+<h2 id="explore-the-diagram">Explore the diagram</h2>
+<ul>
+<li>Select a view in the sidebar. A model without views gets an automatic overview of all elements and relationships.</li>
+<li>Search names, IDs, groups and types with <code>/</code>. Select an item to inspect its type definition, properties and metadata. When it belongs to another view, the inspector links to that view.</li>
+<li>Drag the canvas to pan. Use the wheel or zoom controls to change scale and <strong>Fit diagram</strong> to recenter. <strong>Auto layout</strong> temporarily ignores saved bounds and bendpoints.</li>
+<li><strong>Labels</strong> toggles automatic relationship type captions. Explicit names, flow labels and influence strengths remain visible when space allows. <strong>Legend</strong> lists colors and relationship notation.</li>
+<li>Select the validation status for diagnostics. The server validates the complete model. Unknown relationship triples are marked unchecked according to the <a href="sources.html">coverage policy</a>.</li>
+<li>Open <strong>Export</strong> and choose <strong>SVG</strong>, <strong>PNG</strong> or <strong>PDF</strong> to download the entire current diagram, including off-screen content. Press Escape to close the list. The viewer never edits source YAML.</li>
+</ul>
+<h2 id="share-a-diagram-or-selection">Share a diagram or selection</h2>
+<p>Use <strong>Copy view link</strong> in the toolbar for the diagram alone. Select a box or line, then use <strong>Copy element link</strong> or <strong>Copy relationship link</strong> in the details panel. The browser address also follows the current selection.</p>
+<p>For a mounted <code>orders.yaml</code> the URL ends in <code>?project=orders.yaml#view/overview</code>, <code>?project=orders.yaml#element/tracking?view=overview</code> or <code>?project=orders.yaml#relationship/supports?view=overview</code>. Static sites omit the project query parameter.</p>
+<p>Links use IDs and survive display renames. Without a matching view hint the viewer opens the first view containing the item. Existing links such as <code>#overview</code> still work. Docker links also include the mounted project filename. Recipients need access to the same server and project. Temporary uploads have no persistent URL, so the copy buttons stay hidden.</p>
+<h2 id="architecture-levels">Architecture levels</h2>
+<p>Set <code>metadata.labels.architecture</code> on a view to <code>enterprise</code>, <code>domain</code>, <code>solution</code> or <code>system</code>. The sidebar groups labeled views in declaration order. Search a level name to display its views. Unlabeled views remain available individually. The label organizes views independently of ArchiMate groups and the optional viewpoint. The REST and MCP view lists expose this label as <code>architecture</code>.</p>
+<h2 id="styling">Styling</h2>
+<p>The Angular 22 viewer uses <a href="https://www.spartan.ng/">spartan-ng Brain</a> for buttons, search input, collapsible navigation and layout and label toggles. The <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/frontend/web/viewer.html">template</a> and <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/frontend/web/app.css">stylesheet</a> control their appearance. The <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/frontend/web/canvas.ts">canvas adapter</a> connects Angular selection and zoom controls to the diagram.</p>
+<p>The SVG renderer uses D3 for drawing and interactions, Dagre for directed layout, and hand-authored vector symbols based on the N221 cards. Colors are a display palette. Physical assets share Technology green. All 11 relationship types have marker and line conventions. Access arrows follow the access mode. An Association to another relationship attaches at its midpoint.</p>
+<p>Use three- or six-digit hexadecimal colors. Set defaults in the view's <code>style.node</code> and <code>style.edge</code>. Individual node and edge styles take precedence. Example view specification for <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/fixtures/orders.yaml">orders.yaml</a> follows.</p>
+<pre><code class="language-yaml">direction: BT
+style:
+  node: {color: '#18293a'}
+  edge: {stroke: '#435169'}
+nodes:
+  - file: fulfill.yaml
+    bounds: {x: 40, y: 30, width: 218, height: 88}
+    style: {fill: '#fff1ae', stroke: '#c59222'}
+  - file: tracking.yaml
+    bounds: {x: 40, y: 230, width: 218, height: 88}
+edges:
+  - ref: supports
+    style: {stroke: '#005a76'}
+    bendpoints: [{x: 149, y: 174}]
+</code></pre>
+<p>Bounds use top-left coordinates in SVG units. Missing positions use Dagre layout. Dense diagrams can have crossings or overlapping labels. Use separate views or explicit routes for precise placement. Cyclic edge-to-edge attachments cannot be drawn.</p>
+<h2 id="development">Development</h2>
+<p>The <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/backend/api/server.py">HTTP adapter</a> uses the ArchiYAML Python library. The <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/frontend/web/diagram.js">renderer</a> consumes normalized model data and the selected view. The optional local workflow uses Python 3.11+ and Node 22.22.3+, 24.15.0+ or 26+.</p>
+<pre><code class="language-sh">python -m pip install -e '.[test,api]'
+python -m pytest -q
+npm ci --prefix src/frontend
+npm test --prefix src/frontend
+npm run build --prefix src/frontend
+npm run preview --prefix src/frontend -- &quot;$PWD/tests/fixtures/orders.yaml&quot; overview &quot;$PWD/src/frontend/dist/overview.svg&quot;
+ARCHIYAML_MODELS=&quot;$PWD/tests/fixtures&quot; python -m uvicorn --app-dir src/backend api.asgi:app --port 8000
+</code></pre>
+<p><code>npm test</code> compiles the Angular app and runs the Node and jsdom tests in <code>src/frontend/test/*.test.js</code>. The Docker image serves the production build from <code>src/frontend/dist/build/browser/</code>.</p>
+<p>The development API serves REST and <a href="mcp.html">MCP</a>. Use Compose to run the website. The preview command writes the selected diagram to SVG using the same renderer as the website.</p>
+<h2 id="github-pages">GitHub Pages</h2>
+<p>The <a href="releases.html#publish-the-pages-demos">release workflow</a> updates the product homepage and both public demos on each stable release. The following commands build a standalone local preview.</p>
+<p>Hosting the interactive viewer for third parties requires <a href="../LICENSE.html">prior written permission</a>. You may share your own exported diagrams and model data.</p>
+<p>The <a href="https://archiyaml.com/">homepage</a> follows an order through seven layers. Scroll or choose a layer, then select <strong>Inspect the YAML</strong> to compare both elements with the relationship and view in the <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/demo/delivery/architecture.yaml">delivery manifest</a>. The <a href="https://archiyaml.com/documentation/">documentation library</a> lists all tracked Markdown files. Each page has a <strong>View on GitHub</strong> link.</p>
+<p>Choose <strong>View demos</strong> to open Google at <code>google/</code> or US Intelligence at <code>intelligence/</code>. Old Google diagram bookmarks at the site root still work. Select the project name in the header to switch to <strong>US Intelligence</strong> or back to <strong>Google</strong>. To build just one project without the selector, append <code>-- &quot;$PWD/example/intelligence/intelligence.yaml&quot;</code> to the build command. Use an absolute path because npm runs the script inside <code>src/frontend/</code>. Optionally append a public HTTPS URL to show a <strong>View YAML</strong> button.</p>
+<pre><code class="language-sh">python -m pip install -e .
+npm ci --prefix src/frontend
+npm run pages --prefix src/frontend
+python -m http.server 8081 --bind 127.0.0.1 --directory src/frontend/dist/pages
+</code></pre>
+<p>The full build requires a Git checkout. Open the <a href="http://127.0.0.1:8081/">local homepage</a>, check the example links and try searching for a kind in <strong>Documentation</strong>.</p>
+<p>Review the complete model, including its properties, before publishing <code>src/frontend/dist/pages</code>. The build validates the selected project strictly and includes its JSON export and kind definitions. Only the API deployment provides REST, MCP and uploads.</p>
+<h2 id="interactive-diagrams">Interactive diagrams</h2>
+<p>Open <strong>Diagram tools</strong> to switch theme, show the minimap or present the current view full screen. Click a rectangle on the minimap to center that node. Select a record to highlight its links. Right-click a node or relationship for a link or to fit the view.</p>
+<p>Choose <strong>Move nodes</strong> to drag a node and reroute its relationships. Static demos and local projects keep layout changes in the current browser session. Export the diagram before reloading. In an editable shared workspace, supply the edit token in the inspector first. Each drop saves a revision.</p>
+<p>For a comparison, export a baseline with <code>archiyaml export &gt; before.json</code>, then open the updated model and choose <strong>Compare with JSON</strong>. The comparison lists added, removed and changed records by ID. Green and amber outlines indicate additions and changes visible on the current diagram. Clear the comparison from Diagram tools.</p>
+<p>Generate a Mermaid flowchart from the CLI. Select a view ID, layer or focus object. The default focus depth is one hop. For machine-readable output, use <code>--format json</code>.</p>
+<pre><code class="language-sh">archiyaml diagram --viewpoint overview --direction LR --format mermaid
+archiyaml diagram --layer application
+archiyaml diagram --focus tracking --depth 2
+</code></pre>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../../documentation/">Documentation</a>
+        <a href="../../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../../documentation/SECURITY.html">Security</a>
+        <a href="../../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

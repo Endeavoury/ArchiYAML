@@ -1,0 +1,7 @@
+apiVersion: archiyaml/v1
+kind: Artifact
+metadata:
+  name: image
+  title: Tracking image
+spec:
+  group: technology

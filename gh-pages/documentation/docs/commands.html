@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ArchiYAML command reference · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../../site/home.css" />
+    <script defer src="../../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../../features/">Features</a>
+          <a href="../../how-it-works/">How it works</a>
+          <a href="../../cli/">CLI examples</a>
+          <a href="../../#examples">Demos</a>
+          <a href="../../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="../index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/commands.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#start-a-project">Start a project</a><a href="#browse-and-trace-dependencies">Browse and trace dependencies</a><a href="#edit-records-and-views">Edit records and views</a><a href="#check-model-quality">Check model quality</a><a href="#review-and-restore-changes">Review and restore changes</a><a href="#render-and-exchange-models">Render and exchange models</a><a href="#work-with-shared-models">Work with shared models</a><a href="#configure-and-upgrade">Configure and upgrade</a>
+    </aside>
+    <article class="markdown"><p class="filepath">docs/commands.md</p><h1 id="archiyaml-command-reference">ArchiYAML command reference</h1>
+<p>Run <code>archiyaml --help</code> for the command list and <code>archiyaml COMMAND --help</code> for positional arguments, defaults and valid choices. Run <code>archiyaml --version</code> to check your installation. With no arguments, <code>archiyaml</code> opens the terminal overview in an interactive session.</p>
+<p>Most model commands default to <code>architecture.yaml</code> in the current directory. An explicit path overrides the active context and configured default. The options below omit the common <code>-h</code> and <code>--help</code>. Short forms include <code>ls</code> for <code>list</code>, <code>rm</code> for <code>delete</code>, <code>obj</code> for <code>object</code> and <code>rel</code> for <code>relation</code>.</p>
+<p>See the <a href="cli.html">terminal walkthrough</a>, <a href="scanner.html">project scanner</a>, <a href="governance.html#git-review">Git review guide</a> and <a href="workspace.html">shared workspace guide</a> for examples.</p>
+<h2 id="start-a-project">Start a project</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scan</code></td>
+<td>Infer application structure or generate a dependency inventory</td>
+<td><code>-o/--output</code> <code>--packages</code> <code>--local-only</code> <code>--dry-run</code></td>
+</tr>
+<tr>
+<td><code>init</code></td>
+<td>Create an empty project or select a starter with <code>--template</code></td>
+<td><code>--template</code></td>
+</tr>
+<tr>
+<td><code>scaffold</code></td>
+<td>Create a sample project with views</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>wizard</code></td>
+<td>Choose a template, project title and owner</td>
+<td><code>--file</code></td>
+</tr>
+<tr>
+<td><code>templates</code></td>
+<td>Browse validated starters</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>template</code></td>
+<td>Customize a catalog example. Use <code>--output</code> for YAML or omit it for JSON.</td>
+<td><code>--name</code> <code>--title</code> <code>--owner</code> <code>--system</code> <code>--lifecycle</code> <code>--source</code> <code>--target</code> <code>--output</code></td>
+</tr>
+<tr>
+<td><code>types</code></td>
+<td>List available object and relationship kinds</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>describe</code></td>
+<td>Describe a kind or a resource and its connections</td>
+<td><code>--file</code> <code>--format/-o</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="browse-and-trace-dependencies">Browse and trace dependencies</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ui</code></td>
+<td>Browse and edit records in a full-screen terminal</td>
+<td><code>--file</code></td>
+</tr>
+<tr>
+<td><code>explore</code></td>
+<td>Browse objects and follow relationships in the terminal</td>
+<td><code>--file</code></td>
+</tr>
+<tr>
+<td><code>list</code></td>
+<td>Show IDs, kinds, titles and relationship endpoints</td>
+<td><code>--kind</code> <code>--group</code> <code>--owner</code> <code>--source</code> <code>--target</code> <code>--unused</code> <code>--format/-o</code> <code>--file</code></td>
+</tr>
+<tr>
+<td><code>get</code></td>
+<td>Show one object, relation or view</td>
+<td><code>--file</code> <code>--format/-o</code></td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>Find records by text, type or metadata</td>
+<td><code>--file</code> <code>--kind</code> <code>--group</code> <code>--owner</code> <code>--source</code> <code>--target</code> <code>--unused</code> <code>--format/-o</code> <code>--fuzzy</code></td>
+</tr>
+<tr>
+<td><code>neighbors</code></td>
+<td>List directly connected records</td>
+<td><code>--file</code> <code>--format/-o</code></td>
+</tr>
+<tr>
+<td><code>tree</code></td>
+<td>Explore incoming and outgoing links</td>
+<td><code>--file</code> <code>--depth</code> <code>--limit</code> <code>--direction</code> <code>--json</code></td>
+</tr>
+<tr>
+<td><code>dependencies</code></td>
+<td>Follow upstream dependencies</td>
+<td><code>--file</code> <code>--depth</code> <code>--limit</code> <code>--direction</code> <code>--json</code></td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td>Find a shortest relationship path</td>
+<td><code>--file</code> <code>--depth</code> <code>--limit</code> <code>--direction</code> <code>--json</code></td>
+</tr>
+<tr>
+<td><code>impact</code></td>
+<td>Trace paths between model records</td>
+<td><code>--target</code> <code>--kind</code> <code>--depth</code> <code>--limit</code> <code>--direction</code></td>
+</tr>
+<tr>
+<td><code>explain</code></td>
+<td>Explain a record and its connections</td>
+<td><code>--file</code></td>
+</tr>
+<tr>
+<td><code>cycles</code></td>
+<td>Find directed cycle groups</td>
+<td><code>--file</code> <code>--policy</code> <code>--format</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="edit-records-and-views">Edit records and views</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>add</code></td>
+<td>Create an object, relationship or view</td>
+<td><code>--dry-run</code> <code>--strict</code> <code>--kind/--type</code> <code>--title/--name</code> <code>--direction</code> <code>--objects</code> <code>--description</code> <code>--owner</code> <code>--lifecycle</code> <code>--system</code> <code>--source</code> <code>--target</code> <code>--label</code> <code>--access-mode</code> <code>--strength</code> <code>--directed/--no-directed</code> <code>--view</code> <code>--file</code></td>
+</tr>
+<tr>
+<td><code>edit</code></td>
+<td>Open YAML in vi, or update record fields with flags</td>
+<td><code>--dry-run</code> <code>--strict</code> <code>--kind/--type</code> <code>--title/--name</code> <code>--direction</code> <code>--description</code> <code>--owner</code> <code>--lifecycle</code> <code>--system</code> <code>--source</code> <code>--target</code> <code>--label</code> <code>--access-mode</code> <code>--strength</code> <code>--directed/--no-directed</code> <code>--view</code> <code>--file</code></td>
+</tr>
+<tr>
+<td><code>delete</code></td>
+<td>Remove an object, relationship or view</td>
+<td><code>--dry-run</code> <code>--strict</code> <code>--cascade</code> <code>--file</code></td>
+</tr>
+<tr>
+<td><code>rename</code></td>
+<td>Change a stable ID and update references</td>
+<td><code>--file</code> <code>--dry-run</code> <code>--strict</code></td>
+</tr>
+<tr>
+<td><code>clone</code></td>
+<td>Copy a record under a new ID</td>
+<td><code>--file</code> <code>--dry-run</code> <code>--strict</code></td>
+</tr>
+<tr>
+<td><code>move</code></td>
+<td>Change an object's group within the catalog rules</td>
+<td><code>--file</code> <code>--dry-run</code> <code>--strict</code> <code>--group</code> <code>--kind</code></td>
+</tr>
+<tr>
+<td><code>set</code></td>
+<td>Set a metadata field or properties.KEY</td>
+<td><code>--file</code> <code>--dry-run</code> <code>--strict</code> <code>--json-value</code></td>
+</tr>
+<tr>
+<td><code>unset</code></td>
+<td>Remove a metadata field or property</td>
+<td><code>--file</code> <code>--dry-run</code> <code>--strict</code></td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>Attach a KEY=VALUE metadata label</td>
+<td><code>--file</code> <code>--dry-run</code> <code>--strict</code></td>
+</tr>
+<tr>
+<td><code>tag</code></td>
+<td>Attach a metadata tag</td>
+<td><code>--file</code> <code>--dry-run</code> <code>--strict</code></td>
+</tr>
+<tr>
+<td><code>bulk</code></td>
+<td>Set a field across multiple objects</td>
+<td><code>--file</code> <code>--dry-run</code> <code>--strict</code> <code>--field</code> <code>--value</code></td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td>Normalize YAML while retaining comments</td>
+<td><code>--file</code> <code>--dry-run</code> <code>--strict</code></td>
+</tr>
+<tr>
+<td><code>view</code></td>
+<td>Print the selected view and its contents as JSON</td>
+<td><code>--strict</code> <code>--with-context</code> <code>--json</code></td>
+</tr>
+<tr>
+<td><code>view-action</code></td>
+<td>Edit view membership or layout and preview the result with <code>view ID add/remove/layout/preview</code></td>
+<td><code>--file</code> <code>--dry-run</code> <code>--strict</code> <code>--direction</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-model-quality">Check model quality</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>validate</code></td>
+<td>Check YAML, IDs, relationships and views</td>
+<td><code>--strict</code> <code>--fix</code> <code>--policy</code> <code>--json</code></td>
+</tr>
+<tr>
+<td><code>lint</code></td>
+<td>Fail on unresolved quality findings</td>
+<td><code>--file</code> <code>--json</code> <code>--fix</code></td>
+</tr>
+<tr>
+<td><code>stats</code></td>
+<td>Show model counts and view coverage</td>
+<td><code>--file</code> <code>--json</code></td>
+</tr>
+<tr>
+<td><code>doctor</code></td>
+<td>Report model quality and missing metadata</td>
+<td><code>--file</code> <code>--json</code></td>
+</tr>
+<tr>
+<td><code>duplicates</code></td>
+<td>Find matching kinds and titles</td>
+<td><code>--file</code> <code>--json</code></td>
+</tr>
+<tr>
+<td><code>orphans</code></td>
+<td>Find disconnected objects</td>
+<td><code>--file</code> <code>--json</code></td>
+</tr>
+<tr>
+<td><code>score</code></td>
+<td>Score five quality dimensions</td>
+<td><code>--file</code> <code>--policy</code> <code>--format</code></td>
+</tr>
+<tr>
+<td><code>audit</code></td>
+<td>Check governance and structural risks</td>
+<td><code>--file</code> <code>--policy</code> <code>--format</code></td>
+</tr>
+<tr>
+<td><code>report</code></td>
+<td>Export an architecture quality report</td>
+<td><code>--file</code> <code>--policy</code> <code>--format</code></td>
+</tr>
+<tr>
+<td><code>policy</code></td>
+<td>Check a governance policy</td>
+<td><code>--file</code> <code>--policy</code> <code>--format</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="review-and-restore-changes">Review and restore changes</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>diff</code></td>
+<td>Compare YAML files, local edit history or a Git revision</td>
+<td><code>--json</code></td>
+</tr>
+<tr>
+<td><code>changes</code></td>
+<td>Summarize semantic changes since a Git revision</td>
+<td><code>--file</code> <code>--since</code> <code>--format</code></td>
+</tr>
+<tr>
+<td><code>blame</code></td>
+<td>Show Git line authors for a record</td>
+<td><code>--file</code></td>
+</tr>
+<tr>
+<td><code>git</code></td>
+<td>Install a non-overwriting staged model validation hook</td>
+<td><code>--file</code></td>
+</tr>
+<tr>
+<td><code>history</code></td>
+<td>List reversible YAML changes</td>
+<td><code>--file</code></td>
+</tr>
+<tr>
+<td><code>undo</code></td>
+<td>Undo the last YAML change</td>
+<td><code>--file</code></td>
+</tr>
+<tr>
+<td><code>redo</code></td>
+<td>Reapply the last undone change</td>
+<td><code>--file</code></td>
+</tr>
+<tr>
+<td><code>snapshot</code></td>
+<td>Create, list or restore named copies of the model</td>
+<td><code>--file</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="render-and-exchange-models">Render and exchange models</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>diagram</code></td>
+<td>Generate a filtered Mermaid diagram or JSON subgraph</td>
+<td><code>--file</code> <code>--layer</code> <code>--viewpoint</code> <code>--focus</code> <code>--depth</code> <code>--format</code> <code>--direction</code></td>
+</tr>
+<tr>
+<td><code>export</code></td>
+<td>Print the complete model as JSON</td>
+<td><code>--strict</code> <code>--with-context</code> <code>--json</code></td>
+</tr>
+<tr>
+<td><code>export-xml</code></td>
+<td>Export YAML to ArchiMate XML</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>import-xml</code></td>
+<td>Import ArchiMate XML into YAML</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>serve</code></td>
+<td>Serve the selected project on localhost</td>
+<td><code>--file</code> <code>--port</code> <code>--view</code> <code>--browser</code></td>
+</tr>
+<tr>
+<td><code>open</code></td>
+<td>Serve and open a project in your browser</td>
+<td><code>--file</code> <code>--port</code> <code>--view</code> <code>--browser</code></td>
+</tr>
+<tr>
+<td><code>watch</code></td>
+<td>Reload the browser on changes or use <code>--validate</code> for continuous checks</td>
+<td><code>--file</code> <code>--port</code> <code>--view</code> <code>--browser</code> <code>--validate</code> <code>--strict</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="work-with-shared-models">Work with shared models</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>db-init</code></td>
+<td>Create a SQLite workspace from YAML</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>db-history</code></td>
+<td>Show workspace revisions</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>db-export</code></td>
+<td>Write a workspace revision to YAML</td>
+<td><code>--revision</code></td>
+</tr>
+<tr>
+<td><code>db-restore</code></td>
+<td>Restore a workspace revision</td>
+<td><code>--expected</code></td>
+</tr>
+<tr>
+<td><code>editor</code></td>
+<td>Start the local SQLite workspace editor over MCP stdio</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>discover-aws</code></td>
+<td>Compare a model with EC2 inventory</td>
+<td><code>--inventory</code> <code>--output</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="configure-and-upgrade">Configure and upgrade</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config</code></td>
+<td>Configure editor, theme and default-file</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>context</code></td>
+<td>Switch between named model paths</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>completion</code></td>
+<td>Generate shell completion code</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>lsp</code></td>
+<td>Run the YAML language server over standard input/output</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>migrate</code></td>
+<td>Migrate legacy resource namespaces</td>
+<td><code>--file</code> <code>--dry-run</code> <code>--strict</code></td>
+</tr>
+<tr>
+<td><code>upgrade</code></td>
+<td>Upgrade project YAML to the current namespace</td>
+<td><code>--file</code> <code>--dry-run</code> <code>--strict</code></td>
+</tr>
+</tbody>
+</table>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../../documentation/">Documentation</a>
+        <a href="../../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../../documentation/SECURITY.html">Security</a>
+        <a href="../../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

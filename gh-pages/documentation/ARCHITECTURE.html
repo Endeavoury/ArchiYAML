@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ArchiYAML architecture · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../site/home.css" />
+    <script defer src="../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../"
+          ><img
+            src="../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../features/">Features</a>
+          <a href="../how-it-works/">How it works</a>
+          <a href="../cli/">CLI examples</a>
+          <a href="../#examples">Demos</a>
+          <a href="../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/ARCHITECTURE.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#from-yaml-to-a-diagram">From YAML to a diagram</a><a href="#deployment-paths">Deployment paths</a><a href="#where-to-make-a-change">Where to make a change</a>
+    </aside>
+    <article class="markdown"><p class="filepath">ARCHITECTURE.md</p><h1 id="archiyaml-architecture">ArchiYAML architecture</h1>
+<p>A project describes a graph of elements and relationships. Each view chooses a subset to display. The CLI, web viewer and agent tools share the Python loader and validation rules. Project files provide persistence. The service needs no model database.</p>
+<h2 id="from-yaml-to-a-diagram">From YAML to a diagram</h2>
+<a href="images/ARCHITECTURE.html-9.svg"><img alt="Architecture diagram, open full size" src="images/ARCHITECTURE.html-9.svg"></a><details><summary>Diagram source</summary><pre><code class="language-mermaid">flowchart LR
+  M[Project manifest] --&gt; L[Python loader]
+  E[Element files] --&gt; L
+  L --&gt; V[Validate model]
+  C[Catalog, schemas and rules] --&gt; V
+  V --&gt; Q[Query or resolve a view]
+  Q --&gt; J[JSON export]
+  Q --&gt; R[REST response]
+  Q --&gt; T[MCP tools]
+  J --&gt; W[Angular viewer]
+  R --&gt; W
+  W --&gt; S[SVG diagram]
+</code></pre>
+</details><p>For example, the <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/fixtures/orders.yaml">orders manifest</a> references <code>tracking.yaml</code> in a view and <code>tracking</code> in a relationship. The <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/backend/archiyaml/project.py">loader</a> checks the filename against the ID and expands the project. The <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/backend/archiyaml/validation.py">validator</a> checks the graph. The <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/frontend/web/diagram.js">renderer</a> lays out the selected nodes and edges.</p>
+<h2 id="deployment-paths">Deployment paths</h2>
+<a href="images/ARCHITECTURE.html-16.svg"><img alt="Architecture diagram, open full size" src="images/ARCHITECTURE.html-16.svg"></a><details><summary>Diagram source</summary><pre><code class="language-mermaid">flowchart TB
+  Browser --&gt;|Local viewer| Web[Caddy on port 8080]
+  Web --&gt;|/api| Rest[Flask REST]
+  Agent --&gt;|/mcp| MCP[Read-only MCP]
+  subgraph API[API container on port 8000]
+    Rest --&gt; Reader[Workspace reader]
+    MCP --&gt; Reader
+    Rest --&gt;|POST /api/open| Upload[In-memory project]
+  end
+  Reader --&gt; Mount[(Read-only model directory)]
+  Browser --&gt;|Published demo| Pages[Static site]
+  Pages --&gt; Snapshot[Exported model.json]
+</code></pre>
+</details><ul>
+<li><strong>Local viewer</strong> — Caddy serves the compiled client and forwards REST requests. <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/backend/api/asgi.py">ASGI setup</a> hosts REST and MCP on the API port. Each workspace query reads a fresh snapshot.</li>
+<li><strong>Upload</strong> — The browser sends the selected files in one request. The server resolves references within that request. Uploads do not change the workspace or become MCP projects.</li>
+<li><strong>Static viewer</strong> — The <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/frontend/pages.js">Pages builder</a> exports the model during the build. The browser loads JSON directly. Changes to source YAML require a rebuild.</li>
+</ul>
+<h2 id="where-to-make-a-change">Where to make a change</h2>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Start here</th>
+<th>Verify with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New vocabulary or rule</td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/tree/master/src/contract">Contract</a> and <a href="docs/sources.html">evidence</a></td>
+<td><a href="docs/CONTRIBUTING.html#update-the-yaml-contract">Generation and validation</a></td>
+</tr>
+<tr>
+<td>Project lookup or upload</td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/backend/api/workspace.py">Workspace</a></td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/test_api.py">API tests</a> and <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/test_mcp.py">MCP tests</a></td>
+</tr>
+<tr>
+<td>Selection or links</td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/frontend/web/main.ts">Viewer</a> and <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/frontend/web/links.js">link handling</a></td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/frontend/test/diagram.test.js">Viewer tests</a></td>
+</tr>
+<tr>
+<td>Public deployment</td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/.github/workflows/pages.yml">Pages workflow</a></td>
+<td><a href="docs/releases.html#publish-the-pages-demos">Release procedure</a></td>
+</tr>
+</tbody>
+</table>
+<p>See the <a href="docs/architecture-decisions.html">decision log</a>, <a href="docs/security-architecture.html">trust boundaries</a> and <a href="docs/configuration.html">configuration guide</a>.</p>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../"
+          ><img
+            src="../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../documentation/">Documentation</a>
+        <a href="../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../documentation/SECURITY.html">Security</a>
+        <a href="../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

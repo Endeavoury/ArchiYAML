@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ArchiYAML changelog · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../site/home.css" />
+    <script defer src="../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../"
+          ><img
+            src="../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../features/">Features</a>
+          <a href="../how-it-works/">How it works</a>
+          <a href="../cli/">CLI examples</a>
+          <a href="../#examples">Demos</a>
+          <a href="../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/CHANGELOG.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#unreleased">Unreleased</a><a href="#264">2.6.4</a><a href="#263-source-tag-only">2.6.3 (source tag only)</a><a href="#262">2.6.2</a><a href="#261">2.6.1</a><a href="#260">2.6.0</a><a href="#250">2.5.0</a><a href="#240">2.4.0</a><a href="#230">2.3.0</a><a href="#220">2.2.0</a><a href="#210">2.1.0</a><a href="#200">2.0.0</a><a href="#110">1.1.0</a><a href="#101">1.0.1</a><a href="#100">1.0.0</a><a href="#100-rc1">1.0.0-rc.1</a><a href="#090">0.9.0</a><a href="#080">0.8.0</a><a href="#070">0.7.0</a><a href="#060">0.6.0</a><a href="#050">0.5.0</a><a href="#041">0.4.1</a><a href="#040">0.4.0</a><a href="#021">0.2.1</a><a href="#020">0.2.0</a><a href="#010">0.1.0</a>
+    </aside>
+    <article class="markdown"><p class="filepath">CHANGELOG.md</p><h1 id="archiyaml-changelog">ArchiYAML changelog</h1>
+<p>Historical downloads through 1.1.0 are <a href="docs/releases.html#historical-builds">reissued builds</a> with the unified <code>archiyaml</code> name. The entries below describe the original releases. See <a href="SECURITY.html#security-status-by-release">security status by release</a> for audit results and the <a href="docs/migration.html">migration guide</a> before upgrading.</p>
+<h2 id="unreleased">Unreleased</h2>
+<h2 id="264"><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.4">2.6.4</a></h2>
+<ul>
+<li>The <a href="https://endeavoury.github.io/ArchiYAML/">product homepage</a> explains the features and shows how a YAML relationship maps to a diagram across four architecture levels.</li>
+<li>Open <a href="https://endeavoury.github.io/ArchiYAML/google/">Google</a> or <a href="https://endeavoury.github.io/ArchiYAML/intelligence/">US Intelligence</a> from the homepage. Old Google diagram links still work. Select the ArchiYAML logo in either example to return home.</li>
+<li>This release includes the dependency updates below. The standalone Mac download and Homebrew formula target Intel for 2.6.4. On Apple silicon, <a href="docs/installation.html#desktop-downloads">install the wheel</a>.</li>
+</ul>
+<h2 id="263-source-tag-only"><a href="https://github.com/Endeavoury/ArchiYAML/tree/v2.6.3">2.6.3</a> (source tag only)</h2>
+<p>The macOS runner was unavailable during publication. Use 2.6.4 for downloads.</p>
+<ul>
+<li>The API container now uses <code>python:3.15-slim</code>. The MCP dependency requires version 2.4.1 or later within the 2.x series (#22, #25).</li>
+<li>The viewer now uses Angular CDK 22.3.5 and Lucide 1.96.0 (#24, #26, #27).</li>
+<li>The VS Code extension now uses vscode-languageclient 12.0.0 (#23).</li>
+</ul>
+<h2 id="262"><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.2">2.6.2</a></h2>
+<ul>
+<li>Use the <a href="ACCESSIBILITY.html">accessibility guide</a> to navigate the viewer with a keyboard, read connections as text and report barriers.</li>
+<li>Raise the minimum versions of ruamel.yaml, argcomplete, Rich and rich-argparse. Daily dependency audits now cover the VS Code extension tools.</li>
+<li>Pin GitHub Actions to commits, limit checkout credentials and retry failed native uploads. Routine macOS checks use Intel runners. Release builds still target Apple Silicon.</li>
+</ul>
+<h2 id="261"><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.1">2.6.1</a></h2>
+<p>Generate a compact Application Structure viewpoint with <code>archiyaml scan</code>. The scanner writes <code>architecture.yaml</code> and <code>elements/</code> directly in the scanned project root by default. Inspect API resources, UI consumers, worker functions and data objects. Use <code>--packages</code> for the previous dependency inventory.</p>
+<h2 id="260"><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.0">2.6.0</a></h2>
+<p>Scan .NET, Java, Python, Go, Node.js, React and Angular projects with <code>archiyaml scan</code>. Generate editable application, technology and combined views with local and external dependency relationships.</p>
+<h2 id="250"><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.5.0">2.5.0</a></h2>
+<p>Shared workspaces and distribution. Collaborate with individual edit tokens, live revision updates, conflict detection and activity history. Download standalone CLI builds for Linux, macOS and Windows.</p>
+<h2 id="240"><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.4.0">2.4.0</a></h2>
+<p>Governance and Git. Score model quality, audit policy violations, export HTML reports, compare Git revisions, prepare pull request summaries and validate staged models.</p>
+<h2 id="230"><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.3.0">2.3.0</a></h2>
+<p>Editor integration. Install the VS Code extension and use the language server for completion, hover definitions, diagnostics, relationship suggestions and live diagram preview.</p>
+<h2 id="220"><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.2.0">2.2.0</a></h2>
+<p>Interactive diagrams. Generate Mermaid and JSON diagrams, compare exported models, switch themes, navigate the minimap, drag elements and present a view full screen.</p>
+<h2 id="210"><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.1.0">2.1.0</a></h2>
+<p>Project tools and architecture intelligence. Create a model from five validated templates, navigate dependencies, find cycles and bottlenecks, migrate YAML, edit multiple objects and watch validation results.</p>
+<h2 id="200"><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.0.0">2.0.0</a></h2>
+<p><strong>The rename makes this a major release.</strong> Scripts using the previous CLI name and YAML resources using the previous namespace will fail until updated.</p>
+<ul>
+<li>Run <code>archiyaml</code> and use <code>import archiyaml</code> in Python. Update environment variables to use the <code>ARCHIYAML_</code> prefix.</li>
+<li>Use <code>apiVersion: archiyaml/v1</code> for versioned resources. The resource format stays at v1. The compact identifiers <code>architecture/v1</code> and <code>architecture/v2</code> are unchanged.</li>
+<li>Update catalog references, decision properties, skill names, container images and Helm deployments. <a href="docs/migration.html#rename-the-cli-and-resource-namespace">Follow the migration guide</a> before upgrading.</li>
+</ul>
+<h2 id="110"><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v1.1.0">1.1.0</a></h2>
+<ul>
+<li>Browse models in a full-screen <a href="docs/cli.html">terminal interface</a> and create, edit, rename, clone and delete YAML records and views.</li>
+<li>Explore relationships, query metadata, generate views, inspect model quality and preview changes in a local browser.</li>
+<li>Add validated editor drafts, local undo and redo, named snapshots, project contexts and shell completion. Commands default to <code>architecture.yaml</code>.</li>
+<li>The CLI now stores edit history outside the project. See <a href="docs/cli.html#quality-and-history">history and privacy</a> before editing sensitive models.</li>
+</ul>
+<h2 id="101"><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v1.0.1">1.0.1</a></h2>
+<ul>
+<li>Choose SVG, PNG or PDF from a single Export button in the viewer.</li>
+</ul>
+<h2 id="100"><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v1.0.0">1.0.0</a></h2>
+<ul>
+<li>Publish <a href="https://github.com/Endeavoury/ArchiYAML/blob/v1.1.0/docs/compatibility.md#1x-compatibility-contract">1.x compatibility guarantees</a> and the CLI, REST and MCP interface snapshot.</li>
+<li>Add a <a href="docs/workspace.html">shared workspace</a> with revision checks, layout editing, history, rollback and an opt-in local MCP editor.</li>
+<li>Enable view-scoped AI questions with a local Ollama model and EC2 discovery from the AWS CLI or saved inventory.</li>
+<li>Improve narrow-screen controls, PDF handling, policy diagnostics and XML import checks. See <a href="docs/migration.html">migration notes</a> before upgrading.</li>
+</ul>
+<h2 id="100-rc1"><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v1.0.0-rc.1">1.0.0-rc.1</a></h2>
+<ul>
+<li>Preview SQLite collaboration, local MCP editing, AI chat and AWS inventory reconciliation.</li>
+</ul>
+<h2 id="090"><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v0.9.0">0.9.0</a></h2>
+<ul>
+<li>Add policy checks, quality reports, diagram downloads and ArchiMate XML exchange.</li>
+</ul>
+<h2 id="080"><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v0.8.0">0.8.0</a></h2>
+<ul>
+<li>Compare models by stable ID and link architectural decisions to records.</li>
+</ul>
+<h2 id="070"><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v0.7.0">0.7.0</a></h2>
+<ul>
+<li>Trace bounded dependency paths across layers with the CLI, API, viewer and five new MCP tools.</li>
+</ul>
+<h2 id="060"><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v0.6.0">0.6.0</a></h2>
+<ul>
+<li>
+<p>Add project starters, structured diagnostics and verified relationship checks.</p>
+</li>
+<li>
+<p>The release workflow retries Helm uploads and compares the registry download with the tested package.</p>
+</li>
+<li>
+<p>The README displays CI, release, CodeQL and dependency audit badges.</p>
+</li>
+<li>
+<p>Contributor templates, architecture diagrams and operating guides are available from the <a href="README.html#documentation">documentation index</a>.</p>
+</li>
+</ul>
+<h2 id="050"><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v0.5.0">0.5.0</a></h2>
+<ul>
+<li>Raised minimum versions for Python dependencies including PyYAML, jsonschema, Flask and Uvicorn. Reinstall dependencies when upgrading a source checkout.</li>
+<li>Updated the viewer build to Node 26 and the web server to Caddy 2.11. The Angular build remains on TypeScript 6.0.x.</li>
+<li>Updated GitHub Actions, added release security records and improved detection of changed Pages files.</li>
+</ul>
+<h2 id="041"><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v0.4.1">0.4.1</a></h2>
+<ul>
+<li>Moved browser uploads into request memory and introduced dependency audits before publication.</li>
+<li>Added a project picker to the public demos. Stable releases publish both examples to GitHub Pages.</li>
+</ul>
+<h2 id="040"><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v0.4.0">0.4.0</a></h2>
+<ul>
+<li>Added the Google example alongside the Intelligence Cycle and made Google the default project.</li>
+<li>Adopted the <a href="LICENSE.html">source-available license</a>. Review the terms shipped with each version.</li>
+</ul>
+<h2 id="021"><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v0.2.1">0.2.1</a></h2>
+<ul>
+<li>Grouped implementation files under <code>src/</code> and reorganized the documentation. Check paths in local scripts.</li>
+</ul>
+<h2 id="020"><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v0.2.0">0.2.0</a></h2>
+<ul>
+<li>Introduced the Angular viewer and expanded the system-level modeling example.</li>
+</ul>
+<h2 id="010"><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v0.1.0">0.1.0</a></h2>
+<ul>
+<li>First tagged distribution of the CLI, Docker images, Helm chart and client skills.</li>
+</ul>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../"
+          ><img
+            src="../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../documentation/">Documentation</a>
+        <a href="../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../documentation/SECURITY.html">Security</a>
+        <a href="../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

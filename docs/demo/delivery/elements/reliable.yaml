@@ -1,0 +1,7 @@
+apiVersion: archiyaml/v1
+kind: Goal
+metadata:
+  name: reliable
+  title: Reliable deliveries
+spec:
+  group: motivation

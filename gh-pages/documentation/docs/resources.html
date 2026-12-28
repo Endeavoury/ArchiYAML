@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Authoring ArchiYAML resources · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../../site/home.css" />
+    <script defer src="../../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../../features/">Features</a>
+          <a href="../../how-it-works/">How it works</a>
+          <a href="../../cli/">CLI examples</a>
+          <a href="../../#examples">Demos</a>
+          <a href="../../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="../index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/resources.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#design-choices">Design choices</a><a href="#template-commands">Template commands</a><a href="#fields-and-migration">Fields and migration</a>
+    </aside>
+    <article class="markdown"><p class="filepath">docs/resources.md</p><h1 id="authoring-archiyaml-resources">Authoring ArchiYAML resources</h1>
+<p>Use <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/fixtures/enterprise.yaml">Architecture</a> for a project, <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/fixtures/enterprise-elements/tracking.yaml">ApplicationService</a> for a service and <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/contract/templates/dependency/Serving.yaml">Serving</a> for a relationship. Each resource has the same four top-level fields.</p>
+<pre><code class="language-yaml">apiVersion: archiyaml/v1
+kind: ApplicationService
+metadata:
+  name: tracking
+  title: Order tracking
+  description: Give dispatchers the latest carrier scan and estimated arrival.
+  labels:
+    domain: logistics
+    criticality: high
+  annotations:
+    example.org/service-id: svc-042
+  tags: [orders, customer-facing]
+  links:
+    - title: Tracking runbook
+      url: https://example.org/runbooks/tracking
+spec:
+  group: application
+  owner: order-platform
+  system: order-fulfillment
+  lifecycle: pilot
+  properties:
+    availabilityPercent: 99.9
+    latencyP95Ms: 250
+    supportWindow: 24x7
+</code></pre>
+<p>Save this as <code>tracking.yaml</code> in the project's element directory. A view includes it with <code>nodes: [tracking.yaml]</code>. A relationship targets it with <code>target: tracking</code>. Keep coordinates and styling in the view.</p>
+<h2 id="design-choices">Design choices</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Pattern used in ArchiYAML</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://kubernetes.io/docs/concepts/overview/working-with-objects/">Kubernetes objects</a></td>
+<td>A version and kind identify the document. Metadata describes it and the specification holds its content.</td>
+</tr>
+<tr>
+<td><a href="https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/">Kubernetes labels</a> and <a href="https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/">annotations</a></td>
+<td>Use labels for categories and annotations for additional information such as an external identifier. Views select explicit filenames.</td>
+</tr>
+<tr>
+<td><a href="https://backstage.io/docs/features/software-catalog/descriptor-format/">Backstage catalog descriptors</a></td>
+<td>Separate the stable name from the human title. Include ownership, lifecycle, system, tags and links.</td>
+</tr>
+<tr>
+<td><a href="https://backstage.io/docs/features/software-templates/writing-templates/">Backstage Software Templates</a></td>
+<td>Supply parameters to a reusable template. ArchiYAML generates local data files without running workflow steps.</td>
+</tr>
+</tbody>
+</table>
+<p>These are ArchiYAML documents. Kubernetes and Backstage have their own APIs, kinds and validation rules. ArchiYAML does not deploy workloads, register catalog entities, resolve remote references or run controllers.</p>
+<h2 id="template-commands">Template commands</h2>
+<p>Use <code>archiyaml types</code> to inspect the catalog. Each of the <a href="reference.html">73 templates</a> supplies editable logistics examples. Review all values before committing, especially team assignments, production status, example.org URLs and performance targets. Example properties describe a particular scenario. They are optional and have no built-in operational effect.</p>
+<pre><code class="language-sh">archiyaml template ApplicationService --name tracking --owner order-platform
+archiyaml template Capability --name dispatch --title &quot;Automated dispatch&quot; --output elements/dispatch.yaml
+archiyaml template Serving --name supports --source tracking --target fulfill --output serving.yaml
+</code></pre>
+<p>With no output path, the CLI prints a JSON preview. With <code>--output</code> it creates YAML and refuses to overwrite an existing file. Run <code>archiyaml init my-model.yaml</code> first to create the element directory. Relationship templates are list items. Copy the contents of <code>serving.yaml</code> under <code>spec.relationships</code> and indent them to match the list. Keep relationship snippets outside the element directory.</p>
+<p>Use <code>--name</code>, <code>--title</code>, <code>--owner</code>, <code>--system</code> and <code>--lifecycle</code> to customize any catalog entry. Only relationships accept <code>--source</code> and <code>--target</code>. Changing an endpoint removes the example title unless you supply one. To create a project use <code>init</code>. Copy a view from the <a href="getting-started.html#build-from-templates">two-view example</a> into <code>spec.views</code>.</p>
+<h2 id="fields-and-migration">Fields and migration</h2>
+<p>The CLI reads existing compact projects and allows rich and compact records in the same project. Migrate one element at a time while keeping filenames unchanged. The loader normalizes the following fields for the library and JSON exports.</p>
+<table>
+<thead>
+<tr>
+<th>Resource field</th>
+<th>Meaning</th>
+<th>Normalized field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>apiVersion</code></td>
+<td>Required resource version <code>archiyaml/v1</code></td>
+<td>Consumed during loading</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>Architecture, View or a catalog type</td>
+<td>Record placement or <code>type</code></td>
+</tr>
+<tr>
+<td><code>metadata.name</code></td>
+<td>Required unique lowercase ID</td>
+<td><code>id</code></td>
+</tr>
+<tr>
+<td><code>metadata.title</code></td>
+<td>Display text, required except on junctions and relationships</td>
+<td><code>name</code></td>
+</tr>
+<tr>
+<td><code>metadata.description</code></td>
+<td>Optional explanatory text</td>
+<td><code>description</code></td>
+</tr>
+<tr>
+<td><code>metadata.labels</code>, <code>metadata.annotations</code></td>
+<td>String keys and string values. Quote numbers and booleans.</td>
+<td>Same fields under <code>metadata</code></td>
+</tr>
+<tr>
+<td><code>metadata.tags</code>, <code>metadata.links</code></td>
+<td>Unique text tags and links with title, HTTP(S) URL and optional icon</td>
+<td>Same fields under <code>metadata</code></td>
+</tr>
+<tr>
+<td><code>spec.owner</code>, <code>spec.system</code>, <code>spec.lifecycle</code></td>
+<td>Optional nonblank team, system and lifecycle strings</td>
+<td>Fields under <code>metadata</code></td>
+</tr>
+<tr>
+<td><code>spec.properties</code></td>
+<td>Optional JSON object for custom data</td>
+<td><code>properties</code></td>
+</tr>
+</tbody>
+</table>
+<p>Architecture puts <code>archimate</code>, <code>elements</code>, <code>relationships</code> and <code>views</code> in its spec. View requires <code>nodes</code> and <code>edges</code> there. Elements and junctions require the catalog group. Relationships require source and target IDs and accept only their own optional attributes. Run <code>archiyaml validate my-model.yaml --strict</code> to check the assembled project. Check the <a href="sources.html">rule coverage</a> when a combination is unchecked.</p>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../../documentation/">Documentation</a>
+        <a href="../../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../../documentation/SECURITY.html">Security</a>
+        <a href="../../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

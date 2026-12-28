@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contributing to ArchiYAML · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../../site/home.css" />
+    <script defer src="../../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../../features/">Features</a>
+          <a href="../../how-it-works/">How it works</a>
+          <a href="../../cli/">CLI examples</a>
+          <a href="../../#examples">Demos</a>
+          <a href="../../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="../index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/CONTRIBUTING.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#repository-layout">Repository layout</a><a href="#development-setup">Development setup</a><a href="#check-your-changes">Check your changes</a><a href="#update-the-yaml-contract">Update the YAML contract</a><a href="#contribution-terms">Contribution terms</a><a href="#open-a-pull-request">Open a pull request</a>
+    </aside>
+    <article class="markdown"><p class="filepath">docs/CONTRIBUTING.md</p><h1 id="contributing-to-archiyaml">Contributing to ArchiYAML</h1>
+<p>Choose a <a href="../github/ISSUE_TEMPLATE/bug_report.html">bug report</a>, <a href="../github/ISSUE_TEMPLATE/feature_request.html">feature request</a> or <a href="../github/ISSUE_TEMPLATE/documentation.html">documentation improvement</a> through <a href="https://github.com/Endeavoury/ArchiYAML/issues/new/choose">GitHub issues</a>. For a bug, include the smallest YAML project that reproduces it, the version, the command you ran and what you expected. Remove sensitive model data.</p>
+<h2 id="repository-layout">Repository layout</h2>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/tree/master/src/frontend">src/frontend</a></td>
+<td>Angular viewer, diagram renderer and browser tests</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/tree/master/src/backend">src/backend</a></td>
+<td>Python library and CLI in <code>archiyaml/</code>, REST and MCP servers in <code>api/</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/tree/master/src/contract">src/contract</a></td>
+<td>Shared type catalog, validation rules, schemas and YAML templates</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/tree/master/src/skill">src/skill</a></td>
+<td>Authoring and context skills linked from <code>.agents/skills</code> and <code>.claude/skills</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/tree/master/example/intelligence">example/intelligence</a></td>
+<td>Standalone Intelligence Cycle model, diagrams, exports and example tests</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/tree/master/example/google">example/google</a></td>
+<td>Google product portfolio, Lantern Books exercise, exports and tests</td>
+</tr>
+</tbody>
+</table>
+<p>Run commands from the repository root. Shared tests, generation tools and Helm charts live in <a href="https://github.com/Endeavoury/ArchiYAML/tree/master/tests">tests</a>, <a href="https://github.com/Endeavoury/ArchiYAML/tree/master/tools">tools</a> and <a href="https://github.com/Endeavoury/ArchiYAML/tree/master/charts">charts</a>. Compose defaults to the Google example. Set <code>ARCHIYAML_MODELS=./models</code> to serve local models or point the variable at another project directory.</p>
+<h2 id="development-setup">Development setup</h2>
+<p>Use Python 3.11 or newer. For frontend work, see the <a href="viewer.html#development">Node.js requirements</a>. Run these commands from the repository root.</p>
+<pre><code class="language-sh">python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[test,api]'
+python -m pytest -q
+ruff check src tools tests
+ruff format --check src tools tests
+</code></pre>
+<h2 id="check-your-changes">Check your changes</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Verification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python library, REST or MCP</td>
+<td>Add a regression test in <code>tests/test_*.py</code>. Run <code>python -m pytest -q</code>.</td>
+</tr>
+<tr>
+<td>Viewer</td>
+<td>Run <code>npm ci --prefix src/frontend</code>, then <code>npm test --prefix src/frontend</code>. Check the <a href="viewer.html">Docker viewer</a> and include a screenshot for visible changes.</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Follow the <a href="../example/intelligence/README.html#edit-and-verify">Intelligence Cycle checks</a> or <a href="../example/google/README.html#edit-and-verify">Google checks</a> to validate all views and refresh exports.</td>
+</tr>
+<tr>
+<td>Distribution</td>
+<td>Run the <a href="verification.html">release checks</a>. Install Helm to exercise chart tests locally.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="update-the-yaml-contract">Update the YAML contract</h2>
+<p>Edit <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/contract/catalog.yaml">the catalog</a> for vocabulary changes. Update the worked scenarios in <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tools/kind_docs.py"><code>tools/kind_docs.py</code></a> when adding or changing examples. Regenerate the schemas, templates, <a href="kinds/README.html">individual guides</a>, reference and sample exports. Commit generated changes together. The generator validates the registry against <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/contract/catalog.schema.json">its schema</a>. Tests in <code>tests/test_*.py</code> check every snippet in a model and compare regenerated files byte for byte. Run <code>python tools/verify_rules.py</code> separately with network access to audit the pinned relationship data.</p>
+<pre><code class="language-sh">PYTHONPATH=src/backend python tools/generate.py
+python -m pytest -q
+</code></pre>
+<h2 id="contribution-terms">Contribution terms</h2>
+<p>Read the <a href="../LICENSE.html">project license</a> before submitting code, documentation or examples. You retain your copyright and grant the rights described under <strong>Permitted uses</strong>. Submit only material you are authorized to contribute. Reference The Open Group’s publications by link or page number and keep restricted copies out of the repository.</p>
+<h2 id="open-a-pull-request">Open a pull request</h2>
+<p>Complete the <a href="../github/PULL_REQUEST_TEMPLATE.html">pull request template</a>. Use a short imperative commit subject. Describe the problem, explain the change, link any related issue and list the checks you ran. Document any changes to file formats, CLI behavior or API responses. Keep unrelated changes out of the pull request.</p>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../../documentation/">Documentation</a>
+        <a href="../../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../../documentation/SECURITY.html">Security</a>
+        <a href="../../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

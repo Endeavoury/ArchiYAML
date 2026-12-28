@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ArchiYAML roadmap · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../site/home.css" />
+    <script defer src="../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../"
+          ><img
+            src="../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../features/">Features</a>
+          <a href="../how-it-works/">How it works</a>
+          <a href="../cli/">CLI examples</a>
+          <a href="../#examples">Demos</a>
+          <a href="../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/ROADMAP.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#delivered-in-2x">Delivered in 2.x</a><a href="#historical-milestones-through-100">Historical milestones through 1.0.0</a><a href="#060--create-and-validate-a-project">0.6.0 — Create and validate a project</a><a href="#070--trace-dependencies-across-layers">0.7.0 — Trace dependencies across layers</a><a href="#080--review-changes-in-git">0.8.0 — Review changes in Git</a><a href="#090--govern-and-share-models">0.9.0 — Govern and share models</a><a href="#100-rc1--freeze-public-contracts">1.0.0-rc.1 — Freeze public contracts</a><a href="#100--release-verification">1.0.0 — Release verification</a><a href="#additional-100-requirements">Additional 1.0.0 requirements</a><a href="#propose-a-change">Propose a change</a>
+    </aside>
+    <article class="markdown"><p class="filepath">ROADMAP.md</p><h1 id="archiyaml-roadmap">ArchiYAML roadmap</h1>
+<h2 id="delivered-in-2x">Delivered in 2.x</h2>
+<table>
+<thead>
+<tr>
+<th>Release</th>
+<th>What changed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.6.4</td>
+<td><a href="https://endeavoury.github.io/ArchiYAML/">Product website</a> with an interactive YAML walkthrough and two live examples</td>
+</tr>
+<tr>
+<td>2.6.3 (source only)</td>
+<td>Updated API container, MCP, viewer and VS Code dependencies</td>
+</tr>
+<tr>
+<td>2.6.2</td>
+<td><a href="ACCESSIBILITY.html">Accessibility guide</a>, expanded dependency audits and more reliable native builds</td>
+</tr>
+<tr>
+<td>2.6.1</td>
+<td><a href="docs/scanner.html">Application Structure scans</a> infer UI connections, API resources, workers and data. <a href="docs/migration.html#upgrade-the-scanner-from-260-to-261">Scanner migration</a> explains the new output location.</td>
+</tr>
+<tr>
+<td>2.6.0</td>
+<td>Dependency inventory for .NET, Java, Python, Go, Node.js, React and Angular projects</td>
+</tr>
+<tr>
+<td>2.5.0</td>
+<td><a href="docs/workspace.html">Shared SQLite editing</a> and <a href="docs/installation.html#desktop-downloads">native CLI downloads</a></td>
+</tr>
+<tr>
+<td>2.4.0</td>
+<td><a href="docs/governance.html">Governance, policy checks and Git review</a></td>
+</tr>
+<tr>
+<td>2.3.0</td>
+<td><a href="docs/installation.html#vs-code-and-yaml-language-server">VS Code and YAML language server</a></td>
+</tr>
+<tr>
+<td>2.2.0</td>
+<td><a href="docs/viewer.html">Interactive diagrams and Mermaid export</a></td>
+</tr>
+<tr>
+<td>2.1.0</td>
+<td><a href="docs/cli.html#project-tools-and-architecture-intelligence">Templates, migration, bulk edits and graph analysis</a></td>
+</tr>
+<tr>
+<td>2.0.0</td>
+<td><a href="docs/migration.html#rename-the-cli-and-resource-namespace">CLI and YAML namespace rename</a></td>
+</tr>
+</tbody>
+</table>
+<p>See the <a href="CHANGELOG.html">changelog</a> for individual releases, including 1.1.0 and its terminal UI. <a href="#propose-a-change">Propose a change</a> to suggest future work.</p>
+<h2 id="historical-milestones-through-100">Historical milestones through 1.0.0</h2>
+<p>The original roadmap tracked 18 features. The <a href="docs/verification.html#10-release-evidence">verification notes</a> record the release checks.</p>
+<h2 id="060--create-and-validate-a-project">0.6.0 — Create and validate a project</h2>
+<ul>
+<li>[x] <strong>Project scaffolding.</strong> Extend the existing CLI templates with complete starter projects for a single service and a four-level architecture. Generate a manifest, reusable element files and views. Both starters must pass strict validation, open in the viewer and refuse to overwrite existing work. Include equivalent Claude Code and Codex prompts.</li>
+<li>[x] <strong>Extended ArchiMate validation.</strong> Collect unchecked combinations from real models, publish the selected cases and expand the <a href="docs/sources.html">evidence-backed rules</a>. Exercise permitted, denied and unchecked cases in ordinary and strict modes. Publish the coverage change and keep the distinction between an unknown rule and an invalid relationship visible.</li>
+<li>[x] <strong>Actionable diagnostics.</strong> Give CLI, API and viewer users the same diagnostic code, severity, source filename, location, affected ID and suggested correction. A missing node in a view must be identifiable and fixable from the viewer without consulting server logs. Include machine-readable output for CI.</li>
+</ul>
+<h2 id="070--trace-dependencies-across-layers">0.7.0 — Trace dependencies across layers</h2>
+<ul>
+<li>[x] <strong>Impact analysis.</strong> Share one traversal implementation across the CLI, REST API, viewer and MCP. Support upstream and downstream queries, depth limits and relationship filters. Show the path, relationship direction and relevant views for each result. Handle cycles, disconnected elements and truncated results. Support keyboard navigation from search to an element, its neighbors and another view.</li>
+<li>[x] <strong>Multi-hop MCP queries.</strong> Add read-only <code>analyze_impact</code>, <code>find_path</code>, <code>trace_layers</code>, <code>find_orphans</code> and <code>get_architecture_summary</code>. Return stable IDs and project citations. Test bounded results against a running server from the <a href="docs/demo/README.html">Claude Code and Codex demo</a>. Add <code>compare_models</code> in 0.8.0 and <code>get_quality_report</code> in 0.9.0 as their underlying features ship.</li>
+</ul>
+<p>Use the order-tracking demo as a regression case. Starting at <code>runtime</code>, the result must explain the path to <code>reliable</code> through <code>tracking</code>, <code>fulfill</code> and <code>delivery</code>. Distinguish the Serving dependency from the Realization links. An architecture path alone cannot confirm an outage.</p>
+<h2 id="080--review-changes-in-git">0.8.0 — Review changes in Git</h2>
+<ul>
+<li>[x] <strong>Semantic diff.</strong> Compare two projects or exports by stable ID. Report additions, removals, renames, property edits, changed endpoints and view changes separately. Ignore YAML key ordering and distinguish layout edits from dependency changes. Provide CLI text and JSON, a GitHub Actions example that summarizes a pull request and the read-only MCP tool <code>compare_models</code> for mounted snapshots.</li>
+<li>[x] <strong>Linked architecture decision records.</strong> Provide a Markdown template with decision ID, status, context, decision and consequences. Link decisions to element and relationship IDs, expose the links in the viewer and MCP context, and report broken references. A display rename must preserve the link.</li>
+</ul>
+<p>Review two changes to the demo. Renaming Order tracking to Parcel tracking must preserve identity. Removing <code>supports</code> and its view reference must produce a dependency removal and a view change. The pull request summary must make the difference clear.</p>
+<h2 id="090--govern-and-share-models">0.9.0 — Govern and share models</h2>
+<ul>
+<li>[x] <strong>Policy as code.</strong> Define versioned YAML policies for required fields by kind, with rule IDs and warning or error severity. Support a CLI policy file and CI exit codes. A missing owner can fail a team policy while the same model still passes structural validation. Report malformed policies separately.</li>
+<li>[x] <strong>Quality dashboard.</strong> Show element, relationship and view counts, owner and description coverage, isolated elements, unchecked relationships and policy violations. Define the denominator for each percentage. Link findings to affected records and return matching results through <code>get_quality_report</code>.</li>
+<li>[x] <strong>Diagram export.</strong> Extend <a href="docs/viewer.html">existing SVG export</a> with PNG and PDF. Verify that all three formats include off-screen content, readable labels, relationship markers and explicit positions on the same reference view.</li>
+<li>[x] <strong>ArchiMate exchange.</strong> Import and export The Open Group ArchiMate Model Exchange File Format. Publish a mapping of supported concepts, properties, relationships and views. Validate exported XML against the target schema and round-trip an independently produced fixture. Preserve identity and endpoints, report unsupported data and prevent silent loss.</li>
+</ul>
+<p>See the <a href="docs/governance.html#exchange-xml">exchange mapping and limitations</a>.</p>
+<h2 id="100-rc1--freeze-public-contracts">1.0.0-rc.1 — Freeze public contracts</h2>
+<ul>
+<li>[x] <strong>Stable schema and API contracts.</strong> Publish the supported YAML schemas, normalized JSON, CLI options and exit codes, REST responses and MCP tool schemas. Define compatibility, deprecation and migration rules for 1.x. Run contract tests against all three <a href="docs/compatibility.html">existing model formats</a>, including projects created with 0.5.0. Document intentional changes and rollback steps in the <a href="docs/migration.html">migration guide</a>.</li>
+</ul>
+<p>Run the full workflow from a clean installation. Generate YAML in each assistant, validate it, inspect the same dependency through MCP and the viewer, compare a change, apply a policy and export the result. Record the tested versions and any limitations.</p>
+<h2 id="100--release-verification">1.0.0 — Release verification</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Starter projects, diagnostics and validation</td>
+<td><a href="docs/getting-started.html">Getting started</a> · <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/test_cli.py">CLI tests</a> · <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/test_models.py">Model tests</a></td>
+</tr>
+<tr>
+<td>Impact paths, layers and MCP</td>
+<td><a href="docs/demo/README.html">Live demo</a> · <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/test_demo.py">Traversal tests</a> · <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/test_mcp.py">MCP tests</a></td>
+</tr>
+<tr>
+<td>Model comparison and decisions</td>
+<td><a href="docs/mcp.html#review-two-revisions">Git review</a> · <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/test_review.py">Review tests</a></td>
+</tr>
+<tr>
+<td>Policies, quality and exchange</td>
+<td><a href="docs/governance.html">Governance guide</a> · <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/test_governance.py">Governance tests</a> · <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/frontend/test/diagram.test.js">Viewer tests</a></td>
+</tr>
+<tr>
+<td>Contracts, collaboration and discovery</td>
+<td><a href="docs/compatibility.html">Compatibility</a> · <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/test_workspace.py">Workspace tests</a></td>
+</tr>
+<tr>
+<td>Build, upgrade, performance and publication</td>
+<td><a href="docs/verification.html">Verification</a> · <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/test_release.py">Release tests</a> · <a href="https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av1.0.0">Tag workflow</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="additional-100-requirements">Additional 1.0.0 requirements</h2>
+<p>The <a href="docs/workspace.html">workspace guide</a> explains how to enable these six capabilities. Mounted YAML stays read-only.</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Acceptance criterion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Graphical diagram editing</td>
+<td>Save a layout change while preserving IDs and unrelated YAML</td>
+</tr>
+<tr>
+<td>Real-time collaboration</td>
+<td>Reconcile concurrent edits without silently losing changes</td>
+</tr>
+<tr>
+<td>Database-backed storage</td>
+<td>Round-trip a project between a database and its Git-managed files</td>
+</tr>
+<tr>
+<td>Native AI chat in the viewer</td>
+<td>Answer a question with links to the supporting model records</td>
+</tr>
+<tr>
+<td>Writable MCP operations</td>
+<td>Preview, authorize and audit a reversible change with explicit write access</td>
+</tr>
+<tr>
+<td>Cloud infrastructure discovery</td>
+<td>Preview discovered resources and reconcile them with existing IDs</td>
+</tr>
+</tbody>
+</table>
+<h2 id="propose-a-change">Propose a change</h2>
+<p>Open a <a href="https://github.com/Endeavoury/ArchiYAML/issues/new?template=feature_request.md">feature request</a> with the user's question, an example and a measurable outcome. For format changes, include an <a href="docs/architecture-decisions.html">architecture decision record</a>.</p>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../"
+          ><img
+            src="../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../documentation/">Documentation</a>
+        <a href="../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../documentation/SECURITY.html">Security</a>
+        <a href="../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

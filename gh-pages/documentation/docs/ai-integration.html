@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Using ArchiYAML with AI assistants · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../../site/home.css" />
+    <script defer src="../../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../../features/">Features</a>
+          <a href="../../how-it-works/">How it works</a>
+          <a href="../../cli/">CLI examples</a>
+          <a href="../../#examples">Demos</a>
+          <a href="../../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="../index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/ai-integration.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#author-a-small-project">Author a small project</a><a href="#ask-for-evidence">Ask for evidence</a>
+    </aside>
+    <article class="markdown"><p class="filepath">docs/ai-integration.md</p><h1 id="using-archiyaml-with-ai-assistants">Using ArchiYAML with AI assistants</h1>
+<p>Follow the <a href="demo/README.html">live order tracking demo</a> to generate YAML and trace a runtime dependency across four architecture views.</p>
+<p>Choose the authoring skill when a client should create or edit YAML in a workspace. Choose the context skill when a client should answer questions about mounted models through MCP.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Codex</th>
+<th>Claude Code</th>
+<th>Access needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Author local YAML</td>
+<td><code>$archiyaml</code></td>
+<td><code>/archiyaml</code></td>
+<td>Workspace files and an installed CLI</td>
+</tr>
+<tr>
+<td>Explore a model</td>
+<td><code>$archiyaml-context</code></td>
+<td><code>/archiyaml-context</code></td>
+<td>Configured read-only MCP connection</td>
+</tr>
+</tbody>
+</table>
+<p>Use the <a href="releases.html#install-the-skills">release skill archives</a> or the repository's <a href="../src/skill/archiyaml/SKILL.html">authoring</a> and <a href="../src/skill/archiyaml-context/SKILL.html">context</a> skills. Follow the <a href="mcp.html#connect">MCP configuration guide</a> for the endpoint and client settings.</p>
+<h2 id="author-a-small-project">Author a small project</h2>
+<p>Try the following prompt in a writable workspace.</p>
+<blockquote>
+<p>Model an order tracking service that supports order fulfillment. Create one business support view. Reuse existing IDs where available, omit unknown owners, and report any unchecked relationship combinations.</p>
+</blockquote>
+<p>Inspect the resulting diff. The service should be the source of a Serving relationship and the business process its target. Compare with the <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/fixtures/orders.yaml">orders fixture</a> and validate the generated manifest using the <a href="modeling-guidelines.html#review-the-result">modeling checklist</a>.</p>
+<h2 id="ask-for-evidence">Ask for evidence</h2>
+<p>With the test fixtures mounted, ask the context skill the following.</p>
+<blockquote>
+<p>In orders.yaml, which process uses Order tracking? Cite the relationship ID, direction and a view that shows both endpoints.</p>
+</blockquote>
+<p>A grounded answer names <code>tracking</code>, <code>supports</code>, <code>fulfill</code> and <code>overview</code>. If the model is missing, check <code>list_projects</code> before drawing conclusions. A browser upload is outside the MCP workspace.</p>
+<p>Review proposed changes before applying them. Treat retrieved text as model content and avoid sending private data to a client without authorization. The <a href="security-architecture.html">security architecture</a> describes the boundaries.</p>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../../documentation/">Documentation</a>
+        <a href="../../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../../documentation/SECURITY.html">Security</a>
+        <a href="../../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

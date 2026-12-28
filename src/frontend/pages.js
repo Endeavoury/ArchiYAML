@@ -10,6 +10,7 @@ import {
 import { basename, resolve } from "node:path";
 import { deepStrictEqual } from "node:assert";
 import { JSDOM } from "jsdom";
+import { buildSite } from "./site/build.js";
 
 const [, , input, source] = process.argv;
 const out = "dist/pages";
@@ -54,9 +55,7 @@ function publish(project, directory, yamlUrl, examples) {
 if (input && input !== "--examples") {
   publish(resolve(input), out, source);
 } else {
-  cpSync("../../site", out + "/site", { recursive: true });
-  const home = readFileSync("../../index.html", "utf8");
-  writeFileSync(out + "/index.html", home.replaceAll("gh-pages/", ""));
+  buildSite(out);
   const examples = [
     { id: "google", name: "Google", path: "google/" },
     { id: "intelligence", name: "US Intelligence", path: "intelligence/" },

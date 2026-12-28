@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080.787 279.675" width="1080.787" height="279.675" style="--bg:#f5f8ff;--fg:#0c1935;--accent:#264ee7;background:var(--bg)">
+<style>
+
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<g class="subgraph" data-id="Clients" data-label="Clients">
+  <rect x="40" y="67.26249999999999" width="136.19400000000002" height="161.8" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="40" y="67.26249999999999" width="136.19400000000002" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="52" y="81.26249999999999" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Clients</text>
+</g>
+<g class="subgraph" data-id="Server" data-label="Trusted deployment">
+  <rect x="350.86800000000005" y="40" width="497.639" height="199.675" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="350.86800000000005" y="40" width="497.639" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="362.86800000000005" y="54" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Trusted deployment</text>
+</g>
+<polyline class="edge" data-from="Browser" data-to="API" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Open YAML" points="155.007,129.71249999999998 218.19400000000002,129.71249999999998 218.19400000000002,119.1 366.86800000000005,119.1" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Agent" data-to="MCP" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="165.38100000000003,194.6125 332.86800000000005,194.6125 332.86800000000005,205.225 515.3570000000001,205.225" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Files" data-to="Models" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="832.5070000000001,176.85 902.5070000000001,176.84999999999997" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="API" data-to="Request" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Upload" points="467.3570000000001,112.94999999999999 479.3570000000001,112.94999999999999 479.3570000000001,102.45 677.9250000000001,102.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="API" data-to="Files" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Mounted project" points="467.3570000000001,125.25 479.3570000000001,125.25 479.3570000000001,148.475 641.9250000000001,148.475 641.9250000000001,170.7 677.9250000000001,170.7" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="MCP" data-to="Files" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="629.9250000000001,205.225 641.9250000000001,205.225 641.9250000000001,183 677.9250000000001,183" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Browser" data-to="API" data-label="Open YAML">
+  <rect x="226.19400000000002" y="103.1" width="74.674" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="263.531" y="118.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Open YAML</text>
+</g>
+<g class="edge-label" data-from="API" data-to="Request" data-label="Upload">
+  <rect x="547.1840000000001" y="86.44999999999999" width="50.913999999999994" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="572.6410000000001" y="101.6" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Upload</text>
+</g>
+<g class="edge-label" data-from="API" data-to="Files" data-label="Mounted project">
+  <rect x="525.8000000000001" y="132.475" width="93.68200000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="572.6410000000001" y="147.625" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Mounted project</text>
+</g>
+<g class="node" data-id="Models" data-label="Read-only mount" data-shape="cylinder">
+  <rect x="902.5070000000001" y="158.39999999999998" width="138.28000000000003" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" />
+  <line x1="902.5070000000001" y1="158.39999999999998" x2="902.5070000000001" y2="195.29999999999998" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="1040.787" y1="158.39999999999998" x2="1040.787" y2="195.29999999999998" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="971.647" cy="195.29999999999998" rx="69.14000000000001" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="971.647" cy="158.39999999999998" rx="69.14000000000001" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="971.647" y="176.84999999999997" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Read-only mount</text>
+</g>
+<g class="node" data-id="Browser" data-label="Browser" data-shape="rectangle">
+  <rect x="61.187000000000005" y="111.26249999999999" width="93.82" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="108.09700000000001" y="129.71249999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Browser</text>
+</g>
+<g class="node" data-id="Agent" data-label="MCP client" data-shape="rectangle">
+  <rect x="61.187000000000005" y="176.1625" width="104.194" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="113.284" y="194.6125" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">MCP client</text>
+</g>
+<g class="node" data-id="API" data-label="REST API" data-shape="rectangle">
+  <rect x="366.86800000000005" y="100.64999999999999" width="100.489" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="417.11250000000007" y="119.1" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">REST API</text>
+</g>
+<g class="node" data-id="MCP" data-label="MCP server" data-shape="rectangle">
+  <rect x="515.3570000000001" y="186.775" width="114.568" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="572.6410000000001" y="205.22500000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">MCP server</text>
+</g>
+<g class="node" data-id="Files" data-label="Workspace reader" data-shape="rectangle">
+  <rect x="677.9250000000001" y="158.4" width="154.582" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="755.2160000000001" y="176.85000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Workspace reader</text>
+</g>
+<g class="node" data-id="Request" data-label="Request file map" data-shape="rectangle">
+  <rect x="677.9250000000001" y="84" width="135.316" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="745.5830000000001" y="102.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Request file map</text>
+</g>
+</svg>

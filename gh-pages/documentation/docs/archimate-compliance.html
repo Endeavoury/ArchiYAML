@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ArchiMate coverage and limitations · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../../site/home.css" />
+    <script defer src="../../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../../features/">Features</a>
+          <a href="../../how-it-works/">How it works</a>
+          <a href="../../cli/">CLI examples</a>
+          <a href="../../#examples">Demos</a>
+          <a href="../../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="../index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/archimate-compliance.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#what-the-validator-checks">What the validator checks</a><a href="#reading-a-validation-result">Reading a validation result</a><a href="#extending-coverage">Extending coverage</a>
+    </aside>
+    <article class="markdown"><p class="filepath">docs/archimate-compliance.md</p><h1 id="archimate-coverage-and-limitations">ArchiMate coverage and limitations</h1>
+<p>ArchiYAML models concepts from ArchiMate® 3.2. It is an independent implementation. No certification or endorsement by The Open Group is claimed. Use the <a href="sources.html">evidence guide</a> to understand the sources behind each check.</p>
+<h2 id="what-the-validator-checks">What the validator checks</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vocabulary</td>
+<td>The <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/contract/catalog.yaml">catalog</a> distinguishes 60 element kinds, two junction variants and 11 relationship kinds.</td>
+</tr>
+<tr>
+<td>Document structure</td>
+<td>JSON schemas and Python checks cover fields, identifiers, element filenames and references.</td>
+</tr>
+<tr>
+<td>Relationships</td>
+<td>The <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/contract/rules.yaml">rule table</a> records 260 source-type, relationship-type and target-type combinations. It allows 250 and denies 10.</td>
+</tr>
+<tr>
+<td>Views</td>
+<td>Checks include referenced nodes and visible edge endpoints. Viewpoint labels describe intent. They do not enforce complete viewpoint rules.</td>
+</tr>
+<tr>
+<td>Exchange</td>
+<td>YAML resources and exported JSON use ArchiYAML's formats. A <a href="governance.html#exchange-xml">flat XML subset</a> supports interchange.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reading-a-validation-result">Reading a validation result</h2>
+<table>
+<thead>
+<tr>
+<th>Combination</th>
+<th>Ordinary validation</th>
+<th>Strict validation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Explicitly allowed</td>
+<td>Accepted if structural checks pass</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>Explicitly denied</td>
+<td>Error</td>
+<td>Error</td>
+</tr>
+<tr>
+<td>Missing from the table</td>
+<td>Warning</td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p>For example, an <code>ApplicationService</code> can serve a <code>BusinessProcess</code> in the checked subset. The reverse claim needs its own evidence. The validator does not infer a rule by reversing endpoints.</p>
+<pre><code class="language-sh">archiyaml describe Serving
+archiyaml validate tests/fixtures/orders.yaml --strict
+</code></pre>
+<p>A strict pass establishes coverage for the submitted triples. It cannot certify a system design, derive every indirect relationship or verify the real-world accuracy of model statements.</p>
+<h2 id="extending-coverage">Extending coverage</h2>
+<p>Document the exact triple, direction and evidence. Follow the <a href="CONTRIBUTING.html#update-the-yaml-contract">contract update procedure</a> and compare the result with the <a href="sources.html#relationship-evidence">pinned implementation matrix</a>. Include regression cases for the new verdict and for nearby combinations that should remain unchecked.</p>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../../documentation/">Documentation</a>
+        <a href="../../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../../documentation/SECURITY.html">Security</a>
+        <a href="../../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

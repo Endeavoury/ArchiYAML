@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Create your first ArchiYAML model · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../../site/home.css" />
+    <script defer src="../../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../../features/">Features</a>
+          <a href="../../how-it-works/">How it works</a>
+          <a href="../../cli/">CLI examples</a>
+          <a href="../../#examples">Demos</a>
+          <a href="../../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="../index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/getting-started.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#install-the-cli">Install the CLI</a><a href="#edit-yaml-from-the-cli">Edit YAML from the CLI</a><a href="#build-from-templates">Build from templates</a><a href="#check-a-complete-project">Check a complete project</a><a href="#create-diagrams-from-a-prompt">Create diagrams from a prompt</a><a href="#look-up-what-a-kind-means">Look up what a kind means</a><a href="#element-files-and-view-loading">Element files and view loading</a><a href="#contract-and-assumptions">Contract and assumptions</a><a href="#troubleshooting">Troubleshooting</a><a href="#version-migration">Version migration</a><a href="#start-from-a-complete-project">Start from a complete project</a>
+    </aside>
+    <article class="markdown"><p class="filepath">docs/getting-started.md</p><h1 id="create-your-first-archiyaml-model">Create your first ArchiYAML model</h1>
+<p><a href="#install-the-cli">Install the CLI</a> · <a href="#edit-yaml-from-the-cli">Edit YAML</a> · <a href="#build-from-templates">Build from templates</a> · <a href="#create-diagrams-from-a-prompt">Use an agent</a> · <a href="#troubleshooting">Troubleshooting</a></p>
+<h2 id="install-the-cli">Install the CLI</h2>
+<p>From the repository root with Python 3.11 or newer, create a virtual environment and install the CLI.</p>
+<pre><code class="language-sh">python -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+</code></pre>
+<p>For a first diagram, copy the <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/fixtures/orders.yaml">orders.yaml</a> example and its elements, change the display names and resolve the overview. The output contains the concepts and presentation settings for this view.</p>
+<pre><code class="language-sh">mkdir first
+cp -r tests/fixtures/orders-elements first/
+cp -n tests/fixtures/orders.yaml first/architecture.yaml
+archiyaml validate first/architecture.yaml --strict
+archiyaml view first/architecture.yaml overview --json &gt; first.json
+</code></pre>
+<h2 id="edit-yaml-from-the-cli">Edit YAML from the CLI</h2>
+<p>Use the copy in <code>first/</code> from the previous step. Commands default to <code>architecture.yaml</code> in the current directory. For a different file, specify its path before the ID, as in <code>archiyaml edit object orders.yaml tracking --title &quot;Shipment tracking&quot;</code>. An object is an element, and a relation connects two IDs. Use <code>archiyaml types</code> to find kinds and <code>archiyaml describe Serving</code> to check the direction of a relationship.</p>
+<pre><code class="language-sh">cd first
+archiyaml
+archiyaml list object
+archiyaml list relation
+archiyaml add object alerts --kind ApplicationService --title &quot;Order alerts&quot; --view overview
+archiyaml edit object alerts --owner logistics --description &quot;Notify customers about delivery changes&quot;
+archiyaml add relation notifies --kind Serving --source alerts --target fulfill --view overview
+archiyaml edit relation notifies --title &quot;Send delivery updates&quot;
+archiyaml validate --strict
+</code></pre>
+<p>Run <code>archiyaml</code> in a terminal to see project counts and common commands. Lists adjust to the terminal width. Set <code>NO_COLOR=1</code> for monochrome output. Pipes and redirected files receive plain text, and <code>--json</code> produces unstyled JSON.</p>
+<p>The commands also accept <code>element</code> and <code>relationship</code>. Editing a title keeps the ID and filename. Use <code>--view</code> once for each existing view that should show the record. A view must include both endpoints before it can show a relationship. Omitting <code>--view</code> leaves view membership unchanged.</p>
+<p>Preview a deletion with <code>--dry-run</code>. By default, deletion stops when a relationship or view still references the ID. Use <code>--cascade</code> to remove dependent relationships and their view entries as well. The following preview shows what deleting the object would affect. The last two commands remove the records individually.</p>
+<pre><code class="language-sh">archiyaml delete object alerts --cascade --dry-run
+archiyaml delete relation notifies --cascade
+archiyaml delete object alerts --cascade
+cd ..
+</code></pre>
+<p>All changes are validated before writing. Add <code>--strict</code> to reject unchecked relationship rules. The CLI works with single-file models and projects with separate element files. It retains comments where possible, but YAML formatting can change. Run <code>archiyaml edit --help</code> for field options.</p>
+<h3 id="open-yaml-in-vi">Open YAML in vi</h3>
+<p>From a project directory, run <code>archiyaml edit</code> to open <code>architecture.yaml</code> in <code>vi</code>. Supply a filename to edit a different model. To focus on one object or relationship, give its ID and omit the field flags.</p>
+<pre><code class="language-sh">cd first
+archiyaml edit
+archiyaml edit object tracking
+archiyaml edit relation supports
+cd ..
+</code></pre>
+<p>Press <code>i</code> to insert text, then press <code>Esc</code> and type <code>:wq</code> followed by Enter to save and exit. Use <code>:q!</code> to discard unsaved changes. The CLI opens a temporary copy, validates the resulting model and checks for concurrent changes before replacing the original. If validation fails, it prints the path to a recovery draft. When editing a single record, keep its ID unchanged.</p>
+<p>The default editor requires <code>vi</code> on your <code>PATH</code>. To select another editor, use <code>archiyaml config set editor nvim</code>. See the <a href="cli.html">terminal guide</a> for interactive browsing, views, snapshots and undo. Field flags such as <code>--title</code> or <code>--owner</code> still apply updates directly. Use <code>--dry-run</code> to validate an edit without applying it.</p>
+<h2 id="build-from-templates">Build from templates</h2>
+<p>Create a project directory from the repository root. The CLI creates a project and two separate element files. The <a href="resources.html">resource guide</a> explains the structure and compares it with Kubernetes and Backstage.</p>
+<pre><code class="language-sh">mkdir -p models/orders-demo
+cd models/orders-demo
+archiyaml init my-model.yaml
+archiyaml template BusinessProcess --name fulfill --title &quot;Fulfill order&quot; --output elements/fulfill.yaml
+archiyaml template ApplicationService --name tracking --title &quot;Order tracking&quot; --owner order-platform --lifecycle pilot --output elements/tracking.yaml
+</code></pre>
+<p>See <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/fixtures/enterprise-elements/tracking.yaml">the service file</a> for tags, ownership and output. Replace sample data with your own values. Keep <code>metadata.name</code> equal to the filename without <code>.yaml</code>. Change <code>metadata.title</code> to rename the element on a diagram.</p>
+<p>Use the following content for <code>my-model.yaml</code>. The two views share <code>tracking.yaml</code>. The Serving relationship references the stable IDs.</p>
+<pre><code class="language-yaml">apiVersion: archiyaml/v1
+kind: Architecture
+metadata:
+  name: orders
+  title: Order fulfillment
+  labels: {domain: logistics}
+spec:
+  archimate: '3.2'
+  owner: order-platform
+  elements: elements
+  relationships:
+    - apiVersion: archiyaml/v1
+      kind: Serving
+      metadata:
+        name: supports
+      spec:
+        source: tracking
+        target: fulfill
+  views:
+    - apiVersion: archiyaml/v1
+      kind: View
+      metadata:
+        name: overview
+        title: Business support
+      spec:
+        direction: TB
+        nodes: [fulfill.yaml, tracking.yaml]
+        edges: [{ref: supports}]
+    - apiVersion: archiyaml/v1
+      kind: View
+      metadata:
+        name: services
+        title: Service inventory
+      spec:
+        nodes: [tracking.yaml]
+        edges: []
+</code></pre>
+<pre><code class="language-sh">archiyaml validate my-model.yaml --strict
+archiyaml export my-model.yaml --json &gt; my-model.json
+archiyaml view my-model.yaml services --json
+</code></pre>
+<p>Open the <a href="viewer.html">viewer</a> and choose <strong>Open YAML</strong>. Select the entire <code>models/orders-demo</code> folder. Switch between <strong>Business support</strong> and <strong>Service inventory</strong> to see the same service in both views.</p>
+<h2 id="check-a-complete-project">Check a complete project</h2>
+<p>Return to the repository root for these commands.</p>
+<pre><code class="language-sh">archiyaml validate tests/fixtures/orders.yaml --strict
+archiyaml export tests/fixtures/orders.yaml --json
+archiyaml view tests/fixtures/orders.yaml overview --json
+</code></pre>
+<p>Compare <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/fixtures/orders.json">model JSON</a> with <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/fixtures/overview.json">resolved view JSON</a>.</p>
+<h2 id="create-diagrams-from-a-prompt">Create diagrams from a prompt</h2>
+<p>Follow the <a href="#install-the-cli">installation steps</a> to install ArchiYAML. Launch Codex or Claude Code from this checkout with the virtual environment active. Both discover the same <a href="../src/skill/archiyaml/SKILL.html">project skill</a>. MCP is optional.</p>
+<p>In Codex, try this prompt.</p>
+<pre><code class="language-text">$archiyaml Create models/orders. The Order tracking application service supports the Fulfill order business process. Show both in an overview. Validate strictly.
+</code></pre>
+<p>In Claude Code, use the same prompt with <code>/archiyaml</code>, or extend the result.</p>
+<pre><code class="language-text">/archiyaml Add a service inventory view to models/orders/architecture.yaml. Reuse Order tracking and keep the overview intact.
+</code></pre>
+<p>The agent interprets the prompt and writes local files. The creation helper accepts an architecture/v1 model on stdin and refuses existing output directories. Open <code>models/orders</code> in the viewer or check the result locally.</p>
+<pre><code class="language-sh">archiyaml validate models/orders/architecture.yaml --strict
+archiyaml view models/orders/architecture.yaml overview --json
+</code></pre>
+<h2 id="look-up-what-a-kind-means">Look up what a kind means</h2>
+<p>The <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/contract/kinds.json">kind index</a> gives software a definition, modeling question, example, comparison and source page for each ArchiMate kind. Look up a single kind or send a model with its vocabulary to another tool.</p>
+<pre><code class="language-sh">archiyaml describe ApplicationService
+archiyaml describe archiyaml://catalog/archimate/3.2/Serving
+archiyaml export tests/fixtures/orders.yaml --with-context &gt; orders-context.json
+archiyaml view tests/fixtures/orders.yaml overview --with-context &gt; overview-context.json
+</code></pre>
+<p>With <code>--with-context</code>, read the original JSON from <code>data</code> and look up each record's <code>type</code> in <code>kinds</code>. A view includes only the kinds it uses. See the <a href="interfaces.html#kind-context">integration guide</a> for field meanings.</p>
+<h2 id="element-files-and-view-loading">Element files and view loading</h2>
+<p>The <code>spec.elements</code> field (<code>elements</code> in compact files) names a directory beside the project file. Each element or junction lives directly inside it as <code>&lt;id&gt;.yaml</code>. For example, <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/fixtures/orders.yaml">orders.yaml</a> names <code>orders-elements</code> and loads <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/fixtures/orders-elements/fulfill.yaml">fulfill.yaml</a> and <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/fixtures/orders-elements/tracking.yaml">tracking.yaml</a>. Use plain filenames, without paths or symlinks. Change the display name in one file to update every view.</p>
+<p>For custom presentation, replace a filename in <code>nodes</code> with a mapping such as <code>{file: tracking.yaml, style: {fill: '#bde'}}</code>. See <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/tests/fixtures/enterprise.yaml">explicit bounds</a> for an example.</p>
+<p>The <code>view</code> command checks the project structure, then reads only the element files named by that view. It checks the selected edges and their visible endpoints. Run <code>validate</code> before committing. It checks every <code>.yaml</code> file in the element directory, all relationships and all views, including global IDs and junction degree. <code>export</code> also loads the complete project.</p>
+<h2 id="contract-and-assumptions">Contract and assumptions</h2>
+<ul>
+<li>Use UTF-8 YAML with unique string keys. Quote dates, numeric-looking strings and YAML booleans such as <code>'on'</code>. PyYAML resolves plain scalars before validation. Aliases, explicit tags, duplicate keys and non-JSON values are rejected.</li>
+<li>Keep IDs unique across model, elements, junctions, relationships and views. Use <code>^[a-z][a-z0-9._-]*$</code>. Rename by editing <code>metadata.title</code> (<code>name</code> in compact files). Supply nonblank names except on relationships and junctions, where they are optional.</li>
+<li>Model, elements, relationships and views accept optional <code>metadata.description</code> text and a <code>spec.properties</code> object containing JSON values. Keep presentation in views. See the <a href="reference.html">type reference</a> for all 73 snippets, directions and relationship attributes.</li>
+<li>Each view requires <code>nodes</code> and <code>edges</code> arrays. Include each reference once per view. Show both endpoints for every displayed edge. Supply optional <code>viewpoint</code> text, <code>direction</code> (<code>TB</code>, <code>BT</code>, <code>LR</code>, <code>RL</code>) and JSON object <code>style</code> on views, with optional style overrides on nodes and edges.</li>
+<li>Omit coordinates for automatic layout in the viewer. Node <code>bounds</code> contain numeric <code>x</code>, <code>y</code>, positive <code>width</code> and <code>height</code>. Edge <code>bendpoints</code> are ordered <code>{x, y}</code> pairs. Coordinates use logical units with the origin at top left.</li>
+<li>For editor completion, add <code># yaml-language-server: $schema=./src/contract/project.schema.json</code> atop a root project and <code># yaml-language-server: $schema=../src/contract/element.schema.json</code> atop an element file. Adjust the relative path for other directories. Reference checks and legality checks run in the CLI.</li>
+</ul>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p>If you remove <code>fulfill</code> from the overview while keeping the Serving edge, validation reports the missing target.</p>
+<pre><code class="language-text">errors tests/fixtures/orders.yaml: $.views[0].edges[0] (id=overview): Show target fulfill or hide supports
+</code></pre>
+<p>Restore <code>fulfill.yaml</code> in that view's nodes or remove the edge from its edges. The underlying relationship can stay.</p>
+<p>Errors return nonzero. JSON goes to stdout and diagnostics to stderr. Unknown triples produce <code>unchecked</code> warnings. Pass <code>--strict</code> to validate, export or view to make these fatal. Verified denials always fail. Read the <a href="sources.html">coverage limits</a> before relying on strict mode.</p>
+<h2 id="version-migration">Version migration</h2>
+<p>New projects use <code>apiVersion: archiyaml/v1</code> with <code>kind: Architecture</code> and <code>spec.archimate: '3.2'</code>. Compact <code>architecture/v2</code> projects and self-contained <code>architecture/v1</code> models remain readable. JSON exports use the self-contained model format. See the <a href="resources.html">field mapping</a> to migrate one file at a time.</p>
+<p>To migrate v1, move each item in <code>elements</code> into <code>elements/&lt;id&gt;.yaml</code> as a single mapping without the list dash. Set <code>elements: elements</code> and <code>format: architecture/v2</code>. Replace node entries like <code>{ref: tracking}</code> with <code>tracking.yaml</code>. For styled nodes replace <code>ref: tracking</code> with <code>file: tracking.yaml</code> and keep other fields. Preserve relationship IDs, endpoints and edge references. Validate the migrated project and compare its resolved views with the originals.</p>
+<h2 id="start-from-a-complete-project">Start from a complete project</h2>
+<p>Run <code>archiyaml scaffold service models/service</code> for one view or <code>archiyaml scaffold layered models/delivery</code> for four views. Both require a new directory. Use <code>archiyaml validate models/delivery/architecture.yaml --json --strict</code> for machine-readable diagnostics. Exit code 1 indicates errors. Locations refer to the normalized project unless parsing failed in a source file.</p>
+<p>In Claude Code ask <code>/archiyaml Scaffold a layered project at models/delivery and validate strictly</code>. In Codex use <code>$archiyaml Scaffold a layered project at models/delivery and validate strictly</code>.</p>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../../documentation/">Documentation</a>
+        <a href="../../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../../documentation/SECURITY.html">Security</a>
+        <a href="../../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

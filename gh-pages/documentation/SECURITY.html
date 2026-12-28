@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ArchiYAML security policy · ArchiYAML documentation</title>
+    <meta
+      name="description"
+      content="Model enterprise architecture in YAML. Scroll through seven ArchiMate layers, inspect the YAML and explore two live examples."
+    />
+    <link rel="icon" href="../brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../site/home.css" />
+    <script defer src="../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../"
+          ><img
+            src="../brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../features/">Features</a>
+          <a href="../how-it-works/">How it works</a>
+          <a href="../cli/">CLI examples</a>
+          <a href="../#examples">Demos</a>
+          <a href="../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside><a href="index.html">← All documentation</a>
+      <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/SECURITY.md">View on GitHub ↗</a>
+<h2>On this page</h2><a href="#report-a-vulnerability">Report a vulnerability</a><a href="#choose-a-release">Choose a release</a><a href="#security-status-by-release">Security status by release</a><a href="#protect-architecture-data">Protect architecture data</a><a href="#github-security-checks">GitHub security checks</a>
+    </aside>
+    <article class="markdown"><p class="filepath">SECURITY.md</p><h1 id="archiyaml-security-policy">ArchiYAML security policy</h1>
+<h2 id="report-a-vulnerability">Report a vulnerability</h2>
+<p><a href="https://github.com/Endeavoury/ArchiYAML/security/advisories/new">Report a vulnerability privately on GitHub</a>. Sign in to submit a report. Keep vulnerability details out of public issues, discussions and pull requests.</p>
+<p>Include the affected version or commit, the component and deployment method, the impact, and steps to reproduce the problem. Use a minimal example with synthetic data. Remove credentials, private model data and identifying details from logs and screenshots.</p>
+<h2 id="choose-a-release">Choose a release</h2>
+<p>Use the <a href="https://github.com/Endeavoury/ArchiYAML/releases/latest">latest stable release</a> and check <a href="https://github.com/Endeavoury/ArchiYAML/security/advisories">published security advisories</a> for affected versions and fixes. Follow the <a href="docs/releases.html">release guide</a> to verify downloaded files against <code>SHA256SUMS</code>.</p>
+<h2 id="security-status-by-release">Security status by release</h2>
+<p>The audit column records npm and Python checks at the original release date. These results do not certify the <a href="docs/releases.html#historical-builds">historical rebuilds</a>. A pass means neither tool reported known vulnerabilities in the dependencies it checked. It does not cover operating system packages in container images or advisories published later.</p>
+<table>
+<thead>
+<tr>
+<th>Release</th>
+<th>Dependency audits</th>
+<th>Browser uploads</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.4">2.6.4</a></td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/actions/runs/52321919676">Passed</a></td>
+<td>In memory</td>
+<td>Upgrade from 2.6.2 for the dependency updates and new product site.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/tree/v2.6.3">2.6.3</a> (source only)</td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/actions/runs/52314632534">Passed</a></td>
+<td>In memory</td>
+<td>Update pinned MCP installations to 2.4.1 or later within the 2.x series.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.2">2.6.2</a></td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/actions/runs/51881949251">Passed</a></td>
+<td>In memory</td>
+<td>Refresh pinned Python dependencies to meet the <a href="CHANGELOG.html#262">updated minimum versions</a>.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.1">2.6.1</a></td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av2.6.1">Check tag audit</a></td>
+<td>In memory</td>
+<td>Review the <a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.1">release notes</a> before deploying.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.0">2.6.0</a></td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av2.6.0">Check tag audit</a></td>
+<td>In memory</td>
+<td>Review the <a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.0">release notes</a> before deploying.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.5.0">2.5.0</a></td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av2.5.0">Check tag audit</a></td>
+<td>In memory</td>
+<td>Review the <a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.5.0">release notes</a> before deploying.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.4.0">2.4.0</a></td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av2.4.0">Check tag audit</a></td>
+<td>In memory</td>
+<td>Review the <a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.4.0">release notes</a> before deploying.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.3.0">2.3.0</a></td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av2.3.0">Check tag audit</a></td>
+<td>In memory</td>
+<td>Review the <a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.3.0">release notes</a> before deploying.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.2.0">2.2.0</a></td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av2.2.0">Check tag audit</a></td>
+<td>In memory</td>
+<td>Review the <a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.2.0">release notes</a> before deploying.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.1.0">2.1.0</a></td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av2.1.0">Check tag audit</a></td>
+<td>In memory</td>
+<td>Review the <a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.1.0">release notes</a> before deploying.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.0.0">2.0.0</a></td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/actions/runs/51450694731">Passed</a></td>
+<td>In memory</td>
+<td>Review renamed environment variables and validate a copy of each <a href="docs/migration.html#rename-the-cli-and-resource-namespace">migrated project</a>.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v1.1.0">1.1.0</a></td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/actions/runs/51327013150">Passed</a></td>
+<td>In memory</td>
+<td>Keep local CLI history and snapshot storage private.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v1.0.1">1.0.1</a></td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av1.0.1">Check tag audit</a></td>
+<td>In memory</td>
+<td>Choose SVG, PNG or PDF from a single Export button in the viewer.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v1.0.0">1.0.0</a></td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml?query=branch%3Av1.0.0">Check tag audit</a></td>
+<td>In memory</td>
+<td>Stabilize CLI, REST and MCP contracts and improve workspace, policy and exchange checks.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v1.0.0-rc.1">1.0.0-rc.1</a></td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/actions/runs/51149557958">Passed</a></td>
+<td>In memory</td>
+<td>Preview SQLite collaboration, local MCP editing, AI chat and AWS inventory reconciliation.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v0.9.0">0.9.0</a></td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/actions/runs/51148261463">Passed</a></td>
+<td>In memory</td>
+<td>Add policy checks, quality reports, diagram downloads and ArchiMate XML exchange.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v0.8.0">0.8.0</a></td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/actions/runs/51147521984">Passed</a></td>
+<td>In memory</td>
+<td>Compare models by stable ID and link architectural decisions to records.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v0.7.0">0.7.0</a></td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/actions/runs/51147132990">Passed</a></td>
+<td>In memory</td>
+<td>Trace bounded dependency paths across layers with the CLI, API, viewer and five new MCP tools.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v0.6.0">0.6.0</a></td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/actions/runs/51146743337">Passed</a></td>
+<td>In memory</td>
+<td>Add project starters, structured diagnostics and verified relationship checks.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v0.5.0">0.5.0</a></td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/actions/runs/50941481485/job/157258389163">Passed</a></td>
+<td>In memory</td>
+<td>Use this release for the updated Python dependencies and container images.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v0.4.1">0.4.1</a></td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/actions/runs/50937424817/job/157244737532">Passed</a></td>
+<td>In memory</td>
+<td>Upgrade for the dependency updates in 0.5.0.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v0.4.0">0.4.0</a></td>
+<td>No release audit recorded</td>
+<td>Temporary files</td>
+<td>Upgrade before accepting uploads.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v0.2.1">0.2.1</a></td>
+<td>No release audit recorded</td>
+<td>Temporary files</td>
+<td>Upgrade before accepting uploads.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v0.2.0">0.2.0</a></td>
+<td>No release audit recorded</td>
+<td>Temporary files</td>
+<td>Upgrade before accepting uploads.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/archiyaml-v0.1.0">0.1.0</a></td>
+<td>No release audit recorded</td>
+<td>Temporary files</td>
+<td>Upgrade before accepting uploads.</td>
+</tr>
+</tbody>
+</table>
+<p>Starting with 0.4.1, the API resolves uploaded filenames in memory. Earlier releases used uploader-supplied names to create directories and write files in a temporary directory.</p>
+<h2 id="protect-architecture-data">Protect architecture data</h2>
+<ul>
+<li><strong>API and MCP</strong> — Read access is unauthenticated. Optional layout writes require a bearer token. Keep both on a trusted network and mount only the projects you intend to share, read-only. Anyone who can reach the services can read mounted models and their properties. See the <a href="docs/mcp.html">MCP guide</a>.</li>
+<li><strong>Browser uploads</strong> — The API limits each upload request to 8 MiB and 1,000 YAML files. It resolves references only within that request. Uploaded projects are unavailable through MCP.</li>
+<li><strong>Static sites</strong> — Review the full exported model before publishing. Visitors can download the JSON, including properties that a diagram may omit. See the <a href="docs/viewer.html#github-pages">static viewer guide</a>.</li>
+</ul>
+<h2 id="github-security-checks">GitHub security checks</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Coverage</th>
+<th>When it runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CodeQL</td>
+<td>Python, JavaScript, TypeScript and GitHub Actions workflows</td>
+<td>GitHub default code scanning</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/.github/workflows/test.yml">Dependency Review</a></td>
+<td>Fails the check for newly introduced vulnerabilities rated low or higher</td>
+<td>Pull requests</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/.github/workflows/security.yml">Dependency audit</a></td>
+<td>Checks the npm lockfile including development dependencies, and the Python 3.12 environment including API and test dependencies</td>
+<td>Daily, on demand and during CI</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/.github/dependabot.yml">Dependabot</a></td>
+<td>Proposes updates for Python and npm packages, Docker base images and GitHub Actions</td>
+<td>Daily for Python and npm, weekly for Docker and Actions</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/.github/workflows/test.yml">release workflow</a> blocks publication if the dependency audit fails. A passing audit covers known advisories for the package versions checked at that time. Other platforms and later installations may resolve different dependency versions. Review update proposals for compatibility and rerun the checks before merging.</p>
+</article>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../"
+          ><img
+            src="../brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../documentation/">Documentation</a>
+        <a href="../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../documentation/SECURITY.html">Security</a>
+        <a href="../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>
