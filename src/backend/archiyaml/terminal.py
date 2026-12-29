@@ -96,7 +96,7 @@ def home(model=None):
         ("Git", "git   changes   blame"),
         ("Maintain", "bulk   migrate   upgrade   format   lsp"),
         ("Catalog", "types   describe   template   templates   wizard"),
-        ("Projects", "init   scaffold   export   import-xml   export-xml"),
+        ("Projects", "init   chat   scaffold   export   import-xml   export-xml"),
         ("Workspace", "db-init   db-export   db-history   db-restore   editor"),
         ("Inventory", "discover-aws"),
     ):

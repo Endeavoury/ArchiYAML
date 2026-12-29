@@ -109,6 +109,22 @@ def command_parser():
     commands = parser.add_subparsers(
         dest="command", required=True, title="Commands", metavar="COMMAND"
     )
+    chat = commands.add_parser(
+        "chat", help="Design an architecture with an AI assistant"
+    )
+    chat.add_argument(
+        "operation", choices=["setup"], nargs="?", help="Configure a provider and model"
+    )
+    chat.add_argument(
+        "--file", type=Path, help="Start from a model after confirming disclosure"
+    )
+    chat.add_argument(
+        "-o",
+        "--output",
+        type=Path,
+        default=Path("chat-model"),
+        help="New project directory for /save",
+    )
     add_commands(commands)
     starter = commands.add_parser("scaffold", help="Create a sample project with views")
     starter.add_argument("starter", choices=["service", "layered"])
@@ -237,6 +253,10 @@ def main(argv=None):
             return 1
     args = parser.parse_args(extra.normalize(argv))
     try:
+        if args.command == "chat":
+            from .chat import run
+
+            return run(args)
         if args.command == "describe" and args.id:
             args.resource = args.kind
             return queries.inspect(args)

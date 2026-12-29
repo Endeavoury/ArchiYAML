@@ -13,6 +13,10 @@ archiyaml ui
 
 In the full-screen interface, use the arrows or `j` and `k` to navigate. Press Tab for relationships and views, `/` to search, `a` to create, `e` to edit YAML, `d` to delete, `u` to undo or `q` to quit. The interface requires a terminal with Python curses support.
 
+## Draft a model in chat
+
+Run `archiyaml chat` to start an interactive session. The [chat guide](chat.md) covers setup, model review and saving to a new directory.
+
 ## Scan a codebase
 
 Run `archiyaml scan` from your source directory. Open the **Application Structure Viewpoint** in the generated project to see what the applications do, which data they handle and which services a UI calls. This is the default starting in 2.6.1. See the [project scanner](scanner.md) for a runnable example and diagram.

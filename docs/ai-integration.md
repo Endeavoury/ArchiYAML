@@ -1,5 +1,7 @@
 # Using ArchiYAML with AI assistants
 
+To create a model directly in your terminal, [configure ArchiYAML Chat](chat.md) and choose a provider. The guides below cover integrations with external coding assistants.
+
 Follow the [live order tracking demo](demo/README.md) to generate YAML and trace a runtime dependency across four architecture views.
 
 Choose the authoring skill when a client should create or edit YAML in a workspace. Choose the context skill when a client should answer questions about mounted models through MCP.

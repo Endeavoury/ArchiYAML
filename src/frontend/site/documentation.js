@@ -47,6 +47,7 @@ const sections = [
       "CLI & scanner": ["docs/cli", "docs/scanner", "docs/commands"],
       "API & integrations": ["docs/interfaces", "docs/api", "docs/mcp"],
       "AI assistants": [
+        "docs/chat",
         "docs/ai-integration",
         "docs/demo/README",
         "src/skill/archiyaml/SKILL",

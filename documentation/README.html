@@ -72,7 +72,7 @@
         <div class="library" role="navigation" aria-label="Documentation">
           <div class="search-bar">
             <label hidden><svg aria-hidden="true"><use href="../site/icons.svg#search"/></svg><input type="search" aria-label="Search by topic, title or file path" placeholder="Search documentation" /></label>
-            <p role="status">129 documents</p>
+            <p role="status">130 documents</p>
           </div>
           <div class="parents">
             <a href="index.html">Documentation</a>
@@ -111,8 +111,9 @@
 <a href="docs/api.html"><strong>ArchiYAML HTTP API</strong><small>docs/api.md</small></a>
 <a href="docs/mcp.html"><strong>Architecture context for MCP agents</strong><small>docs/mcp.md</small></a></div>
   </details><details data-topic="ai-assistants">
-    <summary><span>AI assistants</span><small>4</small></summary>
-    <div class="catalog"><a href="docs/ai-integration.html"><strong>Using ArchiYAML with AI assistants</strong><small>docs/ai-integration.md</small></a>
+    <summary><span>AI assistants</span><small>5</small></summary>
+    <div class="catalog"><a href="docs/chat.html"><strong>Draft a model with ArchiYAML Chat</strong><small>docs/chat.md</small></a>
+<a href="docs/ai-integration.html"><strong>Using ArchiYAML with AI assistants</strong><small>docs/ai-integration.md</small></a>
 <a href="docs/demo/README.html"><strong>Generate YAML in Claude Code or Codex and query it over MCP</strong><small>docs/demo/README.md</small></a>
 <a href="src/skill/archiyaml/SKILL.html"><strong>Author ArchiYAML</strong><small>src/skill/archiyaml/SKILL.md</small></a>
 <a href="src/skill/archiyaml-context/SKILL.html"><strong>Read architecture context</strong><small>src/skill/archiyaml-context/SKILL.md</small></a></div>
@@ -270,7 +271,7 @@
         <a href="index.html#getting-started">Getting started</a>
         <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/README.md">View on GitHub ↗</a>
       </div>
-      <details class="outline"><summary>On this page</summary><a href="#how-it-works">How it works</a><a href="#explore-26">Explore 2.6</a><a href="#quick-start">Quick start</a><a href="#example">Example</a><a href="#explore-both-examples">Explore both examples</a><a href="#documentation">Documentation</a><a href="#development">Development</a><a href="#contribute">Contribute</a><a href="#license">License</a></details>
+      <details class="outline"><summary>On this page</summary><a href="#how-it-works">How it works</a><a href="#explore-26">Explore 2.6</a><a href="#quick-start">Quick start</a><a href="#draft-a-model-in-the-terminal">Draft a model in the terminal</a><a href="#example">Example</a><a href="#explore-both-examples">Explore both examples</a><a href="#documentation">Documentation</a><a href="#development">Development</a><a href="#contribute">Contribute</a><a href="#license">License</a></details>
       <article class="markdown"><p class="filepath">README.md</p><h1 id="archiyaml">ArchiYAML</h1>
 <p><a href="https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml"><img src="https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml/badge.svg?branch=master" alt="CI/CD"></a>
 <a href="https://github.com/Endeavoury/ArchiYAML/releases/latest"><img src="https://img.shields.io/github/v/release/Endeavoury/ArchiYAML" alt="Latest release"></a>
@@ -331,6 +332,11 @@ archiyaml view example/google/google.yaml overview --json
 archiyaml impact docs/demo/orders.yaml runtime --target reliable
 </code></pre>
 <p>Run <code>archiyaml</code> in your project directory for an overview. Commands use <code>./architecture.yaml</code> by default. Run <a href="docs/getting-started.html#open-yaml-in-vi"><code>archiyaml edit</code></a> to open the model in <code>vi</code>. To specify another model, use a command such as <code>archiyaml list object example/google/google.yaml</code>. The <a href="docs/getting-started.html#edit-yaml-from-the-cli">CLI editing walkthrough</a> shows how to add, edit and delete objects and relationships in a copy of a project.</p>
+<h2 id="draft-a-model-in-the-terminal">Draft a model in the terminal</h2>
+<p>The development version includes <a href="docs/chat.html">ArchiYAML Chat</a>. After <a href="docs/installation.html">installing from source</a>, run the following command and choose OpenAI, Claude, Gemini or an OpenAI-compatible endpoint.</p>
+<pre><code class="language-sh">archiyaml chat
+</code></pre>
+<p>Describe a system, inspect the validated YAML with <code>/show</code> and save a new project with <code>/save orders</code>. Run <code>archiyaml chat setup</code> to switch providers.</p>
 <h2 id="example">Example</h2>
 <p><a href="docs/kinds/ApplicationService/README.html#example">Order tracking</a> provides a service to <a href="docs/kinds/BusinessProcess/README.html#example">Fulfill order</a>. The <a href="docs/kinds/Serving/README.html#example">Serving relationship</a> points from the provider to the process that uses it.</p>
 <p>Browse <a href="docs/kinds/README.html">all 73 ArchiMate guides and YAML examples</a> or go directly to <a href="docs/kinds/README.html#junctions">junctions</a> and <a href="docs/kinds/README.html#relationships">relationships</a>.</p>

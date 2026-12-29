@@ -10,6 +10,7 @@ See the [terminal walkthrough](cli.md), [project scanner](scanner.md), [Git revi
 
 | Command | Purpose | Options |
 | --- | --- | --- |
+| `chat` | [Draft a model with an AI assistant](chat.md) or configure a provider with `chat setup` | `--file` `-o/--output` |
 | `scan` | Infer application structure or generate a dependency inventory | `-o/--output` `--packages` `--local-only` `--dry-run` |
 | `init` | Create an empty project or select a starter with `--template` | `--template` |
 | `scaffold` | Create a sample project with views | — |

@@ -9,6 +9,7 @@ Run commands from the repository root after completing the [development setup](C
 | Area | Command | What it exercises |
 | --- | --- | --- |
 | Backend | `python -m pytest -q` | Python model loading, validation, CLI, REST, MCP and package checks in `tests/test_*.py` |
+| Terminal chat | `python -m pytest -q tests/test_chat.py` | First-run setup, a loopback HTTP provider, simulated hosted responses, validation retries and safe saves. No API credentials are required. |
 | Documentation | `python -m pytest -q tests/test_documentation.py` | Local Markdown links and headings, CLI example syntax and command options, the scanner diagram, release links and VS Code versions |
 | API boundaries | `python -m pytest -q tests/test_api.py tests/test_mcp.py` | Invalid requests, workspace isolation and tool responses |
 | Release | `python -m pytest -q tests/test_release.py` | Versions, security entry, skill archives and chart checks when Helm is installed |

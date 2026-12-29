@@ -19,6 +19,7 @@ If you prefer to read a finished model first, [explore the example projects](exa
 | Automate checks | [CLI walkthrough](cli.md) | [Command reference](commands.md) |
 | Collaborate on a model | [Shared workspace](workspace.md) | [Configuration](configuration.md) |
 | Connect an application | [Interfaces](interfaces.md) | [REST API](api.md) |
+| Draft a model in the terminal | [ArchiYAML Chat](chat.md) | [Modeling guidelines](modeling-guidelines.md) |
 | Connect an AI assistant | [AI integration](ai-integration.md) | [MCP tools](mcp.md) |
 | Upgrade an installation | [Compatibility](compatibility.md) | [Migration guide](migration.md) |
 

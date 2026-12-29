@@ -141,6 +141,22 @@
         "--format"
       ]
     ],
+    "chat": [
+      [
+        "-h",
+        "--help"
+      ],
+      [
+        "operation"
+      ],
+      [
+        "--file"
+      ],
+      [
+        "-o",
+        "--output"
+      ]
+    ],
     "clone": [
       [
         "-h",

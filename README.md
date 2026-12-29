@@ -53,6 +53,16 @@ archiyaml impact docs/demo/orders.yaml runtime --target reliable
 
 Run `archiyaml` in your project directory for an overview. Commands use `./architecture.yaml` by default. Run [`archiyaml edit`](docs/getting-started.md#open-yaml-in-vi) to open the model in `vi`. To specify another model, use a command such as `archiyaml list object example/google/google.yaml`. The [CLI editing walkthrough](docs/getting-started.md#edit-yaml-from-the-cli) shows how to add, edit and delete objects and relationships in a copy of a project.
 
+## Draft a model in the terminal
+
+The development version includes [ArchiYAML Chat](docs/chat.md). After [installing from source](docs/installation.md), run the following command and choose OpenAI, Claude, Gemini or an OpenAI-compatible endpoint.
+
+```sh
+archiyaml chat
+```
+
+Describe a system, inspect the validated YAML with `/show` and save a new project with `/save orders`. Run `archiyaml chat setup` to switch providers.
+
 ## Example
 
 [Order tracking](docs/kinds/ApplicationService/README.md#example) provides a service to [Fulfill order](docs/kinds/BusinessProcess/README.md#example). The [Serving relationship](docs/kinds/Serving/README.md#example) points from the provider to the process that uses it.
