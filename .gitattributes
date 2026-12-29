@@ -10,3 +10,4 @@ google/** -text linguist-generated=true
 how-it-works/** -text linguist-generated=true
 intelligence/** -text linguist-generated=true
 assets/fonts/LICENSE -whitespace
+releases/** -text linguist-generated=true

@@ -4,6 +4,7 @@ import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { JSDOM } from "jsdom";
 import { parse, stringify } from "yaml";
+import { releases } from "./releases.js";
 import { documentation } from "./documentation.js";
 
 const read = (file) => readFileSync(file, "utf8");
@@ -263,4 +264,5 @@ export function buildSite(out) {
   execFileSync("archiyaml", ["validate", "../../" + manifest, "--strict"]);
   page("how-it-works/index.html", "How it works", walkthrough());
   documentation(out, page);
+  releases(out, page);
 }

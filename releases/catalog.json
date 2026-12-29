@@ -1,0 +1,470 @@
+{
+  "v2.7.1": {
+    "date": "2026-12-29",
+    "prerelease": false,
+    "files": {
+      "archiyaml-2.7.1-darwin-x86_64": 14979376,
+      "archiyaml-2.7.1-darwin-x86_64.tar.gz": 14828924,
+      "archiyaml-2.7.1-linux-x86_64": 29646912,
+      "archiyaml-2.7.1-linux-x86_64.tar.gz": 29405052,
+      "archiyaml-2.7.1-py3-none-any.whl": 467759,
+      "archiyaml-2.7.1-windows-x86_64.exe": 15323762,
+      "archiyaml-2.7.1.tgz": 3009,
+      "archiyaml-2.7.1.vsix": 162770,
+      "archiyaml-api-2.7.1-linux-amd64.tar.gz": 71303766,
+      "archiyaml-claude-skills-2.7.1.zip": 9570,
+      "archiyaml-codex-skills-2.7.1.zip": 10224,
+      "archiyaml-web-2.7.1-linux-amd64.tar.gz": 43160409,
+      "archiyaml.rb": 776,
+      "Endeavoury.ArchiYAML.yaml": 654,
+      "images.txt": 210,
+      "LICENSE": 2997,
+      "SHA256SUMS": 1500
+    }
+  },
+  "v2.7.0": {
+    "date": "2026-12-29",
+    "prerelease": false,
+    "files": {
+      "archiyaml-2.7.0-darwin-x86_64": 14976592,
+      "archiyaml-2.7.0-darwin-x86_64.tar.gz": 14825521,
+      "archiyaml-2.7.0-linux-x86_64": 29644336,
+      "archiyaml-2.7.0-linux-x86_64.tar.gz": 29402959,
+      "archiyaml-2.7.0-py3-none-any.whl": 466296,
+      "archiyaml-2.7.0-windows-x86_64.exe": 15319537,
+      "archiyaml-2.7.0.tgz": 3009,
+      "archiyaml-2.7.0.vsix": 162769,
+      "archiyaml-api-2.7.0-linux-amd64.tar.gz": 71290182,
+      "archiyaml-claude-skills-2.7.0.zip": 9570,
+      "archiyaml-codex-skills-2.7.0.zip": 10224,
+      "archiyaml-web-2.7.0-linux-amd64.tar.gz": 43160631,
+      "archiyaml.rb": 776,
+      "Endeavoury.ArchiYAML.yaml": 654,
+      "images.txt": 210,
+      "LICENSE": 2997,
+      "SHA256SUMS": 1500
+    }
+  },
+  "v2.6.5": {
+    "date": "2026-12-29",
+    "prerelease": false,
+    "files": {
+      "archiyaml-2.6.5-darwin-x86_64": 14965104,
+      "archiyaml-2.6.5-darwin-x86_64.tar.gz": 14814876,
+      "archiyaml-2.6.5-linux-x86_64": 29633768,
+      "archiyaml-2.6.5-linux-x86_64.tar.gz": 29392515,
+      "archiyaml-2.6.5-py3-none-any.whl": 461484,
+      "archiyaml-2.6.5-windows-x86_64.exe": 15308185,
+      "archiyaml-2.6.5.tgz": 3008,
+      "archiyaml-2.6.5.vsix": 162771,
+      "archiyaml-api-2.6.5-linux-amd64.tar.gz": 71276475,
+      "archiyaml-claude-skills-2.6.5.zip": 9570,
+      "archiyaml-codex-skills-2.6.5.zip": 10224,
+      "archiyaml-web-2.6.5-linux-amd64.tar.gz": 43160306,
+      "archiyaml.rb": 776,
+      "Endeavoury.ArchiYAML.yaml": 654,
+      "images.txt": 210,
+      "LICENSE": 2997,
+      "SHA256SUMS": 1500
+    }
+  },
+  "v2.6.4": {
+    "date": "2026-12-28",
+    "prerelease": false,
+    "files": {
+      "archiyaml-2.6.4-darwin-x86_64": 14966320,
+      "archiyaml-2.6.4-darwin-x86_64.tar.gz": 14815371,
+      "archiyaml-2.6.4-linux-x86_64": 29634816,
+      "archiyaml-2.6.4-linux-x86_64.tar.gz": 29393157,
+      "archiyaml-2.6.4-py3-none-any.whl": 463005,
+      "archiyaml-2.6.4-windows-x86_64.exe": 15308866,
+      "archiyaml-2.6.4.tgz": 3008,
+      "archiyaml-2.6.4.vsix": 162770,
+      "archiyaml-api-2.6.4-linux-amd64.tar.gz": 71278280,
+      "archiyaml-claude-skills-2.6.4.zip": 9570,
+      "archiyaml-codex-skills-2.6.4.zip": 10224,
+      "archiyaml-web-2.6.4-linux-amd64.tar.gz": 43162404,
+      "archiyaml.rb": 776,
+      "Endeavoury.ArchiYAML.yaml": 654,
+      "images.txt": 210,
+      "LICENSE": 2997,
+      "SHA256SUMS": 1500
+    }
+  },
+  "v2.6.2": {
+    "date": "2026-12-26",
+    "prerelease": false,
+    "files": {
+      "archiyaml-2.6.2-darwin-arm64": 14237056,
+      "archiyaml-2.6.2-darwin-arm64.tar.gz": 14047773,
+      "archiyaml-2.6.2-linux-x86_64": 29634024,
+      "archiyaml-2.6.2-linux-x86_64.tar.gz": 29392796,
+      "archiyaml-2.6.2-py3-none-any.whl": 462925,
+      "archiyaml-2.6.2-windows-x86_64.exe": 15310880,
+      "archiyaml-2.6.2.tgz": 3009,
+      "archiyaml-2.6.2.vsix": 144698,
+      "archiyaml-api-2.6.2-linux-amd64.tar.gz": 68724625,
+      "archiyaml-claude-skills-2.6.2.zip": 9570,
+      "archiyaml-codex-skills-2.6.2.zip": 10224,
+      "archiyaml-web-2.6.2-linux-amd64.tar.gz": 43162708,
+      "archiyaml.rb": 773,
+      "Endeavoury.ArchiYAML.yaml": 654,
+      "images.txt": 210,
+      "LICENSE": 2997,
+      "SHA256SUMS": 1498
+    }
+  },
+  "v2.6.1": {
+    "date": "2026-12-24",
+    "prerelease": false,
+    "files": {
+      "archiyaml-2.6.1-darwin-arm64": 14237712,
+      "archiyaml-2.6.1-darwin-arm64.tar.gz": 14048459,
+      "archiyaml-2.6.1-linux-x86_64": 29635520,
+      "archiyaml-2.6.1-linux-x86_64.tar.gz": 29393668,
+      "archiyaml-2.6.1-py3-none-any.whl": 462924,
+      "archiyaml-2.6.1-windows-x86_64.exe": 15302191,
+      "archiyaml-2.6.1.tgz": 3008,
+      "archiyaml-2.6.1.vsix": 144698,
+      "archiyaml-api-2.6.1-linux-amd64.tar.gz": 68722958,
+      "archiyaml-claude-skills-2.6.1.zip": 9570,
+      "archiyaml-codex-skills-2.6.1.zip": 10224,
+      "archiyaml-web-2.6.1-linux-amd64.tar.gz": 43162332,
+      "archiyaml.rb": 773,
+      "Endeavoury.ArchiYAML.yaml": 654,
+      "images.txt": 210,
+      "LICENSE": 2997,
+      "SHA256SUMS": 1498
+    }
+  },
+  "v2.6.0": {
+    "date": "2026-12-24",
+    "prerelease": false,
+    "files": {
+      "archiyaml-2.6.0-darwin-arm64": 14223760,
+      "archiyaml-2.6.0-darwin-arm64.tar.gz": 14034234,
+      "archiyaml-2.6.0-linux-x86_64": 29617848,
+      "archiyaml-2.6.0-linux-x86_64.tar.gz": 29376447,
+      "archiyaml-2.6.0-py3-none-any.whl": 457017,
+      "archiyaml-2.6.0-windows-x86_64.exe": 15287554,
+      "archiyaml-2.6.0.tgz": 3009,
+      "archiyaml-2.6.0.vsix": 144695,
+      "archiyaml-api-2.6.0-linux-amd64.tar.gz": 68701068,
+      "archiyaml-claude-skills-2.6.0.zip": 9570,
+      "archiyaml-codex-skills-2.6.0.zip": 10224,
+      "archiyaml-web-2.6.0-linux-amd64.tar.gz": 43162320,
+      "archiyaml.rb": 773,
+      "Endeavoury.ArchiYAML.yaml": 654,
+      "images.txt": 210,
+      "LICENSE": 2997,
+      "SHA256SUMS": 1498
+    }
+  },
+  "v2.5.0": {
+    "date": "2026-12-24",
+    "prerelease": false,
+    "files": {
+      "archiyaml-2.5.0-darwin-arm64": 14198368,
+      "archiyaml-2.5.0-darwin-arm64.tar.gz": 14009370,
+      "archiyaml-2.5.0-linux-x86_64": 29594840,
+      "archiyaml-2.5.0-linux-x86_64.tar.gz": 29353141,
+      "archiyaml-2.5.0-py3-none-any.whl": 452484,
+      "archiyaml-2.5.0-windows-x86_64.exe": 15261950,
+      "archiyaml-2.5.0.tgz": 3006,
+      "archiyaml-2.5.0.vsix": 144699,
+      "archiyaml-api-2.5.0-linux-amd64.tar.gz": 68683861,
+      "archiyaml-claude-skills-2.5.0.zip": 9570,
+      "archiyaml-codex-skills-2.5.0.zip": 10224,
+      "archiyaml-web-2.5.0-linux-amd64.tar.gz": 43161896,
+      "archiyaml.rb": 773,
+      "Endeavoury.ArchiYAML.yaml": 654,
+      "images.txt": 210,
+      "LICENSE": 2997,
+      "SHA256SUMS": 1498
+    }
+  },
+  "v2.4.0": {
+    "date": "2026-12-23",
+    "prerelease": false,
+    "files": {
+      "archiyaml-2.4.0-py3-none-any.whl": 451103,
+      "archiyaml-2.4.0.tgz": 3009,
+      "archiyaml-2.4.0.vsix": 144698,
+      "archiyaml-api-2.4.0-linux-amd64.tar.gz": 68674926,
+      "archiyaml-claude-skills-2.4.0.zip": 9570,
+      "archiyaml-codex-skills-2.4.0.zip": 10224,
+      "archiyaml-web-2.4.0-linux-amd64.tar.gz": 43161733,
+      "images.txt": 210,
+      "LICENSE": 2997,
+      "SHA256SUMS": 832
+    }
+  },
+  "v2.3.0": {
+    "date": "2026-12-23",
+    "prerelease": false,
+    "files": {
+      "archiyaml-2.3.0-py3-none-any.whl": 448229,
+      "archiyaml-2.3.0.tgz": 3008,
+      "archiyaml-2.3.0.vsix": 144699,
+      "archiyaml-api-2.3.0-linux-amd64.tar.gz": 68668931,
+      "archiyaml-claude-skills-2.3.0.zip": 9570,
+      "archiyaml-codex-skills-2.3.0.zip": 10224,
+      "archiyaml-web-2.3.0-linux-amd64.tar.gz": 43161657,
+      "images.txt": 210,
+      "LICENSE": 2997,
+      "SHA256SUMS": 832
+    }
+  },
+  "v2.2.0": {
+    "date": "2026-12-23",
+    "prerelease": false,
+    "files": {
+      "archiyaml-2.2.0-py3-none-any.whl": 445564,
+      "archiyaml-2.2.0.tgz": 3009,
+      "archiyaml-api-2.2.0-linux-amd64.tar.gz": 68663909,
+      "archiyaml-claude-skills-2.2.0.zip": 9570,
+      "archiyaml-codex-skills-2.2.0.zip": 10224,
+      "archiyaml-web-2.2.0-linux-amd64.tar.gz": 43161183,
+      "images.txt": 210,
+      "LICENSE": 2997,
+      "SHA256SUMS": 745
+    }
+  },
+  "v2.1.0": {
+    "date": "2026-12-23",
+    "prerelease": false,
+    "files": {
+      "archiyaml-2.1.0-py3-none-any.whl": 441767,
+      "archiyaml-2.1.0.tgz": 3009,
+      "archiyaml-api-2.1.0-linux-amd64.tar.gz": 68645193,
+      "archiyaml-claude-skills-2.1.0.zip": 9570,
+      "archiyaml-codex-skills-2.1.0.zip": 10224,
+      "archiyaml-web-2.1.0-linux-amd64.tar.gz": 43158380,
+      "images.txt": 210,
+      "LICENSE": 2997,
+      "SHA256SUMS": 745
+    }
+  },
+  "v2.0.0": {
+    "date": "2026-12-23",
+    "prerelease": false,
+    "files": {
+      "archiyaml-2.0.0-py3-none-any.whl": 435890,
+      "archiyaml-2.0.0.tgz": 3007,
+      "archiyaml-api-2.0.0-linux-amd64.tar.gz": 68631906,
+      "archiyaml-claude-skills-2.0.0.zip": 9570,
+      "archiyaml-codex-skills-2.0.0.zip": 10224,
+      "archiyaml-web-2.0.0-linux-amd64.tar.gz": 43158627,
+      "images.txt": 210,
+      "LICENSE": 2997,
+      "SHA256SUMS": 745
+    }
+  },
+  "archiyaml-v1.1.0": {
+    "date": "2026-12-23",
+    "prerelease": false,
+    "files": {
+      "archiyaml-1.1.0-py3-none-any.whl": 435828,
+      "archiyaml-1.1.0.tgz": 3008,
+      "archiyaml-api-1.1.0-linux-amd64.tar.gz": 68632712,
+      "archiyaml-claude-skills-1.1.0.zip": 9570,
+      "archiyaml-codex-skills-1.1.0.zip": 10224,
+      "archiyaml-web-1.1.0-linux-amd64.tar.gz": 43158397,
+      "images.txt": 210,
+      "LICENSE": 2997,
+      "SHA256SUMS": 745
+    }
+  },
+  "archiyaml-v1.0.1": {
+    "date": "2026-12-23",
+    "prerelease": false,
+    "files": {
+      "archiyaml-1.0.1-py3-none-any.whl": 54588,
+      "archiyaml-1.0.1.tgz": 3007,
+      "archiyaml-api-1.0.1-linux-amd64.tar.gz": 63678845,
+      "archiyaml-claude-skills-1.0.1.zip": 9570,
+      "archiyaml-codex-skills-1.0.1.zip": 10224,
+      "archiyaml-web-1.0.1-linux-amd64.tar.gz": 43158242,
+      "images.txt": 210,
+      "LICENSE": 2997,
+      "SHA256SUMS": 745
+    }
+  },
+  "archiyaml-v1.0.0": {
+    "date": "2026-12-23",
+    "prerelease": false,
+    "files": {
+      "archiyaml-1.0.0-py3-none-any.whl": 54591,
+      "archiyaml-1.0.0.tgz": 3008,
+      "archiyaml-api-1.0.0-linux-amd64.tar.gz": 63680075,
+      "archiyaml-claude-skills-1.0.0.zip": 9570,
+      "archiyaml-codex-skills-1.0.0.zip": 10224,
+      "archiyaml-web-1.0.0-linux-amd64.tar.gz": 43158482,
+      "images.txt": 210,
+      "LICENSE": 2997,
+      "SHA256SUMS": 745
+    }
+  },
+  "archiyaml-v0.9.0": {
+    "date": "2026-12-23",
+    "prerelease": false,
+    "files": {
+      "archiyaml-0.9.0-py3-none-any.whl": 50333,
+      "archiyaml-0.9.0.tgz": 3010,
+      "archiyaml-api-0.9.0-linux-amd64.tar.gz": 63662754,
+      "archiyaml-claude-skills-0.9.0.zip": 9570,
+      "archiyaml-codex-skills-0.9.0.zip": 10224,
+      "archiyaml-web-0.9.0-linux-amd64.tar.gz": 43156461,
+      "images.txt": 210,
+      "LICENSE": 2997,
+      "SHA256SUMS": 745
+    }
+  },
+  "archiyaml-v0.8.0": {
+    "date": "2026-12-23",
+    "prerelease": false,
+    "files": {
+      "archiyaml-0.8.0-py3-none-any.whl": 45898,
+      "archiyaml-0.8.0.tgz": 3011,
+      "archiyaml-api-0.8.0-linux-amd64.tar.gz": 63648665,
+      "archiyaml-claude-skills-0.8.0.zip": 9570,
+      "archiyaml-codex-skills-0.8.0.zip": 10224,
+      "archiyaml-web-0.8.0-linux-amd64.tar.gz": 42977406,
+      "images.txt": 210,
+      "LICENSE": 2997,
+      "SHA256SUMS": 745
+    }
+  },
+  "archiyaml-v0.7.0": {
+    "date": "2026-12-23",
+    "prerelease": false,
+    "files": {
+      "archiyaml-0.7.0-py3-none-any.whl": 44276,
+      "archiyaml-0.7.0.tgz": 3008,
+      "archiyaml-api-0.7.0-linux-amd64.tar.gz": 63638827,
+      "archiyaml-claude-skills-0.7.0.zip": 9516,
+      "archiyaml-codex-skills-0.7.0.zip": 10170,
+      "archiyaml-web-0.7.0-linux-amd64.tar.gz": 42976408,
+      "images.txt": 210,
+      "LICENSE": 2997,
+      "SHA256SUMS": 745
+    }
+  },
+  "archiyaml-v0.6.0": {
+    "date": "2026-12-23",
+    "prerelease": false,
+    "files": {
+      "archiyaml-0.6.0-py3-none-any.whl": 42934,
+      "archiyaml-0.6.0.tgz": 3011,
+      "archiyaml-api-0.6.0-linux-amd64.tar.gz": 63635779,
+      "archiyaml-claude-skills-0.6.0.zip": 9431,
+      "archiyaml-codex-skills-0.6.0.zip": 10085,
+      "archiyaml-web-0.6.0-linux-amd64.tar.gz": 42975834,
+      "images.txt": 210,
+      "LICENSE": 2997,
+      "SHA256SUMS": 745
+    }
+  },
+  "archiyaml-v0.5.0": {
+    "date": "2026-12-23",
+    "prerelease": false,
+    "files": {
+      "archiyaml-0.5.0-py3-none-any.whl": 38951,
+      "archiyaml-0.5.0.tgz": 3008,
+      "archiyaml-api-0.5.0-linux-amd64.tar.gz": 63625882,
+      "archiyaml-claude-skills-0.5.0.zip": 10312,
+      "archiyaml-codex-skills-0.5.0.zip": 10966,
+      "archiyaml-web-0.5.0-linux-amd64.tar.gz": 42976398,
+      "images.txt": 210,
+      "LICENSE": 2997,
+      "SHA256SUMS": 745
+    }
+  },
+  "archiyaml-v0.4.1": {
+    "date": "2026-12-23",
+    "prerelease": false,
+    "files": {
+      "archiyaml-0.4.1-py3-none-any.whl": 38938,
+      "archiyaml-0.4.1.tgz": 3008,
+      "archiyaml-api-0.4.1-linux-amd64.tar.gz": 63624792,
+      "archiyaml-claude-skills-0.4.1.zip": 10312,
+      "archiyaml-codex-skills-0.4.1.zip": 10966,
+      "archiyaml-web-0.4.1-linux-amd64.tar.gz": 38480006,
+      "images.txt": 210,
+      "LICENSE": 2997,
+      "SHA256SUMS": 745
+    }
+  },
+  "archiyaml-v0.4.0": {
+    "date": "2026-12-23",
+    "prerelease": false,
+    "files": {
+      "archiyaml-0.4.0-py3-none-any.whl": 38826,
+      "archiyaml-0.4.0.tgz": 3011,
+      "archiyaml-api-0.4.0-linux-amd64.tar.gz": 59710499,
+      "archiyaml-claude-skills-0.4.0.zip": 10312,
+      "archiyaml-codex-skills-0.4.0.zip": 10966,
+      "archiyaml-web-0.4.0-linux-amd64.tar.gz": 38479294,
+      "images.txt": 210,
+      "LICENSE": 2997,
+      "SHA256SUMS": 745
+    }
+  },
+  "archiyaml-v0.2.1": {
+    "date": "2026-12-23",
+    "prerelease": false,
+    "files": {
+      "archiyaml-0.2.1-py3-none-any.whl": 37087,
+      "archiyaml-0.2.1.tgz": 1661,
+      "archiyaml-api-0.2.1-linux-amd64.tar.gz": 59709076,
+      "archiyaml-claude-skills-0.2.1.zip": 7248,
+      "archiyaml-codex-skills-0.2.1.zip": 7902,
+      "archiyaml-web-0.2.1-linux-amd64.tar.gz": 38477104,
+      "images.txt": 210,
+      "SHA256SUMS": 671
+    }
+  },
+  "archiyaml-v0.2.0": {
+    "date": "2026-12-23",
+    "prerelease": false,
+    "files": {
+      "archiyaml-0.2.0-py3-none-any.whl": 37083,
+      "archiyaml-0.2.0.tgz": 1661,
+      "archiyaml-api-0.2.0-linux-amd64.tar.gz": 59709138,
+      "archiyaml-claude-skills-0.2.0.zip": 7244,
+      "archiyaml-codex-skills-0.2.0.zip": 7898,
+      "archiyaml-web-0.2.0-linux-amd64.tar.gz": 38476057,
+      "images.txt": 210,
+      "SHA256SUMS": 671
+    }
+  },
+  "archiyaml-v0.1.0": {
+    "date": "2026-12-23",
+    "prerelease": false,
+    "files": {
+      "archiyaml-0.1.0-py3-none-any.whl": 37065,
+      "archiyaml-0.1.0.tgz": 1661,
+      "archiyaml-api-0.1.0-linux-amd64.tar.gz": 59709762,
+      "archiyaml-claude-skills-0.1.0.zip": 7244,
+      "archiyaml-codex-skills-0.1.0.zip": 7898,
+      "archiyaml-web-0.1.0-linux-amd64.tar.gz": 38406147,
+      "images.txt": 210,
+      "SHA256SUMS": 671
+    }
+  },
+  "archiyaml-v1.0.0-rc.1": {
+    "date": "2026-12-23",
+    "prerelease": true,
+    "files": {
+      "archiyaml-1.0.0-rc.1.tgz": 3012,
+      "archiyaml-1.0.0rc1-py3-none-any.whl": 54209,
+      "archiyaml-api-1.0.0-rc.1-linux-amd64.tar.gz": 63679070,
+      "archiyaml-claude-skills-1.0.0-rc.1.zip": 9570,
+      "archiyaml-codex-skills-1.0.0-rc.1.zip": 10224,
+      "archiyaml-web-1.0.0-rc.1-linux-amd64.tar.gz": 43157596,
+      "images.txt": 210,
+      "LICENSE": 2997,
+      "SHA256SUMS": 773
+    }
+  }
+}

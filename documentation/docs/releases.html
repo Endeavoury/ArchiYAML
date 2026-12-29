@@ -50,6 +50,7 @@
           <a href="../../how-it-works/">How it works</a>
           <a href="../../demos/">Demos</a>
           <a aria-current="location" href="../../documentation/">Documentation</a>
+          <a href="../../releases/">Releases</a>
           <a
             class="github"
             href="https://github.com/Endeavoury/ArchiYAML"
@@ -278,6 +279,7 @@
 <h2 id="licensing">Licensing</h2>
 <p>Review the <a href="../LICENSE.html">source-available license</a> for this revision before deploying. Internal hosting is permitted. Obtain written permission before offering a hosted service to third parties. Check the terms shipped with the specific version you use.</p>
 <h2 id="download-a-version">Download a version</h2>
+<p>Browse <a href="https://archiyaml.com/releases/">all versions and release notes</a> to choose a download for your platform. Each version page lists the files published for that tag and links to the source code.</p>
 <p>The CLI and YAML namespace rename makes 2.0.0 a major release. <a href="migration.html#rename-the-cli-and-resource-namespace">Migrate existing projects</a> before upgrading.</p>
 <p>Download <a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.7.1">2.7.1</a> into an empty directory with the GitHub CLI.</p>
 <pre><code class="language-sh">version=2.7.1
@@ -369,6 +371,7 @@ git push origin &quot;v$version&quot;
 <h2 id="publish-the-pages-demos">Publish the Pages demos</h2>
 <p>After a successful stable tag run of <strong>CI and release</strong>, the <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/.github/workflows/pages.yml">Release demo workflow</a> builds both examples from the latest stable tag and checks them against the exported models. It publishes the <a href="https://archiyaml.com/">seven-layer tour</a>, <a href="https://archiyaml.com/features/">features</a>, <a href="https://archiyaml.com/how-it-works/">how it works</a>, <a href="https://archiyaml.com/cli/">CLI examples</a> and <a href="https://archiyaml.com/documentation/">documentation library</a> with actions for <a href="https://archiyaml.com/google/">Google</a> and <a href="https://archiyaml.com/intelligence/">US Intelligence</a>. Each <strong>View YAML</strong> link points to that release tag.</p>
 <p>In <strong>Settings → Pages</strong>, choose <strong>GitHub Actions</strong> as the source. Branch hosting and Actions use the same paths. Edit the root <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/index.html">homepage</a>, <a href="https://github.com/Endeavoury/ArchiYAML/tree/master/site/">site resources</a>, <a href="https://github.com/Endeavoury/ArchiYAML/tree/master/src/frontend/site/">site builder</a>, Markdown, viewer or example sources. The build replaces the generated section directories and shared viewer assets on <code>master</code>. Keep the custom domain in <code>CNAME</code>.</p>
+<p>The release archive pairs <a href="../CHANGELOG.html">changelog</a> entries with the <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/releases/catalog.json">public download catalog</a>. The refresh job updates that catalog from GitHub after publication. Local builds use the checked-in catalog, so they work offline. Mark source-only versions with a link to the tag under <code>tree/</code> in the changelog.</p>
 <p>The <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages">Pages artifact</a> includes only the public website and deployment metadata. Refresh needs <code>contents: write</code>. Deployment needs <code>pages: write</code>, <code>id-token: write</code> and <code>contents: read</code> to verify the published files against the packaged commit. The <code>github-pages</code> environment can stay restricted to <code>master</code>.</p>
 <p>To rebuild without republishing packages, run <strong>Actions → Release demo → Run workflow</strong> on <code>master</code>. It builds the current website and guides with the most recent released example data. Check the <a href="https://archiyaml.com/version.txt">deployed version</a> against the release tag. The Actions artifact also includes <code>revision.txt</code> with the deployed commit.</p>
 </article>
@@ -389,7 +392,7 @@ git push origin &quot;v$version&quot;
         <a href="../../documentation/ACCESSIBILITY.html">Accessibility</a>
         <a href="../../documentation/SECURITY.html">Security</a>
         <a href="../../documentation/LICENSE.html">License</a>
-        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        <a href="../../releases/">Releases</a
         ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
       </div>
       <p>

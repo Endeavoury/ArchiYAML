@@ -259,3 +259,24 @@ if (tabs.length) {
   showExample();
   window.addEventListener("hashchange", showExample);
 }
+
+const archive = document.querySelector(".release-history");
+if (archive) {
+  const filter = archive.querySelector("input");
+  const versions = [...archive.querySelectorAll(".release-row")];
+  const count = archive.querySelector('[role="status"]');
+  filter.parentElement.hidden = false;
+  filter.addEventListener("input", () => {
+    const term = filter.value.trim().toLowerCase();
+    let matches = 0;
+    for (const row of versions) {
+      row.hidden = !(row.textContent + " " + row.dataset.notes)
+        .toLowerCase()
+        .includes(term);
+      if (!row.hidden) matches++;
+    }
+    count.textContent = matches
+      ? matches + (matches === 1 ? " version" : " versions")
+      : "No matching versions. Try a different version or keyword.";
+  });
+}

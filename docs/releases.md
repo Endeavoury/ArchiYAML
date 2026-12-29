@@ -10,6 +10,8 @@ Review the [source-available license](../LICENSE.md) for this revision before de
 
 ## Download a version
 
+Browse [all versions and release notes](https://archiyaml.com/releases/) to choose a download for your platform. Each version page lists the files published for that tag and links to the source code.
+
 The CLI and YAML namespace rename makes 2.0.0 a major release. [Migrate existing projects](migration.md#rename-the-cli-and-resource-namespace) before upgrading.
 
 Download [2.7.1](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.7.1) into an empty directory with the GitHub CLI.
@@ -126,6 +128,8 @@ The publishing job has write access to contents and packages. It uses GitHub's b
 After a successful stable tag run of **CI and release**, the [Release demo workflow](../.github/workflows/pages.yml) builds both examples from the latest stable tag and checks them against the exported models. It publishes the [seven-layer tour](https://archiyaml.com/), [features](https://archiyaml.com/features/), [how it works](https://archiyaml.com/how-it-works/), [CLI examples](https://archiyaml.com/cli/) and [documentation library](https://archiyaml.com/documentation/) with actions for [Google](https://archiyaml.com/google/) and [US Intelligence](https://archiyaml.com/intelligence/). Each **View YAML** link points to that release tag.
 
 In **Settings → Pages**, choose **GitHub Actions** as the source. Branch hosting and Actions use the same paths. Edit the root [homepage](../index.html), [site resources](../site/), [site builder](../src/frontend/site/), Markdown, viewer or example sources. The build replaces the generated section directories and shared viewer assets on `master`. Keep the custom domain in `CNAME`.
+
+The release archive pairs [changelog](../CHANGELOG.md) entries with the [public download catalog](../releases/catalog.json). The refresh job updates that catalog from GitHub after publication. Local builds use the checked-in catalog, so they work offline. Mark source-only versions with a link to the tag under `tree/` in the changelog.
 
 The [Pages artifact](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) includes only the public website and deployment metadata. Refresh needs `contents: write`. Deployment needs `pages: write`, `id-token: write` and `contents: read` to verify the published files against the packaged commit. The `github-pages` environment can stay restricted to `master`.
 

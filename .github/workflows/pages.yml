@@ -2,7 +2,7 @@ name: Release demo
 on:
   push:
     branches: [master]
-    paths: ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'site/**', 'assets/**', 'cli/**', 'demos/**', 'documentation/**', 'features/**', 'google/**', 'how-it-works/**', 'intelligence/**', 'version.txt', '.github/workflows/pages.yml']
+    paths: ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'site/**', 'assets/**', 'cli/**', 'demos/**', 'documentation/**', 'features/**', 'releases/**', 'google/**', 'how-it-works/**', 'intelligence/**', 'version.txt', '.github/workflows/pages.yml']
   # Release tags publish packages. Pages deploys from the master branch.
   workflow_run:
     workflows: ["CI and release"]
@@ -57,6 +57,15 @@ jobs:
           path: released
           sparse-checkout: example
           persist-credentials: false
+      - name: Refresh the release catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          set -o pipefail
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" |
+            jq -s -f src/frontend/site/releases.jq > releases/catalog.json
+          jq -e --arg tag "$TAG" '.[$tag].files.SHA256SUMS > 0' releases/catalog.json
       - name: Build the product site and verify both static examples
         env:
           TAG: ${{ steps.release.outputs.tag }}
@@ -75,7 +84,7 @@ jobs:
           TAG: ${{ steps.release.outputs.tag }}
         run: |
           cd published
-          for dir in assets cli demos documentation features google how-it-works intelligence; do
+          for dir in assets cli demos documentation features google how-it-works intelligence releases; do
             rsync -a --checksum --delete "../src/frontend/dist/pages/$dir/" "$dir/"
             git add -A -- "$dir"
           done
@@ -108,7 +117,7 @@ jobs:
           for file in version.txt index.html site/home.css site/home.js site/common.js site/icons.svg assets/main.js assets/styles.css; do
             test -s "$file"
           done
-          for page in features how-it-works cli demos documentation; do
+          for page in features how-it-works cli demos documentation releases; do
             test -s "$page/index.html"
           done
           for folder in google intelligence; do
@@ -116,7 +125,7 @@ jobs:
             test -s "$folder/model.json"
           done
           mkdir public
-          cp -a .nojekyll 404.html robots.txt sitemap.xml index.html version.txt site assets cli demos documentation features google how-it-works intelligence public/
+          cp -a .nojekyll 404.html robots.txt sitemap.xml index.html version.txt site assets cli demos documentation features google how-it-works intelligence releases public/
           git rev-parse HEAD > public/revision.txt
           echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
@@ -153,7 +162,7 @@ jobs:
           check_site() {
             local page
             for page in index.html 404.html robots.txt sitemap.xml google/view/overview/index.html version.txt assets/main.js assets/styles.css site/home.css site/common.js site/home.js site/icons.svg \
-                features/index.html how-it-works/index.html cli/index.html demos/index.html documentation/index.html \
+                features/index.html releases/index.html how-it-works/index.html cli/index.html demos/index.html documentation/index.html \
                 documentation/README.html google/index.html intelligence/index.html google/model.json intelligence/model.json; do
               matches "$page" "$page" || return 1
             done

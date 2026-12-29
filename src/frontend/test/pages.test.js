@@ -11,6 +11,7 @@ for (const [path, project] of [
   ["intelligence/", "intelligence"],
   ["demos/"],
   ["features/"],
+  ["releases/"],
   ["how-it-works/"],
   ["documentation/"],
   ["cli/"],
@@ -691,4 +692,99 @@ test("every page in the sitemap has a clean, self-canonical URL and metadata", (
     for (const view of data.views)
       assert.ok(urls.has(root + project + "/view/" + view.id + "/"));
   }
+});
+
+test("the header and footer open the release archive from every site section", () => {
+  for (const doc of [
+    home().document,
+    ...[
+      "cli",
+      "how-it-works",
+      "features",
+      "documentation",
+      "demos",
+      "releases",
+      "releases/2.7.1",
+    ].map((name) => page(name).document),
+  ]) {
+    for (const area of ["header", "footer"]) {
+      const link = doc.querySelector(area + ' a[href$="releases/"]');
+      assert.equal(link.textContent, "Releases");
+      assert.equal(link.href, "https://example.org/ArchiYAML/releases/");
+    }
+  }
+});
+
+test("release pages expose the published assets for each version, including reissues", () => {
+  const catalog = JSON.parse(
+    readFileSync(output + "releases/catalog.json", "utf8"),
+  );
+  const doc = page("releases").document;
+  const rows = [...doc.querySelectorAll(".release-row")];
+  const versions = rows.map((row) => row.getAttribute("href").slice(0, -1));
+  assert.equal(versions.length, new Set(versions).size);
+  assert.ok(versions.includes("2.6.3"));
+  assert.equal(doc.querySelector("nav [aria-current]").textContent, "Releases");
+  const latest = readFileSync(output + "version.txt", "utf8").trim();
+  assert.equal(
+    doc.querySelector(".release-hero .button").href,
+    doc.URL + latest.slice(1) + "/",
+  );
+  for (const [tag, release] of Object.entries(catalog)) {
+    const version = tag.split("v").at(-1);
+    assert.ok(versions.includes(version));
+    const details = page("releases/" + version).document;
+    assert.equal(
+      details.querySelector("h1").textContent,
+      "ArchiYAML " + version,
+    );
+    assert.ok(details.querySelector("main .markdown").textContent.trim());
+    assert.equal(
+      details.querySelector("nav [aria-current]").textContent,
+      "Releases",
+    );
+    const files = [
+      ...details.querySelectorAll(
+        '#downloads a.release-file[href*="/download/"]',
+      ),
+    ];
+    assert.deepEqual(
+      files.map((a) => a.href),
+      Object.keys(release.files).map(
+        (name) =>
+          "https://github.com/Endeavoury/ArchiYAML/releases/download/" +
+          tag +
+          "/" +
+          encodeURIComponent(name),
+      ),
+    );
+    assert.ok(details.querySelector('a[href$="/' + tag + '.zip"]'));
+  }
+  const source = page("releases/2.6.3").document;
+  assert.equal(source.querySelector('a[href*="/releases/download/"]'), null);
+  assert.match(
+    source.querySelector("#downloads").textContent,
+    /no published packages/,
+  );
+});
+
+test("release filtering searches full notes and restores the list when cleared", () => {
+  const window = page("releases");
+  const doc = window.document;
+  const input = doc.querySelector(".release-history input");
+  assert.ok(input.parentElement.hidden);
+  common(window);
+  assert.equal(input.parentElement.hidden, false);
+  const search = (term) => {
+    input.value = term;
+    input.dispatchEvent(new window.Event("input"));
+    return [...doc.querySelectorAll(".release-row:not([hidden]) strong")].map(
+      (s) => s.textContent,
+    );
+  };
+  assert.deepEqual(search("2.6.3"), ["v2.6.3"]);
+  assert.ok(search("CodeQL findings").includes("v2.7.0"));
+  assert.deepEqual(search("not a real release"), []);
+  assert.match(doc.querySelector('[role="status"]').textContent, /No matching/);
+  assert.equal(search("").length, doc.querySelectorAll(".release-row").length);
 });

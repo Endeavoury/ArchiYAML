@@ -7,7 +7,7 @@
 
 **Architecture as code in YAML.** Define elements in YAML, review changes in Git and explore the same model across enterprise, domain, solution and system views.
 
-[Product website](https://archiyaml.com/) · [How it works](https://archiyaml.com/how-it-works/) · [CLI examples](https://archiyaml.com/cli/) · [Demos](https://archiyaml.com/demos/) · [Documentation](https://archiyaml.com/documentation/) · [Google demo](https://archiyaml.com/google/) · [US Intelligence demo](https://archiyaml.com/intelligence/) · [Guide index](docs/README.md) · [Getting started](docs/getting-started.md) · [Type reference](docs/reference.md) · [Releases](https://github.com/Endeavoury/ArchiYAML/releases) · [Contribute](#contribute)
+[Product website](https://archiyaml.com/) · [How it works](https://archiyaml.com/how-it-works/) · [CLI examples](https://archiyaml.com/cli/) · [Demos](https://archiyaml.com/demos/) · [Documentation](https://archiyaml.com/documentation/) · [Google demo](https://archiyaml.com/google/) · [US Intelligence demo](https://archiyaml.com/intelligence/) · [Guide index](docs/README.md) · [Getting started](docs/getting-started.md) · [Type reference](docs/reference.md) · [Releases](https://archiyaml.com/releases/) · [Contribute](#contribute)
 
 **2.0.0 is a major release because the CLI and YAML namespace changed.** Use `archiyaml` and `apiVersion: archiyaml/v1`. If your project uses the original pre-2.0 namespace, see the [migration guide](docs/migration.md#rename-the-cli-and-resource-namespace).
 
