@@ -1,5 +1,7 @@
 # Create your first ArchiYAML model
 
+Build a working architecture model from the terminal. You will create a project, edit its YAML and check the result with strict validation.
+
 [Install the CLI](#install-the-cli) · [Edit YAML](#edit-yaml-from-the-cli) · [Build from templates](#build-from-templates) · [Use an agent](#create-diagrams-from-a-prompt) · [Troubleshooting](#troubleshooting)
 
 ## Install the CLI

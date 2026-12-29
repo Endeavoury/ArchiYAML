@@ -11,7 +11,6 @@ function followBookmark() {
     location.replace(link.href);
   } else {
     const demo = new URL("google/", location.href);
-    demo.search = location.search;
     demo.hash = hash;
     location.replace(demo.href);
   }

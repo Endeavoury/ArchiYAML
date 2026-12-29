@@ -1,5 +1,7 @@
 # ArchiYAML releases
 
+Download a verified ArchiYAML release, install the packaged components or follow the maintainer checklist to publish a new version.
+
 The [CI and release workflow](../.github/workflows/test.yml) publishes stable versions on pushes of matching `vMAJOR.MINOR.PATCH` tags. Branch pushes, pull requests and manual runs never publish. A manual run also archives both tested Linux AMD64 images for a dry run.
 
 ## Licensing
@@ -10,10 +12,10 @@ Review the [source-available license](../LICENSE.md) for this revision before de
 
 The CLI and YAML namespace rename makes 2.0.0 a major release. [Migrate existing projects](migration.md#rename-the-cli-and-resource-namespace) before upgrading.
 
-Download [2.6.4](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.4) into an empty directory with the GitHub CLI.
+Download [2.6.5](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.5) into an empty directory with the GitHub CLI.
 
 ```sh
-version=2.6.4
+version=2.6.5
 gh release download "v$version" --repo Endeavoury/ArchiYAML
 sha256sum -c SHA256SUMS
 ```
@@ -121,16 +123,10 @@ The publishing job has write access to contents and packages. It uses GitHub's b
 
 ## Publish the Pages demos
 
-After a successful stable tag run of **CI and release**, the [Release demo workflow](../.github/workflows/pages.yml) builds both examples from the latest stable tag and checks them against the exported models. It publishes the [seven-layer tour](https://archiyaml.com/), [features](https://archiyaml.com/features/), [how it works](https://archiyaml.com/how-it-works/), [CLI examples](https://archiyaml.com/cli/) and [documentation library](https://archiyaml.com/documentation/) with actions for [Google](https://endeavoury.github.io/ArchiYAML/google/) and [US Intelligence](https://endeavoury.github.io/ArchiYAML/intelligence/). Each **View YAML** link points to that release tag.
+After a successful stable tag run of **CI and release**, the [Release demo workflow](../.github/workflows/pages.yml) builds both examples from the latest stable tag and checks them against the exported models. It publishes the [seven-layer tour](https://archiyaml.com/), [features](https://archiyaml.com/features/), [how it works](https://archiyaml.com/how-it-works/), [CLI examples](https://archiyaml.com/cli/) and [documentation library](https://archiyaml.com/documentation/) with actions for [Google](https://archiyaml.com/google/) and [US Intelligence](https://archiyaml.com/intelligence/). Each **View YAML** link points to that release tag.
 
-In **Settings → Pages**, choose **GitHub Actions** as the source. The workflow stores generated files in [`gh-pages/`](../gh-pages/) on `master`. A stable release refreshes that directory and preserves `CNAME`. Edit the root [`index.html`](../index.html), [`site/`](../site/), [site builder](../src/frontend/site/), Markdown, viewer or example sources because the next build replaces generated files. Pushes to the site directory on `master` deploy the committed snapshot directly.
+In **Settings → Pages**, choose **GitHub Actions** as the source. Branch hosting and Actions use the same paths. Edit the root [homepage](../index.html), [site resources](../site/), [site builder](../src/frontend/site/), Markdown, viewer or example sources. The build replaces the generated section directories and shared viewer assets on `master`. Keep the custom domain in `CNAME`.
 
-If Pages serves the root of `master`, the same homepage opens there. The section and demo entry points forward visitors to the corresponding pages in `gh-pages/`, preserving query parameters and view links. Use GitHub Actions for release deployments so only generated site files are public on Pages and the deployment includes `revision.txt`.
+The [Pages artifact](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) includes only the public website and deployment metadata. Refresh needs `contents: write`. Deployment needs `pages: write`, `id-token: write` and `contents: read` to verify the published files against the packaged commit. The `github-pages` environment can stay restricted to `master`.
 
-Only `gh-pages/` is uploaded as a [Pages artifact](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages). The refresh job needs `contents: write`. Deployment needs `pages: write` and `id-token: write`. It uses `contents: read` to compare the live pages, assets and model exports with the exact commit used for packaging. The deployment runs from `master`, so the `github-pages` environment can stay restricted to that branch.
-
-To rebuild without republishing packages, run **Actions → Release demo → Run workflow** on `master`. A manual run builds the current website and guides with the most recent released example data. Check the [deployed version for branch hosting](https://endeavoury.github.io/ArchiYAML/gh-pages/version.txt) against the release tag. For this mode, use the [site commit history](https://github.com/Endeavoury/ArchiYAML/commits/master/gh-pages/) to identify the source revision. For Actions hosting, check `version.txt` and `revision.txt` relative to the deployment URL shown in the successful workflow run. Only the Actions artifact contains `revision.txt`. When branch hosting serves the site, the workflow also compares the root entry points with that commit.
-
-## Release candidates
-
-A matching `vMAJOR.MINOR.PATCH-rc.N` tag publishes a GitHub prerelease with its own image tags and chart version. The wheel uses Python version spelling such as `1.0.0rc1`. Candidates skip the public Pages deployment. Verify candidate assets before creating a separate stable version commit and tag.
+To rebuild without republishing packages, run **Actions → Release demo → Run workflow** on `master`. It builds the current website and guides with the most recent released example data. Check the [deployed version](https://archiyaml.com/version.txt) against the release tag. The Actions artifact also includes `revision.txt` with the deployed commit.

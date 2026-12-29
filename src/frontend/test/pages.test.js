@@ -15,32 +15,10 @@ for (const [path, project] of [
   ["documentation/"],
   ["cli/"],
 ]) {
-  test(`branch Pages forwards ${path} deep links`, () => {
+  test(`Pages serves ${path} directly`, () => {
     const root = "https://example.org/ArchiYAML/";
-    const url = new URL(root + path + "?lang=en#view/overview");
-    const html = readFileSync("../../" + path + "index.html", "utf8");
-    const { document } = new JSDOM(html, { url: url.href }).window;
-    const target = root + "gh-pages/" + path;
-    assert.equal(document.querySelector("a").href, target);
-    let destination;
-    const script = document.querySelector("script");
-    runInNewContext(
-      script.src
-        ? readFileSync("../../site/forward.js", "utf8")
-        : script.textContent,
-      {
-        document,
-        URL,
-        location: {
-          search: url.search,
-          hash: url.hash,
-          replace: (href) => (destination = href),
-        },
-      },
-    );
-    assert.equal(destination, target + url.search + url.hash);
-
-    const directory = "../../gh-pages/" + path;
+    const target = root + path;
+    const directory = "../../" + path;
     const page = new JSDOM(readFileSync(directory + "index.html", "utf8"));
     if (!project) {
       assert.ok(page.window.document.querySelector("main h1"));
@@ -51,12 +29,12 @@ for (const [path, project] of [
     const examples = JSON.parse(viewer.body.dataset.examples);
     assert.deepEqual(
       examples.map((e) => new URL(e.href, target).href),
-      [root + "gh-pages/google/", root + "gh-pages/intelligence/"],
+      [root + "google/", root + "intelligence/"],
     );
-    assert.equal(viewer.querySelector("script").src, "../main.js");
+    assert.equal(viewer.querySelector("script").src, "../assets/main.js");
     assert.equal(
       viewer.querySelector('link[rel="stylesheet"]').href,
-      "../styles.css",
+      "../assets/styles.css",
     );
     const model = JSON.parse(readFileSync(directory + "model.json", "utf8"));
     assert.equal(model.data.model.id, project);
@@ -86,48 +64,76 @@ function home(hash = "", folder = "../../", setup) {
   return { document: window.document, destination };
 }
 
-test("both hosting modes open a product page with two live examples", () => {
-  for (const folder of ["../../", "../../gh-pages/"]) {
-    const { document, destination } = home("#examples", folder);
-    assert.equal(destination, undefined);
-    assert.match(document.title, /ArchiYAML/);
-    assert.deepEqual(
-      [...document.querySelectorAll("#examples a")].map((a) =>
-        a.getAttribute("href"),
-      ),
-      ["google/#view/overview", "intelligence/#view/overview"],
-    );
-    for (const link of document.querySelectorAll('a[href^="#"]'))
-      assert.ok(document.getElementById(link.hash.slice(1)), link.href);
-    for (const asset of document.querySelectorAll("img,script,link,use")) {
-      const file = (
-        asset.getAttribute("src") || asset.getAttribute("href")
-      ).split("#")[0];
-      if (!file) {
-        const id = asset.getAttribute("href").slice(1);
-        assert.ok(document.getElementById(id), id);
-      } else assert.ok(readFileSync(folder + file).length, file);
-    }
-    const style = document.createElement("style");
-    style.textContent = readFileSync(folder + "site/home.css", "utf8");
-    document.head.append(style);
-    const button = document.getElementById("menu");
-    const { getComputedStyle } = document.defaultView;
-    assert.equal(getComputedStyle(button).display, "none");
-    assert.equal(
-      getComputedStyle(document.querySelector("nav")).display,
-      "flex",
-    );
-    button.click();
-    assert.equal(button.getAttribute("aria-expanded"), "true");
-    const demos = document.querySelector('nav a[href="demos/"]');
-    demos.addEventListener("click", (event) => event.preventDefault());
-    demos.click();
-    assert.equal(button.getAttribute("aria-expanded"), "false");
+test("legacy bookmarks move to direct paths without leaking parameters or redirecting unrelated URLs", () => {
+  const script = new JSDOM(
+    readFileSync("../../404.html", "utf8"),
+  ).window.document.querySelector("script").textContent;
+  for (const [path, expected] of [
+    ["/gh-pages/features/", "/features/"],
+    [
+      "/gh-pages/documentation/docs/cli.html#usage",
+      "/documentation/docs/cli.html#usage",
+    ],
+    [
+      "/ArchiYAML/gh-pages/google/?lang=en#view/overview",
+      "/ArchiYAML/google/#view/overview",
+    ],
+    ["/gh-pages//example.net", "/example.net"],
+    ["/missing/"],
+    ["/other/gh-pages/docs/"],
+  ]) {
+    const origin = "https://example.org";
+    let destination;
+    runInNewContext(script, {
+      URL,
+      location: {
+        href: origin + path,
+        replace: (value) => (destination = value),
+      },
+    });
+    assert.equal(destination, expected && origin + expected);
   }
 });
 
-test("old Google bookmarks preserve both the query and the diagram selection", () => {
+test("the product homepage opens two live examples", () => {
+  const folder = "../../";
+  const { document, destination } = home("#examples", folder);
+  assert.equal(destination, undefined);
+  assert.match(document.title, /ArchiYAML/);
+  assert.deepEqual(
+    [...document.querySelectorAll("#examples a")].map((a) =>
+      a.getAttribute("href"),
+    ),
+    ["google/view/overview/", "intelligence/view/overview/"],
+  );
+  for (const link of document.querySelectorAll('a[href^="#"]'))
+    assert.ok(document.getElementById(link.hash.slice(1)), link.href);
+  for (const asset of document.querySelectorAll("img,script[src],link,use")) {
+    const file = (
+      asset.getAttribute("src") || asset.getAttribute("href")
+    ).split("#")[0];
+    if (file.startsWith("https://")) continue;
+    if (!file) {
+      const id = asset.getAttribute("href").slice(1);
+      assert.ok(document.getElementById(id), id);
+    } else assert.ok(readFileSync(folder + file).length, file);
+  }
+  const style = document.createElement("style");
+  style.textContent = readFileSync(folder + "site/home.css", "utf8");
+  document.head.append(style);
+  const button = document.getElementById("menu");
+  const { getComputedStyle } = document.defaultView;
+  assert.equal(getComputedStyle(button).display, "none");
+  assert.equal(getComputedStyle(document.querySelector("nav")).display, "flex");
+  button.click();
+  assert.equal(button.getAttribute("aria-expanded"), "true");
+  const demos = document.querySelector('nav a[href="demos/"]');
+  demos.addEventListener("click", (event) => event.preventDefault());
+  demos.click();
+  assert.equal(button.getAttribute("aria-expanded"), "false");
+});
+
+test("old Google bookmarks preserve the diagram selection and drop the query", () => {
   for (const hash of [
     "#view/retry",
     "#overview",
@@ -136,7 +142,7 @@ test("old Google bookmarks preserve both the query and the diagram selection", (
   ]) {
     assert.equal(
       home(hash).destination,
-      "https://example.org/ArchiYAML/google/?lang=en" + hash,
+      "https://example.org/ArchiYAML/google/" + hash,
     );
   }
   for (const hash of ["", "#business", "#migration", "#examples"])
@@ -145,7 +151,7 @@ test("old Google bookmarks preserve both the query and the diagram selection", (
   assert.match(home("#start").destination, /getting-started.html$/);
 });
 
-const output = "../../gh-pages/";
+const output = "../../";
 function common(window, folder = output) {
   runInNewContext(readFileSync(folder + "site/common.js", "utf8"), {
     window,
@@ -178,7 +184,7 @@ test("Demos expands the two homepage projects with live view links", () => {
     }));
   assert.deepEqual(projects(demos), projects(document));
   for (const card of demos.querySelectorAll(".projects article")) {
-    const id = card.querySelector(".button").pathname.split("/").at(-2);
+    const id = card.querySelector(".button").pathname.split("/").at(-4);
     const model = JSON.parse(
       readFileSync(output + id + "/model.json", "utf8"),
     ).data;
@@ -191,11 +197,11 @@ test("Demos expands the two homepage projects with live view links", () => {
     const links = [...card.querySelectorAll(".view-links a")];
     assert.equal(links.length, 3);
     for (const link of links) {
-      assert.equal(link.pathname, card.querySelector(".button").pathname);
+      assert.equal(link.search + link.hash, "");
       assert.ok(
         model.views.some(
           (view) =>
-            link.hash === "#view/" + view.id &&
+            link.pathname.endsWith("/" + id + "/view/" + view.id + "/") &&
             link.querySelector("small").textContent === view.name,
         ),
       );
@@ -551,7 +557,7 @@ test("the viewer keeps the full sidebar while switching between related and dist
   common(window);
   const tree = document.querySelector(".shelves");
   const active = () => tree.querySelector('[aria-current="page"]');
-  assert.equal(active().href, root + "docs/getting-started.html");
+  assert.equal(active().href, root + "index.html");
   const open = async (file) => {
     tree.querySelector(`a[href="${root + file}"]`).click();
     await new Promise((resolve) => setImmediate(resolve));
@@ -648,7 +654,41 @@ test("a slow document cannot overwrite a more recent selection", async () => {
   await new Promise((resolve) => setImmediate(resolve));
   assert.equal(
     document.querySelector(".filepath").textContent,
-    "docs/getting-started.md",
+    "docs/README.md",
   );
   assert.equal(document.querySelector(".shelves"), tree);
+});
+
+test("every page in the sitemap has a clean, self-canonical URL and metadata", () => {
+  const root = "https://archiyaml.com/";
+  assert.ok(
+    readFileSync(output + "robots.txt", "utf8").includes(
+      "Sitemap: " + root + "sitemap.xml",
+    ),
+  );
+  const xml = readFileSync(output + "sitemap.xml", "utf8");
+  const entries = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(
+    (match) => match[1],
+  );
+  const urls = new Set(entries);
+  assert.equal(entries.length, urls.size);
+  for (const url of urls) {
+    assert.ok(url.startsWith(root));
+    assert.doesNotMatch(url, /gh-pages|[?#]|index\.html/);
+    const html = readFileSync(
+      output + url.slice(root.length) + (url.endsWith("/") ? "index.html" : ""),
+      "utf8",
+    );
+    assert.ok(html.includes('rel="canonical" href="' + url + '"'), url);
+    assert.match(html, /name="description" content="[^"]+"/);
+    assert.ok(html.includes('property="og:url" content="' + url + '"'));
+    assert.doesNotMatch(html, /href="(?:\.\.\/)*gh-pages\//);
+  }
+  for (const project of ["google", "intelligence"]) {
+    const { data } = JSON.parse(
+      readFileSync(output + project + "/model.json", "utf8"),
+    );
+    for (const view of data.views)
+      assert.ok(urls.has(root + project + "/view/" + view.id + "/"));
+  }
 });

@@ -2,7 +2,7 @@ name: Release demo
 on:
   push:
     branches: [master]
-    paths: ['gh-pages/**', '.github/workflows/pages.yml']
+    paths: ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'site/**', 'assets/**', 'cli/**', 'demos/**', 'documentation/**', 'features/**', 'google/**', 'how-it-works/**', 'intelligence/**', 'version.txt', '.github/workflows/pages.yml']
   # Release tags publish packages. Pages deploys from the master branch.
   workflow_run:
     workflows: ["CI and release"]
@@ -42,8 +42,7 @@ jobs:
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          # A manual refresh includes website updates made since the last release.
-          ref: ${{ github.event_name == 'workflow_dispatch' && 'master' || format('refs/tags/{0}', steps.release.outputs.tag) }}
+          ref: master
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
@@ -51,8 +50,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '22'
-      - name: Keep manual builds on the released example data
-        if: github.event_name == 'workflow_dispatch'
+      - name: Use the released example data
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: refs/tags/${{ steps.release.outputs.tag }}
@@ -63,27 +61,26 @@ jobs:
         env:
           TAG: ${{ steps.release.outputs.tag }}
         run: |
-          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
-            rsync -a --delete released/example/ example/
-          fi
+          rsync -a --delete released/example/ example/
           python -m pip install .
           npm ci --prefix src/frontend
           npm run pages --prefix src/frontend -- --examples "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$TAG/example"
           echo "$TAG" > src/frontend/dist/pages/version.txt
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: master
+          ref: ${{ github.sha }}
           path: published
       - name: Update the generated site on master
         env:
           TAG: ${{ steps.release.outputs.tag }}
         run: |
-          rsync -a --checksum --delete --exclude=/CNAME src/frontend/dist/pages/ published/gh-pages/
-          for file in version.txt index.html demos/index.html google/index.html intelligence/index.html; do
-            cmp "src/frontend/dist/pages/$file" "published/gh-pages/$file"
-          done
           cd published
-          git add -A -- gh-pages/
+          for dir in assets cli demos documentation features google how-it-works intelligence; do
+            rsync -a --checksum --delete "../src/frontend/dist/pages/$dir/" "$dir/"
+            git add -A -- "$dir"
+          done
+          cp ../src/frontend/dist/pages/{version.txt,sitemap.xml} .
+          git add version.txt sitemap.xml
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -108,21 +105,23 @@ jobs:
       - name: Verify the site and identify the deployed commit
         id: verify
         run: |
-          for file in version.txt index.html site/home.css site/home.js site/common.js site/icons.svg main.js styles.css; do
-            test -s "gh-pages/$file"
+          for file in version.txt index.html site/home.css site/home.js site/common.js site/icons.svg assets/main.js assets/styles.css; do
+            test -s "$file"
           done
           for page in features how-it-works cli demos documentation; do
-            test -s "gh-pages/$page/index.html"
+            test -s "$page/index.html"
           done
-          for folder in gh-pages/google gh-pages/intelligence; do
+          for folder in google intelligence; do
             test -s "$folder/index.html"
             test -s "$folder/model.json"
           done
-          git rev-parse HEAD > gh-pages/revision.txt
+          mkdir public
+          cp -a .nojekyll 404.html robots.txt sitemap.xml index.html version.txt site assets cli demos documentation features google how-it-works intelligence public/
+          git rev-parse HEAD > public/revision.txt
           echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:
-          path: gh-pages
+          path: public
 
   deploy:
     needs: package
@@ -152,23 +151,11 @@ jobs:
             cmp "$RUNNER_TEMP/page" "$2"
           }
           check_site() {
-            local page prefix="" revision
-            if revision=$(curl -fsL --max-time 10 "${SITE%/}/revision.txt?run=$GITHUB_RUN_ID-$attempt"); then
-              [[ "$revision" == "$REVISION" ]] || return 1
-            else
-              # Branch hosting serves the checkout, including the entry points.
-              prefix="gh-pages/"
-              for page in index.html site/forward.js site/home.css site/common.js site/home.js site/icons.svg; do
-                matches "$page" "$page" || return 1
-              done
-              for page in features how-it-works cli demos documentation google intelligence; do
-                matches "$page/index.html" "$page/index.html" || return 1
-              done
-            fi
-            for page in index.html version.txt site/home.css site/common.js site/home.js site/icons.svg \
+            local page
+            for page in index.html 404.html robots.txt sitemap.xml google/view/overview/index.html version.txt assets/main.js assets/styles.css site/home.css site/common.js site/home.js site/icons.svg \
                 features/index.html how-it-works/index.html cli/index.html demos/index.html documentation/index.html \
                 documentation/README.html google/index.html intelligence/index.html google/model.json intelligence/model.json; do
-              matches "$prefix$page" "gh-pages/$page" || return 1
+              matches "$page" "$page" || return 1
             done
           }
           for attempt in {1..30}; do

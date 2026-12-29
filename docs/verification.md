@@ -1,5 +1,7 @@
 # Release verification
 
+Verify a release from a clean checkout. Use these checks to compare generated files, test the CLI and inspect packaged artifacts.
+
 Run these Bash commands from the repository root with Python 3.14 and network access. The temporary directory keeps both environments and the CLI outputs outside the checkout. The online audit is separate from the offline test suite.
 
 ```bash

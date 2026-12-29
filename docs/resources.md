@@ -1,5 +1,7 @@
 # Authoring ArchiYAML resources
 
+Write a project manifest, define reusable elements and reference them from relationships and views. Each example shows the corresponding YAML fields.
+
 Use [Architecture](../tests/fixtures/enterprise.yaml) for a project, [ApplicationService](../tests/fixtures/enterprise-elements/tracking.yaml) for a service and [Serving](../src/contract/templates/dependency/Serving.yaml) for a relationship. Each resource has the same four top-level fields.
 
 ```yaml

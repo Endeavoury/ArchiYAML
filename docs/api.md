@@ -1,5 +1,7 @@
 # ArchiYAML HTTP API
 
+Query models, inspect individual elements and follow relationships in the ArchiYAML HTTP API. Start with the list of available projects.
+
 Use the API directly at [http://127.0.0.1:8000/api](http://127.0.0.1:8000/api). It returns JSON and runs independently of the website. The following commands mount test fixtures read-only. Substitute your own model directory for regular use.
 
 Agents can also use [MCP over Streamable HTTP](mcp.md) on the same API server at `/mcp`.

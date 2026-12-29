@@ -1,5 +1,7 @@
 # Troubleshooting ArchiYAML
 
+Use the symptoms below to narrow a problem to the model, CLI, viewer or API and check the result after each change.
+
 ## Start with the failing layer
 
 For a default Compose installation, compare the direct API and the web proxy.

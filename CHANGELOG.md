@@ -4,10 +4,16 @@ Historical downloads through 1.1.0 are [reissued builds](docs/releases.md#histor
 
 ## Unreleased
 
+## [2.6.5](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.5)
+
+- Share a dedicated URL for each of the 154 [demo diagrams](https://archiyaml.com/demos/). Old bookmarks still resolve to the selected view.
+- Browse the [documentation](docs/README.md) by task, layer or type. The site includes a searchable sidebar, a seven-layer walkthrough, a sitemap and page-specific search previews.
+- Update the Inter font package to 6.0.0. The macOS executable and Homebrew formula target Intel. Use the Python wheel on Apple silicon.
+
 ## [2.6.4](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.4)
 
-- The [product homepage](https://endeavoury.github.io/ArchiYAML/) explains the features and shows how a YAML relationship maps to a diagram across four architecture levels.
-- Open [Google](https://endeavoury.github.io/ArchiYAML/google/) or [US Intelligence](https://endeavoury.github.io/ArchiYAML/intelligence/) from the homepage. Old Google diagram links still work. Select the ArchiYAML logo in either example to return home.
+- The [product homepage](https://archiyaml.com/) explains the features and shows how a YAML relationship maps to a diagram across four architecture levels.
+- Open [Google](https://archiyaml.com/google/) or [US Intelligence](https://archiyaml.com/intelligence/) from the homepage. Old Google diagram links still work. Select the ArchiYAML logo in either example to return home.
 - This release includes the dependency updates below. The standalone Mac download and Homebrew formula target Intel for 2.6.4. On Apple silicon, [install the wheel](docs/installation.md#desktop-downloads).
 
 ## [2.6.3](https://github.com/Endeavoury/ArchiYAML/tree/v2.6.3) (source tag only)

@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Intelligence Cycle · ArchiYAML documentation</title>
+    <link rel="canonical" href="https://archiyaml.com/documentation/example/intelligence/README.html" />
+    <meta name="description" content="Disclaimer — This example is based on publicly available, open-source information. Port Azure, its reports and system configurations are fictional. No agency or…" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ArchiYAML" />
+    <meta property="og:title" content="Intelligence Cycle · ArchiYAML documentation" />
+    <meta property="og:description" content="Disclaimer — This example is based on publicly available, open-source information. Port Azure, its reports and system configurations are fictional. No agency or…" />
+    <meta property="og:url" content="https://archiyaml.com/documentation/example/intelligence/README.html" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="../../../assets/brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../../assets/media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../../../site/home.css" />
+    <script defer src="../../../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../../../"
+          ><img
+            src="../../../assets/brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../../../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../../../features/">Features</a>
+          <a href="../../../how-it-works/">How it works</a>
+          <a href="../../../demos/">Demos</a>
+          <a aria-current="location" href="../../../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../../../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../../../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../../../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside aria-label="Documentation navigation">
+      <details class="browse" open>
+        <summary>Browse documentation</summary>
+        <div class="library" role="navigation" aria-label="Documentation">
+          <div class="search-bar">
+            <label hidden><svg aria-hidden="true"><use href="../../../site/icons.svg#search"/></svg><input type="search" aria-label="Search by topic, title or file path" placeholder="Search documentation" /></label>
+            <p role="status">129 documents</p>
+          </div>
+          <div class="parents">
+            <a href="../../index.html">Documentation</a>
+            <a href="../../README.html">ArchiYAML overview</a>
+          </div>
+          <div class="shelves"><section><h2><svg aria-hidden="true"><use href="../../../site/icons.svg#book"/></svg>Guides</h2><details data-topic="getting-started">
+    <summary><span>Getting started</span><small>5</small></summary>
+    <div class="catalog"><a href="../../index.html"><strong>ArchiYAML documentation</strong><small>docs/README.md</small></a>
+<a href="../../README.html"><strong>ArchiYAML</strong><small>README.md</small></a>
+<a href="../../docs/installation.html"><strong>Install ArchiYAML</strong><small>docs/installation.md</small></a>
+<a href="../../docs/getting-started.html"><strong>Create your first ArchiYAML model</strong><small>docs/getting-started.md</small></a>
+<a href="../../docs/glossary.html"><strong>ArchiYAML glossary</strong><small>docs/glossary.md</small></a></div>
+  </details><details data-topic="modeling-in-yaml">
+    <summary><span>Modeling in YAML</span><small>3</small></summary>
+    <div class="catalog"><a href="../../docs/modeling-guidelines.html"><strong>Modeling guidelines</strong><small>docs/modeling-guidelines.md</small></a>
+<a href="../../docs/resources.html"><strong>Authoring ArchiYAML resources</strong><small>docs/resources.md</small></a>
+<a href="../../docs/governance.html"><strong>Check quality and exchange models</strong><small>docs/governance.md</small></a></div>
+  </details><details data-topic="example-projects" open>
+    <summary><span>Example projects</span><small>4</small></summary>
+    <div class="catalog"><a href="../../docs/examples.html"><strong>Explore the example projects</strong><small>docs/examples.md</small></a>
+<a href="../../example/google/README.html"><strong>Google products and services</strong><small>example/google/README.md</small></a>
+<a href="../../example/intelligence/README.html" aria-current="page"><strong>Intelligence Cycle</strong><small>example/intelligence/README.md</small></a>
+<a href="../../DISCLAIMER.html"><strong>Example and attribution disclaimer</strong><small>DISCLAIMER.md</small></a></div>
+  </details><details data-topic="viewer-workspace">
+    <summary><span>Viewer &amp; workspace</span><small>2</small></summary>
+    <div class="catalog"><a href="../../docs/viewer.html"><strong>ArchiYAML viewer</strong><small>docs/viewer.md</small></a>
+<a href="../../docs/workspace.html"><strong>Optional workspace features</strong><small>docs/workspace.md</small></a></div>
+  </details><details data-topic="cli-scanner">
+    <summary><span>CLI &amp; scanner</span><small>3</small></summary>
+    <div class="catalog"><a href="../../docs/cli.html"><strong>ArchiYAML terminal guide</strong><small>docs/cli.md</small></a>
+<a href="../../docs/scanner.html"><strong>Scan a project with ArchiYAML</strong><small>docs/scanner.md</small></a>
+<a href="../../docs/commands.html"><strong>ArchiYAML command reference</strong><small>docs/commands.md</small></a></div>
+  </details><details data-topic="api-integrations">
+    <summary><span>API &amp; integrations</span><small>3</small></summary>
+    <div class="catalog"><a href="../../docs/interfaces.html"><strong>Library and integration contracts</strong><small>docs/interfaces.md</small></a>
+<a href="../../docs/api.html"><strong>ArchiYAML HTTP API</strong><small>docs/api.md</small></a>
+<a href="../../docs/mcp.html"><strong>Architecture context for MCP agents</strong><small>docs/mcp.md</small></a></div>
+  </details><details data-topic="ai-assistants">
+    <summary><span>AI assistants</span><small>4</small></summary>
+    <div class="catalog"><a href="../../docs/ai-integration.html"><strong>Using ArchiYAML with AI assistants</strong><small>docs/ai-integration.md</small></a>
+<a href="../../docs/demo/README.html"><strong>Generate YAML in Claude Code or Codex and query it over MCP</strong><small>docs/demo/README.md</small></a>
+<a href="../../src/skill/archiyaml/SKILL.html"><strong>Author ArchiYAML</strong><small>src/skill/archiyaml/SKILL.md</small></a>
+<a href="../../src/skill/archiyaml-context/SKILL.html"><strong>Read architecture context</strong><small>src/skill/archiyaml-context/SKILL.md</small></a></div>
+  </details><details data-topic="deployment-upgrades">
+    <summary><span>Deployment &amp; upgrades</span><small>4</small></summary>
+    <div class="catalog"><a href="../../docs/configuration.html"><strong>Configure the viewer and API</strong><small>docs/configuration.md</small></a>
+<a href="../../docs/releases.html"><strong>ArchiYAML releases</strong><small>docs/releases.md</small></a>
+<a href="../../docs/compatibility.html"><strong>Compatibility guide</strong><small>docs/compatibility.md</small></a>
+<a href="../../docs/migration.html"><strong>Upgrade an ArchiYAML deployment</strong><small>docs/migration.md</small></a></div>
+  </details><details data-topic="help-troubleshooting">
+    <summary><span>Help &amp; troubleshooting</span><small>3</small></summary>
+    <div class="catalog"><a href="../../FAQ.html"><strong>Frequently asked questions</strong><small>FAQ.md</small></a>
+<a href="../../docs/troubleshooting.html"><strong>Troubleshooting ArchiYAML</strong><small>docs/troubleshooting.md</small></a>
+<a href="../../SUPPORT.html"><strong>Getting help with ArchiYAML</strong><small>SUPPORT.md</small></a></div>
+  </details></section><section><h2><svg aria-hidden="true"><use href="../../../site/icons.svg#layers"/></svg>ArchiMate reference</h2><details data-topic="types-coverage">
+    <summary><span>Types &amp; coverage</span><small>4</small></summary>
+    <div class="catalog"><a href="../../docs/kinds/README.html"><strong>ArchiMate examples</strong><small>docs/kinds/README.md</small></a>
+<a href="../../docs/reference.html"><strong>ArchiMate 3.2 type reference</strong><small>docs/reference.md</small></a>
+<a href="../../docs/archimate-compliance.html"><strong>ArchiMate coverage and limitations</strong><small>docs/archimate-compliance.md</small></a>
+<a href="../../docs/sources.html"><strong>Vocabulary and validation evidence</strong><small>docs/sources.md</small></a></div>
+  </details><details data-topic="motivation">
+    <summary><span>Motivation</span><small>10</small></summary>
+    <div class="catalog"><a href="../../docs/kinds/Assessment/README.html"><strong>Assessment</strong><small>docs/kinds/Assessment/README.md</small></a>
+<a href="../../docs/kinds/Constraint/README.html"><strong>Constraint</strong><small>docs/kinds/Constraint/README.md</small></a>
+<a href="../../docs/kinds/Driver/README.html"><strong>Driver</strong><small>docs/kinds/Driver/README.md</small></a>
+<a href="../../docs/kinds/Goal/README.html"><strong>Goal</strong><small>docs/kinds/Goal/README.md</small></a>
+<a href="../../docs/kinds/Meaning/README.html"><strong>Meaning</strong><small>docs/kinds/Meaning/README.md</small></a>
+<a href="../../docs/kinds/Outcome/README.html"><strong>Outcome</strong><small>docs/kinds/Outcome/README.md</small></a>
+<a href="../../docs/kinds/Principle/README.html"><strong>Principle</strong><small>docs/kinds/Principle/README.md</small></a>
+<a href="../../docs/kinds/Requirement/README.html"><strong>Requirement</strong><small>docs/kinds/Requirement/README.md</small></a>
+<a href="../../docs/kinds/Stakeholder/README.html"><strong>Stakeholder</strong><small>docs/kinds/Stakeholder/README.md</small></a>
+<a href="../../docs/kinds/Value/README.html"><strong>Value</strong><small>docs/kinds/Value/README.md</small></a></div>
+  </details><details data-topic="strategy">
+    <summary><span>Strategy</span><small>4</small></summary>
+    <div class="catalog"><a href="../../docs/kinds/Capability/README.html"><strong>Capability</strong><small>docs/kinds/Capability/README.md</small></a>
+<a href="../../docs/kinds/CourseOfAction/README.html"><strong>Course Of Action</strong><small>docs/kinds/CourseOfAction/README.md</small></a>
+<a href="../../docs/kinds/Resource/README.html"><strong>Resource</strong><small>docs/kinds/Resource/README.md</small></a>
+<a href="../../docs/kinds/ValueStream/README.html"><strong>Value Stream</strong><small>docs/kinds/ValueStream/README.md</small></a></div>
+  </details><details data-topic="implementation-migration">
+    <summary><span>Implementation &amp; Migration</span><small>5</small></summary>
+    <div class="catalog"><a href="../../docs/kinds/Deliverable/README.html"><strong>Deliverable</strong><small>docs/kinds/Deliverable/README.md</small></a>
+<a href="../../docs/kinds/Gap/README.html"><strong>Gap</strong><small>docs/kinds/Gap/README.md</small></a>
+<a href="../../docs/kinds/ImplementationEvent/README.html"><strong>Implementation Event</strong><small>docs/kinds/ImplementationEvent/README.md</small></a>
+<a href="../../docs/kinds/Plateau/README.html"><strong>Plateau</strong><small>docs/kinds/Plateau/README.md</small></a>
+<a href="../../docs/kinds/WorkPackage/README.html"><strong>Work Package</strong><small>docs/kinds/WorkPackage/README.md</small></a></div>
+  </details><details data-topic="business">
+    <summary><span>Business</span><small>13</small></summary>
+    <div class="catalog"><a href="../../docs/kinds/BusinessActor/README.html"><strong>Business Actor</strong><small>docs/kinds/BusinessActor/README.md</small></a>
+<a href="../../docs/kinds/BusinessCollaboration/README.html"><strong>Business Collaboration</strong><small>docs/kinds/BusinessCollaboration/README.md</small></a>
+<a href="../../docs/kinds/BusinessEvent/README.html"><strong>Business Event</strong><small>docs/kinds/BusinessEvent/README.md</small></a>
+<a href="../../docs/kinds/BusinessFunction/README.html"><strong>Business Function</strong><small>docs/kinds/BusinessFunction/README.md</small></a>
+<a href="../../docs/kinds/BusinessInteraction/README.html"><strong>Business Interaction</strong><small>docs/kinds/BusinessInteraction/README.md</small></a>
+<a href="../../docs/kinds/BusinessInterface/README.html"><strong>Business Interface</strong><small>docs/kinds/BusinessInterface/README.md</small></a>
+<a href="../../docs/kinds/BusinessObject/README.html"><strong>Business Object</strong><small>docs/kinds/BusinessObject/README.md</small></a>
+<a href="../../docs/kinds/BusinessProcess/README.html"><strong>Business Process</strong><small>docs/kinds/BusinessProcess/README.md</small></a>
+<a href="../../docs/kinds/BusinessRole/README.html"><strong>Business Role</strong><small>docs/kinds/BusinessRole/README.md</small></a>
+<a href="../../docs/kinds/BusinessService/README.html"><strong>Business Service</strong><small>docs/kinds/BusinessService/README.md</small></a>
+<a href="../../docs/kinds/Contract/README.html"><strong>Contract</strong><small>docs/kinds/Contract/README.md</small></a>
+<a href="../../docs/kinds/Product/README.html"><strong>Product</strong><small>docs/kinds/Product/README.md</small></a>
+<a href="../../docs/kinds/Representation/README.html"><strong>Representation</strong><small>docs/kinds/Representation/README.md</small></a></div>
+  </details><details data-topic="application">
+    <summary><span>Application</span><small>9</small></summary>
+    <div class="catalog"><a href="../../docs/kinds/ApplicationCollaboration/README.html"><strong>Application Collaboration</strong><small>docs/kinds/ApplicationCollaboration/README.md</small></a>
+<a href="../../docs/kinds/ApplicationComponent/README.html"><strong>Application Component</strong><small>docs/kinds/ApplicationComponent/README.md</small></a>
+<a href="../../docs/kinds/ApplicationEvent/README.html"><strong>Application Event</strong><small>docs/kinds/ApplicationEvent/README.md</small></a>
+<a href="../../docs/kinds/ApplicationFunction/README.html"><strong>Application Function</strong><small>docs/kinds/ApplicationFunction/README.md</small></a>
+<a href="../../docs/kinds/ApplicationInteraction/README.html"><strong>Application Interaction</strong><small>docs/kinds/ApplicationInteraction/README.md</small></a>
+<a href="../../docs/kinds/ApplicationInterface/README.html"><strong>Application Interface</strong><small>docs/kinds/ApplicationInterface/README.md</small></a>
+<a href="../../docs/kinds/ApplicationProcess/README.html"><strong>Application Process</strong><small>docs/kinds/ApplicationProcess/README.md</small></a>
+<a href="../../docs/kinds/ApplicationService/README.html"><strong>Application Service</strong><small>docs/kinds/ApplicationService/README.md</small></a>
+<a href="../../docs/kinds/DataObject/README.html"><strong>Data Object</strong><small>docs/kinds/DataObject/README.md</small></a></div>
+  </details><details data-topic="technology">
+    <summary><span>Technology</span><small>13</small></summary>
+    <div class="catalog"><a href="../../docs/kinds/Artifact/README.html"><strong>Artifact</strong><small>docs/kinds/Artifact/README.md</small></a>
+<a href="../../docs/kinds/CommunicationNetwork/README.html"><strong>Communication Network</strong><small>docs/kinds/CommunicationNetwork/README.md</small></a>
+<a href="../../docs/kinds/Device/README.html"><strong>Device</strong><small>docs/kinds/Device/README.md</small></a>
+<a href="../../docs/kinds/Node/README.html"><strong>Node</strong><small>docs/kinds/Node/README.md</small></a>
+<a href="../../docs/kinds/Path/README.html"><strong>Path</strong><small>docs/kinds/Path/README.md</small></a>
+<a href="../../docs/kinds/SystemSoftware/README.html"><strong>System Software</strong><small>docs/kinds/SystemSoftware/README.md</small></a>
+<a href="../../docs/kinds/TechnologyCollaboration/README.html"><strong>Technology Collaboration</strong><small>docs/kinds/TechnologyCollaboration/README.md</small></a>
+<a href="../../docs/kinds/TechnologyEvent/README.html"><strong>Technology Event</strong><small>docs/kinds/TechnologyEvent/README.md</small></a>
+<a href="../../docs/kinds/TechnologyFunction/README.html"><strong>Technology Function</strong><small>docs/kinds/TechnologyFunction/README.md</small></a>
+<a href="../../docs/kinds/TechnologyInteraction/README.html"><strong>Technology Interaction</strong><small>docs/kinds/TechnologyInteraction/README.md</small></a>
+<a href="../../docs/kinds/TechnologyInterface/README.html"><strong>Technology Interface</strong><small>docs/kinds/TechnologyInterface/README.md</small></a>
+<a href="../../docs/kinds/TechnologyProcess/README.html"><strong>Technology Process</strong><small>docs/kinds/TechnologyProcess/README.md</small></a>
+<a href="../../docs/kinds/TechnologyService/README.html"><strong>Technology Service</strong><small>docs/kinds/TechnologyService/README.md</small></a></div>
+  </details><details data-topic="physical">
+    <summary><span>Physical</span><small>4</small></summary>
+    <div class="catalog"><a href="../../docs/kinds/DistributionNetwork/README.html"><strong>Distribution Network</strong><small>docs/kinds/DistributionNetwork/README.md</small></a>
+<a href="../../docs/kinds/Equipment/README.html"><strong>Equipment</strong><small>docs/kinds/Equipment/README.md</small></a>
+<a href="../../docs/kinds/Facility/README.html"><strong>Facility</strong><small>docs/kinds/Facility/README.md</small></a>
+<a href="../../docs/kinds/Material/README.html"><strong>Material</strong><small>docs/kinds/Material/README.md</small></a></div>
+  </details><details data-topic="composite">
+    <summary><span>Composite</span><small>2</small></summary>
+    <div class="catalog"><a href="../../docs/kinds/Grouping/README.html"><strong>Grouping</strong><small>docs/kinds/Grouping/README.md</small></a>
+<a href="../../docs/kinds/Location/README.html"><strong>Location</strong><small>docs/kinds/Location/README.md</small></a></div>
+  </details><details data-topic="junctions">
+    <summary><span>Junctions</span><small>2</small></summary>
+    <div class="catalog"><a href="../../docs/kinds/AndJunction/README.html"><strong>And Junction</strong><small>docs/kinds/AndJunction/README.md</small></a>
+<a href="../../docs/kinds/OrJunction/README.html"><strong>Or Junction</strong><small>docs/kinds/OrJunction/README.md</small></a></div>
+  </details><details data-topic="relationships">
+    <summary><span>Relationships</span><small>11</small></summary>
+    <div class="catalog"><a href="../../docs/kinds/Access/README.html"><strong>Access</strong><small>docs/kinds/Access/README.md</small></a>
+<a href="../../docs/kinds/Aggregation/README.html"><strong>Aggregation</strong><small>docs/kinds/Aggregation/README.md</small></a>
+<a href="../../docs/kinds/Assignment/README.html"><strong>Assignment</strong><small>docs/kinds/Assignment/README.md</small></a>
+<a href="../../docs/kinds/Association/README.html"><strong>Association</strong><small>docs/kinds/Association/README.md</small></a>
+<a href="../../docs/kinds/Composition/README.html"><strong>Composition</strong><small>docs/kinds/Composition/README.md</small></a>
+<a href="../../docs/kinds/Flow/README.html"><strong>Flow</strong><small>docs/kinds/Flow/README.md</small></a>
+<a href="../../docs/kinds/Influence/README.html"><strong>Influence</strong><small>docs/kinds/Influence/README.md</small></a>
+<a href="../../docs/kinds/Realization/README.html"><strong>Realization</strong><small>docs/kinds/Realization/README.md</small></a>
+<a href="../../docs/kinds/Serving/README.html"><strong>Serving</strong><small>docs/kinds/Serving/README.md</small></a>
+<a href="../../docs/kinds/Specialization/README.html"><strong>Specialization</strong><small>docs/kinds/Specialization/README.md</small></a>
+<a href="../../docs/kinds/Triggering/README.html"><strong>Triggering</strong><small>docs/kinds/Triggering/README.md</small></a></div>
+  </details></section><section><h2><svg aria-hidden="true"><use href="../../../site/icons.svg#box"/></svg>Project</h2><details data-topic="roadmap-changes">
+    <summary><span>Roadmap &amp; changes</span><small>2</small></summary>
+    <div class="catalog"><a href="../../ROADMAP.html"><strong>ArchiYAML roadmap</strong><small>ROADMAP.md</small></a>
+<a href="../../CHANGELOG.html"><strong>ArchiYAML changelog</strong><small>CHANGELOG.md</small></a></div>
+  </details><details data-topic="architecture-decisions">
+    <summary><span>Architecture &amp; decisions</span><small>3</small></summary>
+    <div class="catalog"><a href="../../ARCHITECTURE.html"><strong>ArchiYAML architecture</strong><small>ARCHITECTURE.md</small></a>
+<a href="../../docs/architecture-decisions.html"><strong>Architecture decision records</strong><small>docs/architecture-decisions.md</small></a>
+<a href="../../docs/decision-template.html"><strong>ADR-001 — Use a shared tracking service</strong><small>docs/decision-template.md</small></a></div>
+  </details><details data-topic="contributing">
+    <summary><span>Contributing</span><small>4</small></summary>
+    <div class="catalog"><a href="../../docs/CONTRIBUTING.html"><strong>Contributing to ArchiYAML</strong><small>docs/CONTRIBUTING.md</small></a>
+<a href="../../AGENTS.html"><strong>Repository Guidelines</strong><small>AGENTS.md</small></a>
+<a href="../../docs/testing.html"><strong>Testing ArchiYAML</strong><small>docs/testing.md</small></a>
+<a href="../../docs/verification.html"><strong>Release verification</strong><small>docs/verification.md</small></a></div>
+  </details><details data-topic="security-accessibility">
+    <summary><span>Security &amp; accessibility</span><small>3</small></summary>
+    <div class="catalog"><a href="../../SECURITY.html"><strong>ArchiYAML security policy</strong><small>SECURITY.md</small></a>
+<a href="../../docs/security-architecture.html"><strong>Security architecture</strong><small>docs/security-architecture.md</small></a>
+<a href="../../ACCESSIBILITY.html"><strong>ArchiYAML accessibility</strong><small>ACCESSIBILITY.md</small></a></div>
+  </details><details data-topic="community-governance">
+    <summary><span>Community &amp; governance</span><small>3</small></summary>
+    <div class="catalog"><a href="../../GOVERNANCE.html"><strong>Project governance</strong><small>GOVERNANCE.md</small></a>
+<a href="../../MAINTAINERS.html"><strong>ArchiYAML maintainers</strong><small>MAINTAINERS.md</small></a>
+<a href="../../CODE_OF_CONDUCT.html"><strong>Code of conduct</strong><small>CODE_OF_CONDUCT.md</small></a></div>
+  </details><details data-topic="github-templates">
+    <summary><span>GitHub templates</span><small>4</small></summary>
+    <div class="catalog"><a href="../../github/PULL_REQUEST_TEMPLATE.html"><strong>Proposed change</strong><small>.github/PULL_REQUEST_TEMPLATE.md</small></a>
+<a href="../../github/ISSUE_TEMPLATE/bug_report.html"><strong>Unexpected behavior</strong><small>.github/ISSUE_TEMPLATE/bug_report.md</small></a>
+<a href="../../github/ISSUE_TEMPLATE/documentation.html"><strong>Documentation improvement</strong><small>.github/ISSUE_TEMPLATE/documentation.md</small></a>
+<a href="../../github/ISSUE_TEMPLATE/feature_request.html"><strong>Proposed capability</strong><small>.github/ISSUE_TEMPLATE/feature_request.md</small></a></div>
+  </details><details data-topic="license-credits">
+    <summary><span>License &amp; credits</span><small>2</small></summary>
+    <div class="catalog"><a href="../../LICENSE.html"><strong>ArchiYAML Source-Available License 1.0</strong><small>LICENSE.md</small></a>
+<a href="../../ACKNOWLEDGEMENTS.html"><strong>Acknowledgements</strong><small>ACKNOWLEDGEMENTS.md</small></a></div>
+  </details></section></div>
+        </div>
+      </details>
+    </aside>
+    <div class="reading" tabindex="-1">
+      <div class="doc-meta">
+        <a href="../../index.html#example-projects">Example projects</a>
+        <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/example/intelligence/README.md">View on GitHub ↗</a>
+      </div>
+      <details class="outline"><summary>On this page</summary><a href="#follow-connections">Follow connections</a><a href="#choose-an-architecture-level">Choose an architecture level</a><a href="#follow-the-question-through-the-cycle">Follow the question through the cycle</a><a href="#compare-intelligence-disciplines">Compare intelligence disciplines</a><a href="#compare-nato-doctrine">Compare NATO doctrine</a><a href="#understand-agency-roles">Understand agency roles</a><a href="#challenge-the-answer">Challenge the answer</a><a href="#trace-the-supporting-systems">Trace the supporting systems</a><a href="#run-this-example">Run this example</a><a href="#edit-and-verify">Edit and verify</a><a href="#build-the-public-viewer">Build the public viewer</a></details>
+      <article class="markdown"><p class="filepath">example/intelligence/README.md</p><h1 id="intelligence-cycle">Intelligence Cycle</h1>
+<blockquote>
+<p><strong>Disclaimer</strong> — This example is based on publicly available, open-source information. Port Azure, its reports and system configurations are fictional. No agency or NATO endorsement is implied.</p>
+</blockquote>
+<p>Select any element and open its <strong>Sources</strong> links. Public references explain missions, methods and software. Links to the original Port Azure model identify invented details such as deadlines, reports and deployment choices.</p>
+<p><img src="../../images/intelligence.svg" alt="Intelligence cycle and supporting capabilities"></p>
+<p><a href="https://archiyaml.com/intelligence/">Open the interactive model</a> or inspect the <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/example/intelligence/intelligence.yaml">YAML project</a>. Select any element to read its description, properties and relationships. Each view shares the same underlying records.</p>
+<p>A storm has damaged a fictional overseas port. A relief coordinator has until 16:00 Coordinated Universal Time (UTC) to reserve transport. <strong>Can a ship enter and unload within 72 hours?</strong> Entering the channel and unloading cargo require different evidence. The exercise follows what happens when the first reports answer only half of the question.</p>
+<h2 id="follow-connections">Follow connections</h2>
+<p>Select an element and use <strong>Connections</strong> to follow a relationship to its other end. The button names the view that will open. <strong>Other views</strong> keeps the same element selected while changing diagrams.</p>
+<p>For example, start in <a href="https://archiyaml.com/intelligence/#intelligence-tools">Intelligence software</a>. Follow <strong>Esri ArcGIS</strong> to <strong>Map berth access</strong>, then <strong>Observation dataset</strong>. Switch to <strong>Digital records</strong> to see how those observations inform the assessment. The data links describe the fictional exercise.</p>
+<p>Every element appears in at least two views. Select an arrow to open either endpoint under <strong>Connections</strong>. Try these paths through the exercise.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Views to follow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Which disciplines could inform the decision?</td>
+<td><a href="https://archiyaml.com/intelligence/#all-source">Disciplines and assessment</a> connects the collection disciplines to all-source assessment and selected agency capabilities.</td>
+</tr>
+<tr>
+<td>Why might unloading be delayed?</td>
+<td><a href="https://archiyaml.com/intelligence/#evidence-check">Evidence behind the judgments</a> connects the terminal update to both interpretations. Select the update to inspect its provenance.</td>
+</tr>
+<tr>
+<td>What happens to an unanswered question?</td>
+<td>Follow the review register from <a href="https://archiyaml.com/intelligence/#pilot-review">Portal pilot and feedback</a> to <a href="https://archiyaml.com/intelligence/#follow-up">From feedback to collection</a>.</td>
+</tr>
+<tr>
+<td>How can a reviewer reproduce a brief?</td>
+<td>Start with <a href="https://archiyaml.com/intelligence/#observation-review">Review observation sources</a>, follow Foundry to <a href="https://archiyaml.com/intelligence/#judgment-review">Review judgment revisions</a>, then follow the judgment register to <a href="https://archiyaml.com/intelligence/#edition-lookup">Locate a published edition</a>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="choose-an-architecture-level">Choose an architecture level</h2>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th style="text-align:right">Views</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://archiyaml.com/intelligence/#enterprise">Enterprise</a></td>
+<td style="text-align:right">14</td>
+<td>What public missions, capabilities and goals shape the decision?</td>
+</tr>
+<tr>
+<td><a href="https://archiyaml.com/intelligence/#domain">Domain</a></td>
+<td style="text-align:right">21</td>
+<td>Which roles own the work, and what subject areas can they contribute?</td>
+</tr>
+<tr>
+<td><a href="https://archiyaml.com/intelligence/#solution">Solution</a></td>
+<td style="text-align:right">17</td>
+<td>Which applications and evidence support the brief?</td>
+</tr>
+<tr>
+<td><a href="https://archiyaml.com/intelligence/#system">System</a></td>
+<td style="text-align:right">18</td>
+<td>Which software supports each decision, and where does the portal run?</td>
+</tr>
+</tbody>
+</table>
+<p>Select Federal Bureau of Investigation (FBI) in the enterprise directory and follow <strong>Other views</strong> to <a href="https://archiyaml.com/intelligence/#security">Homeland and justice</a>. For a trace across all four levels, select All-source assessment in Enterprise architecture. Follow its link to Domain architecture, then Assess port readiness to Solution architecture, then Briefing delivery to System architecture.</p>
+<h3 id="recommended-archimate-views">Recommended ArchiMate views</h3>
+<p>Search the viewer by view name or viewpoint. For example, search for <code>Application Cooperation</code> to compare the application landscape, integration flow and system interfaces. The interfaces and portal components are fictional design choices for this exercise.</p>
+<table>
+<thead>
+<tr>
+<th>Architecture level</th>
+<th>Recommended view</th>
+<th>ArchiMate viewpoint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enterprise</td>
+<td><a href="https://archiyaml.com/intelligence/#business-strategy">Business strategy</a></td>
+<td>Strategy</td>
+</tr>
+<tr>
+<td>Enterprise</td>
+<td><a href="https://archiyaml.com/intelligence/#business-capability-map">Business capability map</a></td>
+<td>Capability Map</td>
+</tr>
+<tr>
+<td>Enterprise</td>
+<td><a href="https://archiyaml.com/intelligence/#enterprise-value-streams">Enterprise value streams</a></td>
+<td>Value Stream</td>
+</tr>
+<tr>
+<td>Enterprise</td>
+<td><a href="https://archiyaml.com/intelligence/#strategic-objectives">Strategic objectives</a></td>
+<td>Goal Realization</td>
+</tr>
+<tr>
+<td>Enterprise</td>
+<td><a href="https://archiyaml.com/intelligence/#enterprise-landscape">Enterprise landscape</a></td>
+<td>Layered</td>
+</tr>
+<tr>
+<td>Enterprise</td>
+<td><a href="https://archiyaml.com/intelligence/#transformation-roadmap">Transformation roadmap</a></td>
+<td>Implementation and Migration</td>
+</tr>
+<tr>
+<td>Domain</td>
+<td><a href="https://archiyaml.com/intelligence/#domain-capability-map">Domain capability map</a></td>
+<td>Capability Map</td>
+</tr>
+<tr>
+<td>Domain</td>
+<td><a href="https://archiyaml.com/intelligence/#domain-business-processes">Domain business processes</a></td>
+<td>Business Process Cooperation</td>
+</tr>
+<tr>
+<td>Domain</td>
+<td><a href="https://archiyaml.com/intelligence/#domain-application-landscape">Domain application landscape</a></td>
+<td>Application Cooperation</td>
+</tr>
+<tr>
+<td>Domain</td>
+<td><a href="https://archiyaml.com/intelligence/#domain-information-model">Domain information model</a></td>
+<td>Information Structure</td>
+</tr>
+<tr>
+<td>Domain</td>
+<td><a href="https://archiyaml.com/intelligence/#domain-services">Domain services</a></td>
+<td>Service Realization</td>
+</tr>
+<tr>
+<td>Domain</td>
+<td><a href="https://archiyaml.com/intelligence/#domain-target-architecture">Domain target architecture</a></td>
+<td>Layered</td>
+</tr>
+<tr>
+<td>Solution</td>
+<td><a href="https://archiyaml.com/intelligence/#solution-context">Solution context</a></td>
+<td>Layered</td>
+</tr>
+<tr>
+<td>Solution</td>
+<td><a href="https://archiyaml.com/intelligence/#requirements-traceability">Requirements traceability</a></td>
+<td>Requirement Realization</td>
+</tr>
+<tr>
+<td>Solution</td>
+<td><a href="https://archiyaml.com/intelligence/#business-to-application-mapping">Business-to-application mapping</a></td>
+<td>Application Usage</td>
+</tr>
+<tr>
+<td>Solution</td>
+<td><a href="https://archiyaml.com/intelligence/#application-integration">Application integration</a></td>
+<td>Application Cooperation</td>
+</tr>
+<tr>
+<td>Solution</td>
+<td><a href="https://archiyaml.com/intelligence/#solution-data-model">Solution data model</a></td>
+<td>Information Structure</td>
+</tr>
+<tr>
+<td>Solution</td>
+<td><a href="https://archiyaml.com/intelligence/#infrastructure-dependencies">Infrastructure dependencies</a></td>
+<td>Technology Usage</td>
+</tr>
+<tr>
+<td>Solution</td>
+<td><a href="https://archiyaml.com/intelligence/#solution-migration">Solution migration</a></td>
+<td>Migration</td>
+</tr>
+<tr>
+<td>System</td>
+<td><a href="https://archiyaml.com/intelligence/#internal-component-architecture">Internal component architecture</a></td>
+<td>Application Structure</td>
+</tr>
+<tr>
+<td>System</td>
+<td><a href="https://archiyaml.com/intelligence/#system-interfaces">System interfaces</a></td>
+<td>Application Cooperation</td>
+</tr>
+<tr>
+<td>System</td>
+<td><a href="https://archiyaml.com/intelligence/#system-data-structure">System data structure</a></td>
+<td>Information Structure</td>
+</tr>
+<tr>
+<td>System</td>
+<td><a href="https://archiyaml.com/intelligence/#infrastructure-architecture">Infrastructure architecture</a></td>
+<td>Technology</td>
+</tr>
+<tr>
+<td>System</td>
+<td><a href="https://archiyaml.com/intelligence/#deployment-architecture">Deployment architecture</a></td>
+<td>Implementation and Deployment</td>
+</tr>
+<tr>
+<td>System</td>
+<td><a href="https://archiyaml.com/intelligence/#technical-service-dependencies">Technical service dependencies</a></td>
+<td>Technology Usage</td>
+</tr>
+</tbody>
+</table>
+<h2 id="follow-the-question-through-the-cycle">Follow the question through the cycle</h2>
+<p>The six stages follow the Intelligence Community's <a href="https://www.intelligence.gov/how-the-ic-works">public explanation of its work</a>. Evaluation continues throughout. The return arrow makes the next question visible.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Capability</th>
+<th>Exercise output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Planning</td>
+<td>Requirements management</td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/example/intelligence/elements/record-plan.yaml">Request</a> with deadline and alternatives</td>
+</tr>
+<tr>
+<td>Collection</td>
+<td>Evidence acquisition</td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/example/intelligence/elements/record-collect.yaml">Source register</a> identifying reports that repeat one bulletin</td>
+</tr>
+<tr>
+<td>Processing</td>
+<td>Information preparation</td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/example/intelligence/elements/record-process.yaml">Timeline</a> distinguishing channel inspection from berth testing</td>
+</tr>
+<tr>
+<td>Analysis</td>
+<td>All-source assessment</td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/example/intelligence/elements/record-analyze.yaml">Assessment</a> explaining why entry looks plausible while unloading remains uncertain</td>
+</tr>
+<tr>
+<td>Dissemination</td>
+<td>Product dissemination</td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/example/intelligence/elements/record-disseminate.yaml">Brief</a> proposing a fallback reservation</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>Learning and evaluation</td>
+<td><a href="https://github.com/Endeavoury/ArchiYAML/blob/master/example/intelligence/elements/record-evaluate.yaml">Feedback</a> requesting the usable berth's unloading rate</td>
+</tr>
+</tbody>
+</table>
+<p>Compare <a href="https://archiyaml.com/intelligence/#value">value stages</a> with <a href="https://archiyaml.com/intelligence/#capabilities">capabilities</a>. A stage captures the change for the customer. A capability describes a repeatable ability. A process explains how a role exercises that ability. The <a href="https://archiyaml.com/intelligence/#strategy">strategy view</a> connects regional expertise and independent review to the decision deadline. <a href="https://archiyaml.com/intelligence/#purpose">Decision and safeguards</a> adds the exercise constraints.</p>
+<h2 id="compare-intelligence-disciplines">Compare intelligence disciplines</h2>
+<p>The <a href="https://archiyaml.com/intelligence/#disciplines">Intelligence disciplines view</a> shows how <a href="https://archive.dni.gov/index.php/what-we-do/what-is-intelligence">ODNI’s six collection disciplines</a> support Evidence acquisition. Select a discipline to explore a possible source and its limits. The exercise uses the original source register throughout.</p>
+<table>
+<thead>
+<tr>
+<th>Discipline</th>
+<th>What could it tell us?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Human intelligence (HUMINT)</td>
+<td>Did a supervisor witness the crane test?</td>
+</tr>
+<tr>
+<td>Open-source intelligence (OSINT)</td>
+<td>When did the port announce the channel reopening?</td>
+</tr>
+<tr>
+<td>Imagery intelligence (IMINT)</td>
+<td>Is debris visible beside the berth?</td>
+</tr>
+<tr>
+<td>Geospatial intelligence (GEOINT)</td>
+<td>Does the debris overlap the assigned unloading area?</td>
+</tr>
+<tr>
+<td>Measurement and signature intelligence (MASINT)</td>
+<td>Does the crane’s vibration pattern suggest a fault?</td>
+</tr>
+<tr>
+<td>Signals intelligence (SIGINT)</td>
+<td>Has the harbor beacon resumed transmitting?</td>
+</tr>
+</tbody>
+</table>
+<p>If the imagery report and the berth map use the same photograph, count it once. Neither product establishes how much cargo the crew can unload per hour.</p>
+<h2 id="compare-nato-doctrine">Compare NATO doctrine</h2>
+<p>The <a href="https://archiyaml.com/intelligence/#nato-doctrine">NATO doctrine view</a> links four Allied Joint Publications (AJPs) to the exercise. These are discussion prompts. The six stages above follow the US model.</p>
+<p>The <a href="https://coi.nato.int/EWCOI/C2%20of%20EW%20Library/CRB%20Development%20Working%20Folder/Doctrine%20Concepts%20%28DOC%29/AJP-2.1%20EDB%20V1%20E.pdf">preface and references of AJP-2.1</a> explain how the intelligence publications fit together.</p>
+<table>
+<thead>
+<tr>
+<th>Publication</th>
+<th>Port Azure discussion prompt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AJP-2 · Intelligence, counter-intelligence and security</td>
+<td>Compare the confidence in channel access with the confidence in unloading capacity. Check which evidence can be shared with the relief desk.</td>
+</tr>
+<tr>
+<td>AJP-2.1 · Intelligence procedures</td>
+<td>Turn the unloading uncertainty into a specific request for the tested berth’s hourly cargo rate before the booking deadline.</td>
+</tr>
+<tr>
+<td>AJP-2.7 · Joint intelligence, surveillance and reconnaissance</td>
+<td>Check whether an existing observation covers the assigned berth after the storm before requesting another report.</td>
+</tr>
+<tr>
+<td><a href="https://www.gov.uk/government/publications/allied-joint-doctrine-for-the-military-contribution-to-humanitarian-assistance-ajp-326">AJP-3.26</a> · Military contribution to humanitarian assistance</td>
+<td>Explain how a delay would affect delivery of relief supplies and when the coordinator would need the fallback route.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="understand-agency-roles">Understand agency roles</h2>
+<p><a href="https://archiyaml.com/intelligence/#agencies">Agency profiles</a> summarize selected missions from <a href="https://archive.dni.gov/index.php/what-we-do/members-of-the-ic">the Intelligence Community member directory</a>. The <a href="https://archiyaml.com/intelligence/#agency-capabilities">agency capability map</a> interprets those missions for discussion.</p>
+<p>The directory covers all 18 members. The four portfolios below are teaching groups for this exercise. Each member has a distinct actor, role, capability and potential contribution.</p>
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Members</th>
+<th>Contributions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://archiyaml.com/intelligence/#national">National intelligence</a></td>
+<td>Office of the Director of National Intelligence (ODNI), Central Intelligence Agency (CIA), National Security Agency (NSA), National Geospatial-Intelligence Agency (NGA), National Reconnaissance Office (NRO)</td>
+<td><a href="https://archiyaml.com/intelligence/#national-reports">Coordination, foreign developments, signals, geography and space reconnaissance</a></td>
+</tr>
+<tr>
+<td><a href="https://archiyaml.com/intelligence/#military">Defense and services</a></td>
+<td>Defense Intelligence Agency (DIA), Army Intelligence, Navy Intelligence, Marine Corps Intelligence, Air Force Intelligence, Space Force Intelligence</td>
+<td><a href="https://archiyaml.com/intelligence/#military-reports">Military and service perspectives</a></td>
+</tr>
+<tr>
+<td><a href="https://archiyaml.com/intelligence/#security">Homeland and justice</a></td>
+<td>Office of Intelligence and Analysis (I&amp;A), United States Coast Guard Intelligence, Federal Bureau of Investigation (FBI), Office of National Security Intelligence (ONSI)</td>
+<td><a href="https://archiyaml.com/intelligence/#security-reports">Homeland, maritime, domestic and trafficking issues</a></td>
+</tr>
+<tr>
+<td><a href="https://archiyaml.com/intelligence/#policy">Policy and science</a></td>
+<td>Bureau of Intelligence and Research (INR), Office of Intelligence and Counterintelligence (IN), Office of Intelligence and Analysis (OIA)</td>
+<td><a href="https://archiyaml.com/intelligence/#policy-reports">Diplomatic, energy and financial issues</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://archiyaml.com/intelligence/#coordination">Community coordination</a> shows supporting capabilities. It conveys no chain of command. <a href="https://archiyaml.com/intelligence/#perspectives">Relevant perspectives</a> considers how geography, foreign developments and diplomacy might affect delivery. The scenario assigns no real agency to the exercise. The reports, system configurations, measures and assignments are fictional.</p>
+<h2 id="challenge-the-answer">Challenge the answer</h2>
+<ol>
+<li>Trace the <a href="https://archiyaml.com/intelligence/#handoffs">handoffs</a> across the <a href="https://archiyaml.com/intelligence/#sources">first three stages</a> and the <a href="https://archiyaml.com/intelligence/#products">last three stages</a>.</li>
+<li>Inspect <a href="https://archiyaml.com/intelligence/#lineage">evidence provenance</a>. A syndicated article repeating the bulletin adds no independent confirmation.</li>
+<li>Compare <a href="https://archiyaml.com/intelligence/#challenge-view">competing judgments</a>. A failed load test would undermine the limited-access assessment. The reviewer keeps the alternative visible.</li>
+<li>Ask what changes if a berth passes the test but can handle only half the cargo. Update the <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/example/intelligence/elements/terminal.yaml">terminal report</a> in a local copy. Revise the assessment and brief, then check whether the feedback question has been answered.</li>
+</ol>
+<h2 id="trace-the-supporting-systems">Trace the supporting systems</h2>
+<p>The <a href="https://archiyaml.com/intelligence/#services">application view</a> connects six fictional components to the services used by each process. <a href="https://archiyaml.com/intelligence/#information">Digital records</a> identifies the fields needed to connect a published edition to its evidence. The <a href="https://archiyaml.com/intelligence/#platform">briefing platform</a> shows where the portal runs. The <a href="https://archiyaml.com/intelligence/#migration">roadmap</a> tests whether reviewers can reproduce both the initial brief and its revision.</p>
+<h3 id="technology-at-the-training-center">Technology at the training center</h3>
+<p>Open <a href="https://archiyaml.com/intelligence/#infrastructure">Data infrastructure</a> to follow each technology service to the application that uses it. These are fictional deployment choices for Port Azure. The linked documentation explains the software features.</p>
+<table>
+<thead>
+<tr>
+<th>Technology</th>
+<th>Exercise application</th>
+<th>Stored record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://docs.ceph.com/en/reef/radosgw/">Ceph Object Gateway</a></td>
+<td>Evidence workspace</td>
+<td>An observation file preserves the source family for each claim.</td>
+</tr>
+<tr>
+<td><a href="https://www.postgresql.org/docs/18/ddl-basics.html">PostgreSQL</a></td>
+<td>Analysis workbench</td>
+<td>A table keeps each revision of a judgment and its evidence identifiers.</td>
+</tr>
+<tr>
+<td><a href="https://docs.opensearch.org/latest/getting-started/manage-data/">OpenSearch</a></td>
+<td>Briefing portal</td>
+<td>An index helps reviewers find the edition sent to a particular audience.</td>
+</tr>
+</tbody>
+</table>
+<p>Select <strong>Assessment database node</strong> and switch to <a href="https://archiyaml.com/intelligence/#storage">Stored evidence and brief editions</a>. Follow <strong>Judgment revision table</strong> to <strong>Judgment register</strong>, then <strong>Publish reviewed brief</strong>. Which edition would a reviewer need to check if the unloading estimate changed?</p>
+<h3 id="intelligence-software">Intelligence software</h3>
+<p>Open <a href="https://archiyaml.com/intelligence/#intelligence-tools">Intelligence software</a> under <strong>System</strong>. The sources document examples of US intelligence use at different times. The Port Azure tasks are fictional and do not imply that these tools run together or remain in service today.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Port Azure task</th>
+<th>Public source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>i2 Analyst’s Notebook</td>
+<td>Connect the bulletin to each article that quotes it so the data steward can spot repeated claims.</td>
+<td><a href="https://mipb.ikn.army.mil/media/0polxga1/mipb-2016-oct-dec.pdf#page=16">Army Military Intelligence Professional Bulletin, 2016</a></td>
+</tr>
+<tr>
+<td>SOCET GXP</td>
+<td>Mark visible debris on a dated image and retain its source identifier so reviewers can trace derived maps.</td>
+<td><a href="https://mipb.ikn.army.mil/media/maaf330m/mipb-2021-01-03-full-issue.pdf#page=23">Army Military Intelligence Professional Bulletin, 2021</a></td>
+</tr>
+<tr>
+<td>Esri ArcGIS</td>
+<td>Overlay reported debris locations on the berth plan to distinguish an open channel from a usable unloading area.</td>
+<td><a href="https://www.nga.mil/assets/files/2024_IC_GIS_Portal_Fact_Sheet.pdf">NGA IC GIS Portal fact sheet</a></td>
+</tr>
+<tr>
+<td>Tableau</td>
+<td>Plot completion times at full and half the assumed unloading rate against the 72-hour deadline. Label both rates as estimates.</td>
+<td><a href="https://www.nga.mil/assets/files/2025_Tearline_Yearbook_web.pdf#page=63">NGA Tearline Yearbook, 2025</a></td>
+</tr>
+<tr>
+<td>Intellipedia</td>
+<td>Keep the reviewer’s objection and the missing load test visible alongside the draft judgment for other analysts.</td>
+<td><a href="https://archive.dni.gov/files/documents/ODNI%20Fact%20Sheet_2011.pdf#page=3">ODNI fact sheet, 2011</a></td>
+</tr>
+</tbody>
+</table>
+<p>Follow <strong>Evidence quality management</strong> to <strong>Palantir Foundry functions</strong>. Compare the chart of report origins with Foundry’s duplicate groups. How many independent sources support the reopening claim?</p>
+<h3 id="palantir-foundry-in-the-port-azure-exercise">Palantir Foundry in the Port Azure exercise</h3>
+<p><img src="../../images/foundry-functions.svg" alt="Foundry application functions serving business functions and their accountable roles"></p>
+<p>Open <strong>System → Palantir Foundry functions</strong>. Read each column from the top. Foundry performs an application function that serves a business function. The role at the bottom owns the decision.</p>
+<table>
+<thead>
+<tr>
+<th>Application function</th>
+<th>Business function</th>
+<th>Human decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Group related reports</td>
+<td>Evidence quality management</td>
+<td>The data steward decides whether a reprinted bulletin counts as independent evidence.</td>
+</tr>
+<tr>
+<td>Link claims to observations</td>
+<td>Assessment management</td>
+<td>The lead analyst separates evidence for channel access from evidence for unloading capacity.</td>
+</tr>
+<tr>
+<td>Flag unsupported judgments</td>
+<td>Independent analytic review</td>
+<td>The independent reviewer decides whether a missing berth test warrants a challenge.</td>
+</tr>
+</tbody>
+</table>
+<p>Select <strong>Link claims to observations</strong> and follow <strong>Other views → Palantir Foundry evidence links</strong>. The function reads observations and updates evidence identifiers in the judgment register. The review queue reads the register without changing it.</p>
+<p>This training configuration draws on <a href="https://www.palantir.com/docs/foundry/pipeline-builder/outputs-overview">Palantir’s description of pipeline outputs, Ontology links and Workshop applications</a>. The exercise invents the rules and responsibilities and makes no claim about agency deployments.</p>
+<p>For an agent-assisted review, ask “Which records support the port assessment, which application publishes the brief, and which unresolved question could change the decision? Cite element and relationship IDs.” Connect the <a href="../../docs/mcp.html">local MCP service</a> to inspect the model programmatically.</p>
+<h2 id="run-this-example">Run this example</h2>
+<p>Run these commands from the <a href="../../README.html">repository root</a>. Compose mounts only the example folder read-only. Open the <a href="http://127.0.0.1:8080">local diagram</a>.</p>
+<pre><code class="language-sh">ARCHIYAML_MODELS=./example/intelligence docker compose up --build -d --wait
+</code></pre>
+<h2 id="edit-and-verify">Edit and verify</h2>
+<p>Edit <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/example/intelligence/intelligence.yaml">intelligence.yaml</a> and <a href="https://github.com/Endeavoury/ArchiYAML/tree/master/example/intelligence/elements/">elements</a>. Keep stable IDs to preserve shared URLs. With the ArchiYAML CLI and pytest installed, regenerate the exports and run the example tests independently of the library suite.</p>
+<pre><code class="language-sh">demo=example/intelligence
+archiyaml validate &quot;$demo/intelligence.yaml&quot; --strict
+archiyaml export &quot;$demo/intelligence.yaml&quot; --json &gt; &quot;$demo/exports/intelligence.json&quot;
+archiyaml view &quot;$demo/intelligence.yaml&quot; overview --json &gt; &quot;$demo/exports/overview.json&quot;
+python -m pytest -q &quot;$demo&quot;
+</code></pre>
+<h2 id="build-the-public-viewer">Build the public viewer</h2>
+<p>With <a href="../../docs/compatibility.html#runtimes-and-delivery">Node.js 22.22.3+, 24.15.0+ or 26+</a> and the CLI installed, use the same renderer to generate the <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/example/intelligence/intelligence.svg">preview</a> and <a href="../../docs/viewer.html#github-pages">static website</a>.</p>
+<pre><code class="language-sh">demo=&quot;$PWD/example/intelligence&quot;
+npm ci --prefix src/frontend
+npm run preview --prefix src/frontend -- &quot;$demo/intelligence.yaml&quot; overview &quot;$demo/intelligence.svg&quot;
+npm run preview --prefix src/frontend -- &quot;$demo/intelligence.yaml&quot; foundry-functions &quot;$demo/foundry-functions.svg&quot;
+npm run pages --prefix src/frontend -- &quot;$demo/intelligence.yaml&quot; https://github.com/Endeavoury/ArchiYAML/tree/master/example/intelligence
+ARCHIYAML_TEST_MODEL=&quot;$demo/exports/intelligence.json&quot; npm test --prefix src/frontend
+</code></pre>
+<p>This command builds a standalone preview. The <a href="../../docs/releases.html#publish-the-pages-demos">release workflow</a> publishes this example under <code>/intelligence/</code> and keeps Google at the site root.</p>
+</article>
+      <div class="doc-steps" aria-label="Related documents" role="navigation"><a href="../../example/google/README.html"><small>Previous</small>Google products and services</a><a href="../../DISCLAIMER.html"><small>Next</small>Example and attribution disclaimer</a></div>
+    </div>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../../../"
+          ><img
+            src="../../../assets/brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../../../documentation/">Documentation</a>
+        <a href="../../../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../../../documentation/SECURITY.html">Security</a>
+        <a href="../../../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

@@ -1,5 +1,7 @@
 # Library and integration contracts
 
+Use ArchiYAML from Python, the command line or a service. This guide describes the data each interface accepts and returns.
+
 ## Python
 
 ```python

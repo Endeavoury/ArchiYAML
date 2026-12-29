@@ -2,10 +2,150 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>CLI examples · ArchiYAML</title>
+    <link rel="canonical" href="https://archiyaml.com/cli/" />
+    <meta name="description" content="Try ArchiYAML CLI commands to create a model, validate YAML, inspect connections and export architecture diagrams." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ArchiYAML" />
+    <meta property="og:title" content="CLI examples · ArchiYAML" />
+    <meta property="og:description" content="Try ArchiYAML CLI commands to create a model, validate YAML, inspect connections and export architecture diagrams." />
+    <meta property="og:url" content="https://archiyaml.com/cli/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="../assets/brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../assets/media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../site/home.css" />
+    <script defer src="../site/common.js"></script>
   </head>
   <body>
-    <a href="../gh-pages/cli/">CLI examples</a>
-    <script src="../site/forward.js"></script>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../"
+          ><img
+            src="../assets/brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../features/">Features</a>
+          <a href="../how-it-works/">How it works</a>
+          <a href="../demos/">Demos</a>
+          <a href="../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><section class="wrap block">
+    <p class="eyebrow">CLI examples</p><h1>Model from your terminal.</h1>
+    <p class="intro-text">After you <a href="../documentation/docs/installation.html">install the CLI</a>, try these commands. The middle four use the <a href="../how-it-works/">order tracking model</a> in a local checkout.</p>
+    <div class="commands"><article>
+      <div><p class="eyebrow">01</p><h2>Start a project</h2><p>Run these commands in a new, empty directory. The microservices template creates a manifest and an elements folder. Strict validation checks references and relationship rules.</p></div>
+      <div class="terminal">
+    <div class="caption">Terminal
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code>archiyaml init --template microservices
+archiyaml validate --strict</code></pre>
+  </div>
+    </article><article>
+      <div><p class="eyebrow">02</p><h2>Inspect a view</h2><p>From the ArchiYAML repository root, resolve the application view. Look for the two nodes and the Serving relationship from tracking to fulfillment.</p></div>
+      <div class="terminal">
+    <div class="caption">Terminal
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code>archiyaml view docs/demo/delivery/architecture.yaml application --json</code></pre>
+  </div>
+    </article><article>
+      <div><p class="eyebrow">03</p><h2>Trace the impact of an outage</h2><p>Start at the tracking runtime and follow the path to the delivery goal. The result lists each relationship and the view in which you can inspect it.</p></div>
+      <div class="terminal">
+    <div class="caption">Terminal
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code>archiyaml impact docs/demo/delivery/architecture.yaml runtime --target reliable</code></pre>
+  </div>
+    </article><article>
+      <div><p class="eyebrow">04</p><h2>Generate a diagram</h2><p>Export the application viewpoint as Mermaid. Paste the output into a Mermaid code block in a pull request to show the service dependency.</p></div>
+      <div class="terminal">
+    <div class="caption">Terminal
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code>archiyaml diagram --file docs/demo/delivery/architecture.yaml --viewpoint application</code></pre>
+  </div>
+    </article><article>
+      <div><p class="eyebrow">05</p><h2>Review model quality</h2><p>Check documentation, ownership, naming, connections and validation. This small example leaves ownership and documentation open for you to fill in.</p></div>
+      <div class="terminal">
+    <div class="caption">Terminal
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code>archiyaml score --file docs/demo/delivery/architecture.yaml</code></pre>
+  </div>
+    </article><article>
+      <div><p class="eyebrow">06</p><h2>Preview a repository scan</h2><p>Run this in your own source directory to inspect inferred components, APIs and data objects. The dry run writes the result to your terminal.</p></div>
+      <div class="terminal">
+    <div class="caption">Terminal
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code>archiyaml scan . --dry-run</code></pre>
+  </div>
+    </article></div>
+    <a class="button" href="../documentation/docs/commands.html">Full command reference →</a>
+  </section></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../"
+          ><img
+            src="../assets/brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../documentation/">Documentation</a>
+        <a href="../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../documentation/SECURITY.html">Security</a>
+        <a href="../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
   </body>
 </html>

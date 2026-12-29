@@ -503,11 +503,14 @@ class Viewer {
   readonly source = document.body.dataset.source;
   readonly examples: { name: string; file: string; href: string }[] =
     JSON.parse(document.body.dataset.examples ?? "[]");
+  readonly demoRoot = this.examples.length
+    ? new URL("./", location.href).href.replace(/view\/[\w-]+\/$/, "")
+    : "";
   switchExample(picker: HTMLSelectElement) {
     const destination = this.examples.find((e) => e.file === picker.value);
     picker.value = this.staticProject!;
     if (destination && destination.file !== this.staticProject)
-      location.assign(destination.href);
+      location.assign(new URL(destination.href, this.demoRoot).href);
   }
   readonly projects = signal<string[]>([]);
   readonly project = signal("");
@@ -657,7 +660,9 @@ class Viewer {
     const sequence = ++this.requestId;
     try {
       const result = this.staticProject
-        ? await request<Snapshot>("./model.json")
+        ? await request<Snapshot>(
+            this.demoRoot ? this.demoRoot + "model.json" : "./model.json",
+          )
         : files
           ? await request<Snapshot>("/api/open", {
               method: "POST",
@@ -710,7 +715,15 @@ class Viewer {
   followLink() {
     if (!this.data() || this.uploaded()) return;
     try {
-      const target = resolveLink(location.hash, this.data(), this.views());
+      const viewId = this.demoRoot
+        ? location.pathname.match(/\/view\/([\w-]+)\//)?.[1]
+        : "";
+      const target = resolveLink(
+        location.hash,
+        this.data(),
+        this.views(),
+        viewId,
+      );
       this.query.set("");
       this.choose(target.view, target.item);
     } catch (error) {
@@ -883,6 +896,7 @@ class Viewer {
       this.staticProject ? null : this.project(),
       view,
       item,
+      this.demoRoot,
     );
   }
   async copy(item: Concept | null) {

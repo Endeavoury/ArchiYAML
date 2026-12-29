@@ -1,4 +1,12 @@
 # Keep generated site files byte-identical to the release build.
-gh-pages/** -text linguist-generated=true
-gh-pages/**/3rdpartylicenses.txt -whitespace
-gh-pages/**/main.js -whitespace
+assets/** -text linguist-generated=true
+assets/3rdpartylicenses.txt -whitespace
+assets/main.js -whitespace
+cli/** -text linguist-generated=true
+demos/** -text linguist-generated=true
+documentation/** -text linguist-generated=true
+features/** -text linguist-generated=true
+google/** -text linguist-generated=true
+how-it-works/** -text linguist-generated=true
+intelligence/** -text linguist-generated=true
+assets/fonts/LICENSE -whitespace

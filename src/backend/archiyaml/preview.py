@@ -12,7 +12,7 @@ from .scaffold import check
 
 ASSETS = Path(__file__).parent / "viewer"
 if not ASSETS.is_dir():
-    ASSETS = Path(__file__).parents[3] / "gh-pages"
+    ASSETS = Path(__file__).parents[3] / "assets"
 STATIC = {
     "main.js": "text/javascript",
     "styles.css": "text/css",

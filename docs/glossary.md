@@ -1,5 +1,7 @@
 # ArchiYAML glossary
 
+Look up the terms used in ArchiYAML projects, from elements and relationships to views, workspaces and export formats.
+
 | Term | Meaning in this repository |
 | --- | --- |
 | Architecture level | A view label that groups diagrams by enterprise, domain, solution or system concerns. |

@@ -1,3 +1,4 @@
+import { metadata } from "./seo.js";
 import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
@@ -178,7 +179,7 @@ function demos(home) {
     const links = questions[id].map(([viewId, question]) => {
       const view = model.views.find((v) => v.id === viewId);
       if (!view) throw Error(`Missing demo view ${id}/${viewId}`);
-      return `<li><a href="../${id}/#view/${view.id}"><span><small>${escape(view.name)}</small>${escape(question)}</span><svg aria-hidden="true"><use href="../site/icons.svg#arrow"/></svg></a></li>`;
+      return `<li><a href="../${id}/view/${view.id}/"><span><small>${escape(view.name)}</small>${escape(question)}</span><svg aria-hidden="true"><use href="../site/icons.svg#arrow"/></svg></a></li>`;
     });
     launch.className = "button";
     launch.insertAdjacentHTML(
@@ -195,21 +196,37 @@ function demos(home) {
 
 export function buildSite(out) {
   cpSync("../../site", out + "/site", { recursive: true });
-  // Branch hosting also serves index.html from the repository root.
-  const home = read("../../index.html").replaceAll("gh-pages/", "");
+  cpSync("../../404.html", out + "/404.html");
+  const home = read("../../index.html");
   writeFileSync(out + "/index.html", home);
   const [before, rest] = home.split('<main id="main">');
   const after = rest.slice(rest.indexOf("</main>"));
-  function page(file, title, body) {
+  cpSync("../../robots.txt", out + "/robots.txt");
+  const summaries = {
+    features:
+      "Explore all 73 ArchiMate types, model validation, Git workflows, interactive views and integrations in ArchiYAML.",
+    cli: "Try ArchiYAML CLI commands to create a model, validate YAML, inspect connections and export architecture diagrams.",
+    demos:
+      "Explore the Google and US Intelligence example models. Follow a bookstore venue change or a port reopening decision across architecture views.",
+    "how-it-works":
+      "See how YAML elements and relationships become an ArchiMate diagram. Inspect the source and target of each connection.",
+  };
+  function page(file, title, body, summary) {
     const up = "../".repeat(file.split("/").length - 1);
     const section = file.split("/")[0];
     function shell(html) {
       return html
         .replace(/(src|href)="(?!https?:|#main)([^"]+)"/g, `$1="${up}$2"`)
-        .replace('url("media/', `url("${up}media/`)
-        .replace(
-          /<title>.*?<\/title>/,
-          `<title>${escape(title)} · ArchiYAML${section === "documentation" && title !== "Documentation" ? " documentation" : ""}</title>`,
+        .replace('url("assets/media/', `url("${up}assets/media/`)
+        .replace(/<title>[\s\S]*?<\/script>/, () =>
+          metadata(
+            file,
+            title +
+              (section === "documentation" && title !== "Documentation"
+                ? " · ArchiYAML documentation"
+                : " · ArchiYAML"),
+            summary || summaries[section],
+          ),
         )
         .replace(/ *<script defer src="[^"]*site\/home.js"><\/script>\n/, "")
         .replaceAll(up + "./", up);

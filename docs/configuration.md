@@ -1,5 +1,7 @@
 # Configure the viewer and API
 
+Choose ports, model directories and runtime settings for the ArchiYAML viewer and API before starting your deployment.
+
 ## Docker Compose
 
 [Compose](../compose.yaml) reads the following variables from the shell or a local `.env` file. Paths are relative to the Compose project directory.

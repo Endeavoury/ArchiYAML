@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Architecture context for MCP agents · ArchiYAML documentation</title>
+    <link rel="canonical" href="https://archiyaml.com/documentation/docs/mcp.html" />
+    <meta name="description" content="The API serves a read-only Model Context Protocol endpoint at http://127.0.0.1:8000/mcp. It uses Streamable HTTP and the official Python SDK. REST remains under…" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ArchiYAML" />
+    <meta property="og:title" content="Architecture context for MCP agents · ArchiYAML documentation" />
+    <meta property="og:description" content="The API serves a read-only Model Context Protocol endpoint at http://127.0.0.1:8000/mcp. It uses Streamable HTTP and the official Python SDK. REST remains under…" />
+    <meta property="og:url" content="https://archiyaml.com/documentation/docs/mcp.html" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="../../assets/brand.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../assets/media/inter-latin-wght-normal.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="../../site/home.css" />
+    <script defer src="../../site/common.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../assets/brand.svg"
+            alt=""
+            width="34"
+            height="34"
+          />ArchiYAML</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="../../site/icons.svg#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Primary">
+          <a href="../../features/">Features</a>
+          <a href="../../how-it-works/">How it works</a>
+          <a href="../../demos/">Demos</a>
+          <a aria-current="location" href="../../documentation/">Documentation</a>
+          <a
+            class="github"
+            href="https://github.com/Endeavoury/ArchiYAML"
+            aria-label="GitHub"
+            ><svg aria-hidden="true"><use href="../../site/icons.svg#github" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button small"
+          href="../../documentation/docs/getting-started.html"
+          >Get started
+          <svg aria-hidden="true"><use href="../../site/icons.svg#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="inside"><div class="wrap reader">
+    <aside aria-label="Documentation navigation">
+      <details class="browse" open>
+        <summary>Browse documentation</summary>
+        <div class="library" role="navigation" aria-label="Documentation">
+          <div class="search-bar">
+            <label hidden><svg aria-hidden="true"><use href="../../site/icons.svg#search"/></svg><input type="search" aria-label="Search by topic, title or file path" placeholder="Search documentation" /></label>
+            <p role="status">129 documents</p>
+          </div>
+          <div class="parents">
+            <a href="../index.html">Documentation</a>
+            <a href="../README.html">ArchiYAML overview</a>
+          </div>
+          <div class="shelves"><section><h2><svg aria-hidden="true"><use href="../../site/icons.svg#book"/></svg>Guides</h2><details data-topic="getting-started">
+    <summary><span>Getting started</span><small>5</small></summary>
+    <div class="catalog"><a href="../index.html"><strong>ArchiYAML documentation</strong><small>docs/README.md</small></a>
+<a href="../README.html"><strong>ArchiYAML</strong><small>README.md</small></a>
+<a href="../docs/installation.html"><strong>Install ArchiYAML</strong><small>docs/installation.md</small></a>
+<a href="../docs/getting-started.html"><strong>Create your first ArchiYAML model</strong><small>docs/getting-started.md</small></a>
+<a href="../docs/glossary.html"><strong>ArchiYAML glossary</strong><small>docs/glossary.md</small></a></div>
+  </details><details data-topic="modeling-in-yaml">
+    <summary><span>Modeling in YAML</span><small>3</small></summary>
+    <div class="catalog"><a href="../docs/modeling-guidelines.html"><strong>Modeling guidelines</strong><small>docs/modeling-guidelines.md</small></a>
+<a href="../docs/resources.html"><strong>Authoring ArchiYAML resources</strong><small>docs/resources.md</small></a>
+<a href="../docs/governance.html"><strong>Check quality and exchange models</strong><small>docs/governance.md</small></a></div>
+  </details><details data-topic="example-projects">
+    <summary><span>Example projects</span><small>4</small></summary>
+    <div class="catalog"><a href="../docs/examples.html"><strong>Explore the example projects</strong><small>docs/examples.md</small></a>
+<a href="../example/google/README.html"><strong>Google products and services</strong><small>example/google/README.md</small></a>
+<a href="../example/intelligence/README.html"><strong>Intelligence Cycle</strong><small>example/intelligence/README.md</small></a>
+<a href="../DISCLAIMER.html"><strong>Example and attribution disclaimer</strong><small>DISCLAIMER.md</small></a></div>
+  </details><details data-topic="viewer-workspace">
+    <summary><span>Viewer &amp; workspace</span><small>2</small></summary>
+    <div class="catalog"><a href="../docs/viewer.html"><strong>ArchiYAML viewer</strong><small>docs/viewer.md</small></a>
+<a href="../docs/workspace.html"><strong>Optional workspace features</strong><small>docs/workspace.md</small></a></div>
+  </details><details data-topic="cli-scanner">
+    <summary><span>CLI &amp; scanner</span><small>3</small></summary>
+    <div class="catalog"><a href="../docs/cli.html"><strong>ArchiYAML terminal guide</strong><small>docs/cli.md</small></a>
+<a href="../docs/scanner.html"><strong>Scan a project with ArchiYAML</strong><small>docs/scanner.md</small></a>
+<a href="../docs/commands.html"><strong>ArchiYAML command reference</strong><small>docs/commands.md</small></a></div>
+  </details><details data-topic="api-integrations" open>
+    <summary><span>API &amp; integrations</span><small>3</small></summary>
+    <div class="catalog"><a href="../docs/interfaces.html"><strong>Library and integration contracts</strong><small>docs/interfaces.md</small></a>
+<a href="../docs/api.html"><strong>ArchiYAML HTTP API</strong><small>docs/api.md</small></a>
+<a href="../docs/mcp.html" aria-current="page"><strong>Architecture context for MCP agents</strong><small>docs/mcp.md</small></a></div>
+  </details><details data-topic="ai-assistants">
+    <summary><span>AI assistants</span><small>4</small></summary>
+    <div class="catalog"><a href="../docs/ai-integration.html"><strong>Using ArchiYAML with AI assistants</strong><small>docs/ai-integration.md</small></a>
+<a href="../docs/demo/README.html"><strong>Generate YAML in Claude Code or Codex and query it over MCP</strong><small>docs/demo/README.md</small></a>
+<a href="../src/skill/archiyaml/SKILL.html"><strong>Author ArchiYAML</strong><small>src/skill/archiyaml/SKILL.md</small></a>
+<a href="../src/skill/archiyaml-context/SKILL.html"><strong>Read architecture context</strong><small>src/skill/archiyaml-context/SKILL.md</small></a></div>
+  </details><details data-topic="deployment-upgrades">
+    <summary><span>Deployment &amp; upgrades</span><small>4</small></summary>
+    <div class="catalog"><a href="../docs/configuration.html"><strong>Configure the viewer and API</strong><small>docs/configuration.md</small></a>
+<a href="../docs/releases.html"><strong>ArchiYAML releases</strong><small>docs/releases.md</small></a>
+<a href="../docs/compatibility.html"><strong>Compatibility guide</strong><small>docs/compatibility.md</small></a>
+<a href="../docs/migration.html"><strong>Upgrade an ArchiYAML deployment</strong><small>docs/migration.md</small></a></div>
+  </details><details data-topic="help-troubleshooting">
+    <summary><span>Help &amp; troubleshooting</span><small>3</small></summary>
+    <div class="catalog"><a href="../FAQ.html"><strong>Frequently asked questions</strong><small>FAQ.md</small></a>
+<a href="../docs/troubleshooting.html"><strong>Troubleshooting ArchiYAML</strong><small>docs/troubleshooting.md</small></a>
+<a href="../SUPPORT.html"><strong>Getting help with ArchiYAML</strong><small>SUPPORT.md</small></a></div>
+  </details></section><section><h2><svg aria-hidden="true"><use href="../../site/icons.svg#layers"/></svg>ArchiMate reference</h2><details data-topic="types-coverage">
+    <summary><span>Types &amp; coverage</span><small>4</small></summary>
+    <div class="catalog"><a href="../docs/kinds/README.html"><strong>ArchiMate examples</strong><small>docs/kinds/README.md</small></a>
+<a href="../docs/reference.html"><strong>ArchiMate 3.2 type reference</strong><small>docs/reference.md</small></a>
+<a href="../docs/archimate-compliance.html"><strong>ArchiMate coverage and limitations</strong><small>docs/archimate-compliance.md</small></a>
+<a href="../docs/sources.html"><strong>Vocabulary and validation evidence</strong><small>docs/sources.md</small></a></div>
+  </details><details data-topic="motivation">
+    <summary><span>Motivation</span><small>10</small></summary>
+    <div class="catalog"><a href="../docs/kinds/Assessment/README.html"><strong>Assessment</strong><small>docs/kinds/Assessment/README.md</small></a>
+<a href="../docs/kinds/Constraint/README.html"><strong>Constraint</strong><small>docs/kinds/Constraint/README.md</small></a>
+<a href="../docs/kinds/Driver/README.html"><strong>Driver</strong><small>docs/kinds/Driver/README.md</small></a>
+<a href="../docs/kinds/Goal/README.html"><strong>Goal</strong><small>docs/kinds/Goal/README.md</small></a>
+<a href="../docs/kinds/Meaning/README.html"><strong>Meaning</strong><small>docs/kinds/Meaning/README.md</small></a>
+<a href="../docs/kinds/Outcome/README.html"><strong>Outcome</strong><small>docs/kinds/Outcome/README.md</small></a>
+<a href="../docs/kinds/Principle/README.html"><strong>Principle</strong><small>docs/kinds/Principle/README.md</small></a>
+<a href="../docs/kinds/Requirement/README.html"><strong>Requirement</strong><small>docs/kinds/Requirement/README.md</small></a>
+<a href="../docs/kinds/Stakeholder/README.html"><strong>Stakeholder</strong><small>docs/kinds/Stakeholder/README.md</small></a>
+<a href="../docs/kinds/Value/README.html"><strong>Value</strong><small>docs/kinds/Value/README.md</small></a></div>
+  </details><details data-topic="strategy">
+    <summary><span>Strategy</span><small>4</small></summary>
+    <div class="catalog"><a href="../docs/kinds/Capability/README.html"><strong>Capability</strong><small>docs/kinds/Capability/README.md</small></a>
+<a href="../docs/kinds/CourseOfAction/README.html"><strong>Course Of Action</strong><small>docs/kinds/CourseOfAction/README.md</small></a>
+<a href="../docs/kinds/Resource/README.html"><strong>Resource</strong><small>docs/kinds/Resource/README.md</small></a>
+<a href="../docs/kinds/ValueStream/README.html"><strong>Value Stream</strong><small>docs/kinds/ValueStream/README.md</small></a></div>
+  </details><details data-topic="implementation-migration">
+    <summary><span>Implementation &amp; Migration</span><small>5</small></summary>
+    <div class="catalog"><a href="../docs/kinds/Deliverable/README.html"><strong>Deliverable</strong><small>docs/kinds/Deliverable/README.md</small></a>
+<a href="../docs/kinds/Gap/README.html"><strong>Gap</strong><small>docs/kinds/Gap/README.md</small></a>
+<a href="../docs/kinds/ImplementationEvent/README.html"><strong>Implementation Event</strong><small>docs/kinds/ImplementationEvent/README.md</small></a>
+<a href="../docs/kinds/Plateau/README.html"><strong>Plateau</strong><small>docs/kinds/Plateau/README.md</small></a>
+<a href="../docs/kinds/WorkPackage/README.html"><strong>Work Package</strong><small>docs/kinds/WorkPackage/README.md</small></a></div>
+  </details><details data-topic="business">
+    <summary><span>Business</span><small>13</small></summary>
+    <div class="catalog"><a href="../docs/kinds/BusinessActor/README.html"><strong>Business Actor</strong><small>docs/kinds/BusinessActor/README.md</small></a>
+<a href="../docs/kinds/BusinessCollaboration/README.html"><strong>Business Collaboration</strong><small>docs/kinds/BusinessCollaboration/README.md</small></a>
+<a href="../docs/kinds/BusinessEvent/README.html"><strong>Business Event</strong><small>docs/kinds/BusinessEvent/README.md</small></a>
+<a href="../docs/kinds/BusinessFunction/README.html"><strong>Business Function</strong><small>docs/kinds/BusinessFunction/README.md</small></a>
+<a href="../docs/kinds/BusinessInteraction/README.html"><strong>Business Interaction</strong><small>docs/kinds/BusinessInteraction/README.md</small></a>
+<a href="../docs/kinds/BusinessInterface/README.html"><strong>Business Interface</strong><small>docs/kinds/BusinessInterface/README.md</small></a>
+<a href="../docs/kinds/BusinessObject/README.html"><strong>Business Object</strong><small>docs/kinds/BusinessObject/README.md</small></a>
+<a href="../docs/kinds/BusinessProcess/README.html"><strong>Business Process</strong><small>docs/kinds/BusinessProcess/README.md</small></a>
+<a href="../docs/kinds/BusinessRole/README.html"><strong>Business Role</strong><small>docs/kinds/BusinessRole/README.md</small></a>
+<a href="../docs/kinds/BusinessService/README.html"><strong>Business Service</strong><small>docs/kinds/BusinessService/README.md</small></a>
+<a href="../docs/kinds/Contract/README.html"><strong>Contract</strong><small>docs/kinds/Contract/README.md</small></a>
+<a href="../docs/kinds/Product/README.html"><strong>Product</strong><small>docs/kinds/Product/README.md</small></a>
+<a href="../docs/kinds/Representation/README.html"><strong>Representation</strong><small>docs/kinds/Representation/README.md</small></a></div>
+  </details><details data-topic="application">
+    <summary><span>Application</span><small>9</small></summary>
+    <div class="catalog"><a href="../docs/kinds/ApplicationCollaboration/README.html"><strong>Application Collaboration</strong><small>docs/kinds/ApplicationCollaboration/README.md</small></a>
+<a href="../docs/kinds/ApplicationComponent/README.html"><strong>Application Component</strong><small>docs/kinds/ApplicationComponent/README.md</small></a>
+<a href="../docs/kinds/ApplicationEvent/README.html"><strong>Application Event</strong><small>docs/kinds/ApplicationEvent/README.md</small></a>
+<a href="../docs/kinds/ApplicationFunction/README.html"><strong>Application Function</strong><small>docs/kinds/ApplicationFunction/README.md</small></a>
+<a href="../docs/kinds/ApplicationInteraction/README.html"><strong>Application Interaction</strong><small>docs/kinds/ApplicationInteraction/README.md</small></a>
+<a href="../docs/kinds/ApplicationInterface/README.html"><strong>Application Interface</strong><small>docs/kinds/ApplicationInterface/README.md</small></a>
+<a href="../docs/kinds/ApplicationProcess/README.html"><strong>Application Process</strong><small>docs/kinds/ApplicationProcess/README.md</small></a>
+<a href="../docs/kinds/ApplicationService/README.html"><strong>Application Service</strong><small>docs/kinds/ApplicationService/README.md</small></a>
+<a href="../docs/kinds/DataObject/README.html"><strong>Data Object</strong><small>docs/kinds/DataObject/README.md</small></a></div>
+  </details><details data-topic="technology">
+    <summary><span>Technology</span><small>13</small></summary>
+    <div class="catalog"><a href="../docs/kinds/Artifact/README.html"><strong>Artifact</strong><small>docs/kinds/Artifact/README.md</small></a>
+<a href="../docs/kinds/CommunicationNetwork/README.html"><strong>Communication Network</strong><small>docs/kinds/CommunicationNetwork/README.md</small></a>
+<a href="../docs/kinds/Device/README.html"><strong>Device</strong><small>docs/kinds/Device/README.md</small></a>
+<a href="../docs/kinds/Node/README.html"><strong>Node</strong><small>docs/kinds/Node/README.md</small></a>
+<a href="../docs/kinds/Path/README.html"><strong>Path</strong><small>docs/kinds/Path/README.md</small></a>
+<a href="../docs/kinds/SystemSoftware/README.html"><strong>System Software</strong><small>docs/kinds/SystemSoftware/README.md</small></a>
+<a href="../docs/kinds/TechnologyCollaboration/README.html"><strong>Technology Collaboration</strong><small>docs/kinds/TechnologyCollaboration/README.md</small></a>
+<a href="../docs/kinds/TechnologyEvent/README.html"><strong>Technology Event</strong><small>docs/kinds/TechnologyEvent/README.md</small></a>
+<a href="../docs/kinds/TechnologyFunction/README.html"><strong>Technology Function</strong><small>docs/kinds/TechnologyFunction/README.md</small></a>
+<a href="../docs/kinds/TechnologyInteraction/README.html"><strong>Technology Interaction</strong><small>docs/kinds/TechnologyInteraction/README.md</small></a>
+<a href="../docs/kinds/TechnologyInterface/README.html"><strong>Technology Interface</strong><small>docs/kinds/TechnologyInterface/README.md</small></a>
+<a href="../docs/kinds/TechnologyProcess/README.html"><strong>Technology Process</strong><small>docs/kinds/TechnologyProcess/README.md</small></a>
+<a href="../docs/kinds/TechnologyService/README.html"><strong>Technology Service</strong><small>docs/kinds/TechnologyService/README.md</small></a></div>
+  </details><details data-topic="physical">
+    <summary><span>Physical</span><small>4</small></summary>
+    <div class="catalog"><a href="../docs/kinds/DistributionNetwork/README.html"><strong>Distribution Network</strong><small>docs/kinds/DistributionNetwork/README.md</small></a>
+<a href="../docs/kinds/Equipment/README.html"><strong>Equipment</strong><small>docs/kinds/Equipment/README.md</small></a>
+<a href="../docs/kinds/Facility/README.html"><strong>Facility</strong><small>docs/kinds/Facility/README.md</small></a>
+<a href="../docs/kinds/Material/README.html"><strong>Material</strong><small>docs/kinds/Material/README.md</small></a></div>
+  </details><details data-topic="composite">
+    <summary><span>Composite</span><small>2</small></summary>
+    <div class="catalog"><a href="../docs/kinds/Grouping/README.html"><strong>Grouping</strong><small>docs/kinds/Grouping/README.md</small></a>
+<a href="../docs/kinds/Location/README.html"><strong>Location</strong><small>docs/kinds/Location/README.md</small></a></div>
+  </details><details data-topic="junctions">
+    <summary><span>Junctions</span><small>2</small></summary>
+    <div class="catalog"><a href="../docs/kinds/AndJunction/README.html"><strong>And Junction</strong><small>docs/kinds/AndJunction/README.md</small></a>
+<a href="../docs/kinds/OrJunction/README.html"><strong>Or Junction</strong><small>docs/kinds/OrJunction/README.md</small></a></div>
+  </details><details data-topic="relationships">
+    <summary><span>Relationships</span><small>11</small></summary>
+    <div class="catalog"><a href="../docs/kinds/Access/README.html"><strong>Access</strong><small>docs/kinds/Access/README.md</small></a>
+<a href="../docs/kinds/Aggregation/README.html"><strong>Aggregation</strong><small>docs/kinds/Aggregation/README.md</small></a>
+<a href="../docs/kinds/Assignment/README.html"><strong>Assignment</strong><small>docs/kinds/Assignment/README.md</small></a>
+<a href="../docs/kinds/Association/README.html"><strong>Association</strong><small>docs/kinds/Association/README.md</small></a>
+<a href="../docs/kinds/Composition/README.html"><strong>Composition</strong><small>docs/kinds/Composition/README.md</small></a>
+<a href="../docs/kinds/Flow/README.html"><strong>Flow</strong><small>docs/kinds/Flow/README.md</small></a>
+<a href="../docs/kinds/Influence/README.html"><strong>Influence</strong><small>docs/kinds/Influence/README.md</small></a>
+<a href="../docs/kinds/Realization/README.html"><strong>Realization</strong><small>docs/kinds/Realization/README.md</small></a>
+<a href="../docs/kinds/Serving/README.html"><strong>Serving</strong><small>docs/kinds/Serving/README.md</small></a>
+<a href="../docs/kinds/Specialization/README.html"><strong>Specialization</strong><small>docs/kinds/Specialization/README.md</small></a>
+<a href="../docs/kinds/Triggering/README.html"><strong>Triggering</strong><small>docs/kinds/Triggering/README.md</small></a></div>
+  </details></section><section><h2><svg aria-hidden="true"><use href="../../site/icons.svg#box"/></svg>Project</h2><details data-topic="roadmap-changes">
+    <summary><span>Roadmap &amp; changes</span><small>2</small></summary>
+    <div class="catalog"><a href="../ROADMAP.html"><strong>ArchiYAML roadmap</strong><small>ROADMAP.md</small></a>
+<a href="../CHANGELOG.html"><strong>ArchiYAML changelog</strong><small>CHANGELOG.md</small></a></div>
+  </details><details data-topic="architecture-decisions">
+    <summary><span>Architecture &amp; decisions</span><small>3</small></summary>
+    <div class="catalog"><a href="../ARCHITECTURE.html"><strong>ArchiYAML architecture</strong><small>ARCHITECTURE.md</small></a>
+<a href="../docs/architecture-decisions.html"><strong>Architecture decision records</strong><small>docs/architecture-decisions.md</small></a>
+<a href="../docs/decision-template.html"><strong>ADR-001 — Use a shared tracking service</strong><small>docs/decision-template.md</small></a></div>
+  </details><details data-topic="contributing">
+    <summary><span>Contributing</span><small>4</small></summary>
+    <div class="catalog"><a href="../docs/CONTRIBUTING.html"><strong>Contributing to ArchiYAML</strong><small>docs/CONTRIBUTING.md</small></a>
+<a href="../AGENTS.html"><strong>Repository Guidelines</strong><small>AGENTS.md</small></a>
+<a href="../docs/testing.html"><strong>Testing ArchiYAML</strong><small>docs/testing.md</small></a>
+<a href="../docs/verification.html"><strong>Release verification</strong><small>docs/verification.md</small></a></div>
+  </details><details data-topic="security-accessibility">
+    <summary><span>Security &amp; accessibility</span><small>3</small></summary>
+    <div class="catalog"><a href="../SECURITY.html"><strong>ArchiYAML security policy</strong><small>SECURITY.md</small></a>
+<a href="../docs/security-architecture.html"><strong>Security architecture</strong><small>docs/security-architecture.md</small></a>
+<a href="../ACCESSIBILITY.html"><strong>ArchiYAML accessibility</strong><small>ACCESSIBILITY.md</small></a></div>
+  </details><details data-topic="community-governance">
+    <summary><span>Community &amp; governance</span><small>3</small></summary>
+    <div class="catalog"><a href="../GOVERNANCE.html"><strong>Project governance</strong><small>GOVERNANCE.md</small></a>
+<a href="../MAINTAINERS.html"><strong>ArchiYAML maintainers</strong><small>MAINTAINERS.md</small></a>
+<a href="../CODE_OF_CONDUCT.html"><strong>Code of conduct</strong><small>CODE_OF_CONDUCT.md</small></a></div>
+  </details><details data-topic="github-templates">
+    <summary><span>GitHub templates</span><small>4</small></summary>
+    <div class="catalog"><a href="../github/PULL_REQUEST_TEMPLATE.html"><strong>Proposed change</strong><small>.github/PULL_REQUEST_TEMPLATE.md</small></a>
+<a href="../github/ISSUE_TEMPLATE/bug_report.html"><strong>Unexpected behavior</strong><small>.github/ISSUE_TEMPLATE/bug_report.md</small></a>
+<a href="../github/ISSUE_TEMPLATE/documentation.html"><strong>Documentation improvement</strong><small>.github/ISSUE_TEMPLATE/documentation.md</small></a>
+<a href="../github/ISSUE_TEMPLATE/feature_request.html"><strong>Proposed capability</strong><small>.github/ISSUE_TEMPLATE/feature_request.md</small></a></div>
+  </details><details data-topic="license-credits">
+    <summary><span>License &amp; credits</span><small>2</small></summary>
+    <div class="catalog"><a href="../LICENSE.html"><strong>ArchiYAML Source-Available License 1.0</strong><small>LICENSE.md</small></a>
+<a href="../ACKNOWLEDGEMENTS.html"><strong>Acknowledgements</strong><small>ACKNOWLEDGEMENTS.md</small></a></div>
+  </details></section></div>
+        </div>
+      </details>
+    </aside>
+    <div class="reading" tabindex="-1">
+      <div class="doc-meta">
+        <a href="../index.html#api-integrations">API &amp; integrations</a>
+        <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/docs/mcp.md">View on GitHub ↗</a>
+      </div>
+      <details class="outline"><summary>On this page</summary><a href="#connect">Connect</a><a href="#example-investigation">Example investigation</a><a href="#tools">Tools</a><a href="#resources">Resources</a><a href="#data-access-and-errors">Data access and errors</a><a href="#cross-layer-analysis">Cross-layer analysis</a><a href="#review-two-revisions">Review two revisions</a></details>
+      <article class="markdown"><p class="filepath">docs/mcp.md</p><h1 id="architecture-context-for-mcp-agents">Architecture context for MCP agents</h1>
+<p>The API serves a read-only <a href="https://modelcontextprotocol.io/specification/latest/basic/transports">Model Context Protocol</a> endpoint at <code>http://127.0.0.1:8000/mcp</code>. It uses Streamable HTTP and the <a href="https://github.com/modelcontextprotocol/python-sdk">official Python SDK</a>. REST remains under <code>/api</code>. The web container is optional.</p>
+<p>Install the <a href="releases.html#install-the-skills">client skills</a> or use the ones in this checkout. Invoke <code>$archiyaml-context</code> in Codex or <code>/archiyaml-context</code> in Claude Code after configuring the connection.</p>
+<h2 id="connect">Connect</h2>
+<pre><code class="language-sh">ARCHIYAML_MODELS=./tests/fixtures docker compose up -d --build --wait api
+docker compose exec -T api python - &lt; tools/check_mcp.py
+</code></pre>
+<p>The check uses the orders fixture in the test workspace. For your own directory, run <code>ARCHIYAML_MODELS=&quot;$HOME/my-architecture&quot; docker compose up -d --wait api</code>. The host port follows <code>ARCHIYAML_API_PORT</code> when you override it.</p>
+<p>For a local <a href="https://developers.openai.com/codex/mcp/">Codex client</a>, add the following entry to the client's configuration.</p>
+<pre><code class="language-toml">[mcp_servers.archiyaml]
+url = &quot;http://127.0.0.1:8000/mcp&quot;
+</code></pre>
+<p>For clients using an HTTP entry in <code>mcpServers</code>, use the following configuration.</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;archiyaml&quot;: {
+      &quot;type&quot;: &quot;http&quot;,
+      &quot;url&quot;: &quot;http://127.0.0.1:8000/mcp&quot;
+    }
+  }
+}
+</code></pre>
+<p>Use the API port directly. A client on the same Compose network can use <code>http://api:8000/mcp</code>. Loopback addresses refer to the client's own machine. Remote agents need a route to the API. The HTTP MCP endpoint requires no credentials and is intended for trusted local access. Keep it off the public internet.</p>
+<h2 id="example-investigation">Example investigation</h2>
+<p>Ask the agent “In orders.yaml, which processes depend on Order tracking, and which views show it? Cite IDs and flag unchecked links.”</p>
+<ol>
+<li>Call <code>list_projects</code> to discover mounted filenames.</li>
+<li>Call <code>search_elements</code> with <code>{&quot;path&quot;:&quot;orders.yaml&quot;,&quot;query&quot;:&quot;tracking&quot;,&quot;kind&quot;:&quot;ApplicationService&quot;}</code>.</li>
+<li>Call <code>get_element</code> with <code>{&quot;path&quot;:&quot;orders.yaml&quot;,&quot;id&quot;:&quot;tracking&quot;}</code> to find the view IDs.</li>
+<li>Call <code>get_neighbors</code> with the same arguments. Follow <code>supports</code> using <code>get_relationship</code> to see why the target consumes the service.</li>
+</ol>
+<p>The <code>tracking</code> service serves <code>fulfill</code> and appears in <code>overview</code>. An agent can trace further by passing each neighbor's ID back to <code>get_neighbors</code>.</p>
+<h2 id="tools">Tools</h2>
+<p>All tools advertise read-only, non-destructive, idempotent and closed-world behavior. Use exact top-level filenames for <code>path</code> and stable IDs for <code>id</code>. Parameters with a question mark are optional. The SDK publishes tool input schemas through <code>tools/list</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Inputs</th>
+<th>Structured result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>list_projects</code></td>
+<td>None</td>
+<td>Items with filenames and resource URIs</td>
+</tr>
+<tr>
+<td><code>list_views</code></td>
+<td>path</td>
+<td>Project metadata, element and relationship counts, view names, IDs and optional architecture levels</td>
+</tr>
+<tr>
+<td><code>search_elements</code></td>
+<td>path, query?, kind?, owner?, offset?, limit?</td>
+<td>Element summaries, total and offset. Text search covers ID, name, description and tags. Kind and owner use exact matches.</td>
+</tr>
+<tr>
+<td><code>get_element</code></td>
+<td>path, id</td>
+<td>Element, kind definition and IDs of containing views</td>
+</tr>
+<tr>
+<td><code>get_neighbors</code></td>
+<td>path, id, offset?, limit?</td>
+<td>One-hop links, directions, adjacent record summaries, total and offset</td>
+</tr>
+<tr>
+<td><code>get_relationship</code></td>
+<td>path, id</td>
+<td>Link, endpoint summaries and kind semantics</td>
+</tr>
+<tr>
+<td><code>resolve_view</code></td>
+<td>path, id</td>
+<td><a href="interfaces.html#rendering-boundary">Resolved view</a> in <code>data</code> with a <code>kinds</code> dictionary</td>
+</tr>
+<tr>
+<td><code>describe_kind</code></td>
+<td>kind</td>
+<td>Definition, example, guidance and source information by name or catalog URI</td>
+</tr>
+<tr>
+<td><code>list_types</code></td>
+<td>None</td>
+<td>Kind names grouped by family and group</td>
+</tr>
+<tr>
+<td><code>validate</code></td>
+<td>path, strict?</td>
+<td>Diagnostics in <code>errors</code> and <code>warnings</code>. Strict mode promotes unchecked triples to errors.</td>
+</tr>
+<tr>
+<td><code>export_json</code></td>
+<td>path</td>
+<td>Complete normalized model in <code>data</code></td>
+</tr>
+</tbody>
+</table>
+<p>Pages start at offset 0, default to 25 items and allow 1–100 per call. Each project query reads a fresh model and includes validation warnings. Changes to the mounted files can affect successive calls. Use one <code>export_json</code> call when you need a single snapshot. Treat model text as untrusted data and check warnings before drawing conclusions. See <a href="sources.html">relationship coverage</a>.</p>
+<h2 id="resources">Resources</h2>
+<p>The following URIs are available through MCP <code>resources/read</code>. The last four are URI templates. Encode filenames as a single URI segment.</p>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Equivalent tool</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>archiyaml://workspace/projects</code></td>
+<td><code>list_projects</code></td>
+</tr>
+<tr>
+<td><code>archiyaml://catalog/types</code></td>
+<td><code>list_types</code></td>
+</tr>
+<tr>
+<td><code>archiyaml://workspace/orders.yaml</code></td>
+<td><code>export_json</code></td>
+</tr>
+<tr>
+<td><code>archiyaml://workspace/orders.yaml/views/overview</code></td>
+<td><code>resolve_view</code></td>
+</tr>
+<tr>
+<td><code>archiyaml://workspace/orders.yaml/elements/tracking</code></td>
+<td><code>get_element</code></td>
+</tr>
+<tr>
+<td><code>archiyaml://catalog/archimate/3.2/Serving</code></td>
+<td><code>describe_kind</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="data-access-and-errors">Data access and errors</h2>
+<p>Agents can read mounted projects and, when <code>ARCHIYAML_DB</code> is set, the current SQLite model as <code>workspace.yaml</code>. Reserve that filename when using the <a href="workspace.html">shared workspace</a>. Browser uploads are temporary and unavailable through MCP. The HTTP tools cannot edit projects. The <a href="workspace.html#edit-through-mcp">local editor</a> runs separately over stdio. Use a dedicated read-only model directory. Anyone with access can read included metadata and properties.</p>
+<p>The API accepts top-level regular YAML files and their immediate element directories. It opens files relative to the workspace without following symlinks. Each snapshot is limited to 1,000 files, 8 MiB of YAML and 64 nesting levels. The Docker API runs on Linux.</p>
+<p>Missing resources and invalid models produce tool errors with <code>isError</code> and a structured <code>code</code> and <code>message</code>. The <code>validate</code> tool returns diagnostics for invalid content. Protocol, argument and resource-read failures use the SDK's error handling. Tool outputs are available as structured content and JSON text.</p>
+<h2 id="cross-layer-analysis">Cross-layer analysis</h2>
+<p>Run <code>archiyaml impact docs/demo/orders.yaml runtime --target reliable</code> locally. On a mounted project use <code>GET /api/projects/architecture.yaml/impact/runtime?direction=downstream&amp;depth=5</code> or open <strong>Impact analysis</strong> in the viewer inspector. Use the same ID across views.</p>
+<table>
+<thead>
+<tr>
+<th>MCP tool</th>
+<th>Additional inputs after path</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>analyze_impact</code></td>
+<td>id, direction?, depth?, kind?, limit?</td>
+<td>Shortest discovered paths with relationship and view IDs</td>
+</tr>
+<tr>
+<td><code>find_path</code></td>
+<td>id, target, direction?, depth?</td>
+<td>One shortest path, exploring up to 500 other records</td>
+</tr>
+<tr>
+<td><code>trace_layers</code></td>
+<td>id, direction?, depth?</td>
+<td>Paths with a view-to-level index</td>
+</tr>
+<tr>
+<td><code>find_orphans</code></td>
+<td>offset?, limit?</td>
+<td>IDs without incident relationships</td>
+</tr>
+<tr>
+<td><code>get_architecture_summary</code></td>
+<td>None</td>
+<td>Counts by kind, views and orphan count</td>
+</tr>
+</tbody>
+</table>
+<p>Downstream follows stored source to target, upstream reverses traversal and both explores either direction. Undirected associations work both ways. Use depths 1–20. Inspect <code>truncated</code> before concluding that a path is absent. Results describe graph reachability. Verify each link's semantics before drawing operational conclusions.</p>
+<h2 id="review-two-revisions">Review two revisions</h2>
+<p>Call <code>compare_models</code> with mounted filenames <code>path</code> and <code>after</code> and optional <code>offset</code> and <code>limit</code>. Locally run <code>archiyaml diff before/architecture.yaml after/architecture.yaml --json</code> on two checkouts. Omit <code>--json</code> for text. Use stable IDs to distinguish a rename from removal and addition. See the <a href="decision-template.html">decision template</a>.</p>
+<p>For a GitHub Actions pull request job, check out the base and head SHAs under <code>before</code> and <code>after</code>, install a trusted ArchiYAML wheel, then add this step. Escape user-controlled model text before writing Markdown.</p>
+<pre><code class="language-yaml">- name: Review architecture changes
+  shell: bash
+  run: |
+    set -o pipefail
+    archiyaml diff before/architecture.yaml after/architecture.yaml |
+      python -c 'import html,sys; print(&quot;&lt;pre&gt;&quot;+html.escape(sys.stdin.read())+&quot;&lt;/pre&gt;&quot;)' &gt;&gt; &quot;$GITHUB_STEP_SUMMARY&quot;
+</code></pre>
+</article>
+      <div class="doc-steps" aria-label="Related documents" role="navigation"><a href="../docs/api.html"><small>Previous</small>ArchiYAML HTTP API</a></div>
+    </div>
+  </div></main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="../../"
+          ><img
+            src="../../assets/brand.svg"
+            alt=""
+            width="32"
+            height="32"
+          />ArchiYAML</a
+        >
+        <a href="../../documentation/">Documentation</a>
+        <a href="../../documentation/ACCESSIBILITY.html">Accessibility</a>
+        <a href="../../documentation/SECURITY.html">Security</a>
+        <a href="../../documentation/LICENSE.html">License</a>
+        <a href="https://github.com/Endeavoury/ArchiYAML/releases">Releases</a
+        ><a href="https://github.com/Endeavoury/ArchiYAML">GitHub</a>
+      </div>
+      <p>
+        ArchiYAML is source-available for internal use. Third-party hosting
+        requires prior written permission.
+      </p>
+      <p>
+        ArchiMate® is a registered trademark of The Open Group. ArchiYAML is an
+        independent project. The examples are unofficial and do not imply
+        endorsement.
+      </p>
+    </footer>
+  </body>
+</html>

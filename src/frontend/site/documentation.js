@@ -15,7 +15,9 @@ const github = "https://github.com/Endeavoury/ArchiYAML";
 const md = new MarkdownIt({ html: false });
 const escape = md.utils.escapeHtml;
 const route = (file) =>
-  file.replace(/^\.github\//, "github/").replace(/\.md$/i, ".html");
+  file === "docs/README.md"
+    ? "index.html"
+    : file.replace(/^\.github\//, "github/").replace(/\.md$/i, ".html");
 const source = (file) => github + "/blob/master/" + file;
 
 const sections = [
@@ -24,10 +26,10 @@ const sections = [
     icon: "book",
     topics: {
       "Getting started": [
+        "docs/README",
         "README",
         "docs/installation",
         "docs/getting-started",
-        "FAQ",
         "docs/glossary",
       ],
       "Modeling in YAML": [
@@ -35,14 +37,14 @@ const sections = [
         "docs/resources",
         "docs/governance",
       ],
-      "CLI & scanner": ["docs/cli", "docs/commands", "docs/scanner"],
-      "Viewer & workspace": ["docs/viewer", "docs/workspace"],
       "Example projects": [
         "docs/examples",
         "example/google/README",
         "example/intelligence/README",
         "DISCLAIMER",
       ],
+      "Viewer & workspace": ["docs/viewer", "docs/workspace"],
+      "CLI & scanner": ["docs/cli", "docs/scanner", "docs/commands"],
       "API & integrations": ["docs/interfaces", "docs/api", "docs/mcp"],
       "AI assistants": [
         "docs/ai-integration",
@@ -56,7 +58,7 @@ const sections = [
         "docs/compatibility",
         "docs/migration",
       ],
-      "Help & troubleshooting": ["docs/troubleshooting", "SUPPORT"],
+      "Help & troubleshooting": ["FAQ", "docs/troubleshooting", "SUPPORT"],
     },
   },
   {
@@ -163,6 +165,19 @@ function viewer(current, groups, count) {
     ({ title, icon, lists }) =>
       `<section><h2><svg aria-hidden="true"><use href="${up}../site/icons.svg#${icon}"/></svg>${title}</h2>${lists.map(([topic, docs]) => topicList(topic, docs, current)).join("")}</section>`,
   );
+  const siblings = groups
+    .flatMap((group) => group.lists)
+    .find(([name]) => name === topic)[1];
+  const position = siblings.indexOf(current);
+  const related = [
+    [siblings[position - 1], "Previous"],
+    [siblings[position + 1], "Next"],
+  ]
+    .filter(([doc]) => doc)
+    .map(
+      ([doc, label]) =>
+        `<a href="${up + route(doc.file)}"><small>${label}</small>${escape(doc.title)}</a>`,
+    );
   return `<div class="wrap reader">
     <aside aria-label="Documentation navigation">
       <details class="browse" open>
@@ -187,6 +202,7 @@ function viewer(current, groups, count) {
       </div>
       ${toc.length ? '<details class="outline"><summary>On this page</summary>' + toc.join("") + "</details>" : ""}
       <article class="markdown"><p class="filepath">${escape(file)}</p>${article}</article>
+      ${related.length ? `<div class="doc-steps" aria-label="Related documents" role="navigation">${related.join("")}</div>` : ""}
     </div>
   </div>`.replace(/[ \t]+$/gm, "");
 }
@@ -246,7 +262,23 @@ function render(file, files, assets, topic, index = false) {
       name: route(file).replaceAll("/", "-"),
     })
     .replace(/[ \t]+$/gm, "");
-  return { file, title, up, toc, topic, article, index };
+  const intro = tokens.find(
+    (t, i) =>
+      t.type === "inline" &&
+      tokens[i - 1]?.type === "paragraph_open" &&
+      !t.content.includes(" · ") &&
+      !t.content.startsWith("[") &&
+      !t.content.startsWith("![") &&
+      t.content.length > 50,
+  );
+  const summary =
+    intro?.children.map((t) => t.content).join("") ||
+    [
+      title,
+      topic,
+      ...toc.slice(0, 3).map((t) => t.replace(/<[^>]+>/g, "")),
+    ].join(" · ");
+  return { file, title, up, toc, topic, article, index, summary };
 }
 
 const fence = md.renderer.rules.fence;
@@ -282,7 +314,7 @@ export function documentation(out, page) {
   for (const file of files) {
     if (!/\.md$/i.test(file)) continue;
     const topic = topics.get(file) ?? "Other files";
-    pages.push(render(file, files, assets, topic));
+    pages.push(render(file, files, assets, topic, file === "docs/README.md"));
   }
   const groups = sections.map(({ title, icon, topics }) => {
     const lists = Object.entries(topics).map(([topic, members]) => {
@@ -297,13 +329,12 @@ export function documentation(out, page) {
     });
     return { title, icon, lists };
   });
-  const first = "docs/getting-started.md";
-  const index = render(first, files, assets, topics.get(first), true);
-  for (const doc of [index, ...pages]) {
+  for (const doc of pages) {
     page(
       "documentation/" + (doc.index ? "index.html" : route(doc.file)),
       doc.index ? "Documentation" : doc.title,
       viewer(doc, groups, pages.length),
+      doc.summary,
     );
   }
 }

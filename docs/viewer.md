@@ -1,5 +1,7 @@
 # ArchiYAML viewer
 
+Explore a diagram, search for a service and follow its relationships across views. You can also share a selection or export a diagram.
+
 Run the following command at the repository root with Docker Compose installed.
 
 ```sh
@@ -60,6 +62,8 @@ Readers need no credentials. The optional SQLite workspace requires a token for 
 ## Share a diagram or selection
 
 Use **Copy view link** in the toolbar for the diagram alone. Select a box or line, then use **Copy element link** or **Copy relationship link** in the details panel. The browser address also follows the current selection.
+
+On [archiyaml.com](https://archiyaml.com/demos/), each diagram has its own path, such as [the Google overview](https://archiyaml.com/google/view/overview/). Select an element or relationship and copy its link to share that selection in the same diagram. Older links still open.
 
 For a mounted `orders.yaml` the URL ends in `?project=orders.yaml#view/overview`, `?project=orders.yaml#element/tracking?view=overview` or `?project=orders.yaml#relationship/supports?view=overview`. Static sites omit the project query parameter.
 

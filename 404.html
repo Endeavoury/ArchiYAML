@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found · ArchiYAML</title>
+    <script>
+      // Repair bookmarks from the former branch deployment, including demo selections.
+      const target = new URL(location.href);
+      if (/^\/(ArchiYAML\/)?gh-pages(\/|$)/i.test(target.pathname)) {
+        target.pathname = target.pathname.replace(/\/gh-pages\/*/i, "/");
+        target.search = "";
+        location.replace(target.href);
+      }
+    </script>
+    <style>
+      body {
+        margin: 15vh auto;
+        padding: 2rem;
+        max-width: 36rem;
+        font: 1.15rem/1.6 system-ui;
+        color: #172941;
+      }
+      a {
+        color: #155bbb;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <strong>ArchiYAML</strong>
+      <h1>Page not found</h1>
+      <p>
+        Visit the <a href="https://archiyaml.com/">homepage</a> or browse the
+        <a href="https://archiyaml.com/documentation/">documentation</a>.
+      </p>
+    </main>
+  </body>
+</html>

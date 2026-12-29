@@ -1865,3 +1865,23 @@ summary {
     overflow: visible;
   }
 }
+
+.doc-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: 1rem;
+  margin-top: 3rem;
+  border-top: 1px solid #dfe5ef;
+  padding-top: 1.5rem;
+}
+.doc-steps a {
+  color: #234cc8;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.doc-steps small {
+  display: block;
+  color: #54627a;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+}

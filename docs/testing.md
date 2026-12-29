@@ -1,5 +1,7 @@
 # Testing ArchiYAML
 
+Run the Python, frontend and example tests, then verify the generated contracts and release artifacts.
+
 Run commands from the repository root after completing the [development setup](CONTRIBUTING.md#development-setup). Use the smallest relevant suite while editing and repeat the broader checks before submitting changes.
 
 ## Test suites

@@ -3,8 +3,8 @@
 }
 <header>
   @if (examples.length) {
-    <a class="brand" href="../" aria-label="ArchiYAML home">
-      <img src="brand.svg" alt="" width="32" height="32" />ArchiYAML
+    <a class="brand" [href]="demoRoot + '../'" aria-label="ArchiYAML home">
+      <img [src]="demoRoot + 'brand.svg'" alt="" width="32" height="32" />ArchiYAML
     </a>
   } @else {
     <div class="brand">

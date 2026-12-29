@@ -163,6 +163,18 @@ if (library?.closest(".browse")) {
         if (push) window.history.pushState(null, "", url);
         currentPath = url.pathname;
         document.title = template.content.querySelector("title").textContent;
+        for (const meta of template.content.querySelectorAll(
+          'link[rel="canonical"], meta[name="description"], meta[property^="og:"]',
+        )) {
+          const key = meta.hasAttribute("property")
+            ? "property"
+            : meta.hasAttribute("rel")
+              ? "rel"
+              : "name";
+          document.head
+            .querySelector(`[${key}="${meta.getAttribute(key)}"]`)
+            ?.replaceWith(meta);
+        }
         reader.querySelector(".reading").replaceWith(next);
         library.querySelector(".parents").replaceWith(parents);
         shelves.querySelector("[aria-current]").removeAttribute("aria-current");

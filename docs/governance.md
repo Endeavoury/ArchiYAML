@@ -1,5 +1,7 @@
 # Check quality and exchange models
 
+Check ownership and lifecycle rules, review changes in Git and exchange a validated model with other architecture tools.
+
 ## Apply a policy
 
 Save the following as `standards.yaml` outside the mounted project directory.

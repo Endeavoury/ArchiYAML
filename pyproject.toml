@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 name = "archiyaml"
 license = "LicenseRef-ArchiYAML-Source-Available-1.0"
 license-files = ["LICENSE.md"]
-version = "2.6.4"
+version = "2.6.5"
 requires-python = ">=3.11"
 dependencies = [
     "PyYAML>=6.0.5,<7",
@@ -28,12 +28,12 @@ archiyaml = "archiyaml.cli:main"
 packages = ["src/backend/archiyaml"]
 
 [tool.hatch.build.targets.wheel.force-include]
-"gh-pages/main.js" = "archiyaml/viewer/main.js"
-"gh-pages/styles.css" = "archiyaml/viewer/styles.css"
-"gh-pages/media/inter-latin-wght-normal.woff2" = "archiyaml/viewer/media/inter-latin-wght-normal.woff2"
-"gh-pages/brand.svg" = "archiyaml/viewer/brand.svg"
-"gh-pages/3rdpartylicenses.txt" = "archiyaml/viewer/3rdpartylicenses.txt"
-"gh-pages/fonts/LICENSE" = "archiyaml/viewer/fonts/LICENSE"
+"assets/main.js" = "archiyaml/viewer/main.js"
+"assets/styles.css" = "archiyaml/viewer/styles.css"
+"assets/media/inter-latin-wght-normal.woff2" = "archiyaml/viewer/media/inter-latin-wght-normal.woff2"
+"assets/brand.svg" = "archiyaml/viewer/brand.svg"
+"assets/3rdpartylicenses.txt" = "archiyaml/viewer/3rdpartylicenses.txt"
+"assets/fonts/LICENSE" = "archiyaml/viewer/fonts/LICENSE"
 "src/contract/starter.yaml" = "archiyaml/starter.yaml"
 "src/contract/base.yaml" = "archiyaml/base.yaml"
 "src/contract/catalog.yaml" = "archiyaml/catalog.yaml"

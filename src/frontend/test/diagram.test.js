@@ -93,7 +93,7 @@ async function mount(t, data, published = false, options = {}) {
     readFileSync("dist/build/browser/index.html", "utf8"),
     {
       url: published
-        ? "https://example.org/ArchiYAML/#enterprise"
+        ? (published.url ?? "https://example.org/ArchiYAML/#enterprise")
         : "http://localhost/",
       pretendToBeVisual: true,
       runScripts: "outside-only",
@@ -115,7 +115,13 @@ async function mount(t, data, published = false, options = {}) {
     disconnect() {}
   };
   window.fetch = async (path) => {
-    if (published) assert.equal(path, "./model.json");
+    if (published)
+      assert.equal(
+        path,
+        published.examples
+          ? "https://example.org/ArchiYAML/model.json"
+          : "./model.json",
+      );
     return {
       ok: true,
       json: async () =>
@@ -215,10 +221,17 @@ test("every supplied view renders its selected nodes and links", () => {
 });
 
 test("the published example picker selects the current model and follows the other link", async (t) => {
-  // Fragment links let JSDOM observe navigation without loading a new document.
   const examples = [
-    { name: "Google", file: "google.yaml", href: "#enterprise" },
-    { name: "US Intelligence", file: "intelligence.yaml", href: "#domain" },
+    {
+      name: "Google",
+      file: "google.yaml",
+      href: "view/enterprise/#enterprise",
+    },
+    {
+      name: "US Intelligence",
+      file: "intelligence.yaml",
+      href: "view/enterprise/#domain",
+    },
   ];
   for (const [current, other] of [
     [0, 1],
@@ -226,22 +239,29 @@ test("the published example picker selects the current model and follows the oth
   ]) {
     const { window, $ } = await mount(t, layeredModel(), {
       project: examples[current].file,
+      url: "https://example.org/ArchiYAML/view/enterprise/#element/tracking",
       examples,
     });
     const picker = $('#projects[aria-label="Switch example"]');
     assert.equal(
-      $('a[aria-label="ArchiYAML home"]').getAttribute("href"),
-      "../",
+      $('a[aria-label="ArchiYAML home"]').href,
+      "https://example.org/",
     );
     assert.equal(picker.value, examples[current].file);
     assert.deepEqual(
       [...picker.options].map((option) => option.textContent.trim()),
       ["Google", "US Intelligence"],
     );
-    window.location.hash = examples[current].href;
+    assert.equal(
+      window.location.pathname + window.location.hash,
+      "/ArchiYAML/view/enterprise/#element/tracking",
+    );
     picker.value = examples[other].file;
     picker.dispatchEvent(new window.Event("change"));
-    assert.equal(window.location.hash, examples[other].href);
+    assert.equal(
+      window.location.hash,
+      "#" + examples[other].href.split("#")[1],
+    );
     assert.equal(picker.value, examples[current].file);
   }
 });
