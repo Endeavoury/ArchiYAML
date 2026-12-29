@@ -13,6 +13,21 @@ import { renderMermaidSVG } from "beautiful-mermaid";
 
 const github = "https://github.com/Endeavoury/ArchiYAML";
 const md = new MarkdownIt({ html: false });
+// GitHub templates use standalone comments as prompts for contributors.
+// Consume the block without joining the text on either side. Code fences and
+// indented examples have already been handled by the Markdown parser.
+md.block.ruler.before("paragraph", "template_comment", (state, start, end) => {
+  const offset = state.bMarks[start] + state.tShift[start];
+  if (!state.src.startsWith("<!--", offset)) return false;
+  const close = state.src.indexOf("-->", offset + 4);
+  if (close < 0) return false;
+  let line = start;
+  while (line < end && state.eMarks[line] < close + 3) line++;
+  if (line === end || state.src.slice(close + 3, state.eMarks[line]).trim())
+    return false;
+  state.line = line + 1;
+  return true;
+});
 const escape = md.utils.escapeHtml;
 const route = (file) =>
   file === "docs/README.md"
@@ -201,7 +216,7 @@ function viewer(current, groups, count) {
         <a href="${up}index.html#${topicId(topic)}">${escape(topic)}</a>
         <a class="source" href="${source(file)}">View on GitHub ↗</a>
       </div>
-      ${toc.length ? '<details class="outline"><summary>On this page</summary>' + toc.join("") + "</details>" : ""}
+      ${toc.length ? '<details class="outline"><summary>On this page</summary>' + toc.map(({ id, label }) => `<a href="#${escape(id)}">${escape(label)}</a>`).join("") + "</details>" : ""}
       <article class="markdown"><p class="filepath">${escape(file)}</p>${article}</article>
       ${related.length ? `<div class="doc-steps" aria-label="Related documents" role="navigation">${related.join("")}</div>` : ""}
     </div>
@@ -220,13 +235,15 @@ function linkTo(href, file, files, dest) {
   return `${github}/${directory ? "tree" : "blob"}/master/${encodeURI(target)}${suffix}`;
 }
 
-function render(file, files, assets, topic, index = false) {
+export function renderDocument(markdown, file, files, assets, topic) {
+  const index = file === "docs/README.md";
   const dest = index ? "index.html" : route(file);
   const slugger = new GithubSlugger();
   const toc = [];
-  const text = readFileSync("../../" + file, "utf8")
-    .replace(/^---\n([\s\S]*?)\n---\n/, "```yaml\n$1\n```\n")
-    .replace(/<!--([\s\S]*?)-->/g, "");
+  const text = markdown.replace(
+    /^---\n([\s\S]*?)\n---\n/,
+    "```yaml\n$1\n```\n",
+  );
   const tokens = md.parse(text, {});
   let title = path.basename(file, ".md");
   for (const [i, token] of tokens.entries()) {
@@ -235,7 +252,7 @@ function render(file, files, assets, topic, index = false) {
       const id = slugger.slug(label);
       token.attrSet("id", id);
       if (token.tag === "h1") title = label;
-      if (token.tag === "h2") toc.push(`<a href="#${id}">${escape(label)}</a>`);
+      if (token.tag === "h2") toc.push({ id, label });
     }
     for (const child of token.children ?? []) {
       if (child.type === "link_open")
@@ -274,11 +291,7 @@ function render(file, files, assets, topic, index = false) {
   );
   const summary =
     intro?.children.map((t) => t.content).join("") ||
-    [
-      title,
-      topic,
-      ...toc.slice(0, 3).map((t) => t.replace(/<[^>]+>/g, "")),
-    ].join(" · ");
+    [title, topic, ...toc.slice(0, 3).map(({ label }) => label)].join(" · ");
   return { file, title, up, toc, topic, article, index, summary };
 }
 
@@ -315,7 +328,8 @@ export function documentation(out, page) {
   for (const file of files) {
     if (!/\.md$/i.test(file)) continue;
     const topic = topics.get(file) ?? "Other files";
-    pages.push(render(file, files, assets, topic, file === "docs/README.md"));
+    const markdown = readFileSync("../../" + file, "utf8");
+    pages.push(renderDocument(markdown, file, files, assets, topic));
   }
   const groups = sections.map(({ title, icon, topics }) => {
     const lists = Object.entries(topics).map(([topic, members]) => {
