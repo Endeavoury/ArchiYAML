@@ -319,17 +319,17 @@ archiyaml validate tests/fixtures/orders.yaml --strict
 <p>Review the <a href="security-architecture.html">security boundaries</a> before granting other people access. For failures, see <a href="troubleshooting.html">troubleshooting</a>.</p>
 <h2 id="vs-code-and-yaml-language-server">VS Code and YAML language server</h2>
 <p>Install the CLI on your PATH, then install the VSIX from the matching GitHub release. Reload VS Code and open a trusted workspace. The extension activates for <code>architecture.yaml</code>, <code>*.archiyaml.yaml</code> and YAML files under <code>elements/</code>. Run <strong>ArchiYAML: Open Live Diagram</strong> from the Command Palette for a browser preview that refreshes on save.</p>
-<pre><code class="language-sh">code --install-extension archiyaml-2.7.0.vsix
+<pre><code class="language-sh">code --install-extension archiyaml-2.7.1.vsix
 </code></pre>
 <p>Hover over a kind for its definition. Complete a <code>kind:</code> value to see documented kinds. Open both endpoint files, put <code>source</code> and <code>target</code> below the relationship kind and invoke completion again to see locally verified relationships. Diagnostics check the current buffer. Run <code>archiyaml validate --strict</code> for cross-file checks.</p>
 <p>Other editors can launch <code>archiyaml lsp</code> over standard input and output with full-document synchronization. The extension contributes bundled schemas to the Red Hat YAML extension. For clients with custom SchemaStore support, configure the <a href="https://github.com/Endeavoury/ArchiYAML/blob/master/src/contract/schemastore.json">ArchiYAML catalog</a> as an additional catalog. This catalog is hosted by the project.</p>
 <p>To build the extension from the repository root, run <code>npm ci --prefix src/vscode</code> followed by <code>npm run package --prefix src/vscode</code>. The output is <code>src/vscode/dist/archiyaml.vsix</code>.</p>
 <h2 id="desktop-downloads">Desktop downloads</h2>
-<p>Download the assets for <a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.7.0">2.7.0</a> into an empty directory and follow the <a href="releases.html#download-a-version">checksum instructions</a>. Choose the CPU and operating system matching your computer. The standalone CLI includes the local viewer and templates. Use the Python package with API dependencies for the MCP workspace editor.</p>
+<p>Download the assets for <a href="https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.7.1">2.7.1</a> into an empty directory and follow the <a href="releases.html#download-a-version">checksum instructions</a>. Choose the CPU and operating system matching your computer. The standalone CLI includes the local viewer and templates. Use the Python package with API dependencies for the MCP workspace editor.</p>
 <ul>
 <li>On Linux x86-64 or Intel macOS, extract the corresponding native <code>.tar.gz</code> archive. Place the executable <code>archiyaml</code> on your PATH.</li>
 <li>On Windows x64, download the standalone executable and rename it to <code>archiyaml.exe</code> in a directory on your PATH. Alternatively, with local manifests enabled, use <code>winget install --manifest .\Endeavoury.ArchiYAML.yaml</code>.</li>
-<li>On Apple silicon or other systems with pipx, run <code>pipx install ./archiyaml-2.7.0-py3-none-any.whl</code> with Python 3.11 or newer.</li>
+<li>On Apple silicon or other systems with pipx, run <code>pipx install ./archiyaml-2.7.1-py3-none-any.whl</code> with Python 3.11 or newer.</li>
 <li>For Homebrew on Intel macOS or Linux x86-64, copy the verified formula to a local tap. The example creates the tap once.</li>
 </ul>
 <pre><code class="language-sh">brew tap-new local/archiyaml

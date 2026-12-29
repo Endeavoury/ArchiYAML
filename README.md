@@ -61,7 +61,7 @@ Run `archiyaml` in your project directory for an overview. Commands use `./archi
 archiyaml chat
 ```
 
-Describe a system, inspect the validated YAML with `/show` and save a new project with `/save orders`. Run `archiyaml chat setup` to switch providers.
+Describe a system, inspect the validated YAML with `/show` and save a new project with `/save orders`. In 2.7.1, run `archiyaml chat setup` to pick a default model using your provider key. Type [`/model`](docs/chat.md#switch-models-during-a-conversation) inside chat to switch models for that session.
 
 ## Example
 

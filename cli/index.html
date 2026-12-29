@@ -67,7 +67,7 @@
     </header>
     <main id="main" class="inside"><section class="wrap block">
     <p class="eyebrow">CLI examples</p><h1>Model from your terminal.</h1>
-    <p class="intro-text">After you <a href="../documentation/docs/installation.html">install the CLI</a>, try these commands. The middle four use the <a href="../how-it-works/">order tracking model</a> in a local checkout.</p>
+    <p class="intro-text">After you <a href="../documentation/docs/installation.html">install the CLI</a>, try these commands. The view, impact, diagram and quality examples use the <a href="../how-it-works/">order tracking model</a> in a local checkout.</p>
     <div class="commands"><article>
       <div><p class="eyebrow">01</p><h2>Start a project</h2><p>Run these commands in a new, empty directory. The microservices template creates a manifest and an elements folder. Strict validation checks references and relationship rules.</p></div>
       <div class="terminal">
@@ -78,7 +78,15 @@
 archiyaml validate --strict</code></pre>
   </div>
     </article><article>
-      <div><p class="eyebrow">02</p><h2>Inspect a view</h2><p>From the ArchiYAML repository root, resolve the application view. Look for the two nodes and the Serving relationship from tracking to fulfillment.</p></div>
+      <div><p class="eyebrow">02</p><h2>Draft a model in chat</h2><p>Choose a provider and model, then ask for an order tracking service that supports order fulfillment. Type <code>/show</code> to inspect the YAML. In 2.7.1, use <code>/model</code> to switch models or <a href="../documentation/docs/chat.html">follow the chat guide</a> to change the default.</p></div>
+      <div class="terminal">
+    <div class="caption">Terminal
+      <button class="copy" hidden><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code>archiyaml chat</code></pre>
+  </div>
+    </article><article>
+      <div><p class="eyebrow">03</p><h2>Inspect a view</h2><p>From the ArchiYAML repository root, resolve the application view. Look for the two nodes and the Serving relationship from tracking to fulfillment.</p></div>
       <div class="terminal">
     <div class="caption">Terminal
       <button class="copy" hidden><span aria-live="polite">Copy</span></button>
@@ -86,7 +94,7 @@ archiyaml validate --strict</code></pre>
     <pre><code>archiyaml view docs/demo/delivery/architecture.yaml application --json</code></pre>
   </div>
     </article><article>
-      <div><p class="eyebrow">03</p><h2>Trace the impact of an outage</h2><p>Start at the tracking runtime and follow the path to the delivery goal. The result lists each relationship and the view in which you can inspect it.</p></div>
+      <div><p class="eyebrow">04</p><h2>Trace the impact of an outage</h2><p>Start at the tracking runtime and follow the path to the delivery goal. The result lists each relationship and the view in which you can inspect it.</p></div>
       <div class="terminal">
     <div class="caption">Terminal
       <button class="copy" hidden><span aria-live="polite">Copy</span></button>
@@ -94,7 +102,7 @@ archiyaml validate --strict</code></pre>
     <pre><code>archiyaml impact docs/demo/delivery/architecture.yaml runtime --target reliable</code></pre>
   </div>
     </article><article>
-      <div><p class="eyebrow">04</p><h2>Generate a diagram</h2><p>Export the application viewpoint as Mermaid. Paste the output into a Mermaid code block in a pull request to show the service dependency.</p></div>
+      <div><p class="eyebrow">05</p><h2>Generate a diagram</h2><p>Export the application viewpoint as Mermaid. Paste the output into a Mermaid code block in a pull request to show the service dependency.</p></div>
       <div class="terminal">
     <div class="caption">Terminal
       <button class="copy" hidden><span aria-live="polite">Copy</span></button>
@@ -102,7 +110,7 @@ archiyaml validate --strict</code></pre>
     <pre><code>archiyaml diagram --file docs/demo/delivery/architecture.yaml --viewpoint application</code></pre>
   </div>
     </article><article>
-      <div><p class="eyebrow">05</p><h2>Review model quality</h2><p>Check documentation, ownership, naming, connections and validation. This small example leaves ownership and documentation open for you to fill in.</p></div>
+      <div><p class="eyebrow">06</p><h2>Review model quality</h2><p>Check documentation, ownership, naming, connections and validation. This small example leaves ownership and documentation open for you to fill in.</p></div>
       <div class="terminal">
     <div class="caption">Terminal
       <button class="copy" hidden><span aria-live="polite">Copy</span></button>
@@ -110,7 +118,7 @@ archiyaml validate --strict</code></pre>
     <pre><code>archiyaml score --file docs/demo/delivery/architecture.yaml</code></pre>
   </div>
     </article><article>
-      <div><p class="eyebrow">06</p><h2>Preview a repository scan</h2><p>Run this in your own source directory to inspect inferred components, APIs and data objects. The dry run writes the result to your terminal.</p></div>
+      <div><p class="eyebrow">07</p><h2>Preview a repository scan</h2><p>Run this in your own source directory to inspect inferred components, APIs and data objects. The dry run writes the result to your terminal.</p></div>
       <div class="terminal">
     <div class="caption">Terminal
       <button class="copy" hidden><span aria-live="polite">Copy</span></button>

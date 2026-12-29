@@ -333,6 +333,39 @@
 </tr>
 </tbody>
 </table>
+<h3 id="chat-setup-and-model-selection">Chat setup and model selection</h3>
+<table>
+<thead>
+<tr>
+<th>Where to run it</th>
+<th>Command</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Terminal</td>
+<td><code>archiyaml chat</code></td>
+<td>Start a conversation. On first use, choose a provider and model.</td>
+</tr>
+<tr>
+<td>Terminal</td>
+<td><code>archiyaml chat setup</code></td>
+<td>List models using your provider key and save a new default.</td>
+</tr>
+<tr>
+<td>Terminal</td>
+<td><code>archiyaml chat --file orders/architecture.yaml -o revision</code></td>
+<td>Confirm before sharing the existing model. Use <code>/save</code> to write the draft to a new directory named <code>revision</code>.</td>
+</tr>
+<tr>
+<td>Chat prompt</td>
+<td><code>/model</code></td>
+<td>Refresh the model list and switch for the current conversation only.</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="chat.html#switch-models-during-a-conversation">model picker</a> is available from 2.7.1. Enter a number, an exact ID or part of a name. See <a href="chat.html#api-keys-and-endpoints">API keys and endpoints</a> for provider configuration.</p>
 <h2 id="browse-and-trace-dependencies">Browse and trace dependencies</h2>
 <table>
 <thead>

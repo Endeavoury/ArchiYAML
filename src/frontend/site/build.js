@@ -38,6 +38,11 @@ function cliExamples() {
       "archiyaml init --template microservices\narchiyaml validate --strict",
     ],
     [
+      "Draft a model in chat",
+      'Choose a provider and model, then ask for an order tracking service that supports order fulfillment. Type <code>/show</code> to inspect the YAML. In 2.7.1, use <code>/model</code> to switch models or <a href="../documentation/docs/chat.html">follow the chat guide</a> to change the default.',
+      "archiyaml chat",
+    ],
+    [
       "Inspect a view",
       "From the ArchiYAML repository root, resolve the application view. Look for the two nodes and the Serving relationship from tracking to fulfillment.",
       `archiyaml view ${manifest} application --json`,
@@ -65,7 +70,7 @@ function cliExamples() {
   ];
   return `<section class="wrap block">
     <p class="eyebrow">CLI examples</p><h1>Model from your terminal.</h1>
-    <p class="intro-text">After you <a href="../documentation/docs/installation.html">install the CLI</a>, try these commands. The middle four use the <a href="../how-it-works/">order tracking model</a> in a local checkout.</p>
+    <p class="intro-text">After you <a href="../documentation/docs/installation.html">install the CLI</a>, try these commands. The view, impact, diagram and quality examples use the <a href="../how-it-works/">order tracking model</a> in a local checkout.</p>
     <div class="commands">${examples
       .map(
         ([title, body, command], i) => `<article>

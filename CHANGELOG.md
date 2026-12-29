@@ -4,6 +4,8 @@ Historical downloads through 1.1.0 are [reissued builds](docs/releases.md#histor
 
 ## Unreleased
 
+## [2.7.1](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.7.1)
+
 - [Chat setup](docs/chat.md) now lists models using the provider key. Filter by name, select by number or use `/model` to switch during a session.
 
 ## [2.7.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.7.0)

@@ -279,16 +279,50 @@
 <p>Run the following command. The first session opens setup automatically.</p>
 <pre><code class="language-sh">archiyaml chat
 </code></pre>
-<p>The development version adds a model picker. In the 2.7.0 release, enter the model ID manually.</p>
+<p>In <strong>2.7.1</strong>, choose your provider and model during setup. If you have 2.7.0, enter the model ID manually or <a href="installation.html#desktop-downloads">upgrade to 2.7.1</a> to use the picker.</p>
 <ol>
-<li>Choose a provider. For a compatible server, enter the API base URL.</li>
-<li>Chat reads the provider's API key variable or prompts for a hidden session key. Local HTTP servers can run without one.</li>
-<li>Choose a model by number or exact ID. Type part of a name to filter the results. Use <code>/next</code> and <code>/prev</code> to move between pages and <code>/all</code> to clear the filter.</li>
+<li>Choose OpenAI, Claude, Gemini or an OpenAI-compatible server. For a compatible server, enter the API base URL.</li>
+<li>Chat reads the provider's API key from the environment. If the variable is missing for an HTTPS endpoint, enter a hidden key when prompted.</li>
+<li>Choose a model by number or exact ID. Chat saves your selection and starts the conversation. Setup requests the provider's catalog without sending a chat prompt.</li>
 </ol>
-<p>The picker requests the provider's catalog with your key. It filters known non-chat models. Providers can list models that require additional permissions or a different API. Setup sends no chat prompt. If the server does not support listing models or your key lacks listing permission, you can enter an ID manually.</p>
-<p>Run setup again to change the saved default. Inside a chat, use <code>/model</code> to choose another model from the same provider for this session. Your conversation and draft carry over.</p>
+<h3 id="change-the-saved-default">Change the saved default</h3>
+<p>Run this command in your terminal to repeat setup. It saves the selected provider and model, then exits. Start a new session with <code>archiyaml chat</code>.</p>
 <pre><code class="language-sh">archiyaml chat setup
 </code></pre>
+<h3 id="switch-models-during-a-conversation">Switch models during a conversation</h3>
+<p>Type <code>/model</code> at the chat prompt. Chat refreshes the list using the current provider and key. Your next message goes to the selected model with the recent conversation and current draft. The next time you start chat, it uses your saved default.</p>
+<p>Both commands use the same picker. For example, type <code>mini</code> to find model IDs containing that text, then enter the number shown beside the model you want. Results depend on your provider and account.</p>
+<table>
+<thead>
+<tr>
+<th>Input at the model prompt</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A number such as <code>2</code></td>
+<td>Select the numbered entry in the current results.</td>
+</tr>
+<tr>
+<td>An exact model ID</td>
+<td>Select that model immediately.</td>
+</tr>
+<tr>
+<td>Part of a model name</td>
+<td>Filter the list, ignoring capitalization.</td>
+</tr>
+<tr>
+<td><code>/next</code> or <code>/prev</code></td>
+<td>Move through the results, 12 models at a time.</td>
+</tr>
+<tr>
+<td><code>/all</code></td>
+<td>Clear the filter and return to the first page.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="api-keys-and-endpoints">API keys and endpoints</h3>
 <table>
 <thead>
 <tr>
@@ -321,7 +355,7 @@
 </tbody>
 </table>
 <p>Use an API key from the selected provider. You can set the environment variable before launching the CLI or enter a hidden key for the current interactive session. Chat stores the provider, model ID and optional base URL in <code>$XDG_CONFIG_HOME/archiyaml/chat.json</code> (by default <code>~/.config/archiyaml/chat.json</code>). It never writes the key or conversation to this file.</p>
-<p>For a compatible server, enter the base URL including the API version, such as <code>http://localhost:11434/v1</code>. Chat appends <code>/chat/completions</code>. Plain HTTP is supported only on loopback. A local HTTP server can run without a key. Choose a model that can return complete JSON objects.</p>
+<p>For a compatible server, enter the base URL including the API version, such as <code>http://localhost:11434/v1</code>. Chat requests <code>/models</code> for discovery and sends messages to <code>/chat/completions</code>. Plain HTTP is supported only on loopback. A local HTTP server can run without a key. Choose a model that can return complete JSON objects.</p>
 <h2 id="create-and-refine-a-project">Create and refine a project</h2>
 <p>Try this prompt in the chat session.</p>
 <blockquote>
@@ -342,7 +376,7 @@
 <tbody>
 <tr>
 <td><code>/model</code></td>
-<td>Refresh the provider list and switch models for this session (development version).</td>
+<td>Choose a different model for this session in 2.7.1 or later.</td>
 </tr>
 <tr>
 <td><code>/show</code></td>
@@ -383,7 +417,32 @@
 <p>Review the destination and confirm before sharing the resolved model. Type <code>/save</code> to write the draft to <code>orders-revised</code>. Without <code>--output</code>, the default is <code>chat-model</code>. Save always requires a new directory. You can continue refining a saved project and use <code>/save another-directory</code> to keep both versions.</p>
 <h2 id="privacy-and-troubleshooting">Privacy and troubleshooting</h2>
 <p>Chat sends your prompt, recent conversation, the current draft and any validation feedback to the selected endpoint. The model may contain private descriptions, properties and links. Review that data and your provider's retention terms before sending it. Each correction is an additional API request and may incur costs.</p>
-<p>For authentication errors, check the key variable and account permissions. If the endpoint or model is unavailable, confirm the model ID and run <code>archiyaml chat setup</code> again. For a large model, start with a smaller scope to stay within the provider's context and output limits.</p>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The picker asks for an ID manually</td>
+<td>The server may not support model discovery, or the key may lack permission to list models. Enter the exact chat model ID from your provider.</td>
+</tr>
+<tr>
+<td>Authentication fails</td>
+<td>Check the environment variable for the selected provider. A rejected key leaves the previous settings intact.</td>
+</tr>
+<tr>
+<td>A listed model rejects a prompt</td>
+<td>Chat filters known non-chat models, but the catalog can include models that need additional access or a different API. Use <code>/model</code> to select another model.</td>
+</tr>
+<tr>
+<td>A draft exceeds the provider's limits</td>
+<td>Start with one view and a few related elements, then refine the draft in smaller steps.</td>
+</tr>
+</tbody>
+</table>
 </article>
       <div class="doc-steps" aria-label="Related documents" role="navigation"><a href="../docs/ai-integration.html"><small>Next</small>Using ArchiYAML with AI assistants</a></div>
     </div>

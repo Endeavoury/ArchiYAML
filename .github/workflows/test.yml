@@ -129,10 +129,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The ARM pool could not start the 2.6.3 release build. Use the tested Intel runner for 2.7.0.
+        # The ARM pool could not start the 2.6.3 release build. Use the tested Intel runner for 2.7.1.
         os:
           - ubuntu-22.04
-          - ${{ ((github.ref_type == 'tag' && github.ref_name != 'v2.7.0') || github.event_name == 'workflow_dispatch') && 'macos-latest' || 'macos-26-intel' }}
+          - ${{ ((github.ref_type == 'tag' && github.ref_name != 'v2.7.1') || github.event_name == 'workflow_dispatch') && 'macos-latest' || 'macos-26-intel' }}
           - windows-2025
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -289,12 +289,10 @@ jobs:
               echo 'Shared workspaces and distribution. Collaborate with individual edit tokens, live revision updates, conflict detection and activity history. Download standalone CLI builds for Linux, macOS and Windows.'
               echo
             fi
-            if [[ "$VERSION" == "2.7.0" ]]; then
-              echo 'Run `archiyaml chat` to draft an architecture in the terminal. First-run setup connects OpenAI, Claude, Gemini or an OpenAI-compatible endpoint. Use `archiyaml chat setup` to switch providers.'
+            if [[ "$VERSION" == "2.7.1" ]]; then
+              echo 'Run `archiyaml chat setup` to list models using your OpenAI, Claude, Gemini or compatible provider key. Choose a number or exact ID, or filter by typing part of a name.'
               echo
-              echo 'Review validated YAML with `/show`, compare revisions with `/diff`, restore a draft with `/undo` and write a new project with `/save`. See the [chat guide](https://archiyaml.com/documentation/docs/chat.html).'
-              echo
-              echo 'The documentation generator now handles template comments and heading text directly during Markdown parsing, addressing two CodeQL findings.'
+              echo 'Type `/model` inside a conversation to switch models while keeping your draft and saved default. See the [chat guide](https://archiyaml.com/documentation/docs/chat.html) for setup, search and troubleshooting.'
               echo
               echo 'The standalone macOS build and Homebrew formula target Intel for this release. On Apple silicon, install the Python wheel with pipx.'
               echo

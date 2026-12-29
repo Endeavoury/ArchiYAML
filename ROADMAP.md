@@ -4,6 +4,7 @@
 
 | Release | What changed |
 | --- | --- |
+| 2.7.1 | [Search for chat models](docs/chat.md#switch-models-during-a-conversation) and switch during a session with `/model` |
 | 2.7.0 | [Terminal chat](docs/chat.md) with provider setup, validated drafts, revision review and project creation |
 | 2.6.5 | Dedicated diagram links, seven-layer tour and [task-based documentation](docs/README.md) |
 | 2.6.4 | [Product website](https://archiyaml.com/) with an interactive YAML walkthrough and two live examples |

@@ -15,7 +15,19 @@ In the full-screen interface, use the arrows or `j` and `k` to navigate. Press T
 
 ## Draft a model in chat
 
-Run `archiyaml chat` to start an interactive session. The [chat guide](chat.md) covers setup, model review and saving to a new directory.
+Start with a new conversation. The first run guides you through provider and model selection.
+
+```sh
+archiyaml chat
+```
+
+Ask for an order tracking service that supports order fulfillment. Type `/show` to inspect the proposed YAML. Use `/save orders` to create a project, then `/quit` to return to the terminal.
+
+```sh
+archiyaml validate orders/architecture.yaml --strict
+```
+
+In 2.7.1, run `archiyaml chat setup` to change your default. Type `/model` inside a session to try another model with the same draft. The [chat guide](chat.md) covers provider keys, model search and undo.
 
 ## Scan a codebase
 

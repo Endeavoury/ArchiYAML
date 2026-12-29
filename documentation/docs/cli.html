@@ -282,7 +282,13 @@ archiyaml ui
 </code></pre>
 <p>In the full-screen interface, use the arrows or <code>j</code> and <code>k</code> to navigate. Press Tab for relationships and views, <code>/</code> to search, <code>a</code> to create, <code>e</code> to edit YAML, <code>d</code> to delete, <code>u</code> to undo or <code>q</code> to quit. The interface requires a terminal with Python curses support.</p>
 <h2 id="draft-a-model-in-chat">Draft a model in chat</h2>
-<p>Run <code>archiyaml chat</code> to start an interactive session. The <a href="chat.html">chat guide</a> covers setup, model review and saving to a new directory.</p>
+<p>Start with a new conversation. The first run guides you through provider and model selection.</p>
+<pre><code class="language-sh">archiyaml chat
+</code></pre>
+<p>Ask for an order tracking service that supports order fulfillment. Type <code>/show</code> to inspect the proposed YAML. Use <code>/save orders</code> to create a project, then <code>/quit</code> to return to the terminal.</p>
+<pre><code class="language-sh">archiyaml validate orders/architecture.yaml --strict
+</code></pre>
+<p>In 2.7.1, run <code>archiyaml chat setup</code> to change your default. Type <code>/model</code> inside a session to try another model with the same draft. The <a href="chat.html">chat guide</a> covers provider keys, model search and undo.</p>
 <h2 id="scan-a-codebase">Scan a codebase</h2>
 <p>Run <code>archiyaml scan</code> from your source directory. Open the <strong>Application Structure Viewpoint</strong> in the generated project to see what the applications do, which data they handle and which services a UI calls. This is the default starting in 2.6.1. See the <a href="scanner.html">project scanner</a> for a runnable example and diagram.</p>
 <h3 id="example">Example</h3>

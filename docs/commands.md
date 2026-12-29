@@ -20,6 +20,17 @@ See the [terminal walkthrough](cli.md), [project scanner](scanner.md), [Git revi
 | `types` | List available object and relationship kinds | — |
 | `describe` | Describe a kind or a resource and its connections | `--file` `--format/-o` |
 
+### Chat setup and model selection
+
+| Where to run it | Command | Effect |
+| --- | --- | --- |
+| Terminal | `archiyaml chat` | Start a conversation. On first use, choose a provider and model. |
+| Terminal | `archiyaml chat setup` | List models using your provider key and save a new default. |
+| Terminal | `archiyaml chat --file orders/architecture.yaml -o revision` | Confirm before sharing the existing model. Use `/save` to write the draft to a new directory named `revision`. |
+| Chat prompt | `/model` | Refresh the model list and switch for the current conversation only. |
+
+The [model picker](chat.md#switch-models-during-a-conversation) is available from 2.7.1. Enter a number, an exact ID or part of a name. See [API keys and endpoints](chat.md#api-keys-and-endpoints) for provider configuration.
+
 ## Browse and trace dependencies
 
 | Command | Purpose | Options |
