@@ -16,7 +16,7 @@ The audit column records npm and Python checks at the original release date. The
 
 | Release | Dependency audits | Browser uploads | Recommendation |
 | --- | --- | --- | --- |
-| [2.7.1](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.7.1) | Passed locally (npm and pip-audit) | In memory | Upgrade for model discovery. Check the [provider endpoint](docs/chat.md#api-keys-and-endpoints) before supplying a key. |
+| [2.7.1](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.7.1) | [Passed](https://github.com/Endeavoury/ArchiYAML/actions/runs/52502925343) | In memory | Upgrade for model discovery. Check the [provider endpoint](docs/chat.md#api-keys-and-endpoints) before supplying a key. |
 | [2.7.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.7.0) | Passed locally (npm and pip-audit) | In memory | Upgrade for the documentation fixes. Review [chat data sharing](docs/chat.md#privacy-and-troubleshooting) before sending a model to a provider. |
 | [2.6.5](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.5) | Passed locally (npm and pip-audit) | In memory | Upgrade for direct diagram links and updated viewer assets. |
 | [2.6.4](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.4) | [Passed](https://github.com/Endeavoury/ArchiYAML/actions/runs/52321919676) | In memory | Upgrade from 2.6.2 for the dependency updates and new product site. |
