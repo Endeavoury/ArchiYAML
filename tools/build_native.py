@@ -52,9 +52,15 @@ def build():
             [exe, "--version"], cwd=tmp, text=True
         )
         # Exercise the bundled chat module without contacting a provider.
+        config = Path(tmp) / "archiyaml"
+        config.mkdir()
+        (config / "chat.json").write_text(
+            '{"provider":"compatible","base":"http://localhost:11434/v1","model":"smoke-test"}',
+            encoding="utf-8",
+        )
         subprocess.run(
             [exe, "chat"],
-            input="4\nhttp://localhost:11434/v1\nsmoke-test\n/quit\n",
+            input="/quit\n",
             text=True,
             cwd=tmp,
             env={**os.environ, "XDG_CONFIG_HOME": tmp},

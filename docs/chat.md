@@ -12,7 +12,15 @@ Run the following command. The first session opens setup automatically.
 archiyaml chat
 ```
 
-Choose a provider and enter a model ID available to your API account. Chat displays the destination before sending any messages. To change the provider, endpoint or model later, run the setup command.
+The development version adds a model picker. In the 2.7.0 release, enter the model ID manually.
+
+1. Choose a provider. For a compatible server, enter the API base URL.
+2. Chat reads the provider's API key variable or prompts for a hidden session key. Local HTTP servers can run without one.
+3. Choose a model by number or exact ID. Type part of a name to filter the results. Use `/next` and `/prev` to move between pages and `/all` to clear the filter.
+
+The picker requests the provider's catalog with your key. It filters known non-chat models. Providers can list models that require additional permissions or a different API. Setup sends no chat prompt. If the server does not support listing models or your key lacks listing permission, you can enter an ID manually.
+
+Run setup again to change the saved default. Inside a chat, use `/model` to choose another model from the same provider for this session. Your conversation and draft carry over.
 
 ```sh
 archiyaml chat setup
@@ -43,6 +51,7 @@ Chat checks each proposed model against the ArchiYAML schema and strict relation
 
 | Chat command | Result |
 | --- | --- |
+| `/model` | Refresh the provider list and switch models for this session (development version). |
 | `/show` | Preview the current model as YAML. |
 | `/diff` | Review changes from the previous draft. |
 | `/undo` | Restore the previous draft and its conversation context. |

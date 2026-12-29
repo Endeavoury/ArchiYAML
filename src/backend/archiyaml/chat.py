@@ -6,7 +6,7 @@ import sys
 from getpass import getpass
 from http.client import HTTPConnection, HTTPException, HTTPSConnection
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlencode, urlsplit
 
 import yaml
 from rich.panel import Panel
@@ -36,7 +36,7 @@ PROVIDERS = {
     "compatible": ("OpenAI-compatible server", "", "ARCHIYAML_CHAT_API_KEY"),
 }
 HELP = (
-    "/show  View YAML    /diff  Changes    /undo  Restore last draft\n"
+    "/model  Switch model    /show  View YAML    /diff  Changes    /undo  Restore\n"
     "/save [folder]  Write a new project    /clear  Reset    /quit  Exit"
 )
 
@@ -63,6 +63,66 @@ def endpoint(base):
     return url
 
 
+def session_key(variable, base):
+    key = os.environ.get(variable, "")
+    if not key and endpoint(base).scheme == "https":
+        if not sys.stdin.isatty():
+            raise ValueError(f"Set {variable} before starting chat.")
+        key = getpass(f"{variable} (hidden, this session only) › ").strip()
+        if not key:
+            raise ValueError(f"Supply {variable} to connect.")
+    return key
+
+
+def choose_model(out, models):
+    if not models:
+        out.print(
+            "No model list available. Enter a chat model ID manually.", style="yellow"
+        )
+        model = input("Model ID › ").strip()
+        if not model or not model.isprintable():
+            raise ValueError("Supply the model ID enabled on your account.")
+        return model
+    matches = models
+    start = 0
+    size = 12
+    while True:
+        out.print(f"Chat models  ·  {len(matches)} matches", style="bold cyan")
+        for i, name in enumerate(matches[start : start + size], start + 1):
+            out.print(f"  {i:>3}  {name}")
+        if len(matches) > size:
+            out.print("  /next  Next page    /prev  Previous page", style="dim")
+        choice = input("Number, model ID or search text (/all to reset) › ").strip()
+        if choice.isdecimal() and len(choice) < 9 and 1 <= int(choice) <= len(matches):
+            return matches[int(choice) - 1]
+        if choice in models:
+            return choice
+        if choice == "/next" and start + size < len(matches):
+            start += size
+        elif choice == "/prev" and start:
+            start -= size
+        elif choice == "/all" or not choice:
+            matches, start = models, 0
+        else:
+            filtered = [m for m in models if choice.casefold() in m.casefold()]
+            if filtered and not choice.isdecimal():
+                matches, start = filtered, 0
+            else:
+                out.print(
+                    "No match. Choose a listed number or search again.", style="yellow"
+                )
+
+
+def select_model(out, provider, base, key):
+    try:
+        with out.status("Loading available models…"):
+            models = available_models(provider, base, key)
+    except DiscoveryUnavailable as exc:
+        out.print(str(exc), style="yellow")
+        models = []
+    return choose_model(out, models)
+
+
 def configure(out):
     out.print("Connect a model", style="bold cyan")
     for number, (label, _, _) in enumerate(PROVIDERS.values(), 1):
@@ -72,7 +132,7 @@ def configure(out):
         provider = list(PROVIDERS)[int(provider) - 1]
     if provider not in PROVIDERS:
         raise ValueError("Choose a provider from 1 to 4.")
-    _, base, key = PROVIDERS[provider]
+    _, base, variable = PROVIDERS[provider]
     settings = {"provider": provider}
     if not base:
         base = (
@@ -82,45 +142,52 @@ def configure(out):
         )
         endpoint(base)
         settings["base"] = base
-    model = input("Model ID from your provider › ").strip()
-    if not model or not model.isprintable():
-        raise ValueError("Supply the model ID enabled on your account.")
-    settings["model"] = model
+    out.print(f"Looking up models at {base}", style="dim")
+    key = session_key(variable, base)
+    settings["model"] = select_model(out, provider, base, key)
     SETTINGS.parent.mkdir(parents=True, exist_ok=True)
     SETTINGS.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
-    out.print(f"Saved preferences in {SETTINGS}.")
-    if base.startswith("http://"):
-        out.print(f"Set {key} only if your local server requires it.")
-    else:
-        out.print(f"Set {key} or enter a session key when chat starts.")
-    return settings
+    out.print(f"Selected {settings['model']}. Saved preferences in {SETTINGS}.")
+    if key and not os.environ.get(variable):
+        out.print(
+            f"Key kept for this session only. Set {variable} to reuse it.", style="dim"
+        )
+    return settings, key
 
 
-def complete(provider, base, model, key, system, messages):
+class DiscoveryUnavailable(ValueError):
+    """The endpoint may allow chat without supporting a model catalog."""
+
+
+def request(provider, base, key, route, payload=None):
     url = endpoint(base)
     if key and (
         not key.isascii() or not key.isprintable() or any(c.isspace() for c in key)
     ):
         raise ValueError("Check the API key for whitespace or invalid characters.")
     headers = {"Content-Type": "application/json"}
-    payload = {"model": model, "messages": messages}
+    listing = payload is None
     if provider == "claude":
-        route = "/messages"
         headers.update({"x-api-key": key, "anthropic-version": "2023-06-01"})
-        payload.update(system=system, max_tokens=8192)
-    else:
-        route = "/chat/completions"
-        if key:
-            headers["Authorization"] = "Bearer " + key
-        payload["messages"] = [{"role": "system", "content": system}, *messages]
+    elif provider == "gemini" and listing:
+        headers["x-goog-api-key"] = key
+    elif key:
+        headers["Authorization"] = "Bearer " + key
     connection = (HTTPSConnection if url.scheme == "https" else HTTPConnection)(
-        url.hostname, url.port, timeout=90
+        url.hostname, url.port, timeout=15 if listing else 90
     )
     try:
         connection.request(
-            "POST", url.path.rstrip("/") + route, json.dumps(payload), headers
+            "GET" if listing else "POST",
+            url.path.rstrip("/") + route,
+            None if listing else json.dumps(payload),
+            headers,
         )
         response = connection.getresponse()
+        if listing and response.status in (403, 404, 405, 501):
+            raise DiscoveryUnavailable(
+                f"Model discovery unavailable (HTTP {response.status})."
+            )
         if response.status != 200:
             hint = {
                 401: "Check the API key.",
@@ -131,7 +198,105 @@ def complete(provider, base, model, key, system, messages):
             raise ValueError(
                 f"Provider returned HTTP {response.status}. {hint.get(response.status, 'Check the provider and model settings.')}"
             )
-        data = json.loads(response.read(2_000_000))
+        return json.loads(response.read(2_000_000))
+    except (HTTPException, OSError) as exc:
+        if listing and provider == "compatible":
+            raise DiscoveryUnavailable(f"Could not reach {url.hostname}.") from exc
+        raise ValueError(
+            f"Could not reach {url.hostname}. Check connectivity and retry."
+        ) from exc
+    except (json.JSONDecodeError, UnicodeError, RecursionError) as exc:
+        raise ValueError(
+            "Unexpected provider response. Check the API and model ID."
+        ) from exc
+    finally:
+        connection.close()
+
+
+def available_models(provider, base, key):
+    """Fetch catalogs using the same credentials as chat. Never follow provider URLs."""
+    gemini = provider == "gemini"
+    if gemini:
+        base = base.removesuffix("/openai")
+    names = set()
+    seen = set()
+    route = "/models"
+    while True:
+        data = request(provider, base, key, route)
+        entries = (
+            data.get("models" if gemini else "data") if isinstance(data, dict) else None
+        )
+        if gemini and data == {}:
+            break
+        if not isinstance(entries, list):
+            raise DiscoveryUnavailable("The server did not return a model list.")
+        for item in entries:
+            if not isinstance(item, dict):
+                continue
+            name = item.get("name" if gemini else "id")
+            if not isinstance(name, str) or not name.isprintable() or not name.strip():
+                continue
+            if gemini:
+                methods = item.get("supportedGenerationMethods")
+                if not isinstance(methods, list) or "generateContent" not in methods:
+                    continue
+                name = name.removeprefix("models/")
+            if provider in ("openai", "gemini", "compatible") and any(
+                part in name.lower()
+                for part in (
+                    "embedding",
+                    "moderation",
+                    "whisper",
+                    "dall-e",
+                    "-tts",
+                    "-transcribe",
+                    "realtime",
+                    "-image",
+                    "-audio",
+                    "sora-",
+                    "-live-",
+                    "-codex",
+                    "-deep-research",
+                )
+            ):
+                continue
+            names.add(name)
+        if gemini:
+            cursor = data.get("nextPageToken")
+            param = "pageToken"
+            if not cursor:
+                break
+        elif data.get("has_more"):
+            cursor = data.get("last_id")
+            param = "after_id" if provider == "claude" else "after"
+        else:
+            break
+        if (
+            not isinstance(cursor, str)
+            or not cursor
+            or cursor in seen
+            or len(seen) >= 100
+        ):
+            raise ValueError("Invalid model list pagination. Check the provider.")
+        seen.add(cursor)
+        route = "/models?" + urlencode({param: cursor})
+    if not names and provider != "compatible":
+        raise ValueError(
+            "No chat models were listed for this key. Check your provider access."
+        )
+    return sorted(names, key=str.casefold)
+
+
+def complete(provider, base, model, key, system, messages):
+    payload = {"model": model, "messages": messages}
+    if provider == "claude":
+        route = "/messages"
+        payload.update(system=system, max_tokens=8192)
+    else:
+        route = "/chat/completions"
+        payload["messages"] = [{"role": "system", "content": system}, *messages]
+    data = request(provider, base, key, route, payload)
+    try:
         if provider == "claude":
             result = "".join(b["text"] for b in data["content"] if b["type"] == "text")
         else:
@@ -139,23 +304,10 @@ def complete(provider, base, model, key, system, messages):
         if not isinstance(result, str) or not result.strip():
             raise ValueError("The provider returned no text.")
         return result
-    except (HTTPException, OSError) as exc:
-        raise ValueError(
-            f"Could not reach {url.hostname}. Check connectivity and retry."
-        ) from exc
-    except (
-        KeyError,
-        IndexError,
-        TypeError,
-        json.JSONDecodeError,
-        UnicodeError,
-        RecursionError,
-    ) as exc:
+    except (IndexError, TypeError, KeyError) as exc:
         raise ValueError(
             "Unexpected provider response. Check the API and model ID."
         ) from exc
-    finally:
-        connection.close()
 
 
 def instructions():
@@ -240,14 +392,13 @@ def turn(ask, history, prompt, draft, out):
 
 def run(args):
     out = console(sys.stdout)
-    if args.operation == "setup":
-        configure(out)
-        return 0
-    settings = (
-        json.loads(SETTINGS.read_text(encoding="utf-8"))
-        if SETTINGS.exists()
-        else configure(out)
-    )
+    key = None
+    if args.operation == "setup" or not SETTINGS.exists():
+        settings, key = configure(out)
+        if args.operation == "setup":
+            return 0
+    else:
+        settings = json.loads(SETTINGS.read_text(encoding="utf-8"))
     if (
         not isinstance(settings, dict)
         or not isinstance(settings.get("provider"), str)
@@ -271,13 +422,8 @@ def run(args):
         "Prompts and the current draft go to this endpoint. API charges may apply.",
         style="dim",
     )
-    key = os.environ.get(variable, "")
-    if not key and url.scheme == "https":
-        if not sys.stdin.isatty():
-            raise ValueError(f"Set {variable} before starting chat.")
-        key = getpass(f"{variable} (hidden, this session only) › ").strip()
-        if not key:
-            raise ValueError(f"Supply {variable} to connect.")
+    if key is None:
+        key = session_key(variable, base)
     draft = None
     if args.file:
         draft = load(args.file)
@@ -309,7 +455,13 @@ def run(args):
         command, _, folder = prompt.partition(" ")
         if command in ("/quit", "/exit"):
             return 0
-        if command == "/clear":
+        if command == "/model":
+            try:
+                model = select_model(out, provider, base, key)
+                out.print(f"Using {model} for this session.", style="cyan")
+            except ValueError as exc:
+                out.print(f"{exc} Still using {model}.", style="yellow")
+        elif command == "/clear":
             history.clear()
             previous = None
             draft = None
