@@ -4,7 +4,11 @@ Historical downloads through 1.1.0 are [reissued builds](docs/releases.md#histor
 
 ## Unreleased
 
+## [2.7.0](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.7.0)
+
 - [ArchiYAML Chat](docs/chat.md) drafts and validates models from the terminal with OpenAI, Claude, Gemini or a compatible server. Review changes, undo a revision and save a new YAML project.
+- The documentation generator handles standalone template comments during Markdown parsing and builds summaries from heading text. This addresses two CodeQL findings and preserves example code.
+- The standalone macOS build and Homebrew formula target Intel. Use the Python wheel on Apple silicon.
 
 ## [2.6.5](https://github.com/Endeavoury/ArchiYAML/releases/tag/v2.6.5)
 

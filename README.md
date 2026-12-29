@@ -17,7 +17,7 @@ Each element lives in its own YAML file. Relationships use stable IDs and views 
 
 The Python library and CLI validate models and export JSON. The web viewer renders interactive diagrams. Applications can query the REST API, and AI agents can explore the same model through read-only MCP tools.
 
-## Explore 2.6
+## Explore 2.7
 
 Run [`archiyaml scan`](docs/cli.md#scan-a-codebase) in a .NET, Java, Python, Go, Node.js, React or Angular repository to generate an Application Structure viewpoint, a technology view and a combined overview in `architecture.yaml` at the scanned project root. The scanner groups API operations, UI connections, background jobs and data objects. Preview with `archiyaml scan --dry-run` or request a dependency inventory with `archiyaml scan --packages`.
 
@@ -55,7 +55,7 @@ Run `archiyaml` in your project directory for an overview. Commands use `./archi
 
 ## Draft a model in the terminal
 
-The development version includes [ArchiYAML Chat](docs/chat.md). After [installing from source](docs/installation.md), run the following command and choose OpenAI, Claude, Gemini or an OpenAI-compatible endpoint.
+[ArchiYAML Chat](docs/chat.md) is available in 2.7.0 and later. After [installing the CLI](docs/installation.md), run the following command and choose OpenAI, Claude, Gemini or an OpenAI-compatible endpoint.
 
 ```sh
 archiyaml chat

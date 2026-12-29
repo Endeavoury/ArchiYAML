@@ -2,7 +2,7 @@
 
 Describe an architecture in the terminal, ask follow-up questions and review a validated YAML draft. Chat can start from an empty session or a model you explicitly select.
 
-**Availability** — Chat is in the development version after 2.6.5. Follow the [source installation instructions](installation.md) to use it from this checkout.
+[Install ArchiYAML](installation.md) 2.7.0 or later. Run `archiyaml --version` to check your installation.
 
 ## Connect a provider
 

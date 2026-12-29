@@ -271,7 +271,7 @@
         <a href="index.html#getting-started">Getting started</a>
         <a class="source" href="https://github.com/Endeavoury/ArchiYAML/blob/master/README.md">View on GitHub ↗</a>
       </div>
-      <details class="outline"><summary>On this page</summary><a href="#how-it-works">How it works</a><a href="#explore-26">Explore 2.6</a><a href="#quick-start">Quick start</a><a href="#draft-a-model-in-the-terminal">Draft a model in the terminal</a><a href="#example">Example</a><a href="#explore-both-examples">Explore both examples</a><a href="#documentation">Documentation</a><a href="#development">Development</a><a href="#contribute">Contribute</a><a href="#license">License</a></details>
+      <details class="outline"><summary>On this page</summary><a href="#how-it-works">How it works</a><a href="#explore-27">Explore 2.7</a><a href="#quick-start">Quick start</a><a href="#draft-a-model-in-the-terminal">Draft a model in the terminal</a><a href="#example">Example</a><a href="#explore-both-examples">Explore both examples</a><a href="#documentation">Documentation</a><a href="#development">Development</a><a href="#contribute">Contribute</a><a href="#license">License</a></details>
       <article class="markdown"><p class="filepath">README.md</p><h1 id="archiyaml">ArchiYAML</h1>
 <p><a href="https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml"><img src="https://github.com/Endeavoury/ArchiYAML/actions/workflows/test.yml/badge.svg?branch=master" alt="CI/CD"></a>
 <a href="https://github.com/Endeavoury/ArchiYAML/releases/latest"><img src="https://img.shields.io/github/v/release/Endeavoury/ArchiYAML" alt="Latest release"></a>
@@ -283,7 +283,7 @@
 <h2 id="how-it-works">How it works</h2>
 <p>Each element lives in its own YAML file. Relationships use stable IDs and views select files by name. Rename a service once and every diagram that uses it updates. Layout and styling stay in the view.</p>
 <p>The Python library and CLI validate models and export JSON. The web viewer renders interactive diagrams. Applications can query the REST API, and AI agents can explore the same model through read-only MCP tools.</p>
-<h2 id="explore-26">Explore 2.6</h2>
+<h2 id="explore-27">Explore 2.7</h2>
 <p>Run <a href="docs/cli.html#scan-a-codebase"><code>archiyaml scan</code></a> in a .NET, Java, Python, Go, Node.js, React or Angular repository to generate an Application Structure viewpoint, a technology view and a combined overview in <code>architecture.yaml</code> at the scanned project root. The scanner groups API operations, UI connections, background jobs and data objects. Preview with <code>archiyaml scan --dry-run</code> or request a dependency inventory with <code>archiyaml scan --packages</code>.</p>
 <p>Start with <code>archiyaml wizard</code> or <code>archiyaml init --template microservices</code>. Try <code>archiyaml explore</code>, <code>archiyaml diagram --viewpoint overview</code> and <code>archiyaml score</code>. See <a href="docs/workspace.html#individual-editors">shared editing</a>, <a href="docs/installation.html#desktop-downloads">desktop downloads</a>, <a href="docs/installation.html#vs-code-and-yaml-language-server">VS Code</a> and <a href="docs/governance.html#git-review">Git review</a>.</p>
 <table>
@@ -333,7 +333,7 @@ archiyaml impact docs/demo/orders.yaml runtime --target reliable
 </code></pre>
 <p>Run <code>archiyaml</code> in your project directory for an overview. Commands use <code>./architecture.yaml</code> by default. Run <a href="docs/getting-started.html#open-yaml-in-vi"><code>archiyaml edit</code></a> to open the model in <code>vi</code>. To specify another model, use a command such as <code>archiyaml list object example/google/google.yaml</code>. The <a href="docs/getting-started.html#edit-yaml-from-the-cli">CLI editing walkthrough</a> shows how to add, edit and delete objects and relationships in a copy of a project.</p>
 <h2 id="draft-a-model-in-the-terminal">Draft a model in the terminal</h2>
-<p>The development version includes <a href="docs/chat.html">ArchiYAML Chat</a>. After <a href="docs/installation.html">installing from source</a>, run the following command and choose OpenAI, Claude, Gemini or an OpenAI-compatible endpoint.</p>
+<p><a href="docs/chat.html">ArchiYAML Chat</a> is available in 2.7.0 and later. After <a href="docs/installation.html">installing the CLI</a>, run the following command and choose OpenAI, Claude, Gemini or an OpenAI-compatible endpoint.</p>
 <pre><code class="language-sh">archiyaml chat
 </code></pre>
 <p>Describe a system, inspect the validated YAML with <code>/show</code> and save a new project with <code>/save orders</code>. Run <code>archiyaml chat setup</code> to switch providers.</p>

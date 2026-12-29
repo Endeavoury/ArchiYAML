@@ -1,5 +1,6 @@
 """Build and smoke-test one native CLI on the current runner."""
 
+import os
 import platform
 import subprocess
 import sys
@@ -49,6 +50,15 @@ def build():
         )
         assert version in subprocess.check_output(
             [exe, "--version"], cwd=tmp, text=True
+        )
+        # Exercise the bundled chat module without contacting a provider.
+        subprocess.run(
+            [exe, "chat"],
+            input="4\nhttp://localhost:11434/v1\nsmoke-test\n/quit\n",
+            text=True,
+            cwd=tmp,
+            env={**os.environ, "XDG_CONFIG_HOME": tmp},
+            check=True,
         )
         for args in (
             ["init", "--template", "microservices"],

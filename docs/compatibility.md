@@ -11,7 +11,7 @@ This page records the source tree's declared requirements and the versions exerc
 | Viewer development | Node.js 22.22.3+, 24.15.0+ or 26+ on the documented lines. CI uses 22. | [Viewer setup](viewer.md#development) |
 | Viewer build | Angular 22.3, TypeScript 6.0.x and the committed npm lockfile. The Docker build uses Node 26 and Caddy 2.11. | [Package manifest](../src/frontend/package.json) and [web image](../src/frontend/Dockerfile) |
 | Compose | Docker Compose with support for `--wait`. The two-project setup also requires `!override`. | [Override file](../compose.examples.yaml) |
-| Release downloads | Linux AMD64 images, wheel, Helm chart, skill ZIPs, VSIX, native Linux x64, Windows x64 and Intel macOS builds for 2.6.5 (use the wheel on Apple silicon), Homebrew formula, WinGet manifest, digests and checksums. CI packages the chart with Helm 3.19.0. | [Release guide](releases.md) |
+| Release downloads | Linux AMD64 images, wheel, Helm chart, skill ZIPs, VSIX, native Linux x64, Windows x64 and Intel macOS builds for 2.7.0 (use the wheel on Apple silicon), Homebrew formula, WinGet manifest, digests and checksums. CI packages the chart with Helm 3.19.0. | [Release guide](releases.md) |
 
 Use `npm ci` with the lockfile. When upgrading Angular, check the TypeScript peer ranges of both the build package and compiler before changing the [Dependabot settings](../.github/dependabot.yml).
 

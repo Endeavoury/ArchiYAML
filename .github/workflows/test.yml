@@ -129,10 +129,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The ARM pool could not start the 2.6.3 release build. Use the tested Intel runner for 2.6.4 and 2.6.5.
+        # The ARM pool could not start the 2.6.3 release build. Use the tested Intel runner for 2.7.0.
         os:
           - ubuntu-22.04
-          - ${{ ((github.ref_type == 'tag' && github.ref_name != 'v2.6.4' && github.ref_name != 'v2.6.5') || github.event_name == 'workflow_dispatch') && 'macos-latest' || 'macos-26-intel' }}
+          - ${{ ((github.ref_type == 'tag' && github.ref_name != 'v2.7.0') || github.event_name == 'workflow_dispatch') && 'macos-latest' || 'macos-26-intel' }}
           - windows-2025
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -289,8 +289,12 @@ jobs:
               echo 'Shared workspaces and distribution. Collaborate with individual edit tokens, live revision updates, conflict detection and activity history. Download standalone CLI builds for Linux, macOS and Windows.'
               echo
             fi
-            if [[ "$VERSION" == "2.6.5" ]]; then
-              echo 'Explore [seven layers](https://archiyaml.com/), share direct links to [demo diagrams](https://archiyaml.com/demos/) and browse the reorganized [documentation](https://archiyaml.com/documentation/). Older bookmarks still open the selected diagram.'
+            if [[ "$VERSION" == "2.7.0" ]]; then
+              echo 'Run `archiyaml chat` to draft an architecture in the terminal. First-run setup connects OpenAI, Claude, Gemini or an OpenAI-compatible endpoint. Use `archiyaml chat setup` to switch providers.'
+              echo
+              echo 'Review validated YAML with `/show`, compare revisions with `/diff`, restore a draft with `/undo` and write a new project with `/save`. See the [chat guide](https://archiyaml.com/documentation/docs/chat.html).'
+              echo
+              echo 'The documentation generator now handles template comments and heading text directly during Markdown parsing, addressing two CodeQL findings.'
               echo
               echo 'The standalone macOS build and Homebrew formula target Intel for this release. On Apple silicon, install the Python wheel with pipx.'
               echo
